@@ -45,7 +45,17 @@ const SW_SANO =
 const SW_STUB = `self.addEventListener('install',()=>self.skipWaiting());self.registration.unregister();`;
 
 type Respuesta = { status: number; headers: Record<string, string>; body: string };
-const ok = (body: string): Respuesta => ({ status: 200, headers: {}, body });
+const SEGURAS = {
+	'content-security-policy': "default-src 'self'",
+	'x-frame-options': 'SAMEORIGIN',
+	'x-content-type-options': 'nosniff',
+	'referrer-policy': 'strict-origin-when-cross-origin'
+};
+const ok = (body: string, headers: Record<string, string> = SEGURAS): Respuesta => ({
+	status: 200,
+	headers,
+	body
+});
 
 function respuestasSanas(): Map<string, Respuesta> {
 	return new Map<string, Respuesta>([
@@ -55,6 +65,7 @@ function respuestasSanas(): Map<string, Respuesta> {
 		['/dashboard', ok('<html><body>app</body></html>')],
 		['/offline', ok(OFFLINE)],
 		['/sw.js', ok(SW_SANO)],
+		['/api/prices', ok('{"prices":{"VWCE.DE":{"price":151.2}},"errors":[]}')],
 		[
 			'/manifest.webmanifest',
 			ok(JSON.stringify({ start_url: '/', icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }] }))
@@ -515,6 +526,46 @@ describe('prod-smoke', () => {
 			respuestas.set('/_app/version.json', { status: 404, headers: {}, body: '' });
 			const { errores } = await ejecutar({ respuestas });
 			expect(textoDe(errores, 'version.json')).toContain('responde 404');
+		});
+	});
+
+	describe('cabeceras de seguridad', () => {
+		it('detecta la portada servida sin ellas, que es como estuvo hasta dic-2026', async () => {
+			const respuestas = respuestasSanas();
+			respuestas.set('/', ok(PORTADA, {}));
+			const { errores } = await ejecutar({ respuestas });
+			expect(errores).toHaveLength(1);
+			expect(textoDe(errores, 'cabeceras')).toContain('/ se sirve sin content-security-policy');
+		});
+
+		it('y mira también el camino de la función, que las recibe de otro sitio', async () => {
+			const respuestas = respuestasSanas();
+			const { 'x-frame-options': _, ...incompletas } = SEGURAS;
+			respuestas.set('/dashboard', ok('<html><body>app</body></html>', incompletas));
+			const { errores } = await ejecutar({ respuestas });
+			expect(textoDe(errores, 'cabeceras')).toBe('/dashboard se sirve sin x-frame-options.');
+		});
+
+		it('por cron es un aviso: puede haber un despliegue a medias', async () => {
+			const respuestas = respuestasSanas();
+			respuestas.set('/', ok(PORTADA, {}));
+			const { errores, avisos } = await ejecutar({ respuestas, versionBlanda: true });
+			expect(errores).toEqual([]);
+			expect(textoDe(avisos, 'cabeceras')).toContain('content-security-policy');
+		});
+	});
+
+	describe('precios', () => {
+		it.each([
+			['un 500', { status: 500, headers: {}, body: '{}' }, 'responde 500'],
+			['un 200 sin el precio pedido', ok('{"prices":{},"errors":["x"]}'), 'sin precio para'],
+			['un precio a cero', ok('{"prices":{"VWCE.DE":{"price":0}}}'), 'sin precio para']
+		])('detecta %s', async (_caso, respuesta, esperado) => {
+			const respuestas = respuestasSanas();
+			respuestas.set('/api/prices', respuesta);
+			const { errores } = await ejecutar({ respuestas });
+			expect(errores).toHaveLength(1);
+			expect(textoDe(errores, 'precios')).toContain(esperado);
 		});
 	});
 
