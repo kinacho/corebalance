@@ -2,11 +2,11 @@
 title: "How to Track and Report ETF Dividends on DEGIRO"
 description: "A complete guide to recording and reporting dividends from your ETFs on DEGIRO. Learn about withholding taxes, double taxation treaties, and how to declare them correctly."
 summary:
-  - "Dividends from foreign ETFs are taxed in Spain within the savings tax base, at rates between 19% and 28%."
+  - "Dividends from foreign ETFs are taxed in Spain within the savings tax base, at rates between 19% and 30%."
   - "You suffer withholding at source before receiving them, so they must be declared properly to avoid double taxation."
   - "The Boglehead alternative is accumulating ETFs: they reinvest dividends inside the fund and save you the whole tax procedure."
 publishDate: "2026-06-25"
-updatedDate: "2026-06-25"
+updatedDate: "2026-12-29"
 author: "kinacho"
 tags: [degiro, etfs, dividends, taxes, income-tax]
 lang: en
@@ -35,7 +35,7 @@ When you hold shares in a distributing ETF (e.g., a Vanguard FTSE All-World High
 
 ## 2. The Taxation of Foreign Dividends in Spain
 
-Dividends are taxed in the Spanish income tax return (IRPF) within the **savings income base** at rates ranging from **19% to 28%** on total net gains for the year.
+Dividends are taxed in the Spanish income tax return (IRPF) within the **savings income base** at rates ranging from **19% to 30%** on total net gains for the year.
 
 The major problem with investing in international ETFs is **international double taxation**: you pay taxes in the country of origin of the dividend and then again in Spain.
 

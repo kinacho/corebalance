@@ -6,7 +6,7 @@ summary:
   - "En fase de acumulación la versión Acc evita el peaje fiscal de cobrar el dividendo y aprovecha mejor el interés compuesto."
   - "La versión Dist tiene sentido si lo que buscas es generar rentas periódicas con tu cartera."
 publishDate: "2026-06-03"
-updatedDate: "2026-06-03"
+updatedDate: "2026-12-29"
 author: "kinacho"
 tags: [etfs, msci-world, acumulacion, distribucion, fiscalidad]
 lang: es
@@ -38,7 +38,7 @@ Analicemos los tres factores decisivos para tomar una decisión:
 
 ### A. Impacto Fiscal (El peaje de Hacienda)
 Este es el factor más determinante para residentes fiscales en España:
-* **En el ETF de Distribución:** Cada vez que el ETF te ingresa un dividendo en efectivo, se activa un hecho imponible. Deberás tributar por esas ganancias en tu declaración de la renta (IRPF) aplicando un tipo impositivo de entre el **19% y el 28%** en la base del ahorro.
+* **En el ETF de Distribución:** Cada vez que el ETF te ingresa un dividendo en efectivo, se activa un hecho imponible. Deberás tributar por esas ganancias en tu declaración de la renta (IRPF) aplicando un tipo impositivo de entre el **19% y el 30%** en la base del ahorro.
 * **En el ETF de Acumulación:** Al no recibir dinero en metálico, **no pagas impuestos**. La ganancia se queda dentro del ETF y el pago del impuesto se pospone (difiere) por completo hasta el día en que decidas vender tus participaciones del fondo, que podría ser dentro de 20 o 30 años.
 
 ### B. El efecto del Interés Compuesto

@@ -6,7 +6,7 @@ summary:
   - "Tienes dos caminos: el traspaso entre fondos cuando no dispones de capital nuevo, y el rebalanceo por aportación cuando aportas ahorro cada mes."
   - "Los traspasos en MyInvestor no tienen comisión y puedes mover dinero entre gestoras distintas, por ejemplo de Vanguard a iShares o Fidelity."
 publishDate: "2026-05-08"
-updatedDate: "2026-08-02"
+updatedDate: "2026-12-29"
 author: "kinacho"
 tags: [rebalanceo, myinvestor, fiscalidad, fondos-indexados, traspasos]
 lang: es
@@ -37,7 +37,7 @@ De acuerdo con la normativa fiscal española:
 * Esta regla aplica tanto a fondos indexados tradicionales como a fondos de gestión activa, siempre que el traspaso se realice directamente entre las entidades sin que el dinero pase por tu cuenta corriente.
 
 > [!IMPORTANT]
-> Los **ETFs (fondos cotizados)** no disfrutan de esta exención en España. Si rebalanceas vendiendo un ETF para comprar otro, tendrás que tributar entre el 19% y el 28% por las plusvalías generadas. Por eso, para carteras basadas en fondos de inversión tradicionales en plataformas como MyInvestor, el traspaso es la herramienta reina.
+> Los **ETFs (fondos cotizados)** no disfrutan de esta exención en España. Si rebalanceas vendiendo un ETF para comprar otro, tendrás que tributar entre el 19% y el 30% por las plusvalías generadas. Por eso, para carteras basadas en fondos de inversión tradicionales en plataformas como MyInvestor, el traspaso es la herramienta reina.
 
 ---
 

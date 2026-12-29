@@ -6,7 +6,7 @@ summary:
   - "You have two routes: transferring between funds when you have no new money, and rebalancing through contributions when you save every month."
   - "Transfers on MyInvestor carry no fee and you can move money between different managers, for instance from Vanguard to iShares or Fidelity."
 publishDate: "2026-05-08"
-updatedDate: "2026-08-02"
+updatedDate: "2026-12-29"
 author: "kinacho"
 tags: [rebalancing, myinvestor, taxes, index-funds, fund-transfers]
 lang: en
@@ -37,7 +37,7 @@ Under Spanish tax law:
 * This rule applies to both traditional index funds and actively managed funds, as long as the transfer is made directly between the entities without the money passing through your current account.
 
 > [!IMPORTANT]
-> **ETFs (exchange-traded funds)** do not benefit from this exemption in Spain. If you rebalance by selling one ETF to buy another, you will have to pay between 19% and 28% on the capital gains generated. This is why, for portfolios based on traditional investment funds on platforms like MyInvestor, the fund transfer is the king of rebalancing tools.
+> **ETFs (exchange-traded funds)** do not benefit from this exemption in Spain. If you rebalance by selling one ETF to buy another, you will have to pay between 19% and 30% on the capital gains generated. This is why, for portfolios based on traditional investment funds on platforms like MyInvestor, the fund transfer is the king of rebalancing tools.
 
 ---
 

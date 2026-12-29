@@ -6,7 +6,7 @@ summary:
   - "Hay tres técnicas para rebalancear esquivando el peaje fiscal: aportaciones periódicas, traspasos internos entre fondos y desinversiones inteligentes en la fase de retiro."
   - "El artículo compara dos inversores con una cartera idéntica de 50.000 euros y un 80/20 a 20 años para cuantificar cuánto pesa el diferimiento."
 publishDate: "2026-04-27"
-updatedDate: "2026-04-27"
+updatedDate: "2026-12-29"
 author: "kinacho"
 tags: [rebalanceo, fiscalidad, diferimiento-fiscal, fondos-indexados, impuestos]
 lang: es
@@ -45,7 +45,7 @@ Esta es la técnica ideal para inversores que están en la fase de acumulación 
 ### Técnica 2: Rebalancear mediante traspasos internos entre fondos
 Si el desvío de tu cartera es muy grande o tu capital acumulado es elevado, puede que tu ahorro mensual no sea suficiente para devolver la cartera a su equilibrio original.
 * **Cómo funciona:** Ordenas un traspaso de fondos desde la plataforma de tu comercializadora. Indicas a tu entidad comercializadora que mueva una cantidad de dinero exacta desde el fondo sobreponderado al fondo infraponderado.
-* **Ventaja:** Permite corregir desviaciones extremas instantáneamente sin tener que pagar entre un **19% y un 28%** de impuestos por las plusvalías del fondo vendedor a Hacienda.
+* **Ventaja:** Permite corregir desviaciones extremas instantáneamente sin tener que pagar entre un **19% y un 30%** de impuestos por las plusvalías del fondo vendedor a Hacienda.
 
 ### Técnica 3: Rebalancear en fase de retiro mediante desinversiones inteligentes
 Cuando dejes de acumular y pases a vivir de tus inversiones, el rebalanceo fiscalmente eficiente se realiza al revés.

@@ -6,7 +6,7 @@ summary:
   - "With IWDA you need a second emerging-markets ETF and have to rebalance between the two; with VWCE you buy one fund and forget about it."
   - "Pick VWCE for maximum simplicity, or IWDA plus emerging markets if you want to control the developing-country weight yourself."
 publishDate: "2026-06-16"
-updatedDate: "2026-06-16"
+updatedDate: "2026-12-29"
 author: "kinacho"
 tags: [etfs, ucits, iwda, vwce, comparison]
 lang: en
@@ -65,13 +65,13 @@ If you buy **IWDA**, you are only investing in developed countries. To achieve t
 
 Let's look at the costs of each approach:
 
-* **VWCE (1-ETF):** Has a Total Expense Ratio (TER) of **0.22% annually**. You pay one broker fee per purchase.
+* **VWCE (1-ETF):** Has a Total Expense Ratio (TER) of **0.14% annually** since July 2026. You pay one broker fee per purchase.
 * **IWDA + EMIM (2-ETF):**
   * IWDA TER is **0.20%**.
   * EMIM TER is **0.18%**.
-  * Weighted TER for an 88/12 split: `(0.88 * 0.20%) + (0.12 * 0.18%) = 0.197%`.
+  * Weighted TER for an 88/12 split: `(0.88 * 0.20%) + (0.12 * 0.18%) = 0.198%`.
 
-**The Verdict on Costs:** The 2-ETF portfolio is marginally cheaper in terms of internal fund fees (0.197% vs 0.22%). However, this minor saving (around $2.30 per year for every $10,000 invested) can easily be wiped out if your broker charges per transaction, since you have to buy two ETFs instead of one.
+**The Verdict on Costs:** VWCE is now the cheaper option: 0.14% against 0.198%, almost €6 less per year for every €10,000 invested. Until July 2026 it was the other way round, because Vanguard charged more. And if your broker charges per transaction the gap widens, since the other portfolio means buying two ETFs instead of one.
 
 ---
 
@@ -83,7 +83,7 @@ Let's look at the costs of each approach:
 | **Dividend Policy** | Accumulating (Reinvested) | Accumulating (Reinvested) |
 | **Index** | MSCI World | FTSE All-World |
 | **Asset Class** | Developed Equities | Developed & Emerging Equities |
-| **TER** | 0.20% | 0.22% |
+| **TER** | 0.20% | 0.14% |
 | **Number of Holdings** | ~1,500 | ~3,600 |
 | **Rebalancing** | Manual (needs second ETF) | Automatic (All-in-one) |
 

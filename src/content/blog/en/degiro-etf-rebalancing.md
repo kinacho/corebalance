@@ -6,7 +6,7 @@ summary:
   - "The efficient strategy is to rebalance exclusively with new contributions, directing every purchase to the most underweighted asset."
   - "If contributions are not enough: widen your tolerance bands, use the broker commission-free ETF selection, and account for rounding to whole shares."
 publishDate: "2026-05-21"
-updatedDate: "2026-05-21"
+updatedDate: "2026-12-29"
 author: "kinacho"
 tags: [rebalancing, degiro, etfs, transaction-fees, taxes]
 lang: en
@@ -65,7 +65,7 @@ If your portfolio size is large and your monthly contributions are not enough to
 Instead of rebalancing when an asset drifts by a mere 2% or 3%, expand your threshold to a **5% or 10% absolute deviation** (e.g., if a 30% target bond allocation drops below 25% or rises above 35%). Because selling incurs transaction costs and capital gains taxes, tolerating slightly larger drifts is usually more cost-effective than frequent trading.
 
 ### B. Make Use of DeGiro's Core Selection (Core ETFs)
-DeGiro offers a list of **ETFs with reduced transaction fees** (subject to their fair-use policy). If your portfolio consists of ETFs from this core list—such as *Vanguard FTSE All-World* or *iShares Core [MSCI World](/blog/msci-world-emerging-markets-80-20)*—you can make regular buy orders without paying commissions. Make sure you read DeGiro's active terms and conditions to verify which tickers qualify.
+DeGiro offers a list of **ETFs with reduced transaction fees** (subject to their fair-use policy). If your portfolio consists of ETFs from this core list—such as *Vanguard FTSE All-World* or *iShares Core [MSCI World](/blog/msci-world-emerging-markets-80-20)*—your regular buy orders pay no commission, but they do pay a **€1 handling fee per order**. On small contributions that euro matters, so grouping them is cheaper. Read DeGiro's current conditions to check which tickers qualify, because they also depend on the exchange you buy on.
 
 ### C. The Whole-Share Problem (Rounding Residual Cash)
 Unlike mutual funds, which allow fractional investing (where you can invest exactly $123.45 in a fund), **ETFs trade like stocks and can only be bought in whole units**.

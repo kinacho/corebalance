@@ -6,7 +6,7 @@ summary:
   - "Los ETFs cotizan en tiempo real y suelen tener un TER algo menor, pero pagas comisiones de compraventa al bróker en cada operación."
   - "Si haces aportaciones mensuales moderadas, de 100 a 500 euros, los fondos indexados encajan mejor; los ETFs tienen sentido con capitales altos o brókers internacionales."
 publishDate: "2026-03-31"
-updatedDate: "2026-03-31"
+updatedDate: "2026-12-29"
 author: "kinacho"
 tags: [fondos-indexados, etfs, fiscalidad, inversion-pasiva, comparativa]
 lang: es
@@ -57,7 +57,7 @@ Este es el aspecto que suele inclinar la balanza para los residentes fiscales en
 ### La traspasabilidad de los Fondos de Inversión
 En España existe una ventaja fiscal única para los fondos de inversión (tanto activos como indexados): **el traspaso**. 
 
-Si deseas mover tu dinero del Fondo A al Fondo B, puedes solicitar un traspaso. Este proceso traspasa tu capital directamente de un fondo a otro **sin tener que tributar por las ganancias acumuladas**. La tributación (que oscila entre el 19% y el 28% sobre las plusvalías) se difiere en el tiempo hasta que realices un reembolso definitivo en efectivo.
+Si deseas mover tu dinero del Fondo A al Fondo B, puedes solicitar un traspaso. Este proceso traspasa tu capital directamente de un fondo a otro **sin tener que tributar por las ganancias acumuladas**. La tributación (que oscila entre el 19% y el 30% sobre las plusvalías) se difiere en el tiempo hasta que realices un reembolso definitivo en efectivo.
 
 ### La tributación de los ETFs
 Los ETFs **no disfrutan de la regla del traspaso** en la inmensa mayoría de los casos. Si deseas mover tu dinero de un ETF al que le ha ido muy bien a otro para equilibrar tu cartera, te verás obligado a **vender** el primero, pasar por caja pagando los correspondientes impuestos a Hacienda por las ganancias, y con el dinero restante comprar el segundo. 

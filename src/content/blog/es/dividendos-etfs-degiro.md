@@ -2,11 +2,11 @@
 title: "Cómo seguir y declarar los dividendos de ETFs en DeGiro"
 description: "Guía completa para registrar y declarar los dividendos de tus ETFs en DeGiro. Aprende sobre retenciones en origen, doble imposición e IRPF en España."
 summary:
-  - "Los dividendos de ETFs extranjeros tributan en España dentro de la base imponible del ahorro, a tipos que oscilan entre el 19% y el 28%."
+  - "Los dividendos de ETFs extranjeros tributan en España dentro de la base imponible del ahorro, a tipos que oscilan entre el 19% y el 30%."
   - "Antes de cobrarlos sufres una retención en origen, así que hay que declararlos correctamente para evitar la doble imposición."
   - "La alternativa Boglehead es usar ETFs de acumulación: reinvierten los dividendos dentro del propio fondo y te ahorran todo el trámite fiscal."
 publishDate: "2026-06-25"
-updatedDate: "2026-06-25"
+updatedDate: "2026-12-29"
 author: "kinacho"
 tags: [degiro, etfs, dividendos, fiscalidad, declaracion-renta]
 lang: es
@@ -35,7 +35,7 @@ Cuando posees participaciones de un ETF de distribución (ej. un ETF del índice
 
 ## 2. La fiscalidad de los dividendos extranjeros en España
 
-Los dividendos tributan en la declaración de la renta en España (IRPF) dentro de la **base imponible del ahorro** a unos tipos impositivos que oscilan entre el **19% y el 28%** sobre las ganancias netas totales del año.
+Los dividendos tributan en la declaración de la renta en España (IRPF) dentro de la **base imponible del ahorro** a unos tipos impositivos que oscilan entre el **19% y el 30%** sobre las ganancias netas totales del año.
 
 El gran problema al invertir en ETFs internacionales es la **doble imposición internacional**: pagas impuestos en el país de origen del dividendo y vuelves a pagarlos en España.
 
