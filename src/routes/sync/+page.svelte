@@ -11,11 +11,8 @@
 	 * existía: escanear el código llevaba a un 404. Ver el porqué completo y las
 	 * medidas en `$lib/sync-payload.ts`.
 	 *
-	 * ⚠️ **Nunca importa solo.** `importAllData()` borra las cuatro tablas y escribe lo
-	 * que le des, así que aceptar un QR *reemplaza* la cartera de este dispositivo. Este
-	 * repo ya tiene documentado lo que cuesta aplicar una restauración sin que se vea
-	 * (`importAllData({history: []})` vaciando la cartera con una recarga 1,5 s después),
-	 * así que aquí se enseña qué trae y se pide confirmación. El paso 3 de las
+	 * ⚠️ **Nunca importa solo.** Aceptar un QR *reemplaza* la cartera de este dispositivo, así
+	 * que aquí se enseña qué trae y se pide confirmación. El paso 3 de las
 	 * instrucciones del QR dice exactamente eso: que pedirá confirmación.
 	 */
 	type Estado = 'leyendo' | 'listo' | 'vacio' | 'invalido' | 'importando' | 'hecho' | 'error';
@@ -48,11 +45,9 @@
 		estado = 'importando';
 		try {
 			/**
-			 * ⚠️ **Al store, no a `storageProvider.importAllData()`.** Con
-			 * `PUBLIC_USE_FIREBASE=true` eso último lanza «Debes iniciar sesión para
-			 * importar datos» —medido en el navegador—, así que el traspaso no habría
-			 * funcionado para quien no ha iniciado sesión. El store guarda en este
-			 * navegador y, si hay sesión, sube a la nube él solo por el camino de siempre.
+			 * ⚠️ **Al store y no al proveedor de almacenamiento**, que con la nube activada
+			 * exige sesión. El store guarda en este navegador y, si hay sesión, sube a la nube
+			 * él solo por el camino de siempre.
 			 */
 			portfolio.applyTransfer(payload);
 			estado = 'hecho';
@@ -72,10 +67,10 @@
 			 * arrancar el store, así que hace falta que la app se monte de nuevo. Es lo
 			 * mismo que hace el respaldo por fichero con su `location.reload()`.
 			 *
-			 * Y se limpia el fragmento por el camino: dejar la cartera entera en la barra
-			 * de direcciones —y en el historial del navegador— no aporta nada una vez
-			 * importada.
+			 * Y se limpia el fragmento antes de irse: navegar deja la dirección anterior en el
+			 * historial del navegador, con la cartera entera dentro.
 			 */
+			history.replaceState(history.state, '', '/sync');
 			setTimeout(() => {
 				window.location.href = '/dashboard';
 			}, 1200);

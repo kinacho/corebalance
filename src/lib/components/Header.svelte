@@ -46,6 +46,13 @@
 		if (event.key === 'Escape') showUserMenu = false;
 	}
 
+	async function handleLogout() {
+		showUserMenu = false;
+		if (!(await portfolio.logout()) && confirm($LL.header.logout_unsynced_confirm())) {
+			await portfolio.logout(true);
+		}
+	}
+
 	function handleDeleteAccount() {
 		showUserMenu = false;
 		if (confirm($LL.header.delete_account_confirm())) {
@@ -321,7 +328,7 @@
 									class="dropdown-item logout" 
 									role="menuitem"
 									disabled={authLoading}
-									onclick={() => { portfolio.logout(); showUserMenu = false; }}
+									onclick={handleLogout}
 								>
 									<svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none">
 										<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>

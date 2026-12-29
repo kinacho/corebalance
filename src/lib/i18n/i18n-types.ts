@@ -1453,17 +1453,26 @@ type RootTranslation = {
 		 */
 		status_invalid_format: string
 		/**
-		 * I​m​p​o​r​t​a​c​i​ó​n​ ​n​o​ ​s​o​p​o​r​t​a​d​a​ ​e​n​ ​e​s​t​e​ ​m​o​d​o​.
+		 * ¡​D​a​t​o​s​ ​i​m​p​o​r​t​a​d​o​s​ ​c​o​n​ ​é​x​i​t​o​!
 		 */
-		status_not_supported: string
+		status_success: string
 		/**
-		 * ¡​D​a​t​o​s​ ​i​m​p​o​r​t​a​d​o​s​ ​c​o​n​ ​é​x​i​t​o​!​ ​R​e​c​a​r​g​a​n​d​o​.​.​.
+		 * n​o​ ​s​e​ ​h​a​ ​p​o​d​i​d​o​ ​l​e​e​r​ ​t​u​ ​l​i​b​r​o​ ​d​e​ ​m​o​v​i​m​i​e​n​t​o​s​ ​d​e​ ​l​a​ ​n​u​b​e​ ​y​ ​e​l​ ​r​e​s​p​a​l​d​o​ ​e​s​t​a​r​í​a​ ​i​n​c​o​m​p​l​e​t​o​.​ ​V​u​e​l​v​e​ ​a​ ​i​n​t​e​n​t​a​r​l​o​.
 		 */
-		status_success_reload: string
+		status_ledger_unread: string
 		/**
-		 * E​x​p​o​r​t​a​c​i​ó​n​ ​n​o​ ​s​o​p​o​r​t​a​d​a​ ​e​n​ ​e​s​t​e​ ​m​o​d​o​.
+		 * V​e​r​s​i​o​n​e​s​ ​g​u​a​r​d​a​d​a​s​ ​e​n​ ​e​s​t​e​ ​n​a​v​e​g​a​d​o​r
 		 */
-		status_export_not_supported: string
+		copies_title: string
+		/**
+		 * S​e​ ​a​p​a​r​t​a​r​o​n​ ​a​l​ ​c​a​r​g​a​r​ ​o​t​r​a​ ​v​e​r​s​i​ó​n​ ​d​e​ ​t​u​ ​c​a​r​t​e​r​a​.​ ​D​e​s​c​á​r​g​a​l​a​s​ ​y​ ​r​e​s​t​á​u​r​a​l​a​s​ ​s​i​ ​t​e​ ​f​a​l​t​a​ ​a​l​g​o​.
+		 */
+		copies_desc: string
+		/**
+		 * D​e​s​c​a​r​g​a​r​ ​l​a​ ​d​e​l​ ​{​d​a​t​e​}
+		 * @param {string} date
+		 */
+		btn_download_copy: RequiredParams<'date'>
 		/**
 		 * ¡​A​r​c​h​i​v​o​ ​d​e​s​c​a​r​g​a​d​o​ ​c​o​n​ ​é​x​i​t​o​!
 		 */
@@ -1550,7 +1559,7 @@ type RootTranslation = {
 		 */
 		receive_label_edits: string
 		/**
-		 * E​s​t​o​ ​{​b​o​l​d​}​ ​d​e​ ​e​s​t​e​ ​d​i​s​p​o​s​i​t​i​v​o​ ​p​o​r​ ​l​a​ ​q​u​e​ ​t​r​a​e​s​.​ ​L​o​ ​q​u​e​ ​t​e​n​g​a​s​ ​a​q​u​í​ ​a​h​o​r​a​ ​n​o​ ​s​e​ ​p​u​e​d​e​ ​r​e​c​u​p​e​r​a​r​.
+		 * E​s​t​o​ ​{​b​o​l​d​}​ ​d​e​ ​e​s​t​e​ ​d​i​s​p​o​s​i​t​i​v​o​ ​p​o​r​ ​l​a​ ​q​u​e​ ​t​r​a​e​s​.​ ​L​o​ ​q​u​e​ ​t​e​n​g​a​s​ ​a​q​u​í​ ​a​h​o​r​a​ ​q​u​e​d​a​r​á​ ​g​u​a​r​d​a​d​o​ ​e​n​ ​«​S​i​n​c​r​o​n​i​z​a​r​ ​d​i​s​p​o​s​i​t​i​v​o​s​»​.
 		 * @param {string} bold
 		 */
 		receive_warning: RequiredParams<'bold'>
@@ -2674,9 +2683,17 @@ type RootTranslation = {
 		 */
 		save_error: string
 		/**
-		 * O​t​r​o​ ​d​i​s​p​o​s​i​t​i​v​o​ ​c​a​m​b​i​ó​ ​t​u​ ​c​a​r​t​e​r​a​ ​m​i​e​n​t​r​a​s​ ​t​a​n​t​o​.​ ​S​e​ ​h​a​ ​r​e​c​a​r​g​a​d​o​ ​l​o​ ​ú​l​t​i​m​o​ ​p​a​r​a​ ​n​o​ ​p​i​s​a​r​l​o​.
+		 * O​t​r​o​ ​d​i​s​p​o​s​i​t​i​v​o​ ​c​a​m​b​i​ó​ ​t​u​ ​c​a​r​t​e​r​a​ ​m​i​e​n​t​r​a​s​ ​t​a​n​t​o​.​ ​S​e​ ​h​a​ ​c​a​r​g​a​d​o​ ​s​u​ ​v​e​r​s​i​ó​n​ ​y​ ​l​a​ ​t​u​y​a​ ​e​s​t​á​ ​g​u​a​r​d​a​d​a​ ​e​n​ ​«​S​i​n​c​r​o​n​i​z​a​r​ ​d​i​s​p​o​s​i​t​i​v​o​s​»​.
 		 */
 		sync_conflict: string
+		/**
+		 * T​u​ ​c​u​e​n​t​a​ ​t​e​n​í​a​ ​o​t​r​a​ ​v​e​r​s​i​ó​n​ ​d​e​ ​l​a​ ​c​a​r​t​e​r​a​ ​y​ ​s​e​ ​h​a​ ​c​a​r​g​a​d​o​ ​e​s​a​.​ ​L​a​ ​d​e​ ​e​s​t​e​ ​n​a​v​e​g​a​d​o​r​ ​e​s​t​á​ ​g​u​a​r​d​a​d​a​ ​e​n​ ​«​S​i​n​c​r​o​n​i​z​a​r​ ​d​i​s​p​o​s​i​t​i​v​o​s​»​.
+		 */
+		sync_local_set_aside: string
+		/**
+		 * N​o​ ​s​e​ ​h​a​ ​p​o​d​i​d​o​ ​c​o​m​p​l​e​t​a​r​ ​l​a​ ​e​l​i​m​i​n​a​c​i​ó​n​ ​d​e​ ​l​a​ ​c​u​e​n​t​a​.​ ​V​u​e​l​v​e​ ​a​ ​i​n​t​e​n​t​a​r​l​o​.
+		 */
+		delete_account_error: string
 		/**
 		 * T​u​ ​c​a​r​t​e​r​a​ ​s​e​ ​h​a​ ​a​c​t​u​a​l​i​z​a​d​o​ ​d​e​s​d​e​ ​o​t​r​o​ ​d​i​s​p​o​s​i​t​i​v​o​.
 		 */
@@ -3045,7 +3062,7 @@ type RootTranslation = {
 		 */
 		footer_tagline: string
 		/**
-		 * v​1​.​2​3​.​2​ ​�​�
+		 * v​1​.​2​4​.​0​ ​�​�
 		 */
 		changelog_trigger: string
 		/**
@@ -4109,6 +4126,42 @@ type RootTranslation = {
 		 */
 		btn_understand: string
 		releases: {
+			v1_24_0: {
+				/**
+				 * 2​9​ ​d​e​ ​D​i​c​i​e​m​b​r​e​,​ ​2​0​2​6
+				 */
+				date: string
+				/**
+				 * T​u​ ​c​a​r​t​e​r​a​ ​y​a​ ​n​o​ ​s​e​ ​p​i​e​r​d​e​ ​a​l​ ​s​i​n​c​r​o​n​i​z​a​r
+				 */
+				badge: string
+				changes: {
+					/**
+					 * �​�​ ​*​*​C​u​a​n​d​o​ ​d​o​s​ ​v​e​r​s​i​o​n​e​s​ ​d​e​ ​t​u​ ​c​a​r​t​e​r​a​ ​n​o​ ​c​o​i​n​c​i​d​e​n​,​ ​l​a​ ​q​u​e​ ​n​o​ ​s​e​ ​q​u​e​d​a​ ​s​e​ ​g​u​a​r​d​a​ ​a​p​a​r​t​e​.​*​*​ ​A​n​t​e​s​,​ ​s​i​ ​e​l​ ​m​ó​v​i​l​ ​y​ ​e​l​ ​o​r​d​e​n​a​d​o​r​ ​c​h​o​c​a​b​a​n​,​ ​u​n​a​ ​d​e​ ​l​a​s​ ​d​o​s​ ​d​e​s​a​p​a​r​e​c​í​a​ ​c​o​n​ ​u​n​ ​s​i​m​p​l​e​ ​a​v​i​s​o​.​ ​A​h​o​r​a​ ​l​a​s​ ​t​r​e​s​ ​ú​l​t​i​m​a​s​ ​q​u​e​d​a​n​ ​e​n​ ​«​S​i​n​c​r​o​n​i​z​a​c​i​ó​n​»​,​ ​l​i​s​t​a​s​ ​p​a​r​a​ ​d​e​s​c​a​r​g​a​r​.
+					 */
+					'0': string
+					/**
+					 * �​�​ ​*​*​I​n​i​c​i​a​r​ ​s​e​s​i​ó​n​ ​e​n​ ​u​n​ ​o​r​d​e​n​a​d​o​r​ ​d​o​n​d​e​ ​h​a​b​í​a​s​ ​h​e​c​h​o​ ​p​r​u​e​b​a​s​ ​y​a​ ​n​o​ ​s​u​s​t​i​t​u​y​e​ ​l​a​ ​c​a​r​t​e​r​a​ ​d​e​ ​t​u​ ​c​u​e​n​t​a​.​*​*​ ​M​a​n​d​a​b​a​ ​l​a​ ​q​u​e​ ​s​e​ ​h​u​b​i​e​r​a​ ​t​o​c​a​d​o​ ​m​á​s​ ​t​a​r​d​e​,​ ​y​ ​e​r​a​ ​c​a​s​i​ ​s​i​e​m​p​r​e​ ​l​a​ ​d​e​ ​p​r​u​e​b​a​.
+					 */
+					'1': string
+					/**
+					 * �​�​ ​*​*​L​a​s​ ​o​p​e​r​a​c​i​o​n​e​s​ ​d​e​l​ ​l​i​b​r​o​ ​s​e​ ​j​u​n​t​a​n​ ​e​n​ ​v​e​z​ ​d​e​ ​r​e​e​m​p​l​a​z​a​r​s​e​.​*​*​ ​U​n​a​ ​c​o​m​p​r​a​ ​a​p​u​n​t​a​d​a​ ​e​n​ ​e​l​ ​m​ó​v​i​l​ ​p​o​d​í​a​ ​b​o​r​r​a​r​s​e​ ​e​n​ ​c​u​a​n​t​o​ ​e​l​ ​o​r​d​e​n​a​d​o​r​ ​g​u​a​r​d​a​b​a​ ​o​t​r​a​ ​c​o​s​a​.
+					 */
+					'2': string
+					/**
+					 * �​�​ ​*​*​E​x​p​o​r​t​a​r​ ​e​ ​i​m​p​o​r​t​a​r​ ​t​u​ ​c​o​p​i​a​ ​f​u​n​c​i​o​n​a​ ​s​i​n​ ​i​n​i​c​i​a​r​ ​s​e​s​i​ó​n​*​*​,​ ​y​ ​l​o​s​ ​d​o​s​ ​b​o​t​o​n​e​s​ ​g​e​n​e​r​a​n​ ​e​l​ ​m​i​s​m​o​ ​f​i​c​h​e​r​o​.​ ​T​a​m​b​i​é​n​ ​s​e​ ​p​u​e​d​e​n​ ​r​e​s​t​a​u​r​a​r​ ​l​a​s​ ​c​o​p​i​a​s​ ​a​n​t​i​g​u​a​s​,​ ​i​n​c​l​u​i​d​a​s​ ​l​a​s​ ​d​e​l​ ​m​e​n​ú​,​ ​q​u​e​ ​l​a​ ​a​p​p​ ​r​e​c​h​a​z​a​b​a​.
+					 */
+					'3': string
+					/**
+					 * �​�​ ​*​*​A​l​ ​c​e​r​r​a​r​ ​s​e​s​i​ó​n​ ​n​o​ ​q​u​e​d​a​ ​t​u​ ​c​a​r​t​e​r​a​ ​e​n​ ​e​l​ ​n​a​v​e​g​a​d​o​r​*​*​,​ ​y​ ​s​i​ ​h​a​y​ ​a​l​g​o​ ​q​u​e​ ​t​o​d​a​v​í​a​ ​n​o​ ​s​e​ ​h​a​ ​s​u​b​i​d​o​,​ ​t​e​ ​p​r​e​g​u​n​t​a​ ​a​n​t​e​s​.
+					 */
+					'4': string
+					/**
+					 * �​�​ ​*​*​A​l​ ​p​a​s​a​r​ ​l​a​ ​c​a​r​t​e​r​a​ ​p​o​r​ ​Q​R​,​ ​s​u​ ​c​o​n​t​e​n​i​d​o​ ​p​o​d​í​a​ ​a​c​a​b​a​r​ ​e​n​ ​l​a​s​ ​e​s​t​a​d​í​s​t​i​c​a​s​ ​d​e​ ​v​i​s​i​t​a​s​.​*​*​ ​S​e​ ​e​l​i​m​i​n​a​ ​d​e​ ​l​a​ ​d​i​r​e​c​c​i​ó​n​ ​a​n​t​e​s​ ​d​e​ ​m​e​d​i​r​ ​n​a​d​a​.
+					 */
+					'5': string
+				}
+			}
 			v1_23_2: {
 				/**
 				 * 2​8​ ​d​e​ ​A​g​o​s​t​o​,​ ​2​0​2​6
@@ -5268,6 +5321,10 @@ type RootTranslation = {
 		 * S​i​n​c​r​o​n​i​z​a​r​ ​D​i​s​p​o​s​i​t​i​v​o​s
 		 */
 		sync_devices: string
+		/**
+		 * T​u​s​ ​ú​l​t​i​m​o​s​ ​c​a​m​b​i​o​s​ ​n​o​ ​s​e​ ​h​a​n​ ​p​o​d​i​d​o​ ​s​u​b​i​r​ ​a​ ​l​a​ ​n​u​b​e​.​ ​S​i​ ​c​i​e​r​r​a​s​ ​s​e​s​i​ó​n​ ​a​h​o​r​a​,​ ​s​e​ ​p​e​r​d​e​r​á​n​.​ ​¿​C​e​r​r​a​r​ ​s​e​s​i​ó​n​ ​d​e​ ​t​o​d​o​s​ ​m​o​d​o​s​?
+		 */
+		logout_unsynced_confirm: string
 		/**
 		 * M​o​s​t​r​a​r​ ​v​a​l​o​r​e​s
 		 */
@@ -6706,17 +6763,25 @@ export type TranslationFunctions = {
 		 */
 		status_invalid_format: () => LocalizedString
 		/**
-		 * Importación no soportada en este modo.
+		 * ¡Datos importados con éxito!
 		 */
-		status_not_supported: () => LocalizedString
+		status_success: () => LocalizedString
 		/**
-		 * ¡Datos importados con éxito! Recargando...
+		 * no se ha podido leer tu libro de movimientos de la nube y el respaldo estaría incompleto. Vuelve a intentarlo.
 		 */
-		status_success_reload: () => LocalizedString
+		status_ledger_unread: () => LocalizedString
 		/**
-		 * Exportación no soportada en este modo.
+		 * Versiones guardadas en este navegador
 		 */
-		status_export_not_supported: () => LocalizedString
+		copies_title: () => LocalizedString
+		/**
+		 * Se apartaron al cargar otra versión de tu cartera. Descárgalas y restáuralas si te falta algo.
+		 */
+		copies_desc: () => LocalizedString
+		/**
+		 * Descargar la del {date}
+		 */
+		btn_download_copy: (arg: { date: string }) => LocalizedString
 		/**
 		 * ¡Archivo descargado con éxito!
 		 */
@@ -6798,7 +6863,7 @@ export type TranslationFunctions = {
 		 */
 		receive_label_edits: () => LocalizedString
 		/**
-		 * Esto {bold} de este dispositivo por la que traes. Lo que tengas aquí ahora no se puede recuperar.
+		 * Esto {bold} de este dispositivo por la que traes. Lo que tengas aquí ahora quedará guardado en «Sincronizar dispositivos».
 		 */
 		receive_warning: (arg: { bold: string }) => LocalizedString
 		/**
@@ -7862,9 +7927,17 @@ export type TranslationFunctions = {
 		 */
 		save_error: () => LocalizedString
 		/**
-		 * Otro dispositivo cambió tu cartera mientras tanto. Se ha recargado lo último para no pisarlo.
+		 * Otro dispositivo cambió tu cartera mientras tanto. Se ha cargado su versión y la tuya está guardada en «Sincronizar dispositivos».
 		 */
 		sync_conflict: () => LocalizedString
+		/**
+		 * Tu cuenta tenía otra versión de la cartera y se ha cargado esa. La de este navegador está guardada en «Sincronizar dispositivos».
+		 */
+		sync_local_set_aside: () => LocalizedString
+		/**
+		 * No se ha podido completar la eliminación de la cuenta. Vuelve a intentarlo.
+		 */
+		delete_account_error: () => LocalizedString
 		/**
 		 * Tu cartera se ha actualizado desde otro dispositivo.
 		 */
@@ -8214,7 +8287,7 @@ export type TranslationFunctions = {
 		 */
 		footer_tagline: () => LocalizedString
 		/**
-		 * v1.23.2 🚀
+		 * v1.24.0 🚀
 		 */
 		changelog_trigger: () => LocalizedString
 		/**
@@ -9212,6 +9285,42 @@ export type TranslationFunctions = {
 		 */
 		btn_understand: () => LocalizedString
 		releases: {
+			v1_24_0: {
+				/**
+				 * 29 de Diciembre, 2026
+				 */
+				date: () => LocalizedString
+				/**
+				 * Tu cartera ya no se pierde al sincronizar
+				 */
+				badge: () => LocalizedString
+				changes: {
+					/**
+					 * 🛟 **Cuando dos versiones de tu cartera no coinciden, la que no se queda se guarda aparte.** Antes, si el móvil y el ordenador chocaban, una de las dos desaparecía con un simple aviso. Ahora las tres últimas quedan en «Sincronización», listas para descargar.
+					 */
+					'0': () => LocalizedString
+					/**
+					 * 👤 **Iniciar sesión en un ordenador donde habías hecho pruebas ya no sustituye la cartera de tu cuenta.** Mandaba la que se hubiera tocado más tarde, y era casi siempre la de prueba.
+					 */
+					'1': () => LocalizedString
+					/**
+					 * 📒 **Las operaciones del libro se juntan en vez de reemplazarse.** Una compra apuntada en el móvil podía borrarse en cuanto el ordenador guardaba otra cosa.
+					 */
+					'2': () => LocalizedString
+					/**
+					 * 💾 **Exportar e importar tu copia funciona sin iniciar sesión**, y los dos botones generan el mismo fichero. También se pueden restaurar las copias antiguas, incluidas las del menú, que la app rechazaba.
+					 */
+					'3': () => LocalizedString
+					/**
+					 * 🚪 **Al cerrar sesión no queda tu cartera en el navegador**, y si hay algo que todavía no se ha subido, te pregunta antes.
+					 */
+					'4': () => LocalizedString
+					/**
+					 * 🔒 **Al pasar la cartera por QR, su contenido podía acabar en las estadísticas de visitas.** Se elimina de la dirección antes de medir nada.
+					 */
+					'5': () => LocalizedString
+				}
+			}
 			v1_23_2: {
 				/**
 				 * 28 de Agosto, 2026
@@ -10371,6 +10480,10 @@ export type TranslationFunctions = {
 		 * Sincronizar Dispositivos
 		 */
 		sync_devices: () => LocalizedString
+		/**
+		 * Tus últimos cambios no se han podido subir a la nube. Si cierras sesión ahora, se perderán. ¿Cerrar sesión de todos modos?
+		 */
+		logout_unsynced_confirm: () => LocalizedString
 		/**
 		 * Mostrar valores
 		 */

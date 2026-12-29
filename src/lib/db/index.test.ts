@@ -114,13 +114,11 @@ describe('LazyStorageProvider', () => {
 			// Silencio deliberado: un backend que no guarda transacciones no es un error, es
 			// un backend más simple. Lo que no puede es tumbar la operación de guardado.
 			const provider = await cargarProvider('false', backendPelado());
-			await expect(provider.saveTransactions!('u1', [])).resolves.toBeUndefined();
 			await expect(provider.saveHoldingEdits!('u1', [])).resolves.toBeUndefined();
 		});
 
-		it('`getAllData` devuelve null y `deleteAccount` no lanza', async () => {
+		it('`deleteAccount` no lanza', async () => {
 			const provider = await cargarProvider('false', backendPelado());
-			await expect(provider.getAllData!()).resolves.toBeNull();
 			await expect(provider.deleteAccount!()).resolves.toBeUndefined();
 		});
 	});

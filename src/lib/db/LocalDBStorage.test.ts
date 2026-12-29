@@ -107,7 +107,7 @@ describe('LocalDBStorage', () => {
 		];
 
 		it('guarda y recupera cada colección por usuario', async () => {
-			await almacen.saveTransactions('u1', tx);
+			await almacen.saveUserData('u1', {}, { libro: { guardar: tx, borrar: [] } });
 			await almacen.saveHistory('u1', [{ date: 1704067200000, value: 7240 }] as never);
 			await almacen.saveHoldingEdits('u1', edits);
 
@@ -129,66 +129,33 @@ describe('LocalDBStorage', () => {
 			expect(await almacen.loadHoldingEdits('nadie')).toEqual([]);
 		});
 
-		it('sustituye la colección completa en cada guardado', async () => {
-			await almacen.saveTransactions('u1', tx);
-			await almacen.saveTransactions('u1', []);
-			expect(await almacen.loadTransactions('u1')).toEqual([]);
+		it('un guardado del libro sólo toca las operaciones que nombra', async () => {
+			const otra = { ...tx[0], id: 't2', date: 1 };
+			await almacen.saveUserData('u1', {}, { libro: { guardar: tx, borrar: [] } });
+			await almacen.saveUserData('u1', {}, { libro: { guardar: [otra], borrar: [] } });
+			await almacen.saveUserData('u1', { contribution: 1 });
+			expect((await almacen.loadTransactions('u1')).map((t) => t.id)).toEqual(['t2', 't1']);
+
+			await almacen.saveUserData('u1', {}, { libro: { guardar: [], borrar: ['t1'] } });
+			expect((await almacen.loadTransactions('u1')).map((t) => t.id)).toEqual(['t2']);
 		});
 	});
 
-	describe('exportar y restaurar', () => {
-		it('un respaldo completo sobrevive a la ida y vuelta', async () => {
-			await almacen.saveUserData('u1', CARTERA as never);
-			await almacen.saveHistory('u1', [{ date: 1704067200000, value: 7240 }] as never);
-			const respaldo = await almacen.getAllData();
+	it('`deleteAccount` vacía las cuatro tablas', async () => {
+		await almacen.saveUserData('u1', CARTERA as never, { libro: { guardar: [], borrar: [] } });
+		await almacen.saveHistory('u1', [{ date: 1, value: 1 }] as never);
+		await almacen.saveHoldingEdits('u1', []);
 
-			await almacen.deleteAccount();
-			expect(await almacen.loadUserData('u1')).toBeNull();
+		await almacen.deleteAccount();
 
-			await almacen.importAllData(respaldo);
-			const leido = await almacen.loadUserData('u1');
-			expect(leido?.holdings['IWDA.AS'].shares).toBe(100);
-			expect(await almacen.loadHistory('u1')).toHaveLength(1);
-		});
+		for (const tabla of localDB!.tables) expect(await tabla.count(), tabla.name).toBe(0);
+	});
 
-		/**
-		 * ⚠️ El defecto: la guarda sólo miraba `!data`, así que un objeto sin nada que
-		 * restaurar vaciaba las cuatro tablas y no ponía nada. No es un caso inventado —
-		 * `validateImportData()` da por bueno `{ history: [] }`, y `SyncModal` recarga la
-		 * página 1,5 s después de «importar», así que el usuario ni ve el borrado.
-		 */
-		it('un respaldo sin contenido no borra la cartera que ya hay', async () => {
-			await almacen.saveUserData('u1', CARTERA as never);
-
-			await almacen.importAllData({ history: [] });
-
-			const leido = await almacen.loadUserData('u1');
-			expect(leido?.holdings['IWDA.AS'].shares).toBe(100);
-		});
-
-		it('tampoco la borra un objeto vacío ni uno con las claves a null', async () => {
-			await almacen.saveUserData('u1', CARTERA as never);
-
-			await almacen.importAllData({});
-			await almacen.importAllData({ userData: null, history: undefined });
-
-			expect(await almacen.loadUserData('u1')).not.toBeNull();
-		});
-
-		it('`deleteAccount` vacía las cuatro tablas', async () => {
-			await almacen.saveUserData('u1', CARTERA as never);
-			await almacen.saveTransactions('u1', []);
-			await almacen.saveHistory('u1', [{ date: 1, value: 1 }] as never);
-			await almacen.saveHoldingEdits('u1', []);
-
-			await almacen.deleteAccount();
-
-			const restos = await almacen.getAllData();
-			expect(restos.userData).toEqual([]);
-			expect(restos.history).toEqual([]);
-			expect(restos.transactions).toEqual([]);
-			expect(restos.holdingEdits).toEqual([]);
-		});
+	it('entrar y salir no tocan los datos: en modo local no hay cuenta', async () => {
+		await almacen.saveUserData('u1', { contribution: 300 });
+		await almacen.login();
+		await almacen.logout();
+		expect((await almacen.loadUserData('u1'))?.contribution).toBe(300);
 	});
 
 	/**

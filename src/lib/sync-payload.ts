@@ -1,4 +1,4 @@
-import type { Asset, HoldingsMap, Transaction } from '$lib/types';
+import type { Asset, HoldingsMap, Transaction, TransactionType } from '$lib/types';
 import type { HoldingEdit } from '$lib/history/types';
 
 /**
@@ -75,19 +75,64 @@ export interface SyncPayload {
 	holdingEdits?: HoldingEdit[];
 }
 
-/** ¿Esto es un traspaso de CoreBalance? Lo que llega viene de una URL cualquiera. */
+/** Tope de lo que se acepta descomprimir. Un traspaso real ocupa unos pocos KB. */
+export const MAX_SYNC_BYTES = 5_000_000;
+
+const TIPOS_DE_OPERACION: Record<TransactionType, true> = {
+	buy: true,
+	sell: true,
+	dividend: true,
+	transfer_in: true,
+	transfer_out: true,
+	transfer: true,
+	initial_balance: true
+};
+
+const esObjeto = (v: unknown): v is Record<string, unknown> =>
+	!!v && typeof v === 'object' && !Array.isArray(v);
+const esTexto = (v: unknown): v is string => typeof v === 'string' && v !== '';
+const esNumero = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+/** Un campo que el store ya sabe completar: vale que falte, no que sea otra cosa. */
+const numeroONada = (v: unknown) => v === undefined || v === null || esNumero(v);
+const listaDe = (v: unknown, valido: (x: Record<string, unknown>) => boolean) =>
+	v === undefined || (Array.isArray(v) && v.every((x) => esObjeto(x) && valido(x)));
+
+const esActivo = (a: Record<string, unknown>) =>
+	esTexto(a.ticker) && typeof a.name === 'string' && esNumero(a.targetWeight);
+const esPosicion = (h: Record<string, unknown>) => numeroONada(h.shares) && numeroONada(h.avgCost);
+const esOperacion = (t: Record<string, unknown>) =>
+	esTexto(t.id) &&
+	esTexto(t.ticker) &&
+	typeof t.type === 'string' &&
+	Object.hasOwn(TIPOS_DE_OPERACION, t.type) &&
+	esNumero(t.date) &&
+	esNumero(t.shares) &&
+	esNumero(t.price) &&
+	numeroONada(t.fees) &&
+	numeroONada(t.fxRate);
+const esAjuste = (e: Record<string, unknown>) =>
+	esTexto(e.id) && esTexto(e.ticker) && esNumero(e.date) && esNumero(e.sharesBefore) && esNumero(e.sharesAfter);
+
+/**
+ * ¿Esto es un traspaso de CoreBalance? Lo que llega viene de una URL cualquiera.
+ *
+ * ⚠️ Se mira **cada elemento** y no sólo que haya listas. Una operación sin fecha o con las
+ * participaciones en texto pasaba el filtro, se escribía encima de la cartera y reventaba
+ * después, al calcular el libro: panel en blanco, y los datos buenos ya sustituidos.
+ */
 export function isSyncPayload(valor: unknown): valor is SyncPayload {
 	if (!valor || typeof valor !== 'object' || Array.isArray(valor)) return false;
 	const p = valor as Record<string, unknown>;
 	if (p.v !== SYNC_PAYLOAD_VERSION) return false;
-	if (typeof p.contribution !== 'number') return false;
-	if (!p.holdings || typeof p.holdings !== 'object') return false;
-	const assets = p.assets as Record<string, unknown> | undefined;
-	if (!assets) return false;
+	if (!esNumero(p.contribution)) return false;
+	if (!esObjeto(p.holdings)) return false;
+	if (!Object.values(p.holdings).every((h) => esObjeto(h) && esPosicion(h))) return false;
+	const { assets } = p;
+	if (!esObjeto(assets)) return false;
 	for (const clave of ['coreAssets', 'satelliteAssets', 'stockAssets']) {
-		if (!Array.isArray(assets[clave])) return false;
+		if (!Array.isArray(assets[clave]) || !listaDe(assets[clave], esActivo)) return false;
 	}
-	return true;
+	return listaDe(p.transactions, esOperacion) && listaDe(p.holdingEdits, esAjuste);
 }
 
 function base64UrlDesde(bytes: Uint8Array): string {
@@ -139,10 +184,20 @@ export async function decodeSyncPayload(fragmento: string): Promise<SyncPayload>
 	if (!limpio) throw new Error('empty');
 
 	const bytes = bytesDesdeBase64Url(limpio);
-	const descomprimido = await new Response(
-		flujoDe(bytes).pipeThrough(new DecompressionStream('deflate'))
-	).arrayBuffer();
-	const datos = JSON.parse(new TextDecoder().decode(descomprimido));
+	const lector = flujoDe(bytes).pipeThrough(new DecompressionStream('deflate')).getReader();
+	const texto = new TextDecoder();
+	let json = '';
+	let leidos = 0;
+	// A trozos y contando: mil caracteres de URL pueden descomprimir a gigas.
+	for (let r = await lector.read(); !r.done; r = await lector.read()) {
+		leidos += r.value.byteLength;
+		if (leidos > MAX_SYNC_BYTES) {
+			await lector.cancel();
+			throw new Error('size');
+		}
+		json += texto.decode(r.value, { stream: true });
+	}
+	const datos = JSON.parse(json + texto.decode());
 	if (!isSyncPayload(datos)) throw new Error('shape');
 	return datos;
 }

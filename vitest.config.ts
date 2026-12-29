@@ -102,7 +102,11 @@ export default defineConfig({
 				// URL que cualquiera puede haber tocado: si `decodeSyncPayload` deja pasar
 				// basura, se importa basura. Su emisor no tenía receptor y por tanto tampoco
 				// tenía test.
-				'src/lib/sync-payload.ts'
+				'src/lib/sync-payload.ts',
+				// Añadidos el 29-dic-2026: deciden qué versión de la cartera sobrevive cuando dos
+				// no coinciden, y qué se acepta al restaurar un fichero.
+				'src/lib/sync-merge.ts',
+				'src/lib/respaldo.ts'
 			],
 			reporter: ['text', 'json-summary'],
 			thresholds: {
@@ -118,6 +122,9 @@ export default defineConfig({
 				 * está instrumentado». Se comprueba en `coverage/coverage-summary.json`.
 				 */
 				'src/lib/sync-payload.ts': { statements: 100, branches: 100, functions: 100 },
+				// Medidos al nacer, 29-dic-2026.
+				'src/lib/sync-merge.ts': { statements: 100, branches: 98, functions: 100 },
+				'src/lib/respaldo.ts': { statements: 100, branches: 100, functions: 100 },
 				// Subido el 6-ago-2026 al matar mutantes del motor fiscal: 96,29/95,12 → 98,75/97,56.
 				'src/lib/fiscal.ts': { statements: 98, branches: 97, functions: 100 },
 				// Extraído del store el 6-ago-2026; medido al nacer.
@@ -195,7 +202,7 @@ export default defineConfig({
 				 * `localDB` es `null` y no hay almacenamiento que probar. Esa rama ya la ejercita
 				 * `db/index.test.ts` con su backend pelado, que es donde tiene sentido.
 				 */
-				'src/lib/db/LocalDBStorage.ts': { statements: 82, branches: 67, functions: 89 },
+				'src/lib/db/LocalDBStorage.ts': { statements: 83, branches: 67, functions: 100 },
 				// Medidos al añadirlos, 10-ago-2026.
 				'src/lib/history/performance.ts': { statements: 94, branches: 90, functions: 100 },
 				'src/lib/history/range.ts': { statements: 100, branches: 95, functions: 100 }
