@@ -1,11 +1,10 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { Resend } from 'resend';
-import { env } from '$env/dynamic/private';
+import { RESEND_API_KEY, SUPPORT_EMAIL } from '$app/env/private';
 import { checkRateLimit } from '$lib/server/rateLimit';
 import { escapeHtml } from '$lib/utils';
 
-const resend = new Resend(env.RESEND_API_KEY);
 
 const TIPOS = { bug: 'Bug Report', contact: 'Contacto' } as const;
 
@@ -87,9 +86,9 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 		 * `error`, una clave caducada o la cuota agotada le enseñaban al usuario «enviado» y el
 		 * mensaje se perdía sin dejar ni una línea en los logs.
 		 */
-		const { error } = await resend.emails.send({
+		const { error } = await new Resend(RESEND_API_KEY).emails.send({
 			from: 'CoreBalance Soporte <onboarding@resend.dev>',
-			to: env.SUPPORT_EMAIL || 'kino166@gmail.com',
+			to: SUPPORT_EMAIL || 'kino166@gmail.com',
 			// Texto plano: escaparlo aquí enseñaría `&amp;` en la bandeja de entrada.
 			subject: `[${type.toUpperCase()}] ${subject}`,
 			html: `

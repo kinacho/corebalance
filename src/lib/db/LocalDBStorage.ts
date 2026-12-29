@@ -3,7 +3,7 @@ import type { StorageProvider, UserData, HistoryPoint, OpcionesDeGuardado } from
 import { fusionarLibro } from '$lib/sync-merge';
 import type { Transaction } from '$lib/types';
 import type { HoldingEdit } from '$lib/history/types';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 export class CoreBalanceDB extends Dexie {
 	userData!: Table<UserData & { id: string }>;

@@ -25,9 +25,9 @@ import DriftChart from "$lib/components/DriftChart.svelte";
 import { formatCompactCurrency } from "$lib/chart-format";
 
   import { DASHBOARD_TABS, CATEGORY_COLORS, type TabId } from "$lib/constants";
-  import { browser } from "$app/environment";
+  import { browser } from "$app/env";
   import { goto, beforeNavigate } from "$app/navigation";
-  import { navigating } from "$app/stores";
+  import { navigating } from "$app/state";
   import { LL } from '$lib/i18n/i18n-svelte';
   import type { PortfolioPosition } from '$lib/types';
 
@@ -48,7 +48,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
   // --- Gatekeeper Logic (Reverse) ---
   $effect(() => {
     // Pausamos evaluaciones si SvelteKit está en plena transición de páginas
-    if ($navigating) return;
+    if (navigating.to) return;
 
     if (portfolio.isInitialized) {
       const bypassLanding = browser ? sessionStorage.getItem('bypassLanding') === 'true' : false;

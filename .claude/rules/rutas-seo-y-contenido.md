@@ -7,7 +7,7 @@ paths:
   - "src/lib/seo/**"
   - "src/lib/blog.ts"
   - "src/lib/blog-locales.ts"
-  - "svelte.config.js"
+  - "kit.config.js"
   - "static/offline.html"
   - "vercel.json"
   - "vite.config.ts"
@@ -21,7 +21,7 @@ paths:
 
 - **typesafe-i18n**, base locale `es`. Hand-edit only `src/lib/i18n/es/index.ts` and `en/index.ts`; `i18n-types.ts`, `i18n-util*.ts`, `i18n-svelte.ts` are **generated**.
 - ⚠️ **Only the base locale carries parameter type annotations.** `es` writes `{amount:string}` / `{months:number}`; `en` must write plain `{amount}` / `{months}`. Annotating the English file makes `npm run check` fail with one error per key (`Type '"…{shares:string}…"' is not assignable to type '`${string}{shares}${string}`'`). Adding keys outside `npm run dev` also means the watcher is not running, so regenerate by hand with `npx typesafe-i18n --no-watch`.
-- **Single source of truth for bilingual routes:** `src/lib/i18n/bilingual-routes.js` (plain JS so `svelte.config.js` can import it). `BILINGUAL_ROUTES` feeds the prerender entries, the sitemap, hreflang alternates and the `$link()` store. `src/lib/i18n/routing.ts` is the typed wrapper (`alternates()`, `absoluteUrl`, `isLocaleCookieRoute`).
+- **Single source of truth for bilingual routes:** `src/lib/i18n/bilingual-routes.js` (plain JS so `kit.config.js` can import it). `BILINGUAL_ROUTES` feeds the prerender entries, the sitemap, hreflang alternates and the `$link()` store. `src/lib/i18n/routing.ts` is the typed wrapper (`alternates()`, `absoluteUrl`, `isLocaleCookieRoute`).
 - **Blog posts are NOT bilingual routes.** Each post has its own translated slug at `/blog/<slug>` (no `/en/` prefix); the twin is resolved via frontmatter `slugs`. `src/lib/blog-locales.ts` maps slug→language with a deliberately **lazy** glob.
 - **Locale resolution** (`src/hooks.server.ts`): URL prefix → post slug → `lang` cookie (only on `/dashboard` and `/api`) → `Accept-Language`. Language switching on public routes is a real `<a>` navigation with full document load — do not reintroduce store-based switching there. Two places call `setLocale`: the server hook, and the root `src/routes/+layout.ts` — which is a **universal** load, so it runs on the server too, not only in the browser.
 - **`setLocale` writes a module-global store shared by every request in the process.** The hook therefore runs everything that renders components through a **single-lane queue** (`inRenderQueue`), so no other request can change the locale between `setLocale` and the response. Serializing is affordable only because that set is tiny: the 76 public pages are static files that never reach the hook, and `/dashboard` is `ssr = false`. `/api/*` is deliberately outside the queue **and never calls `setLocale`** — an endpoint that needs translations must use `i18nObject(locale)`, never the store, or it will clobber a page mid-render. `src/hooks.server.test.ts` guards this; the concurrency tests fail if the queue is removed.
@@ -32,7 +32,7 @@ paths:
 
 ### Content / blog
 
-Markdown in `src/content/blog/{es,en}/*.md`, compiled by mdsvex. Three custom remark plugins defined inline in `svelte.config.js` inject `readingMinutes`, `faq` (h2/h3 ending in `?` → FAQPage JSON-LD) and localized links into frontmatter. SEO head for all public pages goes through `src/lib/components/seo/SeoHead.svelte`. `src/lib/blog.ts` uses an **eager** `import.meta.glob` — never import it from a universal load, only from server loads (see `related-reading.server.ts` for the pattern).
+Markdown in `src/content/blog/{es,en}/*.md`, compiled by mdsvex. Three custom remark plugins defined inline in `kit.config.js` inject `readingMinutes`, `faq` (h2/h3 ending in `?` → FAQPage JSON-LD) and localized links into frontmatter. SEO head for all public pages goes through `src/lib/components/seo/SeoHead.svelte`. `src/lib/blog.ts` uses an **eager** `import.meta.glob` — never import it from a universal load, only from server loads (see `related-reading.server.ts` for the pattern).
 
 #### The three soft 404s Search Console was reporting (10-ago-2026)
 

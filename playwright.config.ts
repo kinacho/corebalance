@@ -53,10 +53,23 @@ export default defineConfig({
 		viewport: { width: 1440, height: 1000 }
 	},
 
-	webServer: {
-		command: 'npm run preview -- --port 4173',
-		url: 'http://localhost:4173/dashboard',
-		reuseExistingServer: !process.env.CI,
-		timeout: 120_000
-	}
+	webServer: [
+		{
+			command: 'node e2e/util/redis-falso.mjs',
+			url: 'http://127.0.0.1:4174/credenciales',
+			reuseExistingServer: !process.env.CI
+		},
+		{
+			command: 'npm run preview -- --port 4173',
+			url: 'http://localhost:4173/dashboard',
+			reuseExistingServer: !process.env.CI,
+			timeout: 120_000,
+			// Mandan sobre las de `.env`: los E2E no tocan el Upstash ni el correo de verdad.
+			env: {
+				KV_REST_API_URL: 'http://127.0.0.1:4174',
+				KV_REST_API_TOKEN: 'clave-de-los-e2e',
+				RESEND_API_KEY: ''
+			}
+		}
+	]
 });

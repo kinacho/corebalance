@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 vi.mock('$lib/server/redis', () => ({ redis: null }));
-vi.mock('$env/dynamic/private', () => ({ env: { RESEND_API_KEY: 're_test', SUPPORT_EMAIL: 'buzon@example.com' } }));
+vi.mock('$app/env/private', () => ({ RESEND_API_KEY: 're_test', SUPPORT_EMAIL: 'buzon@example.com' }));
 
 const send = vi.fn();
 vi.mock('resend', () => ({

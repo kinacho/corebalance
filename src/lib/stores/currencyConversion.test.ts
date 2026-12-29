@@ -4,7 +4,6 @@ import { ui } from './ui.svelte';
 import { STORAGE_KEY_ASSETS } from '$lib/constants';
 import type { Asset } from '$lib/types';
 
-vi.mock('$env/dynamic/private', () => ({ env: {} }));
 vi.mock('$lib/db', () => ({ storageProvider: { isLocal: true, onAuthStateChanged: vi.fn() } }));
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 

@@ -3,7 +3,7 @@
   import LandingFooter from '$lib/components/landing/LandingFooter.svelte';
   import RelatedReading from '$lib/components/blog/RelatedReading.svelte';
   import { goto } from '$app/navigation';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import SeoHead from '$lib/components/seo/SeoHead.svelte';
   import { pageOgImage } from '$lib/seo/og';
   import { link } from '$lib/i18n/link';
@@ -11,9 +11,9 @@
   import type { Locales } from '$lib/i18n/i18n-types';
   let { data }: { data: { relatedReading: import('$lib/seo/related-reading').ReadingItem[] } } = $props();
 
-  const lang = $derived(($page.data.locale ?? 'es') as Locales);
+  const lang = $derived((page.data.locale ?? 'es') as Locales);
   let isEs = $derived(lang === 'es');
-  const canonical = $derived(alternates($page.url.pathname, lang).canonical);
+  const canonical = $derived(alternates(page.url.pathname, lang).canonical);
   const homeUrl = $derived(absoluteUrl(localizePath('/', lang)));
 
   // Metadatos
@@ -80,7 +80,7 @@
 <SeoHead
   title={metaTitle}
   description={metaDesc}
-  path={$page.url.pathname}
+  path={page.url.pathname}
   {lang}
   image={pageOgImage('vs-indexa-capital', lang)}
   ogType="article"

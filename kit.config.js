@@ -7,9 +7,10 @@ import { BILINGUAL_ROUTES, localizeInternalLink } from './src/lib/i18n/bilingual
  * en español de `[[lang=locale]]` (el parámetro ausente). La variante `/en/...`
  * hay que pedirla explícitamente, o no se generaría el HTML en inglés.
  */
+/** @type {('*' | `/${string}`)[]} */
 const prerenderEntries = [
 	'*',
-	...BILINGUAL_ROUTES.map((route) => (route === '/' ? '/en' : `/en${route}`)),
+	...BILINGUAL_ROUTES.map((route) => /** @type {`/${string}`} */ (route === '/' ? '/en' : `/en${route}`)),
 	'/rss.xml',
 	'/en/rss.xml'
 ];
@@ -87,7 +88,7 @@ function remarkLocalizeLinks() {
 			if ((node.type === 'html' || node.type === 'jsx') && typeof node.value === 'string') {
 				node.value = node.value.replace(
 					/href="(\/[^"]*)"/g,
-					(_, href) => `href="${localizeInternalLink(href, lang)}"`
+					(/** @type {string} */ _, /** @type {string} */ href) => `href="${localizeInternalLink(href, lang)}"`
 				);
 			}
 			if (Array.isArray(node.children)) node.children.forEach(walk);
@@ -132,8 +133,20 @@ function remarkFaq() {
 	};
 }
 
-/** @type {import('@sveltejs/kit').Config} */
-const config = {
+/**
+ * La configuración de SvelteKit, en un módulo aparte y no dentro de `vite.config.ts`.
+ *
+ * ⚠️ SvelteKit 3 ya no lee `svelte.config.js`: las opciones se le pasan al plugin. Y aquí hay
+ * **dos** configuraciones de Vite que lo usan, `vite.config.ts` y `vitest.config.ts`. Con las
+ * opciones escritas solo en la primera, las pruebas (y Stryker) compilarían sin el modo runes
+ * forzado, sin mdsvex y sin el alias `$lib`, es decir, otra aplicación distinta de la que se
+ * despliega.
+ *
+ * Es una función porque `withPwa()` modifica el objeto que recibe.
+ *
+ * @returns {NonNullable<Parameters<typeof import('@sveltejs/kit/vite').sveltekit>[0]>}
+ */
+export const opcionesKit = () => ({
 	extensions: ['.svelte', '.md'],
 	preprocess: [
 		mdsvex({
@@ -147,13 +160,13 @@ const config = {
 		// Silenciamos el warning de mdsvex por usar context="module" en Svelte 5
 		warningFilter: (warning) => warning.code !== 'script_context_deprecated'
 	},
-	kit: {
-		adapter: adapter(),
-		prerender: {
-			handleUnseenRoutes: 'ignore',
-			entries: prerenderEntries
-		}
+	adapter: adapter(),
+	// SvelteKit 3 deja de crear `$lib` por su cuenta y propone `#lib` con la extensión en cada
+	// import. Declararlo aquí mantiene los cientos de imports —y los `vi.mock('$lib/…')`, que si
+	// dejaran de resolver no fallarían: simplemente no simularían nada— tal y como estaban.
+	alias: { $lib: 'src/lib' },
+	prerender: {
+		handleUnseenRoutes: 'ignore',
+		entries: prerenderEntries
 	}
-};
-
-export default config;
+});

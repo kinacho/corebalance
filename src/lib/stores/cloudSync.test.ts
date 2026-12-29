@@ -37,7 +37,6 @@ const almacen = vi.hoisted(() => ({
 	bajas: 0
 }));
 
-vi.mock('$env/dynamic/private', () => ({ env: {} }));
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 
 /*

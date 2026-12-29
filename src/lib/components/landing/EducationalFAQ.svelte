@@ -1,9 +1,9 @@
 <script lang="ts">
   import { LL } from '$lib/i18n/i18n-svelte';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import type { Locales } from '$lib/i18n/i18n-types';
 
-  const lang = $derived(($page.data.locale ?? 'es') as Locales);
+  const lang = $derived((page.data.locale ?? 'es') as Locales);
 
   const faqs = $derived([
     {

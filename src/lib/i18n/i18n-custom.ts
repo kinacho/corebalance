@@ -1,7 +1,7 @@
 import { setLocale } from './i18n-svelte';
 import { loadLocaleAsync } from './i18n-util.async';
 import type { Locales } from './i18n-types';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 /**
  * Cambia el idioma **en sitio**, sin navegar.

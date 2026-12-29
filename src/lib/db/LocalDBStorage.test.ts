@@ -20,7 +20,7 @@ import type { Transaction } from '$lib/types';
 import type { HoldingEdit } from '$lib/history/types';
 
 // `localDB` es `browser ? new CoreBalanceDB() : null`, y en vitest `browser` es falso.
-vi.mock('$app/environment', () => ({ browser: true }));
+vi.mock('$app/env', () => ({ browser: true }));
 
 const { LocalDBStorage, localDB } = await import('./LocalDBStorage');
 

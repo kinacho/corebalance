@@ -8,10 +8,9 @@
 	import { ui } from '$lib/stores/ui.svelte';
 	import { hasLocalHoldingsData } from '$lib/utils';
 	import { onMount } from 'svelte';
-	import { page } from '$app/stores';
-	import { dev, browser } from '$app/environment';
-	import { injectAnalytics } from '@vercel/analytics/sveltekit';
-	import { injectSpeedInsights } from '@vercel/speed-insights/sveltekit';
+	import { page } from '$app/state';
+	import { dev, browser } from '$app/env';
+	import { iniciarMetricas } from '$lib/vercel-metricas';
 	import { eventoPermitido, resolverExclusion, NO_TRACK_KEY } from '$lib/analytics-opt-out';
 
 	let { children } = $props();
@@ -31,8 +30,8 @@
 		}
 	});
 
-	let canonicalUrl = $derived(`https://corebalance.app${$page.url.pathname}`);
-	let ogLocale = $derived($page.data.locale === 'en' ? 'en_US' : 'es_ES');
+	let canonicalUrl = $derived(`https://corebalance.app${page.url.pathname}`);
+	let ogLocale = $derived(page.data.locale === 'en' ? 'en_US' : 'es_ES');
 
 	/**
 	 * ⚠️ Este layout envuelve también a `+error.svelte`, así que sin esta condición
@@ -45,7 +44,7 @@
 	 * no hay ningún artefacto 404 — lo genera en runtime la función del adaptador.
 	 * Lo cubre `e2e/error-404.spec.ts`, que sí pide una URL muerta por HTTP.
 	 */
-	let esError = $derived($page.status >= 400);
+	let esError = $derived(page.status >= 400);
 
 	// Determinar de manera síncrona si hay datos locales o flag de bypass para evitar flashes en la redirección.
 	const hasLocalHoldings = browser ? hasLocalHoldingsData() : false;
@@ -55,10 +54,10 @@
 	// Solo mostrar la pantalla de carga si el usuario va al dashboard,
 	// o si va a la landing pero va a ser redirigido (tiene datos locales o flag de bypass).
 	let showSplash = $derived.by(() => {
-		if ($page.url.pathname === '/dashboard') {
+		if (page.url.pathname === '/dashboard') {
 			return !portfolio.isInitialized;
 		}
-		if ($page.url.pathname === '/') {
+		if (page.url.pathname === '/') {
 			const willRedirect = hasLocalHoldings || isBypassed;
 			return willRedirect && !portfolio.isInitialized;
 		}
@@ -71,6 +70,9 @@
 			(window as any).__hideInitialSplash();
 		}
 	});
+
+	let seguirPagina = $state.raw<ReturnType<typeof iniciarMetricas> | null>(null);
+	$effect(() => seguirPagina?.(page.route.id, page.url.pathname));
 
 	onMount(() => {
 		/**
@@ -93,11 +95,11 @@
 
 		// `beforeSend` devolviendo `null` cancela el evento: es el mecanismo que la propia
 		// librería documenta, y deja la inyección igual para todos, con o sin exclusión.
-		injectAnalytics({
-			mode: dev ? 'development' : 'production',
-			beforeSend: (event) => eventoPermitido(event, excluido)
+		seguirPagina = iniciarMetricas({
+			desarrollo: dev,
+			beforeSend: (event) => eventoPermitido(event, excluido),
+			ruta: page.route.id
 		});
-		injectSpeedInsights({ beforeSend: (event) => eventoPermitido(event, excluido) });
 
 		/**
 		 * Registro del service worker, **a mano y a propósito**.
@@ -128,7 +130,7 @@
 					 * delante un import de CSV a medio hacer. Ver `UpdatePrompt.svelte`.
 					 */
 					onNeedRefresh() {
-						ui.applySwUpdate = () => updateSW(true);
+						ui.applySwUpdate = () => updateSW();
 						ui.swUpdateReady = true;
 					},
 					/**

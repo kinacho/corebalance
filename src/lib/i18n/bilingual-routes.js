@@ -2,7 +2,7 @@
  * Rutas públicas que existen en las dos variantes de URL (`/x` y `/en/x`).
  *
  * Fuente de verdad única: la consumen `routing.ts` (hreflang, sitemap, enlaces)
- * y `svelte.config.js` (entries de prerender). Está en JS plano justamente para
+ * y `kit.config.js` (entries de prerender). Está en JS plano justamente para
  * que la config de Svelte pueda importarla sin pasar por TypeScript.
  *
  * Los posts del blog NO están aquí: cada uno tiene su propio slug traducido
@@ -57,7 +57,7 @@ const PREFIX_RE = new RegExp(`^/(${PREFIXED_LOCALES.join('|')})(?=/|$)`);
  * que la compartan los tres consumidores sin duplicar la regla:
  *
  * - `routing.ts` → enlaces de los componentes (`$link`) y hreflang.
- * - `svelte.config.js` → el plugin remark que localiza los enlaces del markdown.
+ * - `kit.config.js` → el plugin remark que localiza los enlaces del markdown.
  * - la config de prerender → las entradas `/en/...`.
  *
  * @param {string} pathname

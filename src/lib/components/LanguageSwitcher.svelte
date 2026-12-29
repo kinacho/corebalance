@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { locale } from '$lib/i18n/i18n-svelte';
 	import type { Locales } from '$lib/i18n/i18n-types';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { switchLocale } from '$lib/i18n/i18n-custom';
 	import { isBilingualRoute, localizePath, stripLocale } from '$lib/i18n/routing';
 
@@ -34,16 +34,16 @@
 	 * diccionario, sin loads, sin re-render) y quedarse a medias es imposible.
 	 */
 	const alternates = $derived(
-		($page.data.langAlternates ?? null) as Record<string, string | null> | null
+		(page.data.langAlternates ?? null) as Record<string, string | null> | null
 	);
-	const basePath = $derived(stripLocale($page.url.pathname));
-	const isRouted = $derived(Boolean(alternates) || isBilingualRoute($page.url.pathname));
+	const basePath = $derived(stripLocale(page.url.pathname));
+	const isRouted = $derived(Boolean(alternates) || isBilingualRoute(page.url.pathname));
 
 	/**
 	 * El idioma marcado como activo sale de la página, no del store: en un post el
 	 * idioma correcto es el del artículo, aunque la preferencia guardada sea otra.
 	 */
-	const activeLocale = $derived((($page.data.locale as Locales | undefined) ?? $locale) as Locales);
+	const activeLocale = $derived(((page.data.locale as Locales | undefined) ?? $locale) as Locales);
 
 	function hrefFor(code: Locales): string {
 		if (alternates) {

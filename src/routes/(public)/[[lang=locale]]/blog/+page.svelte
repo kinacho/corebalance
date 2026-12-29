@@ -1,7 +1,7 @@
 <script lang="ts">
 	import BlogList from '$lib/components/blog/BlogList.svelte';
 	import SeoHead from '$lib/components/seo/SeoHead.svelte';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { absoluteUrl, localizePath, SITE_URL } from '$lib/i18n/routing';
 	import { AUTHOR } from '$lib/seo/author';
 	import { pageOgImage } from '$lib/seo/og';
@@ -33,10 +33,10 @@
 	const schema = $derived({
 		'@context': 'https://schema.org',
 		'@type': 'Blog',
-		'@id': `${absoluteUrl($page.url.pathname)}#blog`,
+		'@id': `${absoluteUrl(page.url.pathname)}#blog`,
 		name: metaTitle,
 		description: metaDesc,
-		url: absoluteUrl($page.url.pathname),
+		url: absoluteUrl(page.url.pathname),
 		inLanguage: data.lang,
 		publisher: { '@id': `${SITE_URL}/#org` },
 		author: { '@id': `${SITE_URL}${AUTHOR.path}#person` },
@@ -55,7 +55,7 @@
 <SeoHead
 	title={metaTitle}
 	description={metaDesc}
-	path={$page.url.pathname}
+	path={page.url.pathname}
 	lang={data.lang}
 	image={pageOgImage('blog', data.lang)}
 	jsonLd={schema}

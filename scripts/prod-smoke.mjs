@@ -436,10 +436,14 @@ export async function runSmoke({
 		// El stub autodesregistrante de `static/sw.js` pesaba 424 bytes y sobreescribía
 		// al worker real de 21 KB. Está borrado, y `CLAUDE.md` explica por qué no debe
 		// volver; esto lo caza si vuelve.
-		if (!sw.includes('precacheAndRoute')) {
+		//
+		// ⚠️ Se busca la **lista de ficheros de la app**, no el nombre `precacheAndRoute`: desde
+		// `@vite-pwa/sveltekit` 2 ese nombre sale minificado y las cadenas van entre comillas
+		// invertidas. Las tres comprobaciones aceptan cualquiera de las tres comillas.
+		if (!/\{url:\s*["'`]\/_app\/immutable\//.test(sw)) {
 			fallo(
 				'service worker',
-				`/sw.js (${sw.length} bytes) no contiene precacheAndRoute: no es el worker generado por Workbox. ` +
+				`/sw.js (${sw.length} bytes) no lleva la lista de ficheros de la app: no es el worker generado por Workbox. ` +
 					`El sospechoso habitual es un fichero en \`static/\` sobreescribiendo el generado.`
 			);
 			return;
@@ -448,13 +452,13 @@ export async function runSmoke({
 		// La entrada del precache va **sin barra y sin extensión** (`offline`): así la
 		// reescribe `createManifestTransform()` de @vite-pwa/sveltekit. Si falta, el
 		// `precacheFallback` no tiene nada que servir.
-		if (!/url:\s*"offline"/.test(sw)) {
+		if (!/url:\s*["'`]offline["'`]/.test(sw)) {
 			fallo(
 				'service worker',
 				`el manifest de precache no lleva la entrada \`offline\`: el fallback offline no tiene qué servir.`
 			);
 		}
-		if (!sw.includes('fallbackURL:"/offline"') && !/fallbackURL:\s*"\/offline"/.test(sw)) {
+		if (!/fallbackURL:\s*["'`]\/offline["'`]/.test(sw)) {
 			fallo('service worker', `no hay ninguna ruta con precacheFallback hacia /offline.`);
 		}
 		// La ruta propia del dashboard tiene que ir registrada: sin ella una sola regla

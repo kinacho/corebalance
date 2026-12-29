@@ -61,7 +61,7 @@ export interface PostMetadata {
 	canonical: string;
 	ogImage: string;
 	slugs: { es: string; en: string };
-	/** Inyectados en build por los plugins remark de `svelte.config.js`. */
+	/** Inyectados en build por los plugins remark de `kit.config.js`. */
 	readingMinutes?: number;
 	wordCount?: number;
 	/** Encabezados en forma de pregunta con su respuesta, extraídos del cuerpo. */

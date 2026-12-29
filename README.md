@@ -93,7 +93,7 @@ npm install
 npm run dev
 ```
 
-**Copia `.env.example` a `.env` aunque no vayas a rellenarlo.** SvelteKit genera los tipos de `$env/static/public` a partir de las variables que existen, así que sin ese fichero `npm run check` falla con `Module '"$env/static/public"' has no exported member 'PUBLIC_USE_FIREBASE'`. Con el ejemplo vacío basta para que compile.
+**Copia `.env.example` a `.env`.** Todas las variables son opcionales (están declaradas en `src/env.ts`), pero `PUBLIC_USE_FIREBASE` decide al compilar si la app guarda en el navegador o en la nube, y con el ejemplo compilas la misma variante que se despliega.
 
 Los valores sólo hacen falta para funcionalidades concretas: `KV_REST_API_URL` y `KV_REST_API_TOKEN` para la caché de precios en Redis (sin ellos degrada a memoria por proceso), `VITE_FIREBASE_*` para la sincronización opcional en la nube, y `RESEND_API_KEY` para el formulario de soporte. La calculadora funciona sin ninguno.
 

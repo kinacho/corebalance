@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render } from '@testing-library/svelte';
 import { portfolio } from '$lib/stores/portfolio.svelte';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { goto } from '$app/navigation';
 import Page from './+page.svelte';
 
@@ -13,7 +13,7 @@ vi.mock('$app/navigation', () => {
   };
 });
 
-vi.mock('$app/environment', () => {
+vi.mock('$app/env', () => {
   return {
     browser: true
   };

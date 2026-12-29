@@ -1,4 +1,4 @@
-import { PUBLIC_USE_FIREBASE } from '$env/static/public';
+import { PUBLIC_USE_FIREBASE } from '$app/env/public';
 import type { StorageProvider, UserData, HistoryPoint, OpcionesDeGuardado } from './types';
 import type { Transaction } from '$lib/types';
 import type { HoldingEdit } from '$lib/history/types';

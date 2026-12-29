@@ -1,7 +1,7 @@
 // See https://svelte.dev/docs/kit/types#app.d.ts
 // for information about these interfaces
 
-/// <reference types="vite-plugin-pwa/client" />
+/// <reference types="@unplugin-pwa/core/vanillajs" />
 
 declare global {
 	/** Versión de package.json, inyectada por Vite (ver `define` en vite.config.ts). */

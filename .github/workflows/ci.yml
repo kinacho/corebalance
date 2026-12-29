@@ -52,12 +52,10 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
-      # ⚠️ Imprescindible, y está documentado en el README: SvelteKit genera los
-      # tipos de `$env/static/public` a partir de las variables que existen, así
-      # que sin este fichero `npm run check` falla con
-      # `Module '"$env/static/public"' has no exported member 'PUBLIC_USE_FIREBASE'`.
-      # Con los valores de ejemplo basta: ninguna comprobación necesita secretos
-      # reales.
+      # Las variables son todas opcionales (`src/env.ts`), pero sin este fichero
+      # `PUBLIC_USE_FIREBASE` no existe y se compilaría la variante que guarda solo
+      # en el navegador, que no es la que se despliega. Con los valores de ejemplo
+      # basta: ninguna comprobación necesita secretos reales.
       - name: Preparar entorno de ejemplo
         run: cp .env.example .env
 

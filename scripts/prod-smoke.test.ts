@@ -32,6 +32,16 @@ const OFFLINE = `<html><body ${MARCA_OFFLINE}><h1>Sin conexión</h1></body></htm
 
 /** Un `sw.js` con las cuatro marcas que el script exige, en el mismo formato minificado que sirve Vercel. */
 const SW_SANO =
+	'importScripts("./workbox-1df4c32f.js");var { a, i, n, o: e, r, t } = self.workbox.workbox;a([' +
+	'{url:`/_app/immutable/nodes/0.abc.js`,revision:`4ad88c14`},{url:`offline`,revision:`090007e7`},' +
+	'{url:`/manifest.webmanifest`,revision:`deadbeef`}],{}),' +
+	'e(({request:a,url:i})=>a.mode===`navigate`&&i.pathname.startsWith(`/dashboard`),' +
+	'new r({cacheName:`corebalance-dashboard-shell`,networkTimeoutSeconds:3,' +
+	'plugins:[new i({fallbackURL:`/offline`})]}),`GET`),' +
+	'e(({request:a})=>a.mode===`navigate`,new n({plugins:[new i({fallbackURL:`/offline`})]}),`GET`);';
+
+/** El formato de `@vite-pwa/sveltekit` 1. Se sigue aceptando: es el que hay servido hasta el despliegue siguiente. */
+const SW_FORMATO_ANTERIOR =
 	`define(["./workbox-5a77362e"],function(l){"use strict";l.precacheAndRoute([` +
 	`{url:"/_app/immutable/nodes/0.abc.js",revision:null},{url:"offline",revision:"090007e7"},` +
 	`{url:"manifest.webmanifest",revision:"deadbeef"}]),` +
@@ -411,25 +421,32 @@ describe('prod-smoke', () => {
 	});
 
 	describe('service worker', () => {
+		it('acepta también el formato de la versión anterior del plugin', async () => {
+			const respuestas = respuestasSanas();
+			respuestas.set('/sw.js', ok(SW_FORMATO_ANTERIOR));
+			const { errores } = await ejecutar({ respuestas });
+			expect(errores).toEqual([]);
+		});
+
 		it('detecta el stub que sobreescribe al worker real', async () => {
 			const respuestas = respuestasSanas();
 			respuestas.set('/sw.js', ok(SW_STUB));
 			const { errores } = await ejecutar({ respuestas });
 			const mensaje = textoDe(errores, 'service worker');
-			expect(mensaje).toContain('no contiene precacheAndRoute');
+			expect(mensaje).toContain('no lleva la lista de ficheros de la app');
 			expect(mensaje).toContain('static/');
 		});
 
 		it('detecta que falta la entrada `offline` del precache', async () => {
 			const respuestas = respuestasSanas();
-			respuestas.set('/sw.js', ok(SW_SANO.replace('{url:"offline",revision:"090007e7"},', '')));
+			respuestas.set('/sw.js', ok(SW_SANO.replace('{url:`offline`,revision:`090007e7`},', '')));
 			const { errores } = await ejecutar({ respuestas });
 			expect(textoDe(errores, 'service worker')).toContain('entrada `offline`');
 		});
 
 		it('detecta que falta el precacheFallback hacia /offline', async () => {
 			const respuestas = respuestasSanas();
-			respuestas.set('/sw.js', ok(SW_SANO.replaceAll('fallbackURL:"/offline"', 'fallbackURL:"/otra"')));
+			respuestas.set('/sw.js', ok(SW_SANO.replaceAll('fallbackURL:`/offline`', 'fallbackURL:`/otra`')));
 			const { errores } = await ejecutar({ respuestas });
 			expect(textoDe(errores, 'service worker')).toContain('precacheFallback');
 		});
