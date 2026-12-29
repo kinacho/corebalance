@@ -2,7 +2,8 @@
 	import { portfolio } from '$lib/stores/portfolio.svelte';
 	import { ui } from '$lib/stores/ui.svelte';
 	import type { Asset, Transaction, TransactionType } from '$lib/types';
-	import { formatEUR, formatCurrency, formatDate } from '$lib/utils';
+	import { formatCurrency, formatDate, formatShares } from '$lib/utils';
+	import { participacionesQueFaltan } from '$lib/ledger';
 	import { fade, slide, fly } from 'svelte/transition';
 	import { onMount, onDestroy, untrack } from 'svelte';
 	import { bloquearScroll, desbloquearScroll } from '$lib/modal-lock';
@@ -127,7 +128,12 @@
 	
 	// Usar $derived para que los valores por defecto del formulario reaccionen al cambio de activo
 	const defaultPrice = $derived(portfolio.prices[asset.ticker]?.price || 0);
-	const defaultCurrency = $derived(portfolio.prices[asset.ticker]?.currency || ui.baseCurrency);
+	const defaultCurrency = $derived(portfolio.prices[asset.ticker]?.currency || 'EUR');
+	/**
+	 * El cambio de hoy, que es lo mejor que se puede proponer. ⚠️ Era 1: una compra de 1.000 $
+	 * entraba como 1.000 €, y con ella el coste, el beneficio y la plusvalía.
+	 */
+	const defaultFxRate = $derived(Number(portfolio.cambioAEuros(defaultCurrency).toFixed(4)));
 
 	let editingTxId = $state<string | null>(null);
 
@@ -138,7 +144,7 @@
 		price: 0,
 		currency: '',
 		fees: 0,
-		fxRate: 1,
+		fxRate: untrack(() => defaultFxRate),
 		notes: ''
 	});
 
@@ -204,7 +210,7 @@
 			price: untrack(() => defaultPrice),
 			currency: untrack(() => defaultCurrency),
 			fees: 0,
-			fxRate: 1,
+			fxRate: untrack(() => defaultFxRate),
 			notes: ''
 		};
 	});
@@ -213,10 +219,27 @@
 		if (showAddForm && !editingTxId) {
 			newTx.price = untrack(() => defaultPrice);
 			newTx.currency = untrack(() => defaultCurrency);
+			newTx.fxRate = untrack(() => defaultFxRate);
 		}
 	});
 
 	const ledgerSummary = $derived(portfolio.ledgerHoldings[asset.ticker] || { shares: 0, avgCost: 0 });
+
+	/**
+	 * Lo que la operación que se está escribiendo sacaría de más. Se avisa y no se impide:
+	 * puede que lo que falte en el libro sea una compra antigua. Y sólo si lo empeora ella,
+	 * para no reñir a quien está apuntando justamente lo que faltaba.
+	 */
+	const faltarian = $derived.by(() => {
+		if (!showAddForm || !newTx.shares || newTx.shares <= 0) return 0;
+		const resto = transactions.filter((t) => t.id !== editingTxId);
+		const nueva = { ...newTx, ticker: asset.ticker, date: newTx.date || Date.now() } as Transaction;
+		const despues = participacionesQueFaltan([...resto, nueva]);
+		return despues > participacionesQueFaltan(transactions) ? despues : 0;
+	});
+
+	/** Una pata de traspaso no puede cambiar de tipo: dejaría a la otra sin pareja. */
+	const editandoPata = $derived(newTx.type === 'transfer_in' || newTx.type === 'transfer_out');
 
 	function toggleMode() {
 		useLedger = !useLedger;
@@ -234,7 +257,7 @@
 			price: defaultPrice,
 			currency: defaultCurrency,
 			fees: 0,
-			fxRate: 1,
+			fxRate: defaultFxRate,
 			notes: ''
 		};
 	}
@@ -287,7 +310,7 @@
 			price: defaultPrice,
 			currency: defaultCurrency,
 			fees: 0,
-			fxRate: 1,
+			fxRate: defaultFxRate,
 			notes: ''
 		};
 	}
@@ -446,13 +469,11 @@
 
 	const destino = $derived(candidatos.find((a) => a.ticker === destinoTicker) ?? null);
 
-	/** Precio unitario en divisa base, que es lo que pide `planificarTraspaso`. */
-	function precioBaseDe(ticker: string): number {
-		const p = portfolio.pricesWithFx[ticker];
-		return p?.price ?? 0;
-	}
+	/** Todo el traspaso va en euros: es la divisa del libro y la del art. 94. */
+	const precioEnEuros = (ticker: string) => portfolio.precioEnEuros(ticker);
+	const enEuros = (valor: number) => formatCurrency(valor, 'EUR');
 
-	const precioOrigen = $derived(precioOrigenManual ?? precioBaseDe(asset.ticker));
+	const precioOrigen = $derived(precioOrigenManual ?? precioEnEuros(asset.ticker));
 
 	const participacionesOrigen = $derived(
 		portfolio.effectiveHoldings[asset.ticker]?.shares ?? 0
@@ -469,16 +490,9 @@
 	/** Lo que el destino tiene ahora, que es de lo que se resta para saber qué entra. */
 	const destinoAntes = $derived.by(() => {
 		if (!destino) return { participaciones: 0, costeTotalBase: 0 };
-		const h = portfolio.effectiveHoldings[destino.ticker];
-		const participaciones = h?.shares ?? 0;
-		/*
-		 * `totalCostBase` es el coste exacto en divisa base cuando existe —lo precalcula
-		 * el libro—, y si no, se reconstruye del coste medio. No se puede dar por hecho:
-		 * un activo en modo manual no lo tiene.
-		 */
 		return {
-			participaciones,
-			costeTotalBase: h?.totalCostBase ?? participaciones * (h?.avgCost ?? 0)
+			participaciones: portfolio.effectiveHoldings[destino.ticker]?.shares ?? 0,
+			costeTotalBase: portfolio.costeEnEuros(destino.ticker)
 		};
 	});
 
@@ -490,7 +504,7 @@
 					transacciones: portfolio.transactions,
 					participacionesOrigen,
 					precioOrigen,
-					precioDestinoHoy: precioBaseDe(destino.ticker),
+					precioDestinoHoy: precioEnEuros(destino.ticker),
 					cuanto,
 					destinoAntes,
 					fecha: fechaTraspaso
@@ -540,7 +554,7 @@
 	);
 
 	function valorDe(ticker: string): number {
-		return (portfolio.effectiveHoldings[ticker]?.shares ?? 0) * precioBaseDe(ticker);
+		return (portfolio.effectiveHoldings[ticker]?.shares ?? 0) * precioEnEuros(ticker);
 	}
 
 	function participacionesDe(ticker: string): number {
@@ -711,7 +725,7 @@
 											<span class="ruta-posicion privacy-blur">
 												{$LL.ledger.tienes_participaciones({
 													shares: participacionesOrigen.toLocaleString($locale === 'es' ? 'es-ES' : 'en-US'),
-													valor: formatEUR(valorDe(asset.ticker))
+													valor: enEuros(valorDe(asset.ticker))
 												})}
 											</span>
 										</div>
@@ -721,7 +735,7 @@
 								<div class="ruta-flecha" aria-hidden="true">
 									<span class="flecha-glifo">↓</span>
 									{#if planTraspaso && planTraspaso.importe > 0}
-										<span class="flecha-importe privacy-blur">{formatEUR(planTraspaso.importe)}</span>
+										<span class="flecha-importe privacy-blur">{enEuros(planTraspaso.importe)}</span>
 									{/if}
 								</div>
 
@@ -735,7 +749,7 @@
 												<span class="ruta-posicion privacy-blur">
 													{$LL.ledger.tienes_participaciones({
 														shares: participacionesDe(destino.ticker).toLocaleString($locale === 'es' ? 'es-ES' : 'en-US'),
-														valor: formatEUR(valorDe(destino.ticker))
+														valor: enEuros(valorDe(destino.ticker))
 													})}
 												</span>
 											</div>
@@ -807,7 +821,7 @@
 														<span class="ruta-icono" aria-hidden="true">{cand.icon}</span>
 														<span class="destino-nombre">{descriptiveAssetLabel(cand)}</span>
 														<span class="destino-tipo">{$LL.ficha[`tipo_${instrumentTypeOf(cand)}`]()}</span>
-														<span class="destino-valor privacy-blur">{formatEUR(valorDe(cand.ticker))}</span>
+														<span class="destino-valor privacy-blur">{enEuros(valorDe(cand.ticker))}</span>
 													</button>
 												{/each}
 											{/if}
@@ -818,7 +832,7 @@
 														<span class="ruta-icono" aria-hidden="true">{cand.icon}</span>
 														<span class="destino-nombre">{descriptiveAssetLabel(cand)}</span>
 														<span class="destino-tipo">{$LL.ficha[`tipo_${instrumentTypeOf(cand)}`]()}</span>
-														<span class="destino-valor privacy-blur">{formatEUR(valorDe(cand.ticker))}</span>
+														<span class="destino-valor privacy-blur">{enEuros(valorDe(cand.ticker))}</span>
 													</button>
 												{/each}
 											{/if}
@@ -904,10 +918,10 @@
 											{#if planTraspaso.estadoCoste === 'sin-libro'}
 												{$LL.ledger.resumen_sin_libro()}
 											{:else if planTraspaso.estadoCoste === 'parcial'}
-												{$LL.ledger.resumen_parcial({ coste: formatEUR(planTraspaso.costeHeredado ?? 0) })}
+												{$LL.ledger.resumen_parcial({ coste: enEuros(planTraspaso.costeHeredado ?? 0) })}
 											{:else}
 												{$LL.ledger.resumen_coste_heredado({
-													coste: formatEUR(planTraspaso.costeHeredado ?? 0),
+													coste: enEuros(planTraspaso.costeHeredado ?? 0),
 													// `formatDate` de utils devuelve ISO, que no es para leer. Aquí la
 													// fecha la lee una persona, así que va en su locale.
 													fecha: new Date(
@@ -935,8 +949,8 @@
 										{#if planTraspaso.costeHeredado !== null && planTraspaso.costeSuscripcion !== null && Math.abs(planTraspaso.costeSuscripcion - planTraspaso.costeHeredado) >= 1}
 											<p class="resumen-linea resumen-dos-costes">
 												{$LL.ledger.resumen_dos_costes({
-													suscrito: formatEUR(planTraspaso.costeSuscripcion),
-													fiscal: formatEUR(planTraspaso.costeHeredado)
+													suscrito: enEuros(planTraspaso.costeSuscripcion),
+													fiscal: enEuros(planTraspaso.costeHeredado)
 												})}
 											</p>
 										{/if}
@@ -951,7 +965,7 @@
 									<!-- El importe va en el rótulo: no se puede confirmar sin haber leído
 									     lo que se va a apuntar. -->
 									<button class="submit-tx-btn" onclick={confirmarTraspaso}>
-										{$LL.ledger.btn_confirmar_traspaso({ importe: formatEUR(planTraspaso.importe) })}
+										{$LL.ledger.btn_confirmar_traspaso({ importe: enEuros(planTraspaso.importe) })}
 									</button>
 								{/if}
 							{/if}
@@ -966,7 +980,10 @@
 							<div class="form-row">
 								<div class="form-group">
 									<label for="tx-type">{$LL.ledger.label_type()}</label>
-									<select id="tx-type" bind:value={newTx.type}>
+									<select id="tx-type" bind:value={newTx.type} disabled={editandoPata}>
+										{#if editandoPata && newTx.type}
+											<option value={newTx.type}>{typeLabels[newTx.type]}</option>
+										{/if}
 										<option value="buy">{$LL.ledger.type_buy()}</option>
 										<option value="sell">{$LL.ledger.type_sell()}</option>
 										<option value="dividend">{$LL.ledger.type_dividend()}</option>
@@ -1019,7 +1036,7 @@
 													<button onclick={() => { pickerViewDate = new Date(pickerViewDate.getFullYear() + 1, pickerViewDate.getMonth(), 1); }}>›</button>
 												</div>
 												<div class="picker-months">
-													{#each ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'] as m, i}
+													{#each Array(12).fill(0).map((_, i) => new Date(2026, i, 1).toLocaleDateString($locale === 'es' ? 'es-ES' : 'en-US', { month: 'short' })) as m, i}
 														<button
 															class="month-btn"
 															class:selected={pickerViewDate.getMonth() === i}
@@ -1030,10 +1047,10 @@
 
 											{:else if pickerStep === 'year'}
 												<div class="picker-header">
-													<span class="picker-title">Selecciona año</span>
+													<span class="picker-title">{$LL.ledger.picker_year()}</span>
 												</div>
 												<div class="picker-years">
-													{#each Array(12).fill(0).map((_, i) => new Date().getFullYear() - 5 + i) as year}
+													{#each Array(12).fill(0).map((_, i) => new Date().getFullYear() - 11 + i) as year}
 														<button
 															class="year-btn"
 															class:selected={pickerViewDate.getFullYear() === year}
@@ -1051,7 +1068,7 @@
 							<div class="form-row">
 								<div class="form-group">
 									<label for="tx-shares">{$LL.ledger.label_shares()}</label>
-									<input id="tx-shares" type="number" step="0.001" bind:value={newTx.shares} />
+									<input id="tx-shares" type="number" step="any" bind:value={newTx.shares} />
 								</div>
 								<div class="form-group">
 									<label for="tx-price">{$LL.ledger.label_price()}</label>
@@ -1072,6 +1089,12 @@
 									</div>
 								</div>
 							</div>
+
+							{#if faltarian > 0}
+								<p class="aviso-manual" role="status">
+									{$LL.ledger.aviso_descubierto({ shares: formatShares(faltarian) })}
+								</p>
+							{/if}
 
 							<button class="submit-tx-btn" onclick={submitTransaction}>
 								{editingTxId ? $LL.ledger.btn_save_changes() : $LL.ledger.btn_save_tx()}

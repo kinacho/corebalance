@@ -183,7 +183,8 @@
 
   function fmtRecovery(months: number): string {
     if (months < 0) return t.never;
-    if (months === 0) return t.months(0);
+    // Por debajo de año y medio el paréntesis no ayuda, y salía «≈ 1 años».
+    if (months < 18) return t.months(months);
     const years = Number((months / 12).toFixed(1)).toLocaleString(numLocale);
     return `${t.months(months)} (${t.approxYears(years)})`;
   }

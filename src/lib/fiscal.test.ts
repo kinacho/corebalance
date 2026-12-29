@@ -6,6 +6,8 @@ import {
 	simulateSale,
 	checkAntiApplicationRule,
 	antiApplicationWindowMonths,
+	sumarMeses,
+	primerDiaFuera,
 	SAVINGS_TAX_BRACKETS
 } from './fiscal';
 import type { Transaction } from './types';
@@ -460,49 +462,50 @@ describe('fiscal.ts · casos que el mutation testing dejó al descubierto', () =
 	/**
 	 * El borde de la ventana antiaplicación.
 	 *
-	 * Cinco mutantes vivos entre `Math.abs(t.date - saleDate) <= windowMs` y la aritmética
-	 * de `DAY_MS`. Los tests que había usan recompras a diez días de la venta: cómodamente
+	 * Los tests que había usan recompras a diez días de la venta: cómodamente
 	 * dentro, así que el borde —donde se decide si una pérdida compensa o no— no se
 	 * comprobaba.
 	 */
 	describe('el borde de la ventana', () => {
-		// La ventana son `meses × 30,44 días`, que es la aproximación que usa el módulo.
-		const dosMeses = 2 * 30.44 * DAY;
+		// Los plazos por meses van de fecha a fecha. Con un mes medio de 30,44 días, la app daba
+		// por buena una recompra hasta dos días antes de tiempo.
+		const dia = (m: number, d: number, h = 12, a = 2026) => new Date(a, m - 1, d, h).getTime();
+		const regla = (compra: number, venta: number, tipo: 'etf' | 'fund' = 'etf') =>
+			checkAntiApplicationRule([tx({ shares: 1, price: 100, date: compra })], 'FUND', tipo, venta);
 
-		it('una recompra justo dentro de la ventana bloquea', () => {
-			const check = checkAntiApplicationRule(
-				[tx({ shares: 1, price: 100, date: T0 + dosMeses - DAY })],
-				'FUND',
-				'etf',
-				T0
-			);
-			expect(check.blocked).toBe(true);
+		it.each([
+			['el mismo día del segundo mes', dia(9, 15), true],
+			['a última hora de ese día', dia(9, 15, 23), true],
+			['el día siguiente', dia(9, 16, 0), false],
+			['comprando antes: el mismo día', dia(5, 15, 0), true],
+			['comprando antes: el día anterior', dia(5, 14, 23), false]
+		])('venta de un ETF el 15 de julio y recompra %s', (_, compra, bloquea) => {
+			expect(regla(compra, dia(7, 15)).blocked).toBe(bloquea);
 		});
 
-		it('una recompra un día después del borde ya no bloquea', () => {
-			const check = checkAntiApplicationRule(
-				[tx({ shares: 1, price: 100, date: T0 + dosMeses + DAY })],
-				'FUND',
-				'etf',
-				T0
-			);
-			expect(check.blocked).toBe(false);
-			expect(check.daysUntilSafeRepurchase).toBeNull();
+		it('un fondo son doce meses justos', () => {
+			expect(regla(dia(3, 10, 12, 2027), dia(3, 10), 'fund').blocked).toBe(true);
+			expect(regla(dia(3, 11, 12, 2027), dia(3, 10), 'fund').blocked).toBe(false);
 		});
 
-		it('los días de espera se cuentan desde la recompra más reciente', () => {
-			const check = checkAntiApplicationRule(
-				[
-					tx({ shares: 1, price: 100, date: T0 + 10 * DAY }),
-					tx({ shares: 1, price: 100, date: T0 + 20 * DAY })
-				],
-				'FUND',
-				'etf',
-				T0
-			);
+		it('si el mes no tiene ese día, vale su último', () => {
+			expect(new Date(sumarMeses(dia(12, 31), 2)).toDateString()).toBe(new Date(2027, 1, 28).toDateString());
+			expect(new Date(sumarMeses(dia(3, 31), -1)).toDateString()).toBe(new Date(2026, 1, 28).toDateString());
+			expect(new Date(primerDiaFuera(dia(12, 31), 2)).toDateString()).toBe(new Date(2027, 2, 1).toDateString());
+		});
+
+		it('los días de espera se cuentan desde la recompra más reciente, y cumplidos ya no bloquea', () => {
+			const venta = dia(7, 15);
+			const compras = [dia(7, 1), dia(7, 10)].map((date) => tx({ shares: 1, price: 100, date }));
+			const check = checkAntiApplicationRule(compras, 'FUND', 'etf', venta);
+
 			expect(check.blockingPurchases).toHaveLength(2);
-			// La última recompra más la ventana, contado desde la venta.
-			expect(check.daysUntilSafeRepurchase).toBe(Math.ceil((20 * DAY + dosMeses) / DAY));
+			// Del 15 de julio al 11 de septiembre, con el 10 todavía dentro.
+			expect(check.daysUntilSafeRepurchase).toBe(58);
+			const alCumplir = checkAntiApplicationRule(compras, 'FUND', 'etf', dia(9, 11));
+			expect(alCumplir.blocked).toBe(false);
+			expect(alCumplir.daysUntilSafeRepurchase).toBeNull();
+			expect(checkAntiApplicationRule(compras, 'FUND', 'etf', dia(9, 10)).blocked).toBe(true);
 		});
 
 		it('un traspaso entrante bloquea igual que una compra', () => {

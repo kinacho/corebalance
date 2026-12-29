@@ -471,6 +471,60 @@ describe('DEGIRO Account Statement parser', () => {
     expect(blocks[1].rows).toEqual([['AAPL', '10', '186.50']]);
   });
 
+  describe('Interactive Brokers: números y divisas', () => {
+    const extracto = (...filas: string[]) =>
+      importFromCSV(
+        [
+          'Statement,Header,Field Name,Field Value',
+          'Statement,Data,Title,Activity Statement',
+          'Trades,Header,DataDiscriminator,Asset Category,Currency,Symbol,Date/Time,Quantity,T. Price,C. Price,Proceeds,Comm/Fee,Basis,Realized P/L,MTM P/L,Code',
+          ...filas
+        ].join('\n')
+      );
+
+    it('⚠️ «1,200» son mil doscientas acciones y no 1,2', () => {
+      const r = extracto(
+        'Trades,Data,Order,Stocks,USD,F,"2025-01-15, 10:30:00","1,200",12.5,12.5,"-15,000",-1,"15,001",0,0,O',
+        'Trades,Data,Order,Stocks,USD,BRK.A,"2025-01-16, 10:30:00",1,"612,345",612345,"-612,345",-1,612346,0,0,O'
+      );
+      expect(r.broker.id).toBe('interactive_brokers');
+      expect(r.positions.find((p) => p.ticker === 'F')).toMatchObject({ shares: 1200, avgCost: 12.5 });
+      expect(r.positions.find((p) => p.ticker === 'BRK.A')).toMatchObject({ shares: 1, avgCost: 612345 });
+    });
+
+    it('una venta con miles sigue restando', () => {
+      const r = extracto(
+        'Trades,Data,Order,Stocks,USD,F,"2025-01-15, 10:30:00","2,500",12,12,0,-1,0,0,0,O',
+        'Trades,Data,Order,Stocks,USD,F,"2025-02-15, 10:30:00","-1,000",13,13,0,-1,0,0,0,C'
+      );
+      expect(r.positions[0].shares).toBe(1500);
+    });
+
+    it('los cambios de divisa, opciones y futuros se saltan y se dicen', () => {
+      const r = extracto(
+        'Trades,Data,Order,Stocks,USD,F,"2025-01-15, 10:30:00",10,12,12,0,-1,0,0,0,O',
+        'Trades,Data,Order,Forex,USD,EUR.USD,"2025-01-15, 10:00:00","-10,000",1.08,1.08,10800,-2,0,0,0,',
+        'Trades,Data,Order,Equity and Index Options,USD,F 20JUN25 12 C,"2025-01-15, 10:00:00",5,1.2,1.2,-600,-2,0,0,0,O'
+      );
+      expect(r.positions.map((p) => p.ticker)).toEqual(['F']);
+      expect(r.skippedRows).toBe(2);
+      expect(JSON.stringify(r.skippedDetails)).toContain('EUR.USD');
+    });
+
+    it('basta con la categoría o con la forma del par: no siempre vienen las dos', () => {
+      const soloCategoria = extracto(
+        'Trades,Data,Order,Stocks,USD,F,"2025-01-15, 10:30:00",10,12,12,0,-1,0,0,0,O',
+        'Trades,Data,Order,Forex,USD,EUR,"2025-01-15, 10:00:00",10000,1.08,1.08,10800,-2,0,0,0,'
+      );
+      expect(soloCategoria.positions.map((p) => p.ticker)).toEqual(['F']);
+      const soloPar = extracto(
+        'Trades,Data,Order,Stocks,USD,F,"2025-01-15, 10:30:00",10,12,12,0,-1,0,0,0,O',
+        'Trades,Data,Order,,USD,EUR.USD,"2025-01-15, 10:00:00",10000,1.08,1.08,10800,-2,0,0,0,'
+      );
+      expect(soloPar.positions.map((p) => p.ticker)).toEqual(['F']);
+    });
+  });
+
   // ── 13. Integración con Interactive Brokers Real (Activity Statement) ──
 
   ibActivityCsv.it('procesa el interactive_brokers_activity.csv real con resolución de ISINs cruzados', () => {

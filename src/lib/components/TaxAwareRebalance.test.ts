@@ -77,6 +77,10 @@ const store = {
 	>,
 	registrarTraspaso: vi.fn(),
 	seedLedgerFromManual: vi.fn(),
+	cambioAEuros: () => 1,
+	precioEnEuros: (ticker: string): number => store.pricesWithFx[ticker]?.price ?? 0,
+	costeEnEuros: (ticker: string): number =>
+		(store.effectiveHoldings[ticker]?.shares ?? 0) * (store.effectiveHoldings[ticker]?.avgCost ?? 0),
 	taxAwareRebalance: calculateTaxAwareRebalance(
 		[{ category: 'core', positions: DEVIATED }],
 		[],

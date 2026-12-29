@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { GET } from './+server';
+import { resolveInstrumentType } from '$lib/instrument-type';
 
 /**
  * ⚠️ Sin este mock, los tests de rate limit hablan con **Upstash de verdad**.
@@ -142,6 +143,14 @@ describe('Search API', () => {
 	 * nadie— y aun así el precio no funcionaba, porque el único sitio que importaba,
 	 * `/api/prices`, era justo el que no tenía copia.
 	 */
+	it('manda el tipo de Yahoo sin traducir, que es el que se clasifica', async () => {
+		// Con el rótulo —«Acción»— una acción de EE. UU. se guardaba como «otro».
+		const url = new URL('http://localhost/api/search?q=Apple');
+		const { results } = await (await GET({ url, getClientAddress: () => '10.7.0.2' } as any)).json();
+		expect(results[0].quoteType).toBe('EQUITY');
+		expect(resolveInstrumentType(results[0].ticker, results[0].name, results[0].quoteType)).toBe('equity');
+	});
+
 	describe('activos que sólo existen en Financial Times', () => {
 		const ISIN = 'IE00B2NXKW18';
 		const buscar = async (q: string) => {

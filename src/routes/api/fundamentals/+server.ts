@@ -74,10 +74,18 @@ function aMilisegundos(valor: unknown): number | null {
 	return null;
 }
 
-/** `dividendYield` llega a veces en tanto por ciento y a veces en tanto por uno. */
-function aFraccion(valor: unknown): number | null {
-	if (typeof valor !== 'number' || !Number.isFinite(valor) || valor <= 0) return null;
-	return valor > 1 ? valor / 100 : valor;
+/**
+ * La rentabilidad por dividendo, en tanto por uno.
+ *
+ * ⚠️ `dividendYield` viene **siempre en tanto por ciento** y `trailingAnnualDividendYield` en
+ * tanto por uno; comprobado contra catorce activos el 29-dic-2026. Antes se adivinaba por el
+ * tamaño —«si pasa de 1 es un porcentaje»— y toda rentabilidad por debajo del 1 % salía
+ * multiplicada por cien: Microsoft, con un 0,85 %, aparecía con un 85 %.
+ */
+function rentabilidadPorDividendo(q: Record<string, unknown>): number | null {
+	const positivo = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : null);
+	const porCiento = positivo(q.dividendYield);
+	return porCiento !== null ? porCiento / 100 : positivo(q.trailingAnnualDividendYield);
 }
 
 export const GET: RequestHandler = async ({ url, getClientAddress }) => {
@@ -144,7 +152,7 @@ export const GET: RequestHandler = async ({ url, getClientAddress }) => {
 					/** Yahoo declara ±2 días de error en esa fecha; la interfaz lo rotula. */
 					resultadosEsAproximado: esAccion ? q.isEarningsDateEstimate !== false : false,
 					dividendoAnual: typeof q.dividendRate === 'number' ? q.dividendRate : (typeof q.trailingAnnualDividendRate === 'number' ? q.trailingAnnualDividendRate : null),
-					rentabilidadPorDividendo: aFraccion(q.dividendYield ?? q.trailingAnnualDividendYield),
+					rentabilidadPorDividendo: rentabilidadPorDividendo(q),
 					ultimoDividendo: aMilisegundos(q.dividendDate),
 					rentabilidadTresMeses:
 						typeof q.trailingThreeMonthReturns === 'number' ? q.trailingThreeMonthReturns : null

@@ -270,7 +270,6 @@ export function planificarTraspaso(entrada: {
 		sugerirEstadoDestino({
 			importe,
 			precioDestinoHoy,
-			costeQueViaja: costeSegunElLibro,
 			destinoAntes
 		});
 
@@ -288,8 +287,10 @@ export function planificarTraspaso(entrada: {
 	const compradas = redondear3(
 		Math.max(0, destinoResultante.participaciones - destinoAntes.participaciones)
 	);
+	// Sólo si lo ha escrito el usuario: de la estimación se conoce el importe exacto, y volver a
+	// sacarlo de un coste medio redondeado a céntimos lo movería unos euros.
 	const costeDeclarado =
-		compradas > 0
+		entrada.destinoResultante && compradas > 0
 			? redondear2(
 					Math.max(
 						0,
@@ -372,23 +373,19 @@ export function sugerirEstadoDestino(entrada: {
 	importe: number;
 	/** Valor liquidativo de hoy del destino, en divisa base. */
 	precioDestinoHoy: number;
-	/** El coste que viajaría según el libro del origen; `null` si no hay libro. */
-	costeQueViaja: number | null;
 	destinoAntes: DestinoAntes;
 }): EstadoDestino {
-	const { importe, precioDestinoHoy, costeQueViaja, destinoAntes } = entrada;
+	const { importe, precioDestinoHoy, destinoAntes } = entrada;
 
 	const entran = precioDestinoHoy > 0 ? importe / precioDestinoHoy : 0;
 	const participaciones = redondear3(destinoAntes.participaciones + entran);
 
 	/*
-	 * Sin libro en el origen no hay coste que heredar, así que la mejor estimación del
-	 * coste de lo que entra es lo que vale hoy — que es exactamente lo que la app hacía
-	 * antes de que existiera el coste heredado. La interfaz lo dice en su tercera
-	 * frase; aquí no se puede hacer mejor.
+	 * ⚠️ Lo que entra cuesta **lo suscrito**, que es lo que enseñará el extracto. Precargar aquí
+	 * el valor de adquisición del origen dejaba en pantalla justo la cifra que el usuario no
+	 * puede encontrar en ningún papel; ése viaja aparte, en `costeHeredado`.
 	 */
-	const costeQueEntra = costeQueViaja ?? importe;
-	const costeTotal = destinoAntes.costeTotalBase + costeQueEntra;
+	const costeTotal = destinoAntes.costeTotalBase + importe;
 
 	return {
 		participaciones,

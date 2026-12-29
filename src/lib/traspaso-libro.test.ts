@@ -520,9 +520,9 @@ describe('planificarTraspaso', () => {
 			});
 
 			expect(plan.costeHeredado).toBe(4200);
-			// La estimación pone las 400 participaciones a los 4.200 € que viajan.
+			// 8.000 € suscritos en 400 participaciones. Los 4.200 € son cosa de Hacienda.
 			expect(plan.destinoResultante.participaciones).toBe(400);
-			expect(plan.destinoResultante.costeMedio).toBe(10.5);
+			expect(plan.destinoResultante.costeMedio).toBe(20);
 		});
 
 		/**
@@ -599,23 +599,20 @@ describe('planificarTraspaso', () => {
 			const s = sugerirEstadoDestino({
 				importe: 8000,
 				precioDestinoHoy: 20,
-				costeQueViaja: 4200,
 				destinoAntes: { participaciones: 100, costeTotalBase: 1000 }
 			});
 
 			// 100 + 8.000/20 = 500 participaciones.
 			expect(s.participaciones).toBe(500);
-			// (1.000 + 4.200) / 500 = 10,40 €.
-			expect(s.costeMedio).toBe(10.4);
+			// (1.000 + 8.000) / 500 = 18 €: lo suscrito, que es lo que enseñará el banco. Con los
+			// 4.200 € heredados salían 10,40 €, una cifra que no está en ningún extracto.
+			expect(s.costeMedio).toBe(18);
 		});
 
-		it('sin coste que viaje, estima el coste como lo que vale hoy', () => {
-			// Es lo que la app hacía antes de que existiera el coste heredado, y aquí no se
-			// puede hacer mejor: la interfaz lo dice en su tercera frase.
+		it('en un destino vacío, el coste medio es el precio de hoy', () => {
 			const s = sugerirEstadoDestino({
 				importe: 8000,
 				precioDestinoHoy: 20,
-				costeQueViaja: null,
 				destinoAntes: { participaciones: 0, costeTotalBase: 0 }
 			});
 
@@ -627,7 +624,6 @@ describe('planificarTraspaso', () => {
 			const s = sugerirEstadoDestino({
 				importe: 8000,
 				precioDestinoHoy: 0,
-				costeQueViaja: 4200,
 				destinoAntes: { participaciones: 0, costeTotalBase: 0 }
 			});
 

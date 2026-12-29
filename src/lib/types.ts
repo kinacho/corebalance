@@ -263,6 +263,8 @@ export interface SearchResult {
 	ticker: string;
 	name: string;
 	type: string;
+	/** El tipo tal como lo da Yahoo: es el que se clasifica, no el rótulo. */
+	quoteType?: string;
 	exchange: string;
 	currency?: string;
 }

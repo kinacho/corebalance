@@ -385,7 +385,7 @@
 
 <style>
 	.asset-card {
-		background: rgba(255, 255, 255, 0.025);
+		background: color-mix(in srgb, var(--text-primary) 2.5%, transparent);
 		backdrop-filter: blur(20px) saturate(160%);
 		-webkit-backdrop-filter: blur(20px) saturate(160%);
 		border: 1px solid var(--border-subtle);
@@ -411,7 +411,7 @@
 	}
 
 	.asset-card:hover {
-		border-color: rgba(255, 255, 255, 0.15);
+		border-color: color-mix(in srgb, var(--text-primary) 15%, transparent);
 		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 		background: var(--bg-card);
 	}
@@ -430,7 +430,7 @@
 
 	.asset-card:hover {
 		background: var(--bg-card-hover);
-		border-color: rgba(255, 255, 255, 0.2);
+		border-color: color-mix(in srgb, var(--text-primary) 20%, transparent);
 		transform: translateY(-4px);
 		box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
 	}
@@ -682,7 +682,7 @@
 	.modern-input {
 		width: 100%;
 		background: var(--bg-card-hover);
-		border: 1.5px solid rgba(255, 255, 255, 0.08);
+		border: 1.5px solid color-mix(in srgb, var(--text-primary) 8%, transparent);
 		border-radius: 12px;
 		padding: 0.65rem 0.85rem;
 		color: var(--text-primary);
@@ -842,7 +842,7 @@
 	.price-ghost-input {
 		background: transparent;
 		border: none;
-		border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+		border-bottom: 1px dashed color-mix(in srgb, var(--text-primary) 20%, transparent);
 		width: 100%;
 		color: var(--state-positive);
 		font-size: 0.85rem;
@@ -908,7 +908,7 @@
 		top: -4px;
 		width: 3px;
 		height: 16px;
-		background: #fff;
+		background: var(--text-primary);
 		border-radius: 2px;
 		transform: translateX(-50%);
 		z-index: 2;

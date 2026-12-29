@@ -25,7 +25,7 @@
 	Chart.register(LineController, LineElement, PointElement, LinearScale, CategoryScale, Filler, Tooltip);
 
 	import { formatCompactCurrency, stepFromTicks } from '$lib/chart-format';
-	import { applyChartDefaults, tooltipStyle, categoryAxis, valueAxis, motionAllowed, seguirTema } from '$lib/chart-theme';
+	import { applyChartDefaults, tooltipStyle, categoryAxis, valueAxis, motionAllowed, seguirTema, chartAxisInk } from '$lib/chart-theme';
 	import { CATEGORY_COLORS } from '$lib/constants';
 	import { ui } from '$lib/stores/ui.svelte';
 	import { LL, locale } from '$lib/i18n/i18n-svelte';
@@ -82,7 +82,8 @@
 
 	// --- Calculations ---
 	const maxCapital = $derived(Math.max(1000000, portfolio.globalCapital * 2));
-	const monthlyRate = $derived(expectedReturn / 100 / 12);
+	// Interés compuesto, como la herramienta pública: `/ 12` daba 88 meses donde ella da 91.
+	const monthlyRate = $derived(Math.pow(1 + expectedReturn / 100, 1 / 12) - 1);
 	const capitalAfterDrop = $derived(initialCapital * (1 - dropPercent / 100));
 
 	const projectionData = $derived.by(() => {
@@ -190,7 +191,7 @@
 				{
 					label: $LL.crisis_simulator.original_capital(),
 					data: Array(pointsWithDca.length).fill(initialCapital),
-					borderColor: 'rgba(255, 255, 255, 0.32)',
+					borderColor: () => chartAxisInk(),
 					borderDash: [5, 5],
 					borderWidth: 1.5,
 					pointRadius: 0,
@@ -211,7 +212,7 @@
 				{
 					label: $LL.crisis_simulator.without_dca(),
 					data: pointsWithoutDca.map(p => p.y),
-					borderColor: 'rgba(255, 255, 255, 0.5)',
+					borderColor: () => chartAxisInk(),
 					borderWidth: 2,
 					pointRadius: 0,
 					fill: false,
@@ -347,7 +348,7 @@
 								<div class="crisis-detail-toast" transition:fade={{ duration: 150 }}>
 									<div class="detail-header">
 										<span class="detail-title">{crisis.name}</span>
-										<span class="recovery-badge">Recuperación: {crisis.recovery}</span>
+										<span class="recovery-badge">{$LL.crisis_simulator.recovery_label()}: {crisis.recovery}</span>
 									</div>
 									<p class="detail-desc">{crisis.desc}</p>
 								</div>
@@ -384,7 +385,7 @@
 						{$LL.crisis_simulator.with_dca()}
 					</span>
 					<span class="legend-entry">
-						<span class="legend-swatch" style="--swatch: rgba(255,255,255,0.5)"></span>
+						<span class="legend-swatch" style="--swatch: var(--chart-axis)"></span>
 						{$LL.crisis_simulator.without_dca()}
 					</span>
 					<span class="legend-entry">
@@ -515,7 +516,7 @@
 		text-overflow: ellipsis;
 	}
 
-	.preset-btn:hover { background: rgba(255, 255, 255, 0.1); }
+	.preset-btn:hover { background: color-mix(in srgb, var(--text-primary) 10%, transparent); }
 	.preset-btn.active {
 		background: rgba(59, 130, 246, 0.2);
 		border-color: var(--accent-blue);
@@ -578,7 +579,7 @@
 		width: 12px;
 		height: 0;
 		border-radius: 0;
-		border-top: 2px dashed rgba(255, 255, 255, 0.32);
+		border-top: 2px dashed var(--chart-axis);
 		background: none;
 	}
 

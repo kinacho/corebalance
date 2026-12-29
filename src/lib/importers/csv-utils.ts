@@ -292,6 +292,18 @@ export function parseNumber(value: string): number {
 }
 
 /**
+ * Un número escrito siempre a la americana, que es como los escribe Interactive Brokers.
+ *
+ * `parseNumber` lee «1,200» como 1,2 porque en los demás brókers la coma sola es decimal. En
+ * los ficheros de IBKR el decimal es un punto en cualquier idioma, así que ahí son mil
+ * doscientas acciones: entraban divididas entre mil, sin una sola fila descartada.
+ */
+export function parseNumeroAmericano(value: string): number {
+	const limpio = (value ?? '').trim();
+	return parseNumber(/^-?\d{1,3}(,\d{3})+$/.test(limpio) ? limpio.replace(/,/g, '') : limpio);
+}
+
+/**
  * Pasa un texto a minúsculas y le quita los acentos.
  *
  * ⚠️ Existe porque esta normalización estaba disponible **solo para cabeceras**, y los
@@ -612,7 +624,7 @@ export function analyzeColumns(headers: string[], rows: string[][]): ColumnAnaly
 			 * entraba en la cartera como si fueran títulos. Son dinero, no unidades: se
 			 * quedan solo en la lista de precio.
 			 */
-			if (/\b(shares|quantity|cantidad|participaciones|units|posicion|position|size|tamaño|volumen|volume|titulos|acciones|antal|fiat|n|no|num)\b/i.test(normalized)) qtyScore += 0.5;
+			if (/\b(shares|quantity|cantidad|participaciones|units|unidades|posicion|position|size|tamaño|volumen|volume|titulos|acciones|antal|fiat|n|no|num)\b/i.test(normalized)) qtyScore += 0.5;
 			if (numRatio > 0.8) qtyScore += 0.4;
 			/**
 			 * ⚠️ Columnas que son números pero **nunca** son títulos. Sin esto todas
@@ -795,10 +807,10 @@ export function suggestMappingFromAnalysis(analysis: ColumnAnalysis[]): MappingC
 		return best.index;
 	};
 
-	const shares = pickBest('quantity');
-
 	return {
-		shares: shares !== -1 ? shares : 0, // La cantidad es obligatoria, fallback a primera columna
+		// ⚠️ `-1` es «no lo sé» y obliga a elegirla. Caía en la primera columna del fichero, que
+		// suele ser el ISIN o la fecha, y el mapeo salía dado por bueno.
+		shares: pickBest('quantity'),
 		isin: pickBest('isin') !== -1 ? pickBest('isin') : undefined,
 		ticker: pickBest('ticker') !== -1 ? pickBest('ticker') : undefined,
 		name: pickBest('name') !== -1 ? pickBest('name') : undefined,

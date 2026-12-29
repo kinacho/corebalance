@@ -28,6 +28,23 @@ describe('consultarAntiaplicacion', () => {
 		expect(fondo.seguroDesde.slice(0, 4)).toBe('2027');
 	});
 
+	it.each([
+		['etf', '2026-07-15', '2026-09-16', 63],
+		['etf', '2026-12-31', '2027-03-01', 60],
+		['fondo', '2026-03-10', '2027-03-11', 366]
+	] as const)('la fecha segura cuenta meses de calendario: %s vendido el %s', (tipo, fechaVenta, segura, dias) => {
+		const r = consultarAntiaplicacion({ tipo, fechaVenta })!;
+		expect(r.seguroDesde).toBe(segura);
+		expect(r.diasDeEspera).toBe(dias);
+
+		// Y las dos mitades de la respuesta coinciden: ese día ya no bloquea y la víspera sí.
+		const vispera = new Date(`${segura}T12:00:00Z`);
+		vispera.setUTCDate(vispera.getUTCDate() - 1);
+		const con = (fechaRecompra: string) => consultarAntiaplicacion({ tipo, fechaVenta, fechaRecompra })!.bloqueada;
+		expect(con(segura)).toBe(false);
+		expect(con(vispera.toISOString().slice(0, 10))).toBe(true);
+	});
+
 	it('una recompra dentro de la ventana bloquea, y fuera no', () => {
 		const dentro = consultarAntiaplicacion({
 			tipo: 'etf',

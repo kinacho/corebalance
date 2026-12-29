@@ -152,7 +152,11 @@ const store = {
 	concentracion: null,
 	fundamentals: {} as Record<string, unknown>,
 	posicionDe: () => undefined,
-	asegurarFundamentales: vi.fn()
+	asegurarFundamentales: vi.fn(),
+	cambioAEuros: () => 1,
+	precioEnEuros: (ticker: string) => store.pricesWithFx[ticker]?.price ?? 0,
+	costeEnEuros: (ticker: string) =>
+		(store.effectiveHoldings[ticker]?.shares ?? 0) * (store.effectiveHoldings[ticker]?.avgCost ?? 0)
 };
 
 vi.mock('$lib/stores/portfolio.svelte', () => ({

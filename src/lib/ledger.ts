@@ -70,6 +70,32 @@ function redondear3(valor: number): number {
 	return Math.round(valor * 1000) / 1000;
 }
 
+/** Las participaciones llevan ocho decimales: con tres, 0,0004 bitcoin eran cero. */
+function redondear8(valor: number): number {
+	return Math.round(valor * 1e8) / 1e8;
+}
+
+/**
+ * Cuántas participaciones salen del libro sin haber entrado antes.
+ *
+ * `calculateLedgerHoldings` corta en cero y sigue, que es lo que tiene que hacer con un libro
+ * incompleto, pero así una venta de más no la notaba nadie. Las operaciones tienen que ser
+ * de un solo activo.
+ */
+export function participacionesQueFaltan(operaciones: Transaction[]): number {
+	let saldo = 0;
+	let minimo = 0;
+	for (const t of [...operaciones].sort((a, b) => a.date - b.date)) {
+		if (t.type === 'buy' || t.type === 'initial_balance' || esEntradaDeTraspaso(t.type)) {
+			saldo += t.shares;
+		} else if (t.type === 'sell' || esSalidaDeTraspaso(t.type)) {
+			saldo -= t.shares;
+		}
+		minimo = Math.min(minimo, saldo);
+	}
+	return redondear8(-minimo) || 0;
+}
+
 /**
  * Reconstruye las posiciones a partir del libro de transacciones.
  *
@@ -163,7 +189,7 @@ export function calculateLedgerHoldings(
 		// El último tramo, desde la transacción más reciente hasta hoy.
 		devengar(pos, now, tipoDe(ticker));
 
-		pos.shares = redondear3(pos.shares);
+		pos.shares = redondear8(pos.shares);
 		pos.avgCost = redondear3(pos.avgCost);
 		pos.totalCostBase = redondear3(pos.totalCostBase);
 		pos.accruedInterest = redondear3(pos.accruedInterest);

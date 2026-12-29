@@ -266,7 +266,9 @@ const es = {
       s2_list: [
         '<strong>Datos de Identificación:</strong> Correo electrónico (facilitado a través de Google Auth o registro directo en Firebase).',
         '<strong>Datos de Sesión:</strong> Identificadores únicos de usuario, fecha de último acceso y tokens de sesión gestionados por Firebase Authentication.',
-        '<strong>Datos Financieros:</strong> Información sobre activos, participaciones, precios de compra y objetivos de cartera introducidos voluntariamente por el usuario.'
+        '<strong>Datos Financieros:</strong> Información sobre activos, participaciones, precios de compra y objetivos de cartera introducidos voluntariamente por el usuario. Si no inicia sesión, se quedan en su navegador: a nuestro servidor solo le llegan los identificadores de sus activos, para pedir los precios.',
+        '<strong>Datos de Contacto:</strong> El correo, el asunto y el mensaje que escriba en el formulario de contacto, junto con el navegador que usa.',
+        '<strong>Datos Técnicos:</strong> La dirección IP, para limitar abusos, y estadísticas de visitas agregadas y sin cookies.'
       ],
       s3_title: '3. Finalidad del Tratamiento',
       s3_content: 'Sus datos son tratados exclusivamente para:',
@@ -274,15 +276,20 @@ const es = {
         'Permitirle el acceso y uso de la aplicación CoreBalance.',
         'Sincronizar su cartera entre diferentes dispositivos.',
         'Realizar los cálculos de rebalanceo y proyecciones financieras solicitadas.',
-        'Mantener la seguridad de su cuenta y prevenir accesos no autorizados.'
+        'Mantener la seguridad de su cuenta y prevenir accesos no autorizados.',
+        'Responder a los mensajes que nos envíe.',
+        'Medir de forma agregada las visitas y el rendimiento de la web.'
       ],
       s4_title: '4. Base Legal',
       s4_content: 'Tratamos sus datos en base a la <strong>ejecución de un contrato</strong> (los Términos y Condiciones que acepta al usar la app) y su <strong>consentimiento explícito</strong> al registrarse y subir su información financiera.',
       s5_title: '5. Destinatarios y Proveedores de Servicios',
       s5_content: 'No vendemos ni cedemos sus datos a terceros. Sin embargo, utilizamos proveedores de infraestructura esenciales:',
       s5_list: [
-        '<strong>Google Firebase (Irlanda/EE.UU.):</strong> Hosting, base de datos (Firestore) y autenticación. Google cumple con las Cláusulas Contractuales Tipo de la UE para transferencias internacionales.',
-        '<strong>Vercel (EE.UU.):</strong> Despliegue de la aplicación.'
+        '<strong>Google Firebase (Irlanda/EE.UU.):</strong> Base de datos (Firestore) y autenticación. Google cumple con las Cláusulas Contractuales Tipo de la UE para transferencias internacionales.',
+        '<strong>Vercel (EE.UU.):</strong> Alojamiento de la web y estadísticas de visitas y de rendimiento (Web Analytics y Speed Insights), sin cookies.',
+        '<strong>Upstash:</strong> Contador de peticiones por dirección IP, que caduca solo, para limitar abusos.',
+        '<strong>Resend (EE.UU.):</strong> Envío del correo cuando usa el formulario de contacto.',
+        '<strong>Yahoo Finance y Financial Times:</strong> Consultamos en ellos los precios desde nuestro servidor. Solo reciben el identificador del activo, nunca quién lo pide.'
       ],
       s6_title: '6. Retención de Datos',
       s6_content: 'Conservaremos sus datos mientras mantenga su cuenta activa. Si decide eliminar su cuenta, sus datos personales y financieros serán borrados de nuestras bases de datos activas inmediatamente (salvo copias de seguridad residuales que se eliminan en ciclos automáticos de 30 días).',
@@ -295,7 +302,7 @@ const es = {
         '<strong>Portabilidad:</strong> Descargar sus datos en un formato legible.',
         '<strong>Oposición y Limitación:</strong> En casos específicos previstos por la ley.'
       ],
-      s7_contact: 'Para ejercer estos derechos, utilice el {contactLink:string}.',
+      s7_contact: 'Para ejercer estos derechos, utilice el {contactLink:string}. Si cree que no los hemos atendido, puede reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).',
       s8_title: '8. Seguridad',
       s8_content: 'CoreBalance utiliza medidas de seguridad técnicas avanzadas proporcionadas por Firebase, incluyendo cifrado en tránsito (SSL/TLS) y en reposo.'
     }
@@ -345,7 +352,9 @@ const es = {
       s2_table_headers: ['Cookie', 'Origen', 'Finalidad', 'Duración'],
       s2_table_data: [
         { name: '__session / firebase_auth', origin: 'Google Firebase', purpose: 'Mantener la sesión del usuario autenticado.', duration: 'Sesión / Persistente' },
-        { name: 'bypassLanding', origin: 'CoreBalance (sessionStorage)', purpose: 'Recordar que el usuario ha solicitado entrar al dashboard en la pestaña actual.', duration: 'Sesión' }
+        { name: 'bypassLanding', origin: 'CoreBalance (sessionStorage)', purpose: 'Recordar que el usuario ha solicitado entrar al dashboard en la pestaña actual.', duration: 'Sesión' },
+        { name: 'lang', origin: 'CoreBalance', purpose: 'Recordar el idioma elegido.', duration: '1 año' },
+        { name: 'corebalance_*', origin: 'CoreBalance (localStorage)', purpose: 'Guardar en su navegador la cartera, el tema y las preferencias.', duration: 'Hasta que se borre' }
       ],
       s3_title: '3. Cookies de Terceros y Analítica',
       s3_content: 'CoreBalance <strong>no utiliza</strong> cookies de publicidad, seguimiento comportamental ni marketing de terceros.',
@@ -455,6 +464,8 @@ const es = {
     btn_save_tx: 'Guardar Transacción',
     btn_save_changes: 'Guardar Cambios',
     title_edit_tx: 'Editar Transacción',
+    aviso_descubierto: 'Con esta operación salen {shares:string} participaciones que el libro no tiene a esa fecha. Si te falta por apuntar una compra o el saldo inicial, añádelo: sin eso, el coste no sale bien.',
+    picker_year: 'Elige el año',
     title_currency_from_asset: 'La divisa la determina el activo',
     title_history: 'Historial de Operaciones',
     title_open_ledger: 'Ver el libro de operaciones',
@@ -579,6 +590,7 @@ const es = {
     dividendo_anual: 'Dividendo anual',
     dividendo_rentabilidad: 'Rentabilidad por dividendo',
     dividendo_ultimo: 'Último pago',
+    dividendo_proximo: 'Próximo pago',
     resultados_proximos: 'Próximos resultados',
     resultados_aprox: 'Fecha aproximada: la fuente admite un margen de un par de días.',
     datos_fuente: 'Dividendos y resultados según Yahoo Finance, que es de donde la app toma los precios. Si alguna cifra no cuadra con la de tu bróker, es lo que publica la fuente.',
@@ -632,6 +644,7 @@ const es = {
     hint_chars: 'Escribe al menos 2 caracteres para buscar',
     hint_examples: 'Ej: "MSCI World", "AAPL", "IE00B4L5Y983"',
     btn_manual: 'Crear "{query:string}" como saldo en efectivo',
+    manual_name: 'Cuenta manual',
     btn_done: 'Listo, volver a la cartera',
     badge_added: 'Añadido',
     badge_add: 'Añadir',
@@ -840,7 +853,7 @@ const es = {
     timing_period_note: 'Medido sobre los {days:number} días con datos reales, sin anualizar.',
     legal_disclaimer: '<strong>Aviso Legal:</strong> CoreBalance es una herramienta puramente informativa y educativa. No constituye asesoramiento financiero, de inversión ni fiscal. Los datos mostrados pueden sufrir retrasos o ser inexactos. El desarrollador no se hace responsable de posibles pérdidas financieras derivadas del uso de esta aplicación. Invierte siempre bajo tu propia responsabilidad.',
     footer_tagline: 'Tu centro de mandos para una gestión de activos inteligente y equilibrada.',
-    changelog_trigger: 'v1.24.0 🚀',
+    changelog_trigger: 'v1.24.1 🚀',
     tutorial_trigger: '🎓 Tutorial',
     footer_made_with: 'Hecho con ❤️ para la comunidad inversora',
     reclassify_stocks: 'Acciones Individuales',
@@ -917,7 +930,7 @@ const es = {
     comparison_no_contribution: 'Configura tu aportación mensual en el panel de arriba y te digo cuánto tardaría la vía lenta.',
     comparison_never: 'Con la aportación actual no llegarías a la banda objetivo ni en veinte años.',
     loss_blocked_title: 'Esta pérdida no la podrías compensar todavía',
-    loss_blocked_desc: 'Has comprado {ticker:string} dentro de la ventana de {months:number} meses de la regla antiaplicación (art. 33.5 LIRPF). Si vendes ahora en pérdidas, la pérdida no se pierde —se declara igual— pero no compensa ganancias hasta que vendas definitivamente las participaciones recompradas. Si esperas {days:number} días más, compensa este mismo ejercicio.',
+    loss_blocked_desc: 'Has comprado {ticker:string} dentro de la ventana de {months:number} meses de la regla antiaplicación (art. 33.5 LIRPF). Si vendes ahora en pérdidas, la pérdida no se pierde —se declara igual— pero no compensa ganancias hasta que vendas definitivamente las participaciones recompradas. Si esperas {days:number} días más, la pérdida ya no queda bloqueada y compensa en el ejercicio en que vendas.',
     loss_blocked_window: 'La ventana es de dos meses para ETF y acciones, y de un año para participaciones de fondos, que no cotizan en mercado.',
     partial_gain: 'Plusvalía aproximada: falta historial de compras en el libro de transacciones, así que el valor de adquisición está incompleto.',
     btn_apuntar: 'Apuntar este traspaso en el libro',
@@ -925,7 +938,7 @@ const es = {
     band_note: 'Se considera «en objetivo» una desviación de menos de un punto porcentual.',
     disclaimer: '<strong>Estimación, no una liquidación.</strong> No conoce el resto de tu base del ahorro de este año, ni tus pérdidas pendientes de compensar de ejercicios anteriores, ni tu situación personal. Los tipos usados son los de la base del ahorro de {year:number}. Contrasta con tu asesor antes de mover nada.',
     sources_label: 'Base legal',
-    sources_body: 'art. 94 LIRPF (traspasos entre IIC), art. 37.2 (FIFO para valores homogéneos), art. 33.5 f) y g) (regla antiaplicación) y art. 66 (tipos de la base del ahorro).',
+    sources_body: 'art. 94 LIRPF (traspasos entre IIC), art. 37.2 (FIFO para valores homogéneos), art. 33.5 f) y g) (regla antiaplicación) y arts. 66 y 76 (tipos de la base del ahorro, estatal y autonómico).',
   },
   // Gráficos, común
   charts: {
@@ -1056,7 +1069,8 @@ const es = {
     title: 'Simulador de Crisis',
     subtitle: '¿Qué pasa si el mercado cae?',
     edu_title: 'Simulador de Caídas e Impacto del DCA',
-    edu_text: 'Esta herramienta simula el impacto instantáneo (*drawdown*) de caídas severas del mercado sobre tu patrimonio. Compara visualmente cómo realizar aportaciones periódicas constantes (**DCA**) reduce de manera sustancial el tiempo necesario para recuperar tu dinero original, amortiguando las pérdidas temporales mediante compras a precios rebajados.',
+    recovery_label: 'Recuperación',
+    edu_text: 'Esta herramienta simula el impacto instantáneo (drawdown) de caídas severas del mercado sobre tu patrimonio. Compara visualmente cómo realizar aportaciones periódicas constantes (DCA) reduce de manera sustancial el tiempo necesario para recuperar tu dinero original, amortiguando las pérdidas temporales mediante compras a precios rebajados.',
     initial_capital: 'Capital Inicial',
     market_drop: 'Caída del Mercado',
     dca_contribution: 'Aportación DCA',
@@ -1079,7 +1093,7 @@ const es = {
         desc: 'Estallido de la burbuja tecnológica. El Nasdaq se hundió un 78% y el S&P 500 un 49%. Tardó unos 7 años en volver a máximos históricos.',
       },
       lehman: {
-        recovery: '5.5 años',
+        recovery: '5,5 años',
         desc: 'Crisis financiera global por hipotecas subprime. El S&P 500 cayó un 56% y la recuperación se demoró unos 5 años y medio en un entorno recesivo.',
       },
       covid: {
@@ -1162,6 +1176,20 @@ const es = {
     close_aria: 'Cerrar modal',
     btn_understand: 'Entendido',
     releases: {
+      v1_24_1: {
+        date: '29 de Diciembre, 2026',
+        badge: 'Repaso a fondo de los cálculos',
+        changes: [
+          '💱 **Una divisa sin cambio conocido ya no cuenta como si fuera euros.** Cien coronas suecas sumaban cien euros. Ahora se pide su cambio, y si no llega, la posición sale sin valorar en vez de mal valorada.',
+          '🇺🇸 **Con la app en dólares o libras, lo invertido y el panel de Hacienda ya cuadran.** Lo apuntado en el libro va en euros y se mezclaba sin convertir. El panel fiscal enseña siempre euros, que es en lo que se declara.',
+          '📅 **La regla antiaplicación cuenta meses de calendario.** Usaba un mes medio y podía decirte que ya podías recomprar uno o dos días antes de tiempo.',
+          '📥 **Interactive Brokers: «1,200» son mil doscientas acciones.** Se leían 1,2. Y los cambios de divisa del extracto ya no entran como si fueran un activo.',
+          '🏦 **Una cuenta creada a mano ya no enseña todo su saldo como beneficio.** Las que tuvieras se corrigen solas.',
+          '📈 **Las acciones de EE. UU. añadidas desde el buscador vuelven a contar en el panel fiscal**, y el dividendo de las que pagan menos de un 1 % ya no sale multiplicado por cien.',
+          '✍️ **El libro avisa si vendes más de lo que tienes apuntado**, y al editar un traspaso ya no aparece el tipo en blanco.',
+          '☀️ **En el tema claro se ven todas las líneas de los gráficos.** Lo aportado, la mediana de la proyección y el simulador sin aportaciones se pintaban en blanco sobre blanco.',
+        ]
+      },
       v1_24_0: {
         date: '29 de Diciembre, 2026',
         badge: 'Tu cartera ya no se pierde al sincronizar',

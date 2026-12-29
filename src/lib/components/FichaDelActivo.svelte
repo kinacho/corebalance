@@ -1,16 +1,14 @@
 <script lang="ts">
 	import { portfolio } from '$lib/stores/portfolio.svelte';
+	import { ui } from '$lib/stores/ui.svelte';
 	import { LL, locale } from '$lib/i18n/i18n-svelte';
 	/*
-	 * ⚠️ Los porcentajes van por `$LL.dashboard.percent()` y **no** por
-	 * `formatPercent()` de utils, que es la trampa evidente. Aquella multiplica por
-	 * 100 y formatea con `toFixed`, o sea con **punto decimal**: en una app en
-	 * castellano eso pinta «0.12%». La de i18n recibe una **fracción** y la
-	 * localiza. Aquí llegan las dos formas —el TER es fracción, los pesos del
+	 * ⚠️ Los porcentajes van por `$LL.dashboard.percent()`, que recibe una **fracción**.
+	 * Aquí llegan las dos formas —el TER es fracción, los pesos del
 	 * dataset van de 0 a 100—, así que hay que dividir donde toca. Lo cazó un test
 	 * que esperaba «1,4» y encontró «140.00%».
 	 */
-	import { formatCurrency } from '$lib/utils';
+	import { formatCurrency, formatEUR } from '$lib/utils';
 	import { construirFicha, type FichaActivo } from '$lib/ficha-activo';
 	import { etiquetasDeRegion, etiquetasDeSector } from '$lib/etiquetas-indice';
 	import { SAVINGS_TAX_YEAR } from '$lib/fiscal';
@@ -43,7 +41,9 @@
 			asset,
 			posicion,
 			transacciones: portfolio.transactions,
-			precioBasePorParticipacion: portfolio.perShareBase[asset.ticker] ?? 0,
+			// En euros, como los lotes del libro contra los que se compara.
+			precioBasePorParticipacion:
+				(portfolio.perShareBase[asset.ticker] ?? 0) * portfolio.cambioAEuros(ui.baseCurrency),
 			solapamientos: portfolio.lookThrough?.overlaps ?? [],
 			concentracion: portfolio.concentracion ?? null,
 			/*
@@ -96,7 +96,7 @@
 				<span class="dato-valor">{$LL.dashboard.percent(ficha.ter)}</span>
 				{#if ficha.terAnualEnEuros !== null}
 					<span class="dato-nota privacy-blur">
-						{formatCurrency(ficha.terAnualEnEuros, 'EUR')} · {$LL.ficha.coste_anual()}
+						{formatEUR(ficha.terAnualEnEuros)} · {$LL.ficha.coste_anual()}
 					</span>
 				{/if}
 			</div>
@@ -251,7 +251,7 @@
 						<li>
 							<span class="peso-nombre">{fondo.nombre}</span>
 							<span class="peso-valor privacy-blur">
-								{formatCurrency(fondo.valorDuplicado, 'EUR')}
+								{formatEUR(fondo.valorDuplicado)}
 							</span>
 						</li>
 					{/each}
@@ -266,7 +266,7 @@
 						<li class="con-detalle">
 							<span class="peso-nombre">{empresa.nombre}</span>
 							<span class="peso-valor privacy-blur">
-								{formatCurrency(empresa.valorAqui, 'EUR')}
+								{formatEUR(empresa.valorAqui)}
 							</span>
 							<span class="detalle">
 								{$LL.ficha.solape_tambien({ donde: empresa.tambienPor.join(', ') })}
@@ -302,7 +302,9 @@
 				{/if}
 				{#if fundamentales.ultimoDividendo}
 					<div class="cifra-caja">
-						<span class="dato-clave">{$LL.ficha.dividendo_ultimo()}</span>
+						<span class="dato-clave">{fundamentales.ultimoDividendo > Date.now()
+							? $LL.ficha.dividendo_proximo()
+							: $LL.ficha.dividendo_ultimo()}</span>
 						<span class="dato-valor">{fecha(fundamentales.ultimoDividendo)}</span>
 					</div>
 				{/if}

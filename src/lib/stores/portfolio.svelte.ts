@@ -85,12 +85,19 @@ const sinRuido = (n: number) => Math.round(n * 1e8) / 1e8;
  * guardado, arreglar la deducción no los alcanzaba. Se queda un fondo con el panel fiscal
  * apagado y sin nada que lo avise.
  *
- * Solo actúa sobre tickers `0P…` con sufijo de mercado —la forma exacta que el regex
- * viejo no casaba— así que no puede tocar ningún activo al que no le afectara el defecto.
- * El razonamiento completo, y el coste asumido, están en su docblock.
+ * Sólo actúa sobre las formas de ticker que cada defecto dejó mal, así que no toca ningún
+ * activo al que no le afectaran. El razonamiento, y el coste asumido, están en su docblock.
  */
 function normalizeAssets(assets: Asset[]): Asset[] {
-	return assets.map((a) => {
+	return assets.map((guardado) => {
+		/*
+		 * Una cuenta manual sin tipo de interés se trataba como un activo sin coste, y el saldo
+		 * entero salía como beneficio. El alta ya la crea con 0; esto repara las guardadas.
+		 */
+		const a =
+			guardado.ticker.startsWith('CASH-') && guardado.manualInterestRate === undefined
+				? { ...guardado, manualInterestRate: 0 }
+				: guardado;
 		const instrumentType =
 			tipoCorregidoPorMigracion(a) ??
 			a.instrumentType ??
@@ -145,6 +152,16 @@ interface PortfolioBackup {
 	transactions: Transaction[];
 	holdingEdits: HoldingEdit[];
 }
+
+/** Mientras no llegan los precios. Sólo para las divisas que la app pide siempre. */
+const CAMBIO_APROXIMADO: Record<string, number> = {
+	USD: 1.1,
+	CAD: 1.5,
+	GBP: 0.85,
+	CHF: 0.95,
+	AUD: 1.65,
+	JPY: 160
+};
 
 export class PortfolioStore {
 	// --- State (Runes) ---
@@ -214,7 +231,10 @@ export class PortfolioStore {
 				merged[ticker] = {
 					shares: this.ledgerHoldings[ticker].shares,
 					avgCost: this.ledgerHoldings[ticker].avgCost,
-					totalCostBase: this.ledgerHoldings[ticker].totalCostBase,
+					// El libro está en euros y esto se enseña en la divisa elegida. Al cambio de
+					// hoy, igual que el coste de las posiciones sin libro.
+					totalCostBase:
+						this.ledgerHoldings[ticker].totalCostBase * (this.getExchangeRateToEur(ui.baseCurrency) ?? 1),
 					useLedger: true,
 					accruedInterest: this.ledgerHoldings[ticker].accruedInterest
 				};
@@ -257,17 +277,36 @@ export class PortfolioStore {
 		return [...proxies];
 	});
 
-	getExchangeRateToEur(currency: string): number {
+	/**
+	 * Unidades de `currency` por euro, o `null` si no se sabe.
+	 *
+	 * ⚠️ **No saberlo no es «uno a uno».** Devolvía 1 para cualquier divisa fuera de una lista de
+	 * seis, así que diez mil coronas noruegas valían diez mil euros en vez de unos mil. Sin
+	 * cambio, el activo se queda **sin valorar** y la cabecera lo dice.
+	 */
+	getExchangeRateToEur(currency: string): number | null {
 		if (currency === 'EUR') return 1;
-		const pair = `EUR${currency}=X`;
-		if (this.prices[pair]?.price) return this.prices[pair].price;
-		if (currency === 'USD') return this.prices['EURUSD=X']?.price || 1.10;
-		if (currency === 'CAD') return this.prices['EURCAD=X']?.price || 1.50;
-		if (currency === 'GBP') return this.prices['EURGBP=X']?.price || 0.85;
-		if (currency === 'CHF') return this.prices['EURCHF=X']?.price || 0.95;
-		if (currency === 'AUD') return this.prices['EURAUD=X']?.price || 1.65;
-		if (currency === 'JPY') return this.prices['EURJPY=X']?.price || 160;
-		return 1;
+		const cotizado = this.prices[`EUR${currency}=X`]?.price;
+		return cotizado && cotizado > 0 ? cotizado : (CAMBIO_APROXIMADO[currency] ?? null);
+	}
+
+	/** Cuántos euros es una unidad de `currency`, hoy. Es lo que guarda `Transaction.fxRate`. */
+	cambioAEuros(currency: string): number {
+		const porEuro = this.getExchangeRateToEur(currency);
+		return porEuro ? 1 / porEuro : 1;
+	}
+
+	/** El precio de un activo en euros, que es la divisa del libro y de Hacienda. 0 si no hay. */
+	precioEnEuros(ticker: string): number {
+		const p = this.prices[ticker];
+		return p && this.getExchangeRateToEur(p.currency || 'EUR') ? p.price * this.cambioAEuros(p.currency || 'EUR') : 0;
+	}
+
+	/** Lo que costó una posición, en euros: exacto si hay libro, y si no el coste medio de hoy. */
+	costeEnEuros(ticker: string): number {
+		const { useLedger, shares = 0, avgCost = 0 } = this.holdings[ticker] ?? {};
+		if (useLedger) return this.ledgerHoldings[ticker]?.totalCostBase ?? 0;
+		return shares * avgCost * this.cambioAEuros(this.prices[ticker]?.currency || 'EUR');
 	}
 
 	/**
@@ -285,22 +324,17 @@ export class PortfolioStore {
 	 * Si alguna vez hace falta el precio ya convertido, multiplícalo por `fxRate`
 	 * en el punto de uso; no lo conviertas aquí.
 	 */
-	pricesWithFx: Record<string, PriceData> = $derived.by(() => {
+	pricesWithFx: Record<string, PriceData> = $derived.by(() => this.preciosEn(ui.baseCurrency));
+
+	private preciosEn(base: string): Record<string, PriceData> {
 		const res: Record<string, PriceData> = {};
-		const base = ui.baseCurrency;
 		for (const [ticker, data] of Object.entries(this.prices)) {
-			const fromCurrency = data.currency || 'EUR';
-			let fxRate = 1;
-			if (fromCurrency !== base) {
-				const fromRateToEur = this.getExchangeRateToEur(fromCurrency);
-				fxRate = base === 'EUR'
-					? 1 / fromRateToEur
-					: this.getExchangeRateToEur(base) / fromRateToEur;
-			}
-			res[ticker] = { ...data, fxRate };
+			const origen = this.getExchangeRateToEur(data.currency || 'EUR');
+			const destino = this.getExchangeRateToEur(base);
+			res[ticker] = origen && destino ? { ...data, fxRate: destino / origen } : { ...data, price: 0, fxRate: 1 };
 		}
 		return res;
-	});
+	}
 
 	portfolioState: PortfolioState = $derived(calculatePortfolioState(this.coreAssets, this.effectiveHoldings, this.pricesWithFx));
 	satelliteState: PortfolioState = $derived(calculatePortfolioState(this.satelliteAssets, this.effectiveHoldings, this.pricesWithFx));
@@ -542,15 +576,32 @@ export class PortfolioStore {
 	 * aportación configurada entra para poder comparar «corregir hoy» contra
 	 * «corregir en N meses aportando».
 	 */
+	/**
+	 * ⚠️ El panel fiscal va **siempre en euros**, sea cual sea la divisa en la que se mire la
+	 * cartera: los tramos del ahorro y los lotes del libro están en euros, y compararlos con un
+	 * valor en dólares inventaba plusvalía por el tipo de cambio.
+	 */
+	private posicionesEnEuros(estado: PortfolioState): PortfolioPosition[] {
+		const aEuros = this.cambioAEuros(ui.baseCurrency);
+		return estado.positions.map((p) => ({
+			...p,
+			unitPrice: this.precioEnEuros(p.asset.ticker),
+			totalCost: p.totalCost * aEuros,
+			totalValue: p.totalValue * aEuros,
+			targetValue: p.targetValue * aEuros,
+			profit: p.profit * aEuros
+		}));
+	}
+
 	taxAwareRebalance = $derived.by(() =>
 		calculateTaxAwareRebalance(
 			[
-				{ category: 'core' as const, positions: this.portfolioState.positions },
-				{ category: 'satellite' as const, positions: this.satelliteState.positions },
-				{ category: 'stocks' as const, positions: this.stockState.positions }
+				{ category: 'core' as const, positions: this.posicionesEnEuros(this.portfolioState) },
+				{ category: 'satellite' as const, positions: this.posicionesEnEuros(this.satelliteState) },
+				{ category: 'stocks' as const, positions: this.posicionesEnEuros(this.stockState) }
 			],
 			this.transactions,
-			{ contribution: this.contribution }
+			{ contribution: this.contribution * this.cambioAEuros(ui.baseCurrency) }
 		)
 	);
 
@@ -1563,9 +1614,9 @@ export class PortfolioStore {
 				date: fecha,
 				shares,
 				price: manual?.avgCost ?? 0,
-				currency: this.prices[ticker]?.currency || ui.baseCurrency,
+				currency: this.prices[ticker]?.currency || 'EUR',
 				fees: 0,
-				fxRate: 1
+				fxRate: this.cambioAEuros(this.prices[ticker]?.currency || 'EUR')
 			});
 		}
 		this.toggleLedger(ticker, true);
@@ -1588,7 +1639,9 @@ export class PortfolioStore {
 		if (!meritaApuntar(plan)) return;
 
 		const transferId = crypto.randomUUID();
-		const divisaDe = (ticker: string) => this.prices[ticker]?.currency || ui.baseCurrency;
+		// El plan viene en euros y las filas del libro van en la divisa del fondo.
+		const divisaDe = (ticker: string) => this.prices[ticker]?.currency || 'EUR';
+		const cambioDe = (ticker: string) => this.cambioAEuros(divisaDe(ticker));
 
 		const salida: Transaction = {
 			id: crypto.randomUUID(),
@@ -1596,10 +1649,10 @@ export class PortfolioStore {
 			type: 'transfer_out',
 			date: plan.fecha,
 			shares: plan.participacionesOrigen,
-			price: plan.precioOrigen,
+			price: plan.precioOrigen / cambioDe(plan.origen.ticker),
 			currency: divisaDe(plan.origen.ticker),
 			fees: 0,
-			fxRate: 1,
+			fxRate: cambioDe(plan.origen.ticker),
 			transferId
 		};
 
@@ -1626,11 +1679,11 @@ export class PortfolioStore {
 			 */
 			price:
 				plan.costeSuscripcion !== null && plan.participacionesDestino > 0
-					? plan.costeSuscripcion / plan.participacionesDestino
+					? plan.costeSuscripcion / plan.participacionesDestino / cambioDe(plan.destino.ticker)
 					: 0,
 			currency: divisaDe(plan.destino.ticker),
 			fees: 0,
-			fxRate: 1,
+			fxRate: cambioDe(plan.destino.ticker),
 			transferId,
 			/*
 			 * ⚠️ Solo se escriben si el origen tenía libro. Con `sin-libro` no hay coste

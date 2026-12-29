@@ -430,6 +430,7 @@ function monthsToConverge(categories: CategoryInput[], contribution: number): nu
 	const state = categories.map((c, i) => ({
 		values: c.positions.map((p) => p.totalValue),
 		weights: c.positions.map((p) => p.asset.targetWeight),
+		medidas: c.positions.map(conObjetivo),
 		buyable: c.positions.map((p) => p.unitPrice > 0 && isMovable(p.asset)),
 		share: capitals[i] / totalCapital
 	}));
@@ -438,8 +439,12 @@ function monthsToConverge(categories: CategoryInput[], contribution: number): nu
 		state.every((category) => {
 			const total = sum(category.values);
 			if (total <= 0) return true;
+			// Sólo lo que tiene objetivo, como `maxDeviation`: un activo suelto pesa lo que pesa y
+			// ninguna aportación lo corrige, así que contarlo daba «nunca» a cualquiera que tuviera uno.
 			return category.values.every(
-				(value, i) => Math.abs(value / total - category.weights[i]) <= DEVIATION_BAND
+				(value, i) =>
+					!category.medidas[i] ||
+					Math.abs(value / total - category.weights[i]) <= DEVIATION_BAND
 			);
 		});
 

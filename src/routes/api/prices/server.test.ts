@@ -65,6 +65,41 @@ describe('GET /api/prices', () => {
 		expect(quote.mock.calls[0][0]).toEqual(expect.arrayContaining(PARES));
 	});
 
+	it('⚠️ pide el cambio de la divisa que falte: sin él, 100 coronas eran 100 €', async () => {
+		quote.mockImplementation(async (tickers: string[]) =>
+			tickers.map((t) => cotizacion(t, t === 'VOLV-B.ST' ? { currency: 'SEK' } : {}))
+		);
+		const { prices } = await (await pedir('VOLV-B.ST,VWCE.DE')).json();
+
+		expect(quote.mock.calls[1][0]).toEqual(['EURSEK=X']);
+		expect(prices['EURSEK=X'].price).toBe(100);
+	});
+
+	it('un cambio que llega sin precio no se sirve: valdría cero', async () => {
+		const divisas: Record<string, string> = { 'VOLV-B.ST': 'SEK', 'EQNR.OL': 'NOK' };
+		quote.mockImplementation(async (tickers: string[]) =>
+			tickers.map((t) => {
+				if (t === 'EURSEK=X') return { symbol: t, regularMarketPrice: 11 };
+				if (t === 'EURNOK=X') return { symbol: t, regularMarketPrice: 0 };
+				return cotizacion(t, divisas[t] ? { currency: divisas[t] } : {});
+			})
+		);
+		const { prices } = await (await pedir('VOLV-B.ST,EQNR.OL')).json();
+
+		expect(prices['EURSEK=X']).toMatchObject({ price: 11, name: 'EURSEK=X', change: 0 });
+		expect(prices['EURNOK=X']).toBeUndefined();
+	});
+
+	it('y si esa segunda petición falla, los precios llegan igual', async () => {
+		quote.mockImplementation(async (tickers: string[]) => {
+			if (tickers.includes('EURSEK=X')) throw new Error('sin cambio');
+			return tickers.map((t) => cotizacion(t, t === 'VOLV-B.ST' ? { currency: 'SEK' } : {}));
+		});
+		const r = await pedir('VOLV-B.ST');
+		expect(r.status).toBe(200);
+		expect((await r.json()).prices['VOLV-B.ST'].price).toBe(100);
+	});
+
 	it('resuelve los tickers de efectivo sin preguntarle a Yahoo por ellos', async () => {
 		const r = await pedir('CASH-DEP,VWCE.DE');
 		const { prices } = await r.json();

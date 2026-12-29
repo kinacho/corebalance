@@ -43,11 +43,9 @@
 		editValue = target.value;
 		isEditing = true;
 		const parsed = parseFloat(target.value);
-		if (!isNaN(parsed) && parsed >= 0) {
-			onContributionChange(parsed);
-		} else if (target.value === '' || target.value === '0') {
-			onContributionChange(0);
-		}
+		// Lo que no sea una cantidad positiva vale cero: con «-500» escrito se quedaba en
+		// pantalla el reparto de la cifra anterior.
+		onContributionChange(parsed > 0 ? parsed : 0);
 	}
 
 	function handleBlur() {
@@ -170,7 +168,7 @@
 									<div class="convergence-info">
 										{#if deviationBefore > 0.001}
 											<span class="convergence-label" class:improved={improvement > 0}>
-												{improvement > 0 ? '→' : ''} {Math.abs(resultW * 100).toFixed(1)}%
+												{improvement > 0 ? '→' : ''} {formatPercent(Math.abs(resultW), 1)}
 											</span>
 										{:else}
 											<span class="convergence-label perfect">✓</span>

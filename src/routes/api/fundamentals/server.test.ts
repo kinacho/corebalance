@@ -90,19 +90,23 @@ describe('API de fundamentales', () => {
 	});
 
 	/**
-	 * ⚠️ `dividendYield` llega unas veces en tanto por ciento (1,4) y otras en
-	 * tanto por uno (0,014). Sin normalizar, la misma cartera enseña «1,4 %» o
-	 * «140 %» según el activo, y ninguna de las dos avisa de nada.
+	 * ⚠️ `dividendYield` llega **siempre** en tanto por ciento y `trailingAnnualDividendYield`
+	 * siempre en tanto por uno: medido contra Yahoo en 14 tickers. Antes se adivinaba por el
+	 * tamaño —«si es menor que 1, ya es fracción»— y Microsoft, que da un 0,85 %, salía al 85 %.
 	 */
-	it('normaliza la rentabilidad por dividendo a fracción, venga como venga', async () => {
+	it('normaliza la rentabilidad por dividendo a fracción, también por debajo del 1 %', async () => {
 		quote.mockResolvedValue([
 			{ symbol: 'A', quoteType: 'ETF', dividendYield: 1.4 },
-			{ symbol: 'B', quoteType: 'ETF', dividendYield: 0.014 }
+			{ symbol: 'MSFT', quoteType: 'EQUITY', dividendYield: 0.85, trailingAnnualDividendYield: 0.0083 },
+			{ symbol: 'C', quoteType: 'ETF', trailingAnnualDividendYield: 0.014 },
+			{ symbol: 'D', quoteType: 'EQUITY' }
 		]);
-		const datos = await pedir('A,B');
+		const { fundamentals } = await pedir('A,MSFT,C,D');
 
-		expect(datos.fundamentals['A'].rentabilidadPorDividendo).toBeCloseTo(0.014, 6);
-		expect(datos.fundamentals['B'].rentabilidadPorDividendo).toBeCloseTo(0.014, 6);
+		expect(fundamentals['A'].rentabilidadPorDividendo).toBeCloseTo(0.014, 6);
+		expect(fundamentals['MSFT'].rentabilidadPorDividendo).toBeCloseTo(0.0085, 6);
+		expect(fundamentals['C'].rentabilidadPorDividendo).toBeCloseTo(0.014, 6);
+		expect(fundamentals['D'].rentabilidadPorDividendo).toBeNull();
 	});
 
 	/**

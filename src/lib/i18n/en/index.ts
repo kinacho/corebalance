@@ -264,7 +264,9 @@ const en: Translation = {
       s2_list: [
         '<strong>Identification Data:</strong> Email address (provided through Google Auth or direct registration in Firebase).',
         '<strong>Session Data:</strong> Unique user identifiers, last access date, and session tokens managed by Firebase Authentication.',
-        '<strong>Financial Data:</strong> Information about assets, holdings, purchase prices, and portfolio objectives voluntarily entered by the user.'
+        '<strong>Financial Data:</strong> Information about assets, holdings, purchase prices, and portfolio objectives voluntarily entered by the user. If you do not sign in, it stays in your browser: our server only receives the identifiers of your assets, to request their prices.',
+        '<strong>Contact Data:</strong> The email, subject and message you write in the contact form, together with the browser you use.',
+        '<strong>Technical Data:</strong> The IP address, to limit abuse, and aggregated visit statistics without cookies.'
       ],
       s3_title: '3. Purpose of Processing',
       s3_content: 'Your data is processed exclusively to:',
@@ -272,15 +274,20 @@ const en: Translation = {
         'Allow you to access and use the CoreBalance application.',
         'Synchronize your portfolio across different devices.',
         'Perform the requested rebalancing calculations and financial projections.',
-        'Maintain the security of your account and prevent unauthorized access.'
+        'Maintain the security of your account and prevent unauthorized access.',
+        'Reply to the messages you send us.',
+        'Measure visits and website performance in aggregate.'
       ],
       s4_title: '4. Legal Basis',
       s4_content: 'We process your data based on the <strong>performance of a contract</strong> (the Terms and Conditions you accept when using the app) and your <strong>explicit consent</strong> when registering and uploading your financial information.',
       s5_title: '5. Recipients and Service Providers',
       s5_content: 'We do not sell or share your data with third parties. However, we use essential infrastructure providers:',
       s5_list: [
-        '<strong>Google Firebase (Ireland/USA):</strong> Hosting, database (Firestore), and authentication. Google complies with EU Standard Contractual Clauses for international transfers.',
-        '<strong>Vercel (USA):</strong> Application deployment.'
+        '<strong>Google Firebase (Ireland/USA):</strong> Database (Firestore) and authentication. Google complies with EU Standard Contractual Clauses for international transfers.',
+        '<strong>Vercel (USA):</strong> Website hosting, and visit and performance statistics (Web Analytics and Speed Insights), without cookies.',
+        '<strong>Upstash:</strong> Request counter per IP address, which expires on its own, to limit abuse.',
+        '<strong>Resend (USA):</strong> Email delivery when you use the contact form.',
+        '<strong>Yahoo Finance and Financial Times:</strong> We query prices from our server. They only receive the asset identifier, never who is asking.'
       ],
       s6_title: '6. Data Retention',
       s6_content: 'We will retain your data as long as your account remains active. If you decide to delete your account, your personal and financial data will be deleted from our active databases immediately (except for residual backups that are deleted in automatic 30-day cycles).',
@@ -293,7 +300,7 @@ const en: Translation = {
         '<strong>Portability:</strong> Download your data in a readable format.',
         '<strong>Opposition and Limitation:</strong> In specific cases provided by law.'
       ],
-      s7_contact: 'To exercise these rights, use the {contactLink}.',
+      s7_contact: 'To exercise these rights, use the {contactLink}. If you believe we have not honoured them, you can file a complaint with the Spanish Data Protection Agency (www.aepd.es).',
       s8_title: '8. Security',
       s8_content: 'CoreBalance uses advanced technical security measures provided by Firebase, including encryption in transit (SSL/TLS) and at rest.'
     }
@@ -343,7 +350,9 @@ const en: Translation = {
       s2_table_headers: ['Cookie', 'Origin', 'Purpose', 'Duration'],
       s2_table_data: [
         { name: '__session / firebase_auth', origin: 'Google Firebase', purpose: 'Maintain the authenticated user session.', duration: 'Session / Persistent' },
-        { name: 'bypassLanding', origin: 'CoreBalance (sessionStorage)', purpose: 'Remember that the user has requested to enter the dashboard in the current tab.', duration: 'Session' }
+        { name: 'bypassLanding', origin: 'CoreBalance (sessionStorage)', purpose: 'Remember that the user has requested to enter the dashboard in the current tab.', duration: 'Session' },
+        { name: 'lang', origin: 'CoreBalance', purpose: 'Remember the chosen language.', duration: '1 year' },
+        { name: 'corebalance_*', origin: 'CoreBalance (localStorage)', purpose: 'Keep your portfolio, theme and preferences in your browser.', duration: 'Until deleted' }
       ],
       s3_title: '3. Third-party and Analytical Cookies',
       s3_content: 'CoreBalance <strong>does not use</strong> advertising, behavioral tracking, or third-party marketing cookies.',
@@ -440,6 +449,8 @@ const en: Translation = {
     btn_save_tx: 'Save Transaction',
     btn_save_changes: 'Save Changes',
     title_edit_tx: 'Edit Transaction',
+    aviso_descubierto: 'This transaction removes {shares} units the ledger does not hold on that date. If a purchase or the opening balance is missing, add it: without it the cost will be wrong.',
+    picker_year: 'Pick the year',
     title_currency_from_asset: 'The currency is set by the asset',
     title_history: 'Transaction History',
     title_open_ledger: 'View the transaction ledger',
@@ -565,6 +576,7 @@ const en: Translation = {
     dividendo_anual: 'Annual dividend',
     dividendo_rentabilidad: 'Dividend yield',
     dividendo_ultimo: 'Last payment',
+    dividendo_proximo: 'Next payment',
     resultados_proximos: 'Next earnings',
     resultados_aprox: 'Approximate date: the source allows a couple of days either way.',
     datos_fuente: 'Dividends and earnings per Yahoo Finance, which is where the app takes prices from. If a figure does not match your broker, that is what the source publishes.',
@@ -618,6 +630,7 @@ const en: Translation = {
     hint_chars: 'Type at least 2 characters to search',
     hint_examples: 'E.g.: "MSCI World", "AAPL", "IE00B4L5Y983"',
     btn_manual: 'Create "{query}" as cash balance',
+    manual_name: 'Manual account',
     btn_done: 'Done, back to portfolio',
     badge_added: 'Added',
     badge_add: 'Add',
@@ -819,7 +832,7 @@ const en: Translation = {
     timing_period_note: 'Measured over the {days} days with real data, not annualised.',
     legal_disclaimer: '<strong>Legal Disclaimer:</strong> CoreBalance is a purely informative and educational tool. It does not constitute financial, investment, or tax advice. The data displayed may be subject to delays or inaccuracies. The developer is not responsible for any financial losses resulting from the use of this application. Always invest at your own risk.',
     footer_tagline: 'Your control center for smart and balanced asset management.',
-    changelog_trigger: 'v1.24.0 🚀',
+    changelog_trigger: 'v1.24.1 🚀',
     tutorial_trigger: '🎓 Tutorial',
     footer_made_with: 'Made with ❤️ for the investing community',
     reclassify_stocks: 'Individual Stocks',
@@ -896,7 +909,7 @@ const en: Translation = {
     comparison_no_contribution: 'Set your monthly contribution in the panel above and I will tell you how long the slow route takes.',
     comparison_never: 'At your current contribution you would not reach the target band within twenty years.',
     loss_blocked_title: 'You could not offset this loss yet',
-    loss_blocked_desc: 'You bought {ticker} inside the {months}-month window of the Spanish wash-sale rule (art. 33.5 LIRPF). If you sell at a loss now, the loss is not forfeited — you still declare it — but it does not offset gains until you finally sell the repurchased units. Wait {days} more days and it offsets in this tax year.',
+    loss_blocked_desc: 'You bought {ticker} inside the {months}-month window of the Spanish wash-sale rule (art. 33.5 LIRPF). If you sell at a loss now, the loss is not forfeited — you still declare it — but it does not offset gains until you finally sell the repurchased units. Wait {days} more days and the loss is no longer blocked: it offsets in the tax year you sell in.',
     loss_blocked_window: 'The window is two months for ETFs and shares, and one year for fund units, which are not traded on a market.',
     partial_gain: 'Approximate gain: the transaction ledger is missing purchase history, so the acquisition value is incomplete.',
     btn_apuntar: 'Record this transfer in the ledger',
@@ -904,7 +917,7 @@ const en: Translation = {
     band_note: 'A deviation below one percentage point counts as "on target".',
     disclaimer: '<strong>An estimate, not a tax return.</strong> It does not know the rest of your savings tax base for this year, your carried-forward losses from previous years, or your personal situation. Rates are the {year} Spanish savings-income brackets. Check with your adviser before moving anything.',
     sources_label: 'Legal basis',
-    sources_body: 'Spanish income tax law: art. 94 (transfers between collective investment schemes), art. 37.2 (FIFO for homogeneous securities), art. 33.5 f) and g) (wash-sale rule) and art. 66 (savings-income rates).',
+    sources_body: 'Spanish income tax law: art. 94 (transfers between collective investment schemes), art. 37.2 (FIFO for homogeneous securities), art. 33.5 f) and g) (wash-sale rule) and arts. 66 and 76 (savings-income rates, state and regional).',
   },
   // Charts, shared
   charts: {
@@ -1022,7 +1035,8 @@ const en: Translation = {
     title: 'Crisis Simulator',
     subtitle: 'What if the market crashes?',
     edu_title: 'Crash Simulator & DCA Impact',
-    edu_text: 'This tool simulates the instantaneous impact (*drawdown*) of severe market crashes on your wealth. Visually compare how making constant periodic contributions (**DCA**) substantially reduces the time needed to recover your original money, cushioning temporary losses by buying at discounted prices.',
+    recovery_label: 'Recovery',
+    edu_text: 'This tool simulates the instantaneous impact (drawdown) of severe market crashes on your wealth. Visually compare how making constant periodic contributions (DCA) substantially reduces the time needed to recover your original money, cushioning temporary losses by buying at discounted prices.',
     initial_capital: 'Initial Capital',
     market_drop: 'Market Drop',
     dca_contribution: 'DCA Contribution',
@@ -1124,6 +1138,20 @@ const en: Translation = {
     close_aria: 'Close modal',
     btn_understand: 'Got it',
     releases: {
+      v1_24_1: {
+        date: 'December 29, 2026',
+        badge: 'A thorough check of the numbers',
+        changes: [
+          '💱 **A currency with no known rate no longer counts as euros.** One hundred Swedish kronor added one hundred euros. The rate is now requested, and if it does not arrive the position shows as unpriced instead of wrongly priced.',
+          '🇺🇸 **With the app in dollars or pounds, the invested amount and the tax panel now add up.** Ledger entries are kept in euros and were mixed in without converting. The tax panel always shows euros, which is what you file in.',
+          '📅 **The wash-sale rule counts calendar months.** It used an average month and could tell you it was safe to buy back a day or two too early.',
+          '📥 **Interactive Brokers: "1,200" means twelve hundred shares.** It was read as 1.2. And currency exchanges in the statement no longer come in as if they were an asset.',
+          '🏦 **A manually created account no longer shows its whole balance as profit.** Existing ones fix themselves.',
+          '📈 **US stocks added from the search box count in the tax panel again**, and the dividend of those paying under 1% is no longer multiplied by one hundred.',
+          '✍️ **The ledger warns you if you sell more than it holds**, and editing a transfer no longer shows a blank type.',
+          '☀️ **Every chart line is visible in the light theme.** Contributions, the projection median and the simulator without contributions were drawn white on white.',
+        ]
+      },
       v1_24_0: {
         date: 'December 29, 2026',
         badge: 'Syncing no longer loses your portfolio',

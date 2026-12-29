@@ -295,7 +295,7 @@
 
 	.asset-icon:hover {
 		background: var(--bg-card-hover);
-		border-color: rgba(255,255,255,0.2);
+		border-color: color-mix(in srgb, var(--text-primary) 20%, transparent);
 	}
 
 	.ledger-indicator {
