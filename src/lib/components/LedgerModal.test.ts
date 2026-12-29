@@ -251,11 +251,14 @@ describe('LedgerModal.svelte', () => {
 		});
 
 		it('⚠️ sin precio no se sabe la divisa, así que tampoco', async () => {
-			const precios = store.prices;
-			store.prices = {} as typeof precios;
-			expect((await pulsar(false)).cambio).toBe(false);
+			const { prices, transactions } = store;
+			// Sin operaciones: es cuando hay una posición que sembrar.
+			Object.assign(store, { prices: {}, transactions: [] });
+			const { cambio } = await pulsar(false);
+			Object.assign(store, { prices, transactions });
+
+			expect(cambio).toBe(false);
 			expect(store.seedLedgerFromManual).not.toHaveBeenCalled();
-			store.prices = precios;
 		});
 
 		it('apagarlo no apunta nada', async () => {
