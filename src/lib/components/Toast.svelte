@@ -57,12 +57,12 @@
 
 	.toast.success {
 		border-color: rgba(16, 185, 129, 0.3);
-		background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(18, 18, 35, 0.95));
+		background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), transparent), var(--bg-overlay);
 	}
 
 	.toast.error {
 		border-color: rgba(239, 68, 68, 0.3);
-		background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(18, 18, 35, 0.95));
+		background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), transparent), var(--bg-overlay);
 	}
 
 	.icon {
@@ -84,7 +84,7 @@
 	}
 
 	.close-btn:hover {
-		background: rgba(255, 255, 255, 0.1);
+		background: var(--bg-card-hover);
 		color: var(--text-primary);
 	}
 </style>
