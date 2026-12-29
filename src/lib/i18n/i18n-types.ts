@@ -2741,6 +2741,10 @@ type RootTranslation = {
 		 */
 		sin_cambio_traspaso: RequiredParams<'divisa'>
 		/**
+		 * N​o​ ​t​e​n​e​m​o​s​ ​a​h​o​r​a​ ​e​l​ ​p​r​e​c​i​o​ ​d​e​ ​e​s​t​e​ ​a​c​t​i​v​o​,​ ​a​s​í​ ​q​u​e​ ​n​o​ ​s​a​b​e​m​o​s​ ​e​n​ ​q​u​é​ ​d​i​v​i​s​a​ ​e​s​t​á​.​ ​P​r​u​e​b​a​ ​d​e​n​t​r​o​ ​d​e​ ​u​n​ ​m​o​m​e​n​t​o​.
+		 */
+		sin_precio_libro: string
+		/**
 		 * T​r​a​n​s​a​c​c​i​ó​n​ ​a​ñ​a​d​i​d​a
 		 */
 		transaction_added: string
@@ -8193,6 +8197,10 @@ export type TranslationFunctions = {
 		 * No tenemos ahora el cambio de {divisa} a euros y sin él el coste quedaría mal. Prueba dentro de un momento.
 		 */
 		sin_cambio_traspaso: (arg: { divisa: string }) => LocalizedString
+		/**
+		 * No tenemos ahora el precio de este activo, así que no sabemos en qué divisa está. Prueba dentro de un momento.
+		 */
+		sin_precio_libro: () => LocalizedString
 		/**
 		 * Transacción añadida
 		 */

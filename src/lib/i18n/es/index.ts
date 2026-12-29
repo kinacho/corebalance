@@ -745,6 +745,7 @@ const es = {
     asset_deleted: 'Activo eliminado',
     shares_greater_than_zero: 'Las participaciones deben ser mayores a 0',
     sin_cambio_traspaso: 'No tenemos ahora el cambio de {divisa:string} a euros y sin él el coste quedaría mal. Prueba dentro de un momento.',
+    sin_precio_libro: 'No tenemos ahora el precio de este activo, así que no sabemos en qué divisa está. Prueba dentro de un momento.',
     transaction_added: 'Transacción añadida',
     transaction_updated: 'Transacción modificada',
     transaction_deleted: 'Transacción eliminada',

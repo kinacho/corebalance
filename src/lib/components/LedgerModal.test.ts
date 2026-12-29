@@ -250,6 +250,14 @@ describe('LedgerModal.svelte', () => {
 			expect((await pulsar(false)).cambio).toBe(false);
 		});
 
+		it('⚠️ sin precio no se sabe la divisa, así que tampoco', async () => {
+			const precios = store.prices;
+			store.prices = {} as typeof precios;
+			expect((await pulsar(false)).cambio).toBe(false);
+			expect(store.seedLedgerFromManual).not.toHaveBeenCalled();
+			store.prices = precios;
+		});
+
 		it('apagarlo no apunta nada', async () => {
 			expect((await pulsar(true)).cambio).toBe(true);
 			expect(store.toggleLedger).toHaveBeenCalledWith(ACTIVO.ticker, false);

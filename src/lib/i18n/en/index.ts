@@ -731,6 +731,7 @@ const en: Translation = {
     asset_deleted: 'Asset deleted',
     shares_greater_than_zero: 'Shares must be greater than 0',
     sin_cambio_traspaso: "We don't have the {divisa} to euro rate right now, and without it the cost would be wrong. Try again in a moment.",
+    sin_precio_libro: "We don't have this asset's price right now, so we can't tell its currency. Try again in a moment.",
     transaction_added: 'Transaction added',
     transaction_updated: 'Transaction updated',
     transaction_deleted: 'Transaction deleted',
