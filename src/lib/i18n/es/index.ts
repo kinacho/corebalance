@@ -465,6 +465,7 @@ const es = {
     btn_save_changes: 'Guardar Cambios',
     title_edit_tx: 'Editar Transacción',
     aviso_descubierto: 'Con esta operación salen {shares:string} participaciones que el libro no tiene a esa fecha. Si te falta por apuntar una compra o el saldo inicial, añádelo: sin eso, el coste no sale bien.',
+    falta_cambio: 'Falta el cambio de {divisa:string} a euros. Escríbelo: es el del día de la operación.',
     picker_year: 'Elige el año',
     title_currency_from_asset: 'La divisa la determina el activo',
     title_history: 'Historial de Operaciones',
@@ -740,6 +741,7 @@ const es = {
     no_free_assets: 'No hay activos libres para compensar el ajuste de peso',
     asset_deleted: 'Activo eliminado',
     shares_greater_than_zero: 'Las participaciones deben ser mayores a 0',
+    sin_cambio_traspaso: 'No tenemos ahora el cambio de {divisa:string} a euros y sin él el coste quedaría mal. Prueba dentro de un momento.',
     transaction_added: 'Transacción añadida',
     transaction_updated: 'Transacción modificada',
     transaction_deleted: 'Transacción eliminada',
@@ -1180,7 +1182,7 @@ const es = {
         date: '29 de Diciembre, 2026',
         badge: 'Repaso a fondo de los cálculos',
         changes: [
-          '💱 **Una divisa sin cambio conocido ya no cuenta como si fuera euros.** Cien coronas suecas sumaban cien euros. Ahora se pide su cambio, y si no llega, la posición sale sin valorar en vez de mal valorada.',
+          '💱 **Una divisa sin cambio conocido ya no cuenta como si fuera euros.** Cien coronas suecas sumaban cien euros. Ahora se pide su cambio, y si no llega, la posición sale sin valorar en vez de mal valorada. El libro tampoco lo inventa: te lo pide.',
           '🇺🇸 **Con la app en dólares o libras, lo invertido y el panel de Hacienda ya cuadran.** Lo apuntado en el libro va en euros y se mezclaba sin convertir. El panel fiscal enseña siempre euros, que es en lo que se declara.',
           '📅 **La regla antiaplicación cuenta meses de calendario.** Usaba un mes medio y podía decirte que ya podías recomprar uno o dos días antes de tiempo.',
           '📥 **Interactive Brokers: «1,200» son mil doscientas acciones.** Se leían 1,2. Y los cambios de divisa del extracto ya no entran como si fueran un activo.',
@@ -1188,6 +1190,7 @@ const es = {
           '📈 **Las acciones de EE. UU. añadidas desde el buscador vuelven a contar en el panel fiscal**, y el dividendo de las que pagan menos de un 1 % ya no sale multiplicado por cien.',
           '✍️ **El libro avisa si vendes más de lo que tienes apuntado**, y al editar un traspaso ya no aparece el tipo en blanco.',
           '☀️ **En el tema claro se ven todas las líneas de los gráficos.** Lo aportado, la mediana de la proyección y el simulador sin aportaciones se pintaban en blanco sobre blanco.',
+          '📱 **En el móvil ya se ve entero el paso de columnas al importar un CSV.** La mitad de los campos quedaba fuera de la pantalla, igual que el valor total del libro y el peso objetivo.',
         ]
       },
       v1_24_0: {

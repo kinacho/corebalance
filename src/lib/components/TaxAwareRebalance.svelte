@@ -84,6 +84,12 @@
 
 		if (!meritaApuntar(plan)) return;
 
+		const divisa = portfolio.divisaSinCambio(move.from.ticker, move.to.ticker);
+		if (divisa) {
+			ui.addToast($LL.toasts.sin_cambio_traspaso({ divisa }), 'error');
+			return;
+		}
+
 		if (!(portfolio.holdings[move.to.ticker]?.useLedger ?? false)) {
 			portfolio.seedLedgerFromManual(move.to.ticker, plan.fecha);
 		}

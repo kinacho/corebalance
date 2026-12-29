@@ -78,6 +78,7 @@ const store = {
 	registrarTraspaso: vi.fn(),
 	seedLedgerFromManual: vi.fn(),
 	cambioAEuros: () => 1,
+	divisaSinCambio: vi.fn((): string | null => null),
 	precioEnEuros: (ticker: string): number => store.pricesWithFx[ticker]?.price ?? 0,
 	costeEnEuros: (ticker: string): number =>
 		(store.effectiveHoldings[ticker]?.shares ?? 0) * (store.effectiveHoldings[ticker]?.avgCost ?? 0),
@@ -299,6 +300,13 @@ describe('TaxAwareRebalance.svelte', () => {
 
 			const boton = container.querySelector('.apuntar-btn') as HTMLButtonElement;
 			expect(boton).not.toBeNull();
+
+			// Sin el cambio de una de las dos divisas no se siembra ni se apunta nada.
+			store.seedLedgerFromManual.mockClear();
+			store.divisaSinCambio.mockReturnValueOnce('SEK');
+			await fireEvent.click(boton);
+			expect(store.seedLedgerFromManual).not.toHaveBeenCalled();
+			expect(store.registrarTraspaso).not.toHaveBeenCalled();
 
 			await fireEvent.click(boton);
 

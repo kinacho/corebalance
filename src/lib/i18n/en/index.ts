@@ -450,6 +450,7 @@ const en: Translation = {
     btn_save_changes: 'Save Changes',
     title_edit_tx: 'Edit Transaction',
     aviso_descubierto: 'This transaction removes {shares} units the ledger does not hold on that date. If a purchase or the opening balance is missing, add it: without it the cost will be wrong.',
+    falta_cambio: 'The {divisa} to euro rate is missing. Enter the one for the day of the transaction.',
     picker_year: 'Pick the year',
     title_currency_from_asset: 'The currency is set by the asset',
     title_history: 'Transaction History',
@@ -726,6 +727,7 @@ const en: Translation = {
     no_free_assets: 'No free assets available to compensate the weight adjustment',
     asset_deleted: 'Asset deleted',
     shares_greater_than_zero: 'Shares must be greater than 0',
+    sin_cambio_traspaso: "We don't have the {divisa} to euro rate right now, and without it the cost would be wrong. Try again in a moment.",
     transaction_added: 'Transaction added',
     transaction_updated: 'Transaction updated',
     transaction_deleted: 'Transaction deleted',
@@ -1142,7 +1144,7 @@ const en: Translation = {
         date: 'December 29, 2026',
         badge: 'A thorough check of the numbers',
         changes: [
-          '💱 **A currency with no known rate no longer counts as euros.** One hundred Swedish kronor added one hundred euros. The rate is now requested, and if it does not arrive the position shows as unpriced instead of wrongly priced.',
+          '💱 **A currency with no known rate no longer counts as euros.** One hundred Swedish kronor added one hundred euros. The rate is now requested, and if it does not arrive the position shows as unpriced instead of wrongly priced. The ledger does not make one up either: it asks you for it.',
           '🇺🇸 **With the app in dollars or pounds, the invested amount and the tax panel now add up.** Ledger entries are kept in euros and were mixed in without converting. The tax panel always shows euros, which is what you file in.',
           '📅 **The wash-sale rule counts calendar months.** It used an average month and could tell you it was safe to buy back a day or two too early.',
           '📥 **Interactive Brokers: "1,200" means twelve hundred shares.** It was read as 1.2. And currency exchanges in the statement no longer come in as if they were an asset.',
@@ -1150,6 +1152,7 @@ const en: Translation = {
           '📈 **US stocks added from the search box count in the tax panel again**, and the dividend of those paying under 1% is no longer multiplied by one hundred.',
           '✍️ **The ledger warns you if you sell more than it holds**, and editing a transfer no longer shows a blank type.',
           '☀️ **Every chart line is visible in the light theme.** Contributions, the projection median and the simulator without contributions were drawn white on white.',
+          '📱 **On phones, the column step of the CSV import now fits.** Half of the fields were off-screen, and so were the ledger total value and the target weight.',
         ]
       },
       v1_24_0: {

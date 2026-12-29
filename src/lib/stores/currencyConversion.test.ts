@@ -190,6 +190,49 @@ describe('PortfolioStore - conversión de divisa', () => {
 		expect(store.globalInvested).toBeCloseTo(antes, 2);
 	});
 
+	/*
+	 * Lo que se enseña mal se corrige en el siguiente sondeo; lo que se escribe en el libro se
+	 * queda. Así que sin cambio cotizado no se escribe, ni uno a uno ni con el aproximado.
+	 */
+	it.each([
+		['desconocida', 'SEK'],
+		['de la que sólo hay un aproximado', 'USD']
+	])('⚠️ una divisa %s no se apunta en el libro sin su cambio', (_, currency) => {
+		store.stockAssets = [stockAsset('X')];
+		store.holdings = { X: { shares: 10, avgCost: 300, useLedger: false } };
+		store.prices = { X: { name: 'X', price: 400, currency, change: 0 } };
+
+		expect(store.divisaSinCambio('X')).toBe(currency);
+		store.seedLedgerFromManual('X', Date.UTC(2026, 0, 2));
+		expect(store.transactions).toEqual([]);
+		expect(store.holdings.X).toMatchObject({ shares: 10, useLedger: false });
+
+		store.prices = { ...store.prices, [`EUR${currency}=X`]: { name: 'c', price: 4, currency, change: 0 } };
+		expect(store.divisaSinCambio('X')).toBeNull();
+		store.seedLedgerFromManual('X', Date.UTC(2026, 0, 2));
+		expect(store.transactions[0]).toMatchObject({ currency, fxRate: 0.25 });
+	});
+
+	it('⚠️ ni un traspaso: no se apunta ninguna de las dos patas', () => {
+		store.holdings = { A: { shares: 10, avgCost: 0, useLedger: true }, B: { shares: 0, avgCost: 0, useLedger: true } };
+		store.prices = {
+			A: { name: 'A', price: 10, currency: 'EUR', change: 0 },
+			B: { name: 'B', price: 10, currency: 'SEK', change: 0 }
+		};
+		const plan = {
+			origen: { ticker: 'A' }, destino: { ticker: 'B' }, fecha: Date.UTC(2026, 0, 2), importe: 100,
+			participacionesOrigen: 10, participacionesDestino: 10, precioOrigen: 10,
+			costeSuscripcion: 100, costeHeredado: null, fechaLoteHeredado: null
+		} as unknown as Parameters<typeof store.registrarTraspaso>[0];
+
+		store.registrarTraspaso(plan);
+		expect(store.transactions).toEqual([]);
+
+		store.prices = { ...store.prices, 'EURSEK=X': { name: 'c', price: 10, currency: 'SEK', change: 0 } };
+		store.registrarTraspaso(plan);
+		expect(store.transactions).toHaveLength(2);
+	});
+
 	it('⚠️ una cuenta manual guardada sin interés no convierte su saldo en beneficio', () => {
 		// Así las creaba el buscador antes de la 1.24.1; la carga las repara.
 		const cuenta: Asset = { ...stockAsset('CASH-ABC'), category: 'satellite' };

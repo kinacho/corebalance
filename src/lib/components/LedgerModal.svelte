@@ -131,9 +131,14 @@
 	const defaultCurrency = $derived(portfolio.prices[asset.ticker]?.currency || 'EUR');
 	/**
 	 * El cambio de hoy, que es lo mejor que se puede proponer. ⚠️ Era 1: una compra de 1.000 $
-	 * entraba como 1.000 €, y con ella el coste, el beneficio y la plusvalía.
+	 * entraba como 1.000 €, y con ella el coste, el beneficio y la plusvalía. Sin cotización
+	 * queda en blanco, y al guardar se pide. Seis cifras y no cuatro decimales: un yen son
+	 * 0,00625 €, y redondeado a 0,0063 ya se iba casi un 1 %.
 	 */
-	const defaultFxRate = $derived(Number(portfolio.cambioAEuros(defaultCurrency).toFixed(4)));
+	const defaultFxRate = $derived.by(() => {
+		const cambio = portfolio.cambioParaApuntar(defaultCurrency);
+		return cambio === null ? undefined : Number(cambio.toPrecision(6));
+	});
 
 	let editingTxId = $state<string | null>(null);
 
@@ -238,6 +243,12 @@
 		return despues > participacionesQueFaltan(transactions) ? despues : 0;
 	});
 
+	/** La operación no va en euros y nadie ha puesto a cuánto. Se dice junto al campo. */
+	const faltaCambio = $derived(
+		(newTx.currency || 'EUR') !== 'EUR' && !((newTx.fxRate ?? 0) > 0)
+	);
+	let campoCambio = $state<HTMLInputElement>();
+
 	/** Una pata de traspaso no puede cambiar de tipo: dejaría a la otra sin pareja. */
 	const editandoPata = $derived(newTx.type === 'transfer_in' || newTx.type === 'transfer_out');
 
@@ -268,6 +279,13 @@
 			return;
 		}
 
+		// En euros el cambio es 1. En otra divisa, inventarlo aquí falsearía el coste para siempre.
+		if (faltaCambio) {
+			campoCambio?.focus();
+			return;
+		}
+		const fxRate = newTx.fxRate || 1;
+
 		if (editingTxId) {
 			portfolio.updateTransaction(editingTxId, {
 				type: newTx.type as TransactionType,
@@ -276,7 +294,7 @@
 				price: newTx.price || 0,
 				currency: newTx.currency || 'EUR',
 				fees: newTx.fees || 0,
-				fxRate: newTx.fxRate || 1,
+				fxRate,
 				notes: newTx.notes
 			});
 			ui.addToast($LL.toasts.transaction_updated(), 'success');
@@ -290,7 +308,7 @@
 				price: newTx.price || 0,
 				currency: newTx.currency || 'EUR',
 				fees: newTx.fees || 0,
-				fxRate: newTx.fxRate || 1,
+				fxRate,
 				notes: newTx.notes
 			};
 
@@ -564,6 +582,12 @@
 	function confirmarTraspaso() {
 		const plan = planTraspaso;
 		if (!plan || !meritaApuntar(plan)) return;
+
+		const divisa = portfolio.divisaSinCambio(plan.origen.ticker, plan.destino.ticker);
+		if (divisa) {
+			ui.addToast($LL.toasts.sin_cambio_traspaso({ divisa }), 'error');
+			return;
+		}
 
 		// Sembrar antes de escribir: si no, el `transfer_in` cae en un activo cuyo
 		// libro nadie mira y no cambia nada visible.
@@ -1085,10 +1109,16 @@
 									<label for="tx-currency">{$LL.ledger.label_currency()}</label>
 									<div class="fx-group">
 										<input id="tx-currency" type="text" class="currency-input" bind:value={newTx.currency} maxlength="3" disabled title={$LL.ledger.title_currency_from_asset()} />
-										<input type="number" step="0.0001" class="fx-input" bind:value={newTx.fxRate} title={$LL.ledger.title_fx_rate()} />
+										<input type="number" step="any" min="0" class="fx-input" bind:this={campoCambio} bind:value={newTx.fxRate} title={$LL.ledger.title_fx_rate()} />
 									</div>
 								</div>
 							</div>
+
+							{#if faltaCambio}
+								<p class="aviso-manual" role="status">
+									{$LL.ledger.falta_cambio({ divisa: newTx.currency ?? '' })}
+								</p>
+							{/if}
 
 							{#if faltarian > 0}
 								<p class="aviso-manual" role="status">
@@ -1320,15 +1350,18 @@
 		font-weight: 600;
 		cursor: pointer;
 		white-space: nowrap;
+		flex-shrink: 0;
 	}
 
+	/* Con ajuste y no tres columnas fijas: a 390 px un importe largo sacaba la tercera. */
 	.stats-grid {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
+		display: flex;
+		flex-wrap: wrap;
 		gap: 0.75rem;
 	}
 
 	.stat-card {
+		flex: 1 1 5.5rem;
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
 		padding: 0.75rem;

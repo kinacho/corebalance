@@ -290,16 +290,35 @@ export class PortfolioStore {
 		return cotizado && cotizado > 0 ? cotizado : (CAMBIO_APROXIMADO[currency] ?? null);
 	}
 
-	/** Cuántos euros es una unidad de `currency`, hoy. Es lo que guarda `Transaction.fxRate`. */
+	/** Cuántos euros es una unidad de `currency`, para **enseñar**. 0 si no se sabe: sin valorar. */
 	cambioAEuros(currency: string): number {
 		const porEuro = this.getExchangeRateToEur(currency);
-		return porEuro ? 1 / porEuro : 1;
+		return porEuro ? 1 / porEuro : 0;
+	}
+
+	/**
+	 * El cambio que se puede **apuntar** en `Transaction.fxRate`, o `null` si no hay uno cotizado.
+	 *
+	 * ⚠️ Más estricto que `cambioAEuros` a propósito: una cifra aproximada en pantalla se corrige
+	 * sola en el siguiente sondeo, y una escrita en el libro decide el coste y la plusvalía para
+	 * siempre. Ni el aproximado de `CAMBIO_APROXIMADO` ni «uno a uno» valen aquí.
+	 */
+	cambioParaApuntar(currency: string): number | null {
+		if (currency === 'EUR') return 1;
+		const cotizado = this.prices[`EUR${currency}=X`]?.price;
+		return cotizado && cotizado > 0 ? 1 / cotizado : null;
+	}
+
+	/** La primera divisa de estos activos sin cambio cotizado, o `null` si se puede apuntar todo. */
+	divisaSinCambio(...tickers: string[]): string | null {
+		const divisas = tickers.map((t) => this.prices[t]?.currency || 'EUR');
+		return divisas.find((d) => this.cambioParaApuntar(d) === null) ?? null;
 	}
 
 	/** El precio de un activo en euros, que es la divisa del libro y de Hacienda. 0 si no hay. */
 	precioEnEuros(ticker: string): number {
 		const p = this.prices[ticker];
-		return p && this.getExchangeRateToEur(p.currency || 'EUR') ? p.price * this.cambioAEuros(p.currency || 'EUR') : 0;
+		return p ? p.price * this.cambioAEuros(p.currency || 'EUR') : 0;
 	}
 
 	/** Lo que costó una posición, en euros: exacto si hay libro, y si no el coste medio de hoy. */
@@ -1597,13 +1616,18 @@ export class PortfolioStore {
 	 *
 	 * El saldo inicial es exactamente la pieza que la app ya tiene para esto —es
 	 * cómo entra una cartera importada—, así que se siembra con lo que hubiera y
-	 * luego se conmuta. No hace nada si ya está en modo libro.
+	 * luego se conmuta. No hace nada si ya está en modo libro, ni si falta el cambio de su
+	 * divisa: quien llama lo pregunta antes con `divisaSinCambio` para poder decirlo.
 	 */
 	seedLedgerFromManual(ticker: string, fecha: number) {
 		if (this.holdings[ticker]?.useLedger) return;
 
 		const manual = this.holdings[ticker];
 		const shares = manual?.shares ?? 0;
+		const currency = this.prices[ticker]?.currency || 'EUR';
+		const fxRate = this.cambioParaApuntar(currency);
+		if (fxRate === null) return;
+
 		if (shares > 0) {
 			// El coste medio manual está en divisa del activo, que es lo que espera una
 			// transacción: `avgCost` se compara con el precio de cotización.
@@ -1614,9 +1638,9 @@ export class PortfolioStore {
 				date: fecha,
 				shares,
 				price: manual?.avgCost ?? 0,
-				currency: this.prices[ticker]?.currency || 'EUR',
+				currency,
 				fees: 0,
-				fxRate: this.cambioAEuros(this.prices[ticker]?.currency || 'EUR')
+				fxRate
 			});
 		}
 		this.toggleLedger(ticker, true);
@@ -1637,11 +1661,12 @@ export class PortfolioStore {
 	 */
 	registrarTraspaso(plan: PlanDeTraspaso) {
 		if (!meritaApuntar(plan)) return;
+		if (this.divisaSinCambio(plan.origen.ticker, plan.destino.ticker)) return;
 
 		const transferId = crypto.randomUUID();
 		// El plan viene en euros y las filas del libro van en la divisa del fondo.
 		const divisaDe = (ticker: string) => this.prices[ticker]?.currency || 'EUR';
-		const cambioDe = (ticker: string) => this.cambioAEuros(divisaDe(ticker));
+		const cambioDe = (ticker: string) => this.cambioParaApuntar(divisaDe(ticker))!;
 
 		const salida: Transaction = {
 			id: crypto.randomUUID(),

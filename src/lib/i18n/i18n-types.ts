@@ -1700,6 +1700,11 @@ type RootTranslation = {
 		 */
 		aviso_descubierto: RequiredParams<'shares'>
 		/**
+		 * F​a​l​t​a​ ​e​l​ ​c​a​m​b​i​o​ ​d​e​ ​{​d​i​v​i​s​a​}​ ​a​ ​e​u​r​o​s​.​ ​E​s​c​r​í​b​e​l​o​:​ ​e​s​ ​e​l​ ​d​e​l​ ​d​í​a​ ​d​e​ ​l​a​ ​o​p​e​r​a​c​i​ó​n​.
+		 * @param {string} divisa
+		 */
+		falta_cambio: RequiredParams<'divisa'>
+		/**
 		 * E​l​i​g​e​ ​e​l​ ​a​ñ​o
 		 */
 		picker_year: string
@@ -2715,6 +2720,11 @@ type RootTranslation = {
 		 * L​a​s​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​d​e​b​e​n​ ​s​e​r​ ​m​a​y​o​r​e​s​ ​a​ ​0
 		 */
 		shares_greater_than_zero: string
+		/**
+		 * N​o​ ​t​e​n​e​m​o​s​ ​a​h​o​r​a​ ​e​l​ ​c​a​m​b​i​o​ ​d​e​ ​{​d​i​v​i​s​a​}​ ​a​ ​e​u​r​o​s​ ​y​ ​s​i​n​ ​é​l​ ​e​l​ ​c​o​s​t​e​ ​q​u​e​d​a​r​í​a​ ​m​a​l​.​ ​P​r​u​e​b​a​ ​d​e​n​t​r​o​ ​d​e​ ​u​n​ ​m​o​m​e​n​t​o​.
+		 * @param {string} divisa
+		 */
+		sin_cambio_traspaso: RequiredParams<'divisa'>
 		/**
 		 * T​r​a​n​s​a​c​c​i​ó​n​ ​a​ñ​a​d​i​d​a
 		 */
@@ -4222,7 +4232,7 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​U​n​a​ ​d​i​v​i​s​a​ ​s​i​n​ ​c​a​m​b​i​o​ ​c​o​n​o​c​i​d​o​ ​y​a​ ​n​o​ ​c​u​e​n​t​a​ ​c​o​m​o​ ​s​i​ ​f​u​e​r​a​ ​e​u​r​o​s​.​*​*​ ​C​i​e​n​ ​c​o​r​o​n​a​s​ ​s​u​e​c​a​s​ ​s​u​m​a​b​a​n​ ​c​i​e​n​ ​e​u​r​o​s​.​ ​A​h​o​r​a​ ​s​e​ ​p​i​d​e​ ​s​u​ ​c​a​m​b​i​o​,​ ​y​ ​s​i​ ​n​o​ ​l​l​e​g​a​,​ ​l​a​ ​p​o​s​i​c​i​ó​n​ ​s​a​l​e​ ​s​i​n​ ​v​a​l​o​r​a​r​ ​e​n​ ​v​e​z​ ​d​e​ ​m​a​l​ ​v​a​l​o​r​a​d​a​.
+					 * �​�​ ​*​*​U​n​a​ ​d​i​v​i​s​a​ ​s​i​n​ ​c​a​m​b​i​o​ ​c​o​n​o​c​i​d​o​ ​y​a​ ​n​o​ ​c​u​e​n​t​a​ ​c​o​m​o​ ​s​i​ ​f​u​e​r​a​ ​e​u​r​o​s​.​*​*​ ​C​i​e​n​ ​c​o​r​o​n​a​s​ ​s​u​e​c​a​s​ ​s​u​m​a​b​a​n​ ​c​i​e​n​ ​e​u​r​o​s​.​ ​A​h​o​r​a​ ​s​e​ ​p​i​d​e​ ​s​u​ ​c​a​m​b​i​o​,​ ​y​ ​s​i​ ​n​o​ ​l​l​e​g​a​,​ ​l​a​ ​p​o​s​i​c​i​ó​n​ ​s​a​l​e​ ​s​i​n​ ​v​a​l​o​r​a​r​ ​e​n​ ​v​e​z​ ​d​e​ ​m​a​l​ ​v​a​l​o​r​a​d​a​.​ ​E​l​ ​l​i​b​r​o​ ​t​a​m​p​o​c​o​ ​l​o​ ​i​n​v​e​n​t​a​:​ ​t​e​ ​l​o​ ​p​i​d​e​.
 					 */
 					'0': string
 					/**
@@ -4253,6 +4263,10 @@ type RootTranslation = {
 					 * ☀​️​ ​*​*​E​n​ ​e​l​ ​t​e​m​a​ ​c​l​a​r​o​ ​s​e​ ​v​e​n​ ​t​o​d​a​s​ ​l​a​s​ ​l​í​n​e​a​s​ ​d​e​ ​l​o​s​ ​g​r​á​f​i​c​o​s​.​*​*​ ​L​o​ ​a​p​o​r​t​a​d​o​,​ ​l​a​ ​m​e​d​i​a​n​a​ ​d​e​ ​l​a​ ​p​r​o​y​e​c​c​i​ó​n​ ​y​ ​e​l​ ​s​i​m​u​l​a​d​o​r​ ​s​i​n​ ​a​p​o​r​t​a​c​i​o​n​e​s​ ​s​e​ ​p​i​n​t​a​b​a​n​ ​e​n​ ​b​l​a​n​c​o​ ​s​o​b​r​e​ ​b​l​a​n​c​o​.
 					 */
 					'7': string
+					/**
+					 * �​�​ ​*​*​E​n​ ​e​l​ ​m​ó​v​i​l​ ​y​a​ ​s​e​ ​v​e​ ​e​n​t​e​r​o​ ​e​l​ ​p​a​s​o​ ​d​e​ ​c​o​l​u​m​n​a​s​ ​a​l​ ​i​m​p​o​r​t​a​r​ ​u​n​ ​C​S​V​.​*​*​ ​L​a​ ​m​i​t​a​d​ ​d​e​ ​l​o​s​ ​c​a​m​p​o​s​ ​q​u​e​d​a​b​a​ ​f​u​e​r​a​ ​d​e​ ​l​a​ ​p​a​n​t​a​l​l​a​,​ ​i​g​u​a​l​ ​q​u​e​ ​e​l​ ​v​a​l​o​r​ ​t​o​t​a​l​ ​d​e​l​ ​l​i​b​r​o​ ​y​ ​e​l​ ​p​e​s​o​ ​o​b​j​e​t​i​v​o​.
+					 */
+					'8': string
 				}
 			}
 			v1_24_0: {
@@ -7130,6 +7144,10 @@ export type TranslationFunctions = {
 		 */
 		aviso_descubierto: (arg: { shares: string }) => LocalizedString
 		/**
+		 * Falta el cambio de {divisa} a euros. Escríbelo: es el del día de la operación.
+		 */
+		falta_cambio: (arg: { divisa: string }) => LocalizedString
+		/**
 		 * Elige el año
 		 */
 		picker_year: () => LocalizedString
@@ -8091,6 +8109,10 @@ export type TranslationFunctions = {
 		 * Las participaciones deben ser mayores a 0
 		 */
 		shares_greater_than_zero: () => LocalizedString
+		/**
+		 * No tenemos ahora el cambio de {divisa} a euros y sin él el coste quedaría mal. Prueba dentro de un momento.
+		 */
+		sin_cambio_traspaso: (arg: { divisa: string }) => LocalizedString
 		/**
 		 * Transacción añadida
 		 */
@@ -9509,7 +9531,7 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 💱 **Una divisa sin cambio conocido ya no cuenta como si fuera euros.** Cien coronas suecas sumaban cien euros. Ahora se pide su cambio, y si no llega, la posición sale sin valorar en vez de mal valorada.
+					 * 💱 **Una divisa sin cambio conocido ya no cuenta como si fuera euros.** Cien coronas suecas sumaban cien euros. Ahora se pide su cambio, y si no llega, la posición sale sin valorar en vez de mal valorada. El libro tampoco lo inventa: te lo pide.
 					 */
 					'0': () => LocalizedString
 					/**
@@ -9540,6 +9562,10 @@ export type TranslationFunctions = {
 					 * ☀️ **En el tema claro se ven todas las líneas de los gráficos.** Lo aportado, la mediana de la proyección y el simulador sin aportaciones se pintaban en blanco sobre blanco.
 					 */
 					'7': () => LocalizedString
+					/**
+					 * 📱 **En el móvil ya se ve entero el paso de columnas al importar un CSV.** La mitad de los campos quedaba fuera de la pantalla, igual que el valor total del libro y el peso objetivo.
+					 */
+					'8': () => LocalizedString
 				}
 			}
 			v1_24_0: {
