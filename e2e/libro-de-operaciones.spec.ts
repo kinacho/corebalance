@@ -25,10 +25,16 @@ import { abrirDashboard, sembrarCartera, CON_LIBRO, FONDOS_CON_LIBRO } from './u
  */
 async function desplegarSecciones(page: import('@playwright/test').Page) {
 	const plegadas = page.locator('.section-header-btn[aria-expanded="false"]');
-	for (let i = await plegadas.count(); i > 0; i = await plegadas.count()) {
-		await plegadas.first().click();
-		await expect(plegadas).toHaveCount(i - 1);
-	}
+	/*
+	 * ⚠️ No se cuenta cuántas quedan: las secciones no se pintan todas a la vez, así que con la
+	 * máquina cargada el recuento salía de dos, la tercera aparecía después y se esperaba para
+	 * siempre un número imposible. Se repite hasta que no quede ninguna plegada.
+	 */
+	await expect(async () => {
+		if ((await plegadas.count()) > 0) await plegadas.first().click({ timeout: 2000 });
+		expect(await page.locator('.section-header-btn').count()).toBeGreaterThan(0);
+		expect(await plegadas.count()).toBe(0);
+	}).toPass({ timeout: 10_000, intervals: [50] });
 	await expect(page.locator('.asset-card').first()).toBeVisible();
 }
 

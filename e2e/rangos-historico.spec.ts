@@ -44,6 +44,18 @@ async function firmaDelLienzo(page: Page) {
 
 test.describe('los rangos del histórico', () => {
 	/**
+	 * ⚠️ **El reloj va fijado, porque `YTD` depende del día en que se ejecute.** Con la ventana
+	 * mínima de 30 días, YTD sobra salvo entre el 1 y el 29 de enero, cuando el año empieza
+	 * *dentro* de la ventana; y con historial largo, YTD coincide con 1M hacia el 30 de enero y
+	 * con 3M hacia el 31 de marzo. La app hace lo correcto en los tres casos y estos tests
+	 * salían rojos igual: cada enero habrían bloqueado todos los PR, porque este job es
+	 * obligatorio para mergear. Es la misma trampa que ya tumbó la cobertura el 1 de septiembre.
+	 */
+	test.beforeEach(async ({ page }) => {
+		await page.clock.setFixedTime(new Date(process.env.E2E_HOY ?? '2026-08-10T12:00:00Z'));
+	});
+
+	/**
 	 * El caso de quien acaba de entrar: sin libro ni ediciones la ventana es el
 	 * mínimo de 30 días, así que **ningún** rango puede enseñar nada distinto.
 	 */
