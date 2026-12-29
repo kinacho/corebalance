@@ -1,5 +1,5 @@
 import { PUBLIC_USE_FIREBASE } from '$env/static/public';
-import type { StorageProvider, UserData, HistoryPoint } from './types';
+import type { StorageProvider, UserData, HistoryPoint, OpcionesDeGuardado } from './types';
 import type { Transaction } from '$lib/types';
 import type { HoldingEdit } from '$lib/history/types';
 
@@ -39,7 +39,7 @@ class LazyStorageProvider implements StorageProvider {
 	async saveUserData(
 		userId: string,
 		data: Partial<UserData>,
-		opciones?: { revEsperada?: number | null }
+		opciones?: OpcionesDeGuardado
 	): Promise<number | null> {
 		const p = await this.getProvider();
 		return p.saveUserData(userId, data, opciones);
@@ -69,13 +69,6 @@ class LazyStorageProvider implements StorageProvider {
 	async loadUserData(userId: string): Promise<UserData | null> {
 		const p = await this.getProvider();
 		return p.loadUserData(userId);
-	}
-
-	async saveTransactions(userId: string, transactions: Transaction[]): Promise<void> {
-		const p = await this.getProvider();
-		if (p.saveTransactions) {
-			return p.saveTransactions(userId, transactions);
-		}
 	}
 
 	/** `null` propagado tal cual: es «no se pudo leer», no «no hay nada». */
@@ -137,17 +130,6 @@ class LazyStorageProvider implements StorageProvider {
 			cancelled = true;
 			if (unsubscribe) unsubscribe();
 		};
-	}
-
-	async getAllData(): Promise<any> {
-		const p = await this.getProvider();
-		if (p.getAllData) return p.getAllData();
-		return null;
-	}
-
-	async importAllData(data: any): Promise<void> {
-		const p = await this.getProvider();
-		if (p.importAllData) return p.importAllData(data);
 	}
 
 	async deleteAccount(): Promise<void> {

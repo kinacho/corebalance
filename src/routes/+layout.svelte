@@ -12,7 +12,7 @@
 	import { dev, browser } from '$app/environment';
 	import { injectAnalytics } from '@vercel/analytics/sveltekit';
 	import { injectSpeedInsights } from '@vercel/speed-insights/sveltekit';
-	import { resolverExclusion, NO_TRACK_KEY } from '$lib/analytics-opt-out';
+	import { eventoPermitido, resolverExclusion, NO_TRACK_KEY } from '$lib/analytics-opt-out';
 
 	let { children } = $props();
 	let SupportModal = $state<any>(null);
@@ -95,9 +95,9 @@
 		// librería documenta, y deja la inyección igual para todos, con o sin exclusión.
 		injectAnalytics({
 			mode: dev ? 'development' : 'production',
-			beforeSend: (event) => (excluido ? null : event)
+			beforeSend: (event) => eventoPermitido(event, excluido)
 		});
-		injectSpeedInsights({ beforeSend: (event) => (excluido ? null : event) });
+		injectSpeedInsights({ beforeSend: (event) => eventoPermitido(event, excluido) });
 
 		/**
 		 * Registro del service worker, **a mano y a propósito**.

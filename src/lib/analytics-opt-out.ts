@@ -66,3 +66,15 @@ export function resolverExclusion(search: string, guardado: string | null): Deci
 	// todas las visitas no se nota nunca.
 	return { excluido: guardado === '1', guardar: null };
 }
+
+/**
+ * Lo que sale hacia las métricas: nada si la visita está excluida, y **nunca el fragmento**.
+ *
+ * ⚠️ El QR de sincronización lleva la cartera entera detrás de la almohadilla
+ * (`/sync#<cartera>`), que se eligió porque el navegador no se la manda al servidor. Pero la
+ * librería de métricas lee `location.href`, que sí la incluye: abrir el enlace enviaba las
+ * posiciones a un tercero.
+ */
+export function eventoPermitido<T extends { url: string }>(evento: T, excluido: boolean): T | null {
+	return excluido ? null : { ...evento, url: evento.url.split('#')[0] };
+}

@@ -1,13 +1,13 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import type { Transaction } from '$lib/types';
 
 /**
  * Qué hace `FirebaseStorage` cuando Firestore dice que no.
  *
- * ⚠️ **La distinción que se fija aquí es `null` frente a `[]`, y no es semántica:
- * es la diferencia entre un respaldo que falla y un respaldo que miente.** Con el
- * `catch` devolviendo `[]`, `getAllData()` exportaba un JSON que afirmaba «no
- * tenías movimientos», y `importAllData()` escribe las cuatro tablas, así que
- * restaurar ese respaldo borra el libro de verdad. El fallo original —las reglas
+ * ⚠️ **La distinción que se fija aquí es «no hay» frente a «no lo sé».** El store
+ * sube la copia de este navegador a una cuenta vacía y vacía su libro si el de la
+ * nube lo está, así que un fallo de lectura disfrazado de vacío acaba escribiendo
+ * encima de lo bueno. El fallo original —las reglas
  * sin cubrir `user_transactions/{uid}/items`— duró meses precisamente porque no se
  * parecía a un error en ningún sitio.
  *
@@ -17,7 +17,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 const stub = vi.hoisted(() => {
 	/**
-	 * ⚠️ **El `setDoc` de mentira valida como el de verdad.** Firestore recorre el
+	 * ⚠️ **El `set` de mentira valida como el de verdad.** Firestore recorre el
 	 * documento entero antes de mandarlo y lanza `Unsupported field value: undefined`
 	 * por una sola clave sin valor, en cualquier nivel: no se guarda «casi todo», no se
 	 * guarda **nada**. Un doble que aceptase cualquier cosa dejaría pasar el defecto que
@@ -33,13 +33,16 @@ const stub = vi.hoisted(() => {
 		getDocs: vi.fn(),
 		getDoc: vi.fn(),
 		txGet: vi.fn(),
-		txSet: vi.fn(),
+		txDelete: vi.fn(),
 		onSnapshot: vi.fn(),
 		batchSet: vi.fn(),
-		setDoc: vi.fn(async (ref: { path: string }, datos: unknown) => {
+		reauth: vi.fn(),
+		setDoc: vi.fn(async () => {}),
+		orden: [] as string[],
+		txSet: vi.fn((ref: { path: string }, datos: unknown, _opciones?: unknown) => {
 			if (tieneIndefinido(datos)) {
 				throw new Error(
-					`Function setDoc() called with invalid data. Unsupported field value: undefined (found in document ${ref.path})`
+					`Function Transaction.set() called with invalid data. Unsupported field value: undefined (found in document ${ref.path})`
 				);
 			}
 		})
@@ -55,7 +58,11 @@ vi.mock('$lib/firebase', () => ({
 vi.mock('firebase/auth', () => ({
 	onAuthStateChanged: vi.fn(),
 	signInWithPopup: vi.fn(),
-	signOut: vi.fn()
+	signOut: vi.fn(),
+	reauthenticateWithPopup: stub.reauth,
+	deleteUser: vi.fn(async () => {
+		stub.orden.push('borrar cuenta');
+	})
 }));
 
 vi.mock('firebase/firestore', () => ({
@@ -63,11 +70,13 @@ vi.mock('firebase/firestore', () => ({
 	collection: (...segmentos: unknown[]) => ({ path: segmentos.slice(1).join('/') }),
 	query: (ref: unknown) => ref,
 	orderBy: () => ({}),
-	getDocs: stub.getDocs,
-	getDoc: stub.getDoc,
+	getDocsFromServer: stub.getDocs,
+	getDocFromServer: stub.getDoc,
 	setDoc: stub.setDoc,
 	updateDoc: vi.fn(async () => {}),
-	deleteDoc: vi.fn(async () => {}),
+	deleteDoc: vi.fn(async (ref: { path: string }) => {
+		stub.orden.push(`borrar ${ref.path}`);
+	}),
 	deleteField: () => ({}),
 	writeBatch: () => ({ set: stub.batchSet, delete: vi.fn(), commit: vi.fn(async () => {}) }),
 	/*
@@ -76,7 +85,7 @@ vi.mock('firebase/firestore', () => ({
 	 * que un doble que devolviera un valor fijo no probaría absolutamente nada.
 	 */
 	runTransaction: async (_db: unknown, cuerpo: (tx: unknown) => Promise<unknown>) =>
-		cuerpo({ get: stub.txGet, set: stub.txSet }),
+		cuerpo({ get: stub.txGet, set: stub.txSet, delete: stub.txDelete }),
 	onSnapshot: stub.onSnapshot
 }));
 
@@ -89,6 +98,10 @@ function denegado(): Error {
 		code: 'permission-denied'
 	});
 }
+
+/** Una operación con un opcional sin valor, como las que manda el store. */
+const op = (id: string) =>
+	({ id, ticker: 'ASTS', type: 'buy', date: 1, shares: 1, price: 2, currency: 'EUR', fees: 0, fxRate: 1, notes: undefined }) as Transaction;
 
 /** Un `QuerySnapshot` vacío, que es el «de verdad no hay nada». */
 const vacio = { empty: true, forEach: () => {} };
@@ -117,7 +130,7 @@ describe('FirebaseStorage · lectura del libro de movimientos', () => {
 	});
 });
 
-describe('FirebaseStorage · el respaldo no puede mentir', () => {
+describe('FirebaseStorage · una lectura que falla no es una cuenta vacía', () => {
 	const storage = new FirebaseStorage();
 
 	beforeEach(() => {
@@ -125,22 +138,52 @@ describe('FirebaseStorage · el respaldo no puede mentir', () => {
 		vi.spyOn(console, 'error').mockImplementation(() => {});
 	});
 
-	it('getAllData falla si el libro no se pudo leer, en vez de exportarlo vacío', async () => {
-		stub.getDocs.mockRejectedValue(denegado());
-		stub.getDoc.mockResolvedValue({ exists: () => false });
+	const lecturas = ['loadUserData', 'loadHistory', 'loadHoldingEdits'] as const;
 
-		await expect(storage.getAllData()).rejects.toThrow(/libro de movimientos/);
+	it.each(lecturas)('%s lanza en vez de contestar que no hay nada', async (metodo) => {
+		stub.getDoc.mockRejectedValue(denegado());
+		await expect(storage[metodo]('u1')).rejects.toThrow(/permissions/);
 	});
 
-	it('getAllData exporta con normalidad cuando el libro se lee vacío', async () => {
-		// Control: si esto también fallara, la exportación quedaría inservible para
-		// cualquiera que no tenga movimientos todavía.
-		stub.getDocs.mockResolvedValue(vacio);
+	it.each(lecturas)('%s sin documento contesta vacío: es el otro caso', async (metodo) => {
 		stub.getDoc.mockResolvedValue({ exists: () => false });
+		expect(await storage[metodo]('u1')).toEqual(metodo === 'loadUserData' ? null : []);
+	});
 
-		const datos = await storage.getAllData();
+	it('los ajustes no se guardan encima de unos que no se han podido leer', async () => {
+		stub.getDoc.mockRejectedValue(denegado());
+		await expect(storage.saveHoldingEdits('u1', [])).rejects.toThrow(/permissions/);
+		expect(stub.setDoc).not.toHaveBeenCalled();
+	});
+});
 
-		expect(datos.transactions).toEqual([]);
+/** Se borraban los datos y **después** se descubría que la sesión no era reciente. */
+describe('FirebaseStorage · borrar la cuenta', () => {
+	const storage = new FirebaseStorage();
+
+	beforeEach(() => {
+		vi.clearAllMocks();
+		stub.orden.length = 0;
+		stub.getDocs.mockResolvedValue(vacio);
+		vi.spyOn(console, 'error').mockImplementation(() => {});
+	});
+
+	it('si no se vuelve a identificar, no se borra nada', async () => {
+		stub.reauth.mockRejectedValue(new Error('auth/popup-closed-by-user'));
+		await expect(storage.deleteAccount()).rejects.toThrow();
+		expect(stub.orden).toEqual([]);
+	});
+
+	it('la cuenta se borra lo último, cuando ya no quedan datos', async () => {
+		stub.reauth.mockResolvedValue({});
+		await storage.deleteAccount();
+		expect(stub.orden).toEqual([
+			'borrar user_data/u1',
+			'borrar user_history/u1',
+			'borrar user_holding_edits/u1',
+			'borrar user_transactions/u1',
+			'borrar cuenta'
+		]);
 	});
 });
 
@@ -161,14 +204,15 @@ describe('FirebaseStorage · un opcional sin valor no puede tumbar el guardado',
 
 	beforeEach(() => {
 		vi.clearAllMocks();
+		stub.txGet.mockResolvedValue({ exists: () => false });
 		vi.spyOn(console, 'error').mockImplementation(() => {});
 	});
 
-	it('el doble de setDoc rechaza un undefined, como el de verdad', async () => {
+	it('el doble rechaza un undefined, como el de verdad', () => {
 		// Control: sin esto, los dos tests siguientes pasarían con el defecto puesto.
-		await expect(
-			stub.setDoc({ path: 'user_data/u1' }, { coreAssets: [{ ticker: 'ASTS', indexKey: undefined }] })
-		).rejects.toThrow(/Unsupported field value: undefined/);
+		expect(() =>
+			stub.txSet({ path: 'user_data/u1' }, { coreAssets: [{ ticker: 'ASTS', indexKey: undefined }] })
+		).toThrow(/Unsupported field value: undefined/);
 	});
 
 	it('guarda la cartera aunque un activo no tenga índice, quitando la clave', async () => {
@@ -179,31 +223,25 @@ describe('FirebaseStorage · un opcional sin valor no puede tumbar el guardado',
 					{ ticker: 'ASTS', name: 'AST', isin: '', targetWeight: 1, color: '#fff', icon: '📈', ter: 0, category: 'stocks', indexKey: undefined }
 				]
 			} as never)
-			// `null` y no `undefined` desde la 1.23.2: `saveUserData` devuelve la revisión
-			// resultante, y sin `revEsperada` no hay escritura condicional que la produzca.
-		).resolves.toBeNull();
+		).resolves.toBe(1);
 
-		const [, enviado] = stub.setDoc.mock.calls[0];
+		const [, enviado] = stub.txSet.mock.calls[0];
 		expect(Object.keys((enviado as any).coreAssets[0])).not.toContain('indexKey');
 		// Y lo que sí tiene valor viaja intacto: limpiar no es adelgazar el documento.
 		expect((enviado as any).contribution).toBe(500);
 	});
 
 	it('el libro de movimientos también se limpia antes de subir', async () => {
-		stub.getDocs.mockResolvedValue({ forEach: () => {} });
+		await storage.saveUserData('u1', { contribution: 1 }, { libro: { guardar: [op('t1')], borrar: [] } });
 
-		await storage.saveTransactions('u1', [
-			{ id: 't1', ticker: 'ASTS', type: 'buy', date: 1, shares: 1, price: 2, currency: 'EUR', fees: 0, fxRate: 1, notes: undefined }
-		] as never);
-
-		const [, enviado] = stub.batchSet.mock.calls[0];
+		const [, enviado] = stub.txSet.mock.calls[1];
 		expect(Object.keys(enviado as object)).not.toContain('notes');
 	});
 
 	it('relanza el fallo en vez de tragárselo, que es lo que lo mantuvo invisible', async () => {
 		// El store tiene el `catch` que avisa y reintenta; sin la excepción nunca se
 		// enteraba de que la escritura no había ocurrido.
-		stub.setDoc.mockRejectedValueOnce(denegado());
+		stub.txGet.mockRejectedValueOnce(denegado());
 
 		await expect(storage.saveUserData('u1', { contribution: 1 })).rejects.toThrow(/permissions/);
 	});
@@ -293,15 +331,47 @@ describe('FirebaseStorage · escritura condicional por revisión', () => {
 		expect(await storage.saveUserData('u1', { contribution: 100 }, { revEsperada: null })).toBe(1);
 	});
 
-	/**
-	 * Sin `revEsperada` se pisa a propósito, y hay un consumidor que lo necesita: importar
-	 * un respaldo es justamente pedir que se sustituya. Si esta rama se volviera
-	 * condicional, restaurar una copia fallaría con un conflicto.
-	 */
-	it('sin revEsperada no hay guarda: escribe directo, como siempre', async () => {
-		expect(await storage.saveUserData('u1', { contribution: 100 })).toBeNull();
-		expect(stub.setDoc).toHaveBeenCalledTimes(1);
+	it('las operaciones del libro van en la misma escritura, y sólo las que se nombran', async () => {
+		enLaNube(7);
+		await storage.saveUserData(
+			'u1',
+			{ contribution: 1 },
+			{ revEsperada: 7, libro: { guardar: [op('nueva')], borrar: ['fuera'] } }
+		);
+
+		expect(stub.txSet.mock.calls.map(([ref]) => ref.path)).toEqual([
+			'user_data/u1',
+			'user_transactions/u1/items/nueva'
+		]);
+		expect(stub.txDelete.mock.calls.map(([ref]) => ref.path)).toEqual(['user_transactions/u1/items/fuera']);
+	});
+
+	it('si la nube avanzó, el libro tampoco se toca', async () => {
+		enLaNube(8);
+		await storage
+			.saveUserData('u1', {}, { revEsperada: 7, libro: { guardar: [op('nueva')], borrar: ['fuera'] } })
+			.catch(() => {});
+
 		expect(stub.txSet).not.toHaveBeenCalled();
+		expect(stub.txDelete).not.toHaveBeenCalled();
+	});
+
+	/** Una importación grande no cabe en una transacción: el sobrante va por delante, en lotes. */
+	it('con más operaciones de las que caben, no se queda ninguna fuera', async () => {
+		enLaNube(undefined);
+		const guardar = Array.from({ length: 1000 }, (_, i) => op(`t${i}`));
+		await storage.saveUserData('u1', { contribution: 1 }, { libro: { guardar, borrar: [] } });
+
+		const enTransaccion = stub.txSet.mock.calls.length - 1;
+		expect(enTransaccion).toBeLessThanOrEqual(400);
+		expect(stub.batchSet.mock.calls.length + enTransaccion).toBe(1000);
+	});
+
+	/** ⚠️ Con `merge: true` Firestore mezcla los mapas por dentro: lo borrado volvía al recargar. */
+	it('cada campo sustituye al que hubiera, para que una posición borrada se borre', async () => {
+		enLaNube(1);
+		await storage.saveUserData('u1', { holdings: {}, contribution: 1 }, { revEsperada: 1 });
+		expect(stub.txSet.mock.calls[0][2]).toEqual({ mergeFields: ['holdings', 'contribution', 'rev'] });
 	});
 });
 

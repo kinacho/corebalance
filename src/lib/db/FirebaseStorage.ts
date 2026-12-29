@@ -1,11 +1,14 @@
-import type { StorageProvider, UserData, HistoryPoint } from './types';
+import type { StorageProvider, UserData, HistoryPoint, OpcionesDeGuardado } from './types';
 import { ConflictoDeSincronizacion } from './types';
 import type { Transaction } from '$lib/types';
 import type { HoldingEdit } from '$lib/history/types';
 import { mergeHoldingEdits } from '$lib/history/merge';
 import { auth, db, googleProvider } from '$lib/firebase';
 import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
-import { doc, getDoc, setDoc, collection, getDocs, writeBatch, query, orderBy, deleteDoc, updateDoc, deleteField, runTransaction, onSnapshot } from 'firebase/firestore';
+import { doc, getDocFromServer, setDoc, collection, getDocsFromServer, writeBatch, query, orderBy, deleteDoc, updateDoc, deleteField, runTransaction, onSnapshot } from 'firebase/firestore';
+
+/** Operaciones del libro que caben en una sola transacción, con margen sobre el límite de 500. */
+const MAX_OPS = 400;
 
 /**
  * Quita del payload las claves cuyo valor es `undefined`, en profundidad.
@@ -47,6 +50,12 @@ export function sinIndefinidos<T>(valor: T): T {
 	return valor;
 }
 
+/** Una operación del libro que escribir o, sin `datos`, que borrar. */
+interface OpDelLibro {
+	id: string;
+	datos?: Transaction;
+}
+
 export class FirebaseStorage implements StorageProvider {
 	isLocal = false;
 
@@ -60,25 +69,17 @@ export class FirebaseStorage implements StorageProvider {
 	async saveUserData(
 		userId: string,
 		data: Partial<UserData>,
-		opciones: { revEsperada?: number | null } = {}
+		opciones: OpcionesDeGuardado = {}
 	): Promise<number | null> {
 		if (!db) return null;
 		const referencia = doc(db, 'user_data', userId);
 		const limpio = sinIndefinidos(data);
 
-		/*
-		 * Sin `revEsperada` se pisa, que es lo de siempre y lo que necesita la
-		 * importación de un respaldo: ahí el usuario ha pedido expresamente sustituir.
-		 */
-		if (opciones.revEsperada === undefined) {
-			try {
-				await setDoc(referencia, limpio, { merge: true });
-				return null;
-			} catch (e) {
-				console.error('Firestore save error:', e);
-				throw e;
-			}
-		}
+		const { revEsperada = null, libro } = opciones;
+		const ops: OpDelLibro[] = [
+			...(libro?.borrar ?? []).map((id) => ({ id })),
+			...sinIndefinidos(libro?.guardar ?? []).map((t) => ({ id: t.id, datos: t }))
+		];
 
 		/*
 		 * ⚠️ **La escritura condicional va en una transacción, y no vale leer antes y
@@ -90,20 +91,37 @@ export class FirebaseStorage implements StorageProvider {
 		 * ⚠️ Un documento **sin `rev`** es uno guardado antes de la 1.23.2. Ahí no hay
 		 * nada que comparar y se estrena el contador en lugar de rechazar: si no, la
 		 * primera escritura de cada usuario existente fallaría para siempre.
+		 *
+		 * ⚠️ **El libro va en la misma transacción que la cartera, y no detrás.** Iba en una
+		 * segunda escritura sin guarda, que mandaba la lista entera y borraba de la nube lo que
+		 * no estuviera en ella: la compra apuntada en el otro dispositivo. Y el aviso de cambio
+		 * salía con la primera, así que quien lo recibía leía un libro a medio escribir.
 		 */
 		try {
+			// Lo que no cabe va por delante: son operaciones sueltas, y repetirlas no hace daño.
+			await this.escribirLibro(userId, ops.splice(0, Math.max(0, ops.length - MAX_OPS)));
 			return await runTransaction(db, async (tx) => {
 				const actual = await tx.get(referencia);
 				const revNube: number | null = actual.exists()
 					? ((actual.data() as UserData).rev ?? null)
 					: null;
 
-				if (revNube !== null && revNube !== opciones.revEsperada) {
+				if (revNube !== null && revNube !== revEsperada) {
 					throw new ConflictoDeSincronizacion(revNube);
 				}
 
 				const nuevaRev = (revNube ?? 0) + 1;
-				tx.set(referencia, { ...limpio, rev: nuevaRev }, { merge: true });
+				/*
+				 * ⚠️ `mergeFields` y no `merge: true`: con `merge`, Firestore mezcla los mapas por
+				 * dentro, así que una posición borrada aquí **seguía en la nube para siempre** y
+				 * volvía al recargar. Así cada campo que se manda sustituye al que hubiera.
+				 */
+				tx.set(referencia, { ...limpio, rev: nuevaRev }, { mergeFields: [...Object.keys(limpio), 'rev'] });
+				for (const op of ops) {
+					const ref = doc(db!, 'user_transactions', userId, 'items', op.id);
+					if (op.datos) tx.set(ref, op.datos);
+					else tx.delete(ref);
+				}
 				return nuevaRev;
 			});
 		} catch (e) {
@@ -138,65 +156,31 @@ export class FirebaseStorage implements StorageProvider {
 		);
 	}
 
+	/**
+	 * ⚠️ `null` es «esta cuenta no tiene cartera», y nada más: **si la lectura falla, lanza**.
+	 * Devolvía `null` en los dos casos, y una cuenta que parece vacía es justo la señal para
+	 * subir la copia de este navegador.
+	 *
+	 * Se lee **del servidor** y no con `getDoc`: aquí se pregunta qué hay ahora en la nube, y
+	 * una respuesta de caché no lo sabe.
+	 */
 	async loadUserData(userId: string): Promise<UserData | null> {
 		if (!db) return null;
-		try {
-			const docSnap = await getDoc(doc(db, 'user_data', userId));
-			if (docSnap.exists()) {
-				return docSnap.data() as UserData;
-			}
-			return null;
-		} catch (e) {
-			console.error('Firestore load error:', e);
-			return null;
-		}
+		const docSnap = await getDocFromServer(doc(db, 'user_data', userId));
+		return docSnap.exists() ? (docSnap.data() as UserData) : null;
 	}
 
-	async saveTransactions(userId: string, items: Transaction[]): Promise<void> {
+	/** Escribe o borra operaciones sueltas del libro, por lotes. Sin `datos`, borra. */
+	private async escribirLibro(userId: string, ops: OpDelLibro[]): Promise<void> {
 		if (!db) return;
-		try {
-			items = sinIndefinidos(items);
-			const subcollRef = collection(db, 'user_transactions', userId, 'items');
-			const snap = await getDocs(subcollRef);
-			const existingDocs = new Map<string, any>();
-			snap.forEach(d => {
-				existingDocs.set(d.id, d.data());
-			});
-
-			const newIds = new Set(items.map(item => item.id));
-			const ops: { type: 'set' | 'delete'; ref: any; data?: any }[] = [];
-
-			// 1. Delete documents that are no longer in items
-			for (const id of existingDocs.keys()) {
-				if (!newIds.has(id)) {
-					ops.push({ type: 'delete', ref: doc(db, 'user_transactions', userId, 'items', id) });
-				}
+		for (let i = 0; i < ops.length; i += MAX_OPS) {
+			const batch = writeBatch(db);
+			for (const op of ops.slice(i, i + MAX_OPS)) {
+				const ref = doc(db, 'user_transactions', userId, 'items', op.id);
+				if (op.datos) batch.set(ref, op.datos);
+				else batch.delete(ref);
 			}
-
-			// 2. Add or update documents
-			for (const item of items) {
-				const existing = existingDocs.get(item.id);
-				if (!existing || JSON.stringify(existing) !== JSON.stringify(item)) {
-					ops.push({ type: 'set', ref: doc(db, 'user_transactions', userId, 'items', item.id), data: item });
-				}
-			}
-
-			// Execute in batches of 500
-			for (let i = 0; i < ops.length; i += 500) {
-				const chunk = ops.slice(i, i + 500);
-				const batch = writeBatch(db);
-				for (const op of chunk) {
-					if (op.type === 'delete') {
-						batch.delete(op.ref);
-					} else {
-						batch.set(op.ref, op.data);
-					}
-				}
-				await batch.commit();
-			}
-		} catch (e) {
-			console.error('Firestore transactions save error:', e);
-			throw e;
+			await batch.commit();
 		}
 	}
 
@@ -205,13 +189,16 @@ export class FirebaseStorage implements StorageProvider {
 	 * `StorageProvider.loadTransactions`: aquí es donde una denegación de reglas se
 	 * convertía en «no tienes movimientos». `db` ausente sí es `[]`: no hay nube
 	 * configurada, así que no hay nada que perder ni ninguna copia que proteger.
+	 *
+	 * ⚠️ `getDocsFromServer` y no `getDocs`: sin conexión, `getDocs` **no falla**, contesta con
+	 * lo que haya en caché —nada—, y eso es otra vez un libro vacío que no lo está.
 	 */
 	async loadTransactions(userId: string): Promise<Transaction[] | null> {
 		if (!db) return [];
 		try {
 			const subcollRef = collection(db, 'user_transactions', userId, 'items');
 			const q = query(subcollRef, orderBy('date', 'asc'));
-			const snap = await getDocs(q);
+			const snap = await getDocsFromServer(q);
 
 			if (!snap.empty) {
 				const items: Transaction[] = [];
@@ -222,12 +209,12 @@ export class FirebaseStorage implements StorageProvider {
 			}
 
 			// Si la subcolección está vacía, comprobar si hay datos en el documento padre (migración)
-			const parentSnap = await getDoc(doc(db, 'user_transactions', userId));
+			const parentSnap = await getDocFromServer(doc(db, 'user_transactions', userId));
 			if (parentSnap.exists()) {
 				const parentData = parentSnap.data();
 				const oldItems = parentData.items || [];
 				if (oldItems.length > 0) {
-					await this.saveTransactions(userId, oldItems);
+					await this.escribirLibro(userId, sinIndefinidos(oldItems as Transaction[]).map((t) => ({ id: t.id, datos: t })));
 					await updateDoc(doc(db, 'user_transactions', userId), { items: deleteField() });
 					return oldItems;
 				}
@@ -249,19 +236,11 @@ export class FirebaseStorage implements StorageProvider {
 		}
 	}
 
+	/** Lanza si no se puede leer: quien lo tomara por vacío escribiría un punto encima de un año. */
 	async loadHistory(userId: string): Promise<HistoryPoint[]> {
 		if (!db) return [];
-		try {
-			const snap = await getDoc(doc(db, 'user_history', userId));
-			if (snap.exists()) {
-				const data = snap.data();
-				return data.points || [];
-			}
-			return [];
-		} catch (e) {
-			console.error('Firestore history load error:', e);
-			return [];
-		}
+		const snap = await getDocFromServer(doc(db, 'user_history', userId));
+		return snap.exists() ? (snap.data().points ?? []) : [];
 	}
 
 	/**
@@ -287,16 +266,11 @@ export class FirebaseStorage implements StorageProvider {
 		}
 	}
 
+	/** Lanza si no se puede leer: `saveHoldingEdits` une con esto, y unir con nada es pisar. */
 	async loadHoldingEdits(userId: string): Promise<HoldingEdit[]> {
 		if (!db) return [];
-		try {
-			const snap = await getDoc(doc(db, 'user_holding_edits', userId));
-			if (snap.exists()) return snap.data().items || [];
-			return [];
-		} catch (e) {
-			console.error('Firestore holding edits load error:', e);
-			return [];
-		}
+		const snap = await getDocFromServer(doc(db, 'user_holding_edits', userId));
+		return snap.exists() ? (snap.data().items ?? []) : [];
 	}
 
 	async login(): Promise<void> {
@@ -335,65 +309,27 @@ export class FirebaseStorage implements StorageProvider {
 		return onAuthStateChanged(auth, callback);
 	}
 
-	async getAllData(): Promise<any> {
-		if (!auth?.currentUser) throw new Error('Debes iniciar sesión para exportar datos.');
-		const userId = auth.currentUser.uid;
-		const userData = await this.loadUserData(userId);
-		const history = await this.loadHistory(userId);
-		const transactions = await this.loadTransactions(userId);
-		/**
-		 * ⚠️ **Un respaldo que miente es peor que un respaldo que falla.** Si el libro
-		 * no se ha podido leer, exportar `[]` produce un JSON que dice «no tenías
-		 * movimientos» y que, restaurado, borra el libro de verdad — con `importAllData`
-		 * escribiendo las cuatro tablas. Mejor que la exportación se caiga: `handleExport`
-		 * en `SyncModal.svelte` ya enseña el mensaje del error.
-		 */
-		if (transactions === null) {
-			throw new Error('No se pudo leer tu libro de movimientos, así que el respaldo estaría incompleto. Vuelve a intentarlo.');
-		}
-		const holdingEdits = await this.loadHoldingEdits(userId);
-		return {
-			userData: userData ? [{ ...userData, id: userId }] : [],
-			history: history.length ? [{ id: userId, points: history }] : [],
-			transactions: transactions.length ? [{ userId, items: transactions }] : [],
-			holdingEdits: holdingEdits.length ? [{ userId, items: holdingEdits }] : []
-		};
-	}
-
-	async importAllData(data: any): Promise<void> {
-		if (!auth?.currentUser) throw new Error('Debes iniciar sesión para importar datos.');
-		const userId = auth.currentUser.uid;
-		
-		if (data.userData?.[0]) {
-			const newUserData = { ...data.userData[0] };
-			delete newUserData.id; // Prevent overwriting id
-			await this.saveUserData(userId, newUserData);
-		}
-		if (data.history?.[0]?.points) {
-			await this.saveHistory(userId, data.history[0].points);
-		}
-		if (data.transactions?.[0]?.items) {
-			await this.saveTransactions(userId, data.transactions[0].items);
-		}
-		if (data.holdingEdits?.[0]?.items) {
-			await this.saveHoldingEdits(userId, data.holdingEdits[0].items);
-		}
-	}
-
 	async deleteAccount(): Promise<void> {
 		if (!auth?.currentUser || !db) return;
 		const user = auth.currentUser;
 		const userId = user.uid;
-		
+
 		try {
-			// 1. Borrar datos de Firestore
+			/*
+			 * ⚠️ **Primero demostrar que se puede borrar la cuenta, y después borrar los datos.**
+			 * Firebase exige una sesión reciente para `deleteUser`, y se comprobaba al final: con
+			 * la sesión de ayer, los datos ya se habían borrado y la cuenta seguía existiendo.
+			 */
+			const { deleteUser, reauthenticateWithPopup } = await import('firebase/auth');
+			await reauthenticateWithPopup(user, googleProvider!);
+
 			await deleteDoc(doc(db, 'user_data', userId));
 			await deleteDoc(doc(db, 'user_history', userId));
 			await deleteDoc(doc(db, 'user_holding_edits', userId));
 
 			// Borrar todos los documentos de la subcolección de transacciones
 			const subcollRef = collection(db, 'user_transactions', userId, 'items');
-			const subcollSnap = await getDocs(subcollRef);
+			const subcollSnap = await getDocsFromServer(subcollRef);
 			const deletePromises: Promise<void>[] = [];
 			subcollSnap.forEach(d => {
 				deletePromises.push(deleteDoc(d.ref));
@@ -402,14 +338,9 @@ export class FirebaseStorage implements StorageProvider {
 			
 			await deleteDoc(doc(db, 'user_transactions', userId));
 			
-			// 2. Borrar el usuario de Firebase Auth
-			const { deleteUser } = await import('firebase/auth');
 			await deleteUser(user);
-		} catch (e: any) {
+		} catch (e) {
 			console.error('Error al eliminar cuenta:', e);
-			if (e.code === 'auth/requires-recent-login') {
-				throw new Error('Por seguridad, debes haber iniciado sesión recientemente para eliminar tu cuenta. Por favor, cierra sesión y vuelve a entrar.');
-			}
 			throw e;
 		}
 	}

@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { formatCurrency, formatPercent, formatShares, formatDate, formatDateTime, isMarketOpen, validateImportData } from './utils';
+import { formatCurrency, formatPercent, formatShares, formatDate, formatDateTime, isMarketOpen } from './utils';
 
 describe('utils.ts', () => {
 
@@ -187,34 +187,5 @@ describe('utils.ts', () => {
 			});
 			});
 
-			describe('validateImportData', () => {		it('returns true for valid data with userData', () => {
-			expect(validateImportData({ userData: [{ id: '1' }] })).toBe(true);
-		});
-		it('returns true for valid data with history', () => {
-			expect(validateImportData({ history: [] })).toBe(true);
-		});
-		it('returns true for valid data with both', () => {
-			expect(validateImportData({ userData: [{ id: '1' }], history: [{ id: '1', points: [] }] })).toBe(true);
-		});
-		it('returns false for null', () => {
-			expect(validateImportData(null)).toBe(false);
-		});
-		it('returns false for undefined', () => {
-			expect(validateImportData(undefined)).toBe(false);
-		});
-		it('returns false for empty object', () => {
-			expect(validateImportData({})).toBe(false);
-		});
-		it('returns false for non-object', () => {
-			expect(validateImportData('string')).toBe(false);
-			expect(validateImportData(42)).toBe(false);
-		});
-		it('returns false for userData records missing id', () => {
-			expect(validateImportData({ userData: [{ no_id: '1' }] })).toBe(false);
-		});
-		it('returns false for userData that is not an array', () => {
-			expect(validateImportData({ userData: 'not_array' })).toBe(false);
-		});
-	});
 });
 // Fix type errors

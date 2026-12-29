@@ -63,23 +63,36 @@ export interface HistoryPoint {
 	netFlow?: number;
 }
 
+export interface OpcionesDeGuardado {
+	/**
+	 * La revisión que quien escribe cree que tiene la nube. Si ya no es esa, la escritura se
+	 * rechaza con `ConflictoDeSincronizacion`. Ver `rev` en `UserData`.
+	 */
+	revEsperada?: number | null;
+	/**
+	 * Los cambios del libro, que se escriben **junto con** la cartera.
+	 *
+	 * ⚠️ Son cambios y no la lista: lo que no se nombre aquí no se toca. Con la lista entera, el
+	 * proveedor tenía que deducir los borrados de lo que faltaba, y lo que faltaba podía ser una
+	 * operación que otro dispositivo acababa de apuntar.
+	 */
+	libro?: { guardar: Transaction[]; borrar: string[] };
+}
+
 export interface StorageProvider {
 	isLocal: boolean;
 	
 	// Data
 	/**
-	 * Escribe el documento del usuario y devuelve la revisión resultante.
-	 *
-	 * ⚠️ Con `revEsperada` la escritura es **condicional**: se rechaza con
-	 * `ConflictoDeSincronizacion` si la nube ya no está en esa revisión. Sin ella
-	 * pisa, que es el comportamiento de siempre y el que sigue necesitando la
-	 * exportación/importación. Ver `rev` en `UserData`.
+	 * Escribe la cartera, y los cambios del libro si los hay, y devuelve la revisión resultante
+	 * (`null` si el backend no lleva contador). Siempre es condicional: ver `OpcionesDeGuardado`.
 	 */
 	saveUserData(
 		userId: string,
 		data: Partial<UserData>,
-		opciones?: { revEsperada?: number | null }
+		opciones?: OpcionesDeGuardado
 	): Promise<number | null>;
+	/** `null`: la cuenta no tiene cartera. Una lectura fallida **lanza**, no devuelve `null`. */
 	loadUserData(userId: string): Promise<UserData | null>;
 	/**
 	 * Escucha el documento del usuario y avisa de **los cambios que vienen de fuera**.
@@ -96,7 +109,6 @@ export interface StorageProvider {
 	subscribeUserData?(userId: string, alCambiar: (data: UserData) => void): () => void;
 	
 	// Transactions (Ledger)
-	saveTransactions?(userId: string, transactions: Transaction[]): Promise<void>;
 	/**
 	 * El libro de movimientos, o `null` si **no se ha podido saber**.
 	 *
@@ -113,20 +125,18 @@ export interface StorageProvider {
 	
 	// History
 	saveHistory(userId: string, points: HistoryPoint[]): Promise<void>;
+	/** Lanza si no se pudo leer, para que nadie guarde encima creyéndolo vacío. */
 	loadHistory(userId: string): Promise<HistoryPoint[]>;
 
 	// Log de ediciones manuales de participaciones
 	saveHoldingEdits?(userId: string, edits: HoldingEdit[]): Promise<void>;
+	/** Lanza si no se pudo leer. */
 	loadHoldingEdits?(userId: string): Promise<HoldingEdit[]>;
 	
 	// Auth (optional for Local)
 	login?(): Promise<any>;
 	logout?(): Promise<void>;
 	onAuthStateChanged?(callback: (user: any | null) => void): (() => void) | void;
-	
-	// Export/Import (Local DB mostly)
-	getAllData?(): Promise<any>;
-	importAllData?(data: any): Promise<void>;
 	
 	// Delete Account
 	deleteAccount?(): Promise<void>;

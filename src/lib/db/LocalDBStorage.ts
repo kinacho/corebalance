@@ -1,5 +1,6 @@
 import Dexie, { type Table } from 'dexie';
-import type { StorageProvider, UserData, HistoryPoint } from './types';
+import type { StorageProvider, UserData, HistoryPoint, OpcionesDeGuardado } from './types';
+import { fusionarLibro } from '$lib/sync-merge';
 import type { Transaction } from '$lib/types';
 import type { HoldingEdit } from '$lib/history/types';
 import { browser } from '$app/environment';
@@ -39,7 +40,11 @@ export class LocalDBStorage implements StorageProvider {
 	 * para decir «no llevo contador», que es lo que el store lee como «no hay guarda
 	 * que aplicar».
 	 */
-	async saveUserData(userId: string, data: Partial<UserData>): Promise<number | null> {
+	async saveUserData(
+		userId: string,
+		data: Partial<UserData>,
+		{ libro }: OpcionesDeGuardado = {}
+	): Promise<number | null> {
 		if (!localDB) return null;
 		const existing = await localDB.userData.get(userId);
 
@@ -64,6 +69,13 @@ export class LocalDBStorage implements StorageProvider {
 		};
 
 		await localDB.userData.put(merged as UserData & { id: string });
+		if (libro) {
+			const items = fusionarLibro(await this.loadTransactions(userId), libro.guardar, {
+				guardar: libro.guardar.map((t) => t.id),
+				borrar: libro.borrar
+			});
+			await localDB.transactions.put({ userId, items });
+		}
 		return null;
 	}
 
@@ -71,11 +83,6 @@ export class LocalDBStorage implements StorageProvider {
 		if (!localDB) return null;
 		const data = await localDB.userData.get(userId);
 		return data || null;
-	}
-
-	async saveTransactions(userId: string, items: Transaction[]): Promise<void> {
-		if (!localDB) return;
-		await localDB.transactions.put({ userId, items });
 	}
 
 	async loadTransactions(userId: string): Promise<Transaction[]> {
@@ -122,44 +129,6 @@ export class LocalDBStorage implements StorageProvider {
 				callback({ uid: 'local_user', displayName: 'Local User' });
 			}, 0);
 		}
-	}
-
-	async getAllData(): Promise<any> {
-		if (!localDB) return null;
-		const userData = await localDB.userData.toArray();
-		const history = await localDB.history.toArray();
-		const transactions = await localDB.transactions.toArray();
-		const holdingEdits = await localDB.holdingEdits.toArray();
-		return { userData, history, transactions, holdingEdits };
-	}
-
-	/**
-	 * ⚠️ La guarda era `if (!localDB || !data) return`, así que un objeto **sin nada que
-	 * restaurar** vaciaba las cuatro tablas y no ponía nada en su lugar: la restauración de
-	 * un respaldo se convertía en el borrado de la cartera, y `SyncModal` recarga la página
-	 * 1,5 s después, con lo que el usuario no llega a ver qué ha pasado. No basta con que el
-	 * llamante valide —`validateImportData()` da por bueno `{ history: [] }`, y así está
-	 * fijado en `utils.test.ts`—: la comprobación tiene que estar donde se hace el daño, que
-	 * es aquí. Vaciar no es un caso de uso de esta función; para eso está `deleteAccount()`.
-	 */
-	async importAllData(data: any): Promise<void> {
-		if (!localDB || !data) return;
-
-		const trae = (c: unknown) => Array.isArray(c) && c.length > 0;
-		if (!trae(data.userData) && !trae(data.history) && !trae(data.transactions) && !trae(data.holdingEdits)) {
-			return;
-		}
-
-		await localDB.transaction('rw', localDB.userData, localDB.history, localDB.transactions, localDB.holdingEdits, async () => {
-			await localDB.userData.clear();
-			await localDB.history.clear();
-			await localDB.transactions.clear();
-			await localDB.holdingEdits.clear();
-			if (data.userData?.length) await localDB.userData.bulkPut(data.userData);
-			if (data.history?.length) await localDB.history.bulkPut(data.history);
-			if (data.transactions?.length) await localDB.transactions.bulkPut(data.transactions);
-			if (data.holdingEdits?.length) await localDB.holdingEdits.bulkPut(data.holdingEdits);
-		});
 	}
 
 	async deleteAccount(): Promise<void> {

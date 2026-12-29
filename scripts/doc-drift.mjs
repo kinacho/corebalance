@@ -48,6 +48,14 @@ const MENCIONES_HISTORICAS = new Map([
 		'nunca existió; se cita como aviso de que el documento la inventó (ver la nota del mapa de desviación)'
 	],
 	[
+		'getAllData',
+		'se borró en la 1.24; se cita para explicar por qué exportar e importar ya no pasan por el almacenamiento'
+	],
+	[
+		'importAllData',
+		'se borró en la 1.24 junto a la anterior, y por el mismo motivo'
+	],
+	[
 		'DARK_SURFACE',
 		'nunca existió; se cita como aviso de que el documento la inventó'
 	],

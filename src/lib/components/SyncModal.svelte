@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { fade, slide } from 'svelte/transition';
-	import { storageProvider } from '$lib/db';
 	import { onMount, onDestroy } from 'svelte';
 	import { bloquearScroll, desbloquearScroll } from '$lib/modal-lock';
 	import * as QRCode from 'qrcode';
 	import { MAX_SYNC_URL_LENGTH, encodeSyncPayload, syncUrl } from '$lib/sync-payload';
 	import { portfolio } from '$lib/stores/portfolio.svelte';
 	import { LL } from '$lib/i18n/i18n-svelte';
-	import { formatDate, validateImportData } from '../utils';
+	import { leerRespaldo } from '$lib/respaldo';
+	import { formatDateTime } from '../utils';
 
 	interface Props {
 		onClose: () => void;
@@ -83,22 +83,14 @@
 	}
 
 	// File Handling
-	async function handleExport() {
-		if (!storageProvider.getAllData) {
-			fileStatus = $LL.sync.status_export_not_supported();
-			return;
-		}
+	/**
+	 * ⚠️ Los dos pasan por el store y no por `storageProvider`: con la nube activada, el
+	 * proveedor exige sesión, así que quien no la tenía —el usuario por defecto de esta app— no
+	 * podía ni guardar un respaldo ni recuperarlo.
+	 */
+	function handleExport() {
 		try {
-			const data = await storageProvider.getAllData();
-			const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-			const url = URL.createObjectURL(blob);
-			const a = document.createElement('a');
-			a.href = url;
-			a.download = `corebalance_backup_${formatDate()}.json`;
-			document.body.appendChild(a);
-			a.click();
-			document.body.removeChild(a);
-			URL.revokeObjectURL(url);
+			portfolio.exportJSON(portfolio.respaldo());
 			fileStatus = $LL.sync.status_export_success();
 		} catch (e: any) {
 			fileStatus = $LL.sync.status_export_error({ error: e.message });
@@ -111,30 +103,16 @@
 		if (!file) return;
 
 		fileStatus = $LL.sync.status_reading();
-		const reader = new FileReader();
-		reader.onload = async (e) => {
-			try {
-				const content = e.target?.result as string;
-				const data = JSON.parse(content);
-				
-				if (!validateImportData(data)) {
-					throw new Error($LL.sync.status_invalid_format());
-				}
-				
-				if (!storageProvider.importAllData) {
-					throw new Error($LL.sync.status_not_supported());
-				}
-				
-				await storageProvider.importAllData(data);
-				fileStatus = $LL.sync.status_success_reload();
-				setTimeout(() => {
-					window.location.reload();
-				}, 1500);
-			} catch (err: any) {
-				fileStatus = $LL.sync.status_import_error({ error: err.message });
-			}
-		};
-		reader.readAsText(file);
+		try {
+			const respaldo = leerRespaldo(JSON.parse(await file.text()));
+			if (!respaldo) throw new Error($LL.sync.status_invalid_format());
+			portfolio.restaurar(respaldo);
+			fileStatus = $LL.sync.status_success();
+		} catch (err: any) {
+			fileStatus = $LL.sync.status_import_error({ error: err.message });
+		}
+		// Sin vaciarlo, volver a elegir el mismo fichero no dispara nada.
+		target.value = '';
 	}
 	onMount(() => {
 		const handleKeydown = (e: KeyboardEvent) => {
@@ -212,6 +190,17 @@
 					</div>
 					{#if fileStatus}
 						<div class="status-msg" transition:fade>{fileStatus}</div>
+					{/if}
+					{#if portfolio.copiasApartadas.length > 0}
+						<div class="copias">
+							<h3>{$LL.sync.copies_title()}</h3>
+							<p class="section-desc">{$LL.sync.copies_desc()}</p>
+							{#each portfolio.copiasApartadas as copia (copia.fecha)}
+								<button class="action-btn" onclick={() => portfolio.exportJSON(copia.respaldo)}>
+									{$LL.sync.btn_download_copy({ date: formatDateTime(copia.fecha) })}
+								</button>
+							{/each}
+						</div>
 					{/if}
 				</div>
 			{:else if activeTab === 'p2p'}
@@ -413,9 +402,38 @@
 		margin-bottom: 1.5rem;
 	}
 
-	.actions-grid {
+	.actions-grid,
+	.copias {
 		display: grid;
 		gap: 1rem;
+	}
+
+	.copias {
+		margin-top: 1.5rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--border-glass);
+	}
+
+	.copias h3,
+	.copias .section-desc {
+		margin: 0;
+	}
+
+	.copias .action-btn {
+		padding: 0.75rem;
+		font-size: 0.9rem;
+		background: var(--bg-card-hover);
+		color: var(--text-primary);
+		border-color: var(--border-subtle);
+	}
+
+	.copias .action-btn:hover {
+		border-color: var(--border-strong);
+	}
+
+	.copias h3 {
+		font-size: 1rem;
+		color: var(--text-primary);
 	}
 
 	.action-btn {

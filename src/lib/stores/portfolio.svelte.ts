@@ -1,6 +1,6 @@
 import { get } from 'svelte/store';
 import { LL } from '$lib/i18n/i18n-svelte';
-import { DEFAULT_CORE_ASSETS, DEFAULT_SATELLITE_ASSETS, DEFAULT_STOCK_ASSETS, STORAGE_KEY_HOLDINGS, STORAGE_KEY_CONTRIBUTION, STORAGE_KEY_ASSETS, STORAGE_KEY_PRICES, STORAGE_KEY_EDITS } from '$lib/constants';
+import { DEFAULT_CORE_ASSETS, DEFAULT_SATELLITE_ASSETS, DEFAULT_STOCK_ASSETS, STORAGE_KEY_HOLDINGS, STORAGE_KEY_CONTRIBUTION, STORAGE_KEY_ASSETS, STORAGE_KEY_PRICES, STORAGE_KEY_EDITS, STORAGE_KEY_SYNC, STORAGE_KEY_COPIES, STORAGE_KEY_THEME } from '$lib/constants';
 import type { Asset, AssetCategory, FundamentalData, HoldingData, HoldingsMap, PortfolioPosition, PortfolioState, PriceData, RebalanceResult, Transaction } from '$lib/types';
 import { calculatePortfolioState, calculateRebalance } from '$lib/rebalance';
 import { calculateLedgerHoldings, type LedgerHoldings } from '$lib/ledger';
@@ -20,6 +20,22 @@ import {
 } from '$lib/history';
 import { storageProvider } from '$lib/db';
 import { SYNC_PAYLOAD_VERSION, type SyncPayload } from '$lib/sync-payload';
+import type { Respaldo } from '$lib/respaldo';
+import { NO_TRACK_KEY } from '$lib/analytics-opt-out';
+import {
+	SIN_CAMBIOS,
+	baseConPendientes,
+	baseDe,
+	cambiosDelLibro,
+	cambiosQueAplicar,
+	decidirCarga,
+	fusionarLibro,
+	hayCambios,
+	leerMeta,
+	mismaCartera,
+	type BaseDelLibro,
+	type MetaSync
+} from '$lib/sync-merge';
 import type { HistoryPoint, UserData } from '$lib/db/types';
 import { ConflictoDeSincronizacion } from '$lib/db/types';
 import { formatDate } from '$lib/utils';
@@ -33,6 +49,22 @@ import { calcularConcentracion } from '$lib/concentracion';
 import { resolveIndexKey, priceProxyOf } from '$lib/lookthrough';
 import { calculateTaxAwareRebalance } from '$lib/traspaso';
 import { meritaApuntar, type PlanDeTraspaso } from '$lib/traspaso-libro';
+
+/** Una versión de la cartera que se apartó en vez de pisarse. Ver `apartarCopia`. */
+export interface CopiaApartada {
+	/** La cuenta a la que pertenecía. `null`: se hizo sin sesión. */
+	uid: string | null;
+	fecha: number;
+	respaldo: Respaldo;
+}
+
+/**
+ * Quita el ruido de coma flotante sin comerse decimales de verdad.
+ *
+ * ⚠️ Eran **tres** decimales, y 0,0512 bitcoin se guardaban como 0,051: la app enseñaba una
+ * cantidad distinta de la del bróker en cuanto se recargaba. Ocho es lo que usa el que más.
+ */
+const sinRuido = (n: number) => Math.round(n * 1e8) / 1e8;
 
 /**
  * Rellena los campos que las carteras guardadas antes de que existieran no
@@ -584,14 +616,21 @@ export class PortfolioStore {
 			this.authLoading = false;
 			this.user = user;
 			
+			this.nubeLista = false;
+			this.historialListo = false;
 			if (user) {
 				await this.loadFromCloud();
-				// Después de la carga inicial, no antes: la escucha compara contra
-				// `revVista`, y sin haberla anotado el primer aviso sería un falso positivo.
+				// Después de la carga inicial, no antes: la escucha compara contra la revisión
+				// leída, y sin haberla anotado el primer aviso sería un falso positivo.
 				this.escucharLaNube(user.uid);
 			} else {
 				this.dejarDeEscucharLaNube();
-				this.revVista = null;
+				/*
+				 * ⚠️ Aquí se marca como **hecho sin sesión** lo que haya en este navegador, y tiene
+				 * que ser antes de que nadie pulse «Entrar»: después ya no hay forma de distinguir
+				 * una cartera de prueba de un cambio de la cuenta que no llegó a subir.
+				 */
+				if (!this.meta) this.guardarMeta({ uid: null, rev: null, pendiente: true, libro: null });
 			}
 
 			this.isInitialized = true;
@@ -624,22 +663,51 @@ export class PortfolioStore {
 	private fundamentalesEnCurso = false;
 
 	/**
-	 * La revisión del documento de la nube que esta sesión cree tener.
+	 * De quién es lo que hay en este navegador, qué revisión de la nube tiene debajo y qué le
+	 * falta por subir. Se guarda en disco con cada cambio. `null`: navegador que viene de una
+	 * versión sin marca, y no se estrena hasta saber de quién es.
 	 *
-	 * ⚠️ **No es un dato de la cartera, es la memoria de contra qué se puede escribir.**
-	 * Se manda en cada guardado como *compare-and-set* y la escritura se rechaza si la
-	 * nube ya no está ahí — que es lo que impide que una pestaña con el estado de hace
-	 * horas suba ese estado encima del bueno. `null` significa «todavía no he leído» o
-	 * «este documento es anterior al contador», y entonces no hay guarda que aplicar.
+	 * ⚠️ **`meta.rev` es la memoria de contra qué se puede escribir.** Se manda en cada guardado
+	 * como *compare-and-set* y la escritura se rechaza si la nube ya no está ahí — que es lo que
+	 * impide que una pestaña con el estado de hace horas lo suba encima del bueno.
 	 */
-	private revVista: number | null = null;
+	private meta: MetaSync | null = null;
+	/**
+	 * El libro que tenía la nube la última vez que esta pestaña lo vio. `null`: no se sabe.
+	 *
+	 * En memoria y no en disco, porque es de **esta pestaña**: `localStorage` lo comparten
+	 * todas, y con la base de otra una operación suya parecería borrada aquí.
+	 */
+	private baseLibro: BaseDelLibro | null = null;
+	/** Esta sesión ha leído la nube. Hasta entonces no se escribe en ella. */
+	private nubeLista = false;
+	/** El historial guardado se ha leído: sin eso, guardar el punto de hoy borraría los demás. */
+	private historialListo = false;
+	/** El navegador se está vaciando —cierre de sesión, cuenta borrada—: ya no se escribe nada. */
+	private cerrado = false;
+	/** Sube con cada cambio local: dice si se tocó algo mientras una subida estaba en camino. */
+	private edicion = 0;
 	/** Baja de la escucha en tiempo real. Ver `escucharLaNube`. */
 	private bajaDeEscucha: (() => void) | null = null;
+	private temporizadorDeSubida: ReturnType<typeof setTimeout> | undefined;
 
-	// --- Cola de guardado en nube (evita race conditions) ---
-	private _cloudSavePending = false;
-	private _cloudSaveInProgress = false;
-	private _cloudSaveDebounceTimer: ReturnType<typeof setTimeout> | undefined;
+	/** Las versiones de este navegador que se apartaron en vez de pisarse. Ver `apartarCopia`. */
+	private copias = $state<CopiaApartada[]>([]);
+
+	/**
+	 * Todo lo que habla con la nube va de uno en uno.
+	 *
+	 * ⚠️ Había una bandera de «guardando» y quien la encontraba puesta **se iba sin hacer nada**.
+	 * Al rechazarse una escritura, la recarga intentaba subir con la bandera aún puesta: ni subía
+	 * ni aplicaba la nube, y el siguiente cambio pisaba al otro dispositivo — justo lo que el
+	 * rechazo acababa de impedir. Una cola no tiene ese camino.
+	 */
+	private colaNube: Promise<unknown> = Promise.resolve();
+	private enSerie<T>(tarea: () => Promise<T>): Promise<T> {
+		const turno = this.colaNube.then(tarea);
+		this.colaNube = turno.catch(() => {});
+		return turno;
+	}
 
 	private initPolling() {
 		if (typeof window === 'undefined') return;
@@ -672,11 +740,18 @@ export class PortfolioStore {
 			}
 		};
 		document.addEventListener('visibilitychange', this.visibilityHandler);
+		window.addEventListener('online', this.alVolverLaRed);
 	}
+
+	/** Lo que se tocó sin conexión se quedaba sin subir hasta el siguiente cambio. */
+	private alVolverLaRed = () => {
+		if (this.meta?.pendiente) this.scheduleCloudSave();
+	};
 
 	private cleanupPolling() {
 		if (this.pollingTimeoutId) clearTimeout(this.pollingTimeoutId);
-		if (this._cloudSaveDebounceTimer) clearTimeout(this._cloudSaveDebounceTimer);
+		clearTimeout(this.temporizadorDeSubida);
+		window.removeEventListener('online', this.alVolverLaRed);
 		if (this.visibilityHandler) document.removeEventListener('visibilitychange', this.visibilityHandler);
 		if (this.authUnsubscribe) this.authUnsubscribe();
 		// Una escucha de Firestore que sobrevive al store es una fuga y, peor, sigue
@@ -684,118 +759,272 @@ export class PortfolioStore {
 		this.dejarDeEscucharLaNube();
 	}
 
-	/**
-	 * Encola un guardado en la nube con debounce de 300ms.
-	 * Garantiza que si se llaman múltiples guardados rápidamente (ej: añadir
-	 * varias transacciones seguidas), solo se ejecuta UNO al final con el
-	 * estado más reciente, evitando race conditions en Firestore.
-	 */
+	/** Sube los cambios 300 ms después del último: teclear una cifra no son cinco guardados. */
 	private scheduleCloudSave() {
 		if (!this.user) return;
-		this._cloudSavePending = true;
-		if (this._cloudSaveDebounceTimer) clearTimeout(this._cloudSaveDebounceTimer);
-		this._cloudSaveDebounceTimer = setTimeout(() => {
-			this._flushCloudSave();
-		}, 300);
+		clearTimeout(this.temporizadorDeSubida);
+		this.temporizadorDeSubida = setTimeout(() => this.enSerie(() => this.subir()), 300);
 	}
 
-	private async _flushCloudSave(force = false) {
-		if (!this.user) return;
-		// Sin force, solo ejecutar si hay un guardado pendiente
-		if (!force && !this._cloudSavePending) return;
-		// Si ya hay una escritura en curso, reprogramamos para después
-		if (this._cloudSaveInProgress) {
-			if (!force) {
-				if (this._cloudSaveDebounceTimer) clearTimeout(this._cloudSaveDebounceTimer);
-				this._cloudSaveDebounceTimer = setTimeout(() => {
-					this._flushCloudSave();
-				}, 500);
-			}
-			return;
+	private guardarMeta(meta: MetaSync) {
+		this.meta = meta;
+		if (typeof localStorage === 'undefined' || this.cerrado) return;
+		try { localStorage.setItem(STORAGE_KEY_SYNC, JSON.stringify(meta)); } catch (_) {}
+	}
+
+	/** Los cambios del libro que faltan por subir. `null`: no se sabe contra qué comparar. */
+	private cambiosPendientes() {
+		return this.baseLibro && cambiosDelLibro(this.baseLibro, $state.snapshot(this.transactions) as Transaction[]);
+	}
+
+	private async subir() {
+		// ⚠️ La demo comparte los campos con la cartera de verdad: sin esto, entrar en ella justo
+		// después de un cambio subía la cartera de ejemplo a la cuenta.
+		if (!this.user || this.isDemo || this.cerrado) return;
+		if (!this.nubeLista) {
+			// La lectura inicial falló. Se repite antes de escribir nada, y si vuelve a fallar los
+			// cambios siguen aquí, marcados como pendientes.
+			await this.reconciliar('arranque');
+			if (!this.nubeLista) return;
 		}
-		this._cloudSavePending = false;
-		this._cloudSaveInProgress = true;
+		if (!this.meta?.pendiente) return;
+
+		const uid = this.user.uid;
+		const edicion = this.edicion;
+		const libro = $state.snapshot(this.transactions) as Transaction[];
+		const cambios = this.cambiosPendientes();
+		const guardar = new Set(cambios?.guardar);
 		try {
-			const dataToSave = {
-				holdings: $state.snapshot(this.holdings),
-				contribution: this.contribution,
-				isPrivate: this.isPrivate,
-				coreAssets: $state.snapshot(this.coreAssets),
-				satelliteAssets: $state.snapshot(this.satelliteAssets),
-				stockAssets: $state.snapshot(this.stockAssets),
-				updatedAt: new Date().toISOString()
-			};
-			/*
-			 * ⚠️ **Escritura condicional: se dice qué revisión creíamos tener.** Sin esto,
-			 * una pestaña con el estado de hace horas subía ese estado entero encima del
-			 * bueno y la app se comía el cambio hecho en el otro dispositivo. Ver `rev` en
-			 * `db/types.ts`.
-			 */
-			const nuevaRev = await storageProvider.saveUserData(this.user.uid, dataToSave, {
-				revEsperada: this.revVista
+			const rev = await storageProvider.saveUserData(
+				uid,
+				{ ...this.contenidoLocal(), isPrivate: this.isPrivate, updatedAt: new Date().toISOString() },
+				{
+					revEsperada: this.meta.rev,
+					...(cambios && {
+						libro: { guardar: libro.filter((t) => guardar.has(t.id)), borrar: cambios.borrar }
+					})
+				}
+			);
+			if (this.user?.uid !== uid) return;
+			if (cambios) this.baseLibro = baseDe(libro);
+			this.guardarMeta({
+				uid,
+				rev,
+				pendiente: edicion !== this.edicion || !cambios,
+				libro: this.cambiosPendientes()
 			});
-			if (nuevaRev !== null) this.revVista = nuevaRev;
-			if (storageProvider.saveTransactions) {
-				await storageProvider.saveTransactions(this.user.uid, $state.snapshot(this.transactions));
-			}
-			// Si mientras guardábamos entró otro cambio, lo enviamos ahora
-			if (this._cloudSavePending) {
-				this._cloudSavePending = false;
-				await this._flushCloudSave();
-			}
 		} catch (e) {
 			/*
 			 * ⚠️ **Un conflicto NO se reintenta, y esa es la diferencia con cualquier otro
 			 * fallo.** Reintentar es literalmente lo que destruía el dato: significa «la
 			 * nube cambió desde que la leí», así que volver a mandar lo mío es pisar el
-			 * cambio de otro dispositivo otra vez, ahora con más ganas. Se recarga y se
-			 * **dice**, porque adoptar lo remoto en silencio es hacer desaparecer lo que el
-			 * usuario acababa de tocar.
+			 * cambio de otro dispositivo otra vez, ahora con más ganas. Se relee, se adopta lo
+			 * que haya, y lo de aquí se aparta y **se dice**.
 			 */
 			if (e instanceof ConflictoDeSincronizacion) {
 				console.warn('[Portfolio] La nube cambió desde la última lectura. Recargando.');
-				this._cloudSavePending = false;
-				ui.addToast(get(LL).toasts.sync_conflict(), 'info');
-				await this.loadFromCloud();
+				await this.reconciliar('conflicto');
 				return;
 			}
 			console.error('Storage save error:', e);
 			ui.addToast(get(LL).toasts.save_error(), 'error');
-			// Reintentar si había un guardado pendiente
-			if (this._cloudSavePending) {
-				if (this._cloudSaveDebounceTimer) clearTimeout(this._cloudSaveDebounceTimer);
-				this._cloudSaveDebounceTimer = setTimeout(() => this._flushCloudSave(), 3000);
-			}
-		} finally {
-			this._cloudSaveInProgress = false;
 		}
 	}
 
-	/** @deprecated Usar scheduleCloudSave() internamente. Mantenido para compatibilidad. */
-	private saveToCloud() {
-		this.scheduleCloudSave();
+	/** ¿Hay aquí algo que se pueda perder? */
+	private get hayAlgo() {
+		const activos = this.coreAssets.length + this.satelliteAssets.length + this.stockAssets.length;
+		return activos + this.transactions.length + Object.keys(this.holdings).length > 0;
+	}
+
+	private contenidoLocal() {
+		return {
+			holdings: $state.snapshot(this.holdings) as HoldingsMap,
+			contribution: this.contribution,
+			coreAssets: $state.snapshot(this.coreAssets) as Asset[],
+			satelliteAssets: $state.snapshot(this.satelliteAssets) as Asset[],
+			stockAssets: $state.snapshot(this.stockAssets) as Asset[]
+		};
+	}
+
+	/** Lo que dice la nube, con la misma limpieza que recibe la copia local. */
+	private contenidoDeLaNube(d: UserData) {
+		return {
+			holdings: this.sanitizeHoldings(d.holdings || {}),
+			contribution: d.contribution || 0,
+			coreAssets: normalizeAssets(d.coreAssets ?? []),
+			satelliteAssets: normalizeAssets(d.satelliteAssets ?? []),
+			stockAssets: normalizeAssets(d.stockAssets ?? [])
+		};
 	}
 
 	/**
-	 * Vuelca en el store un documento venido de la nube.
+	 * Lee la nube y la pone de acuerdo con lo que hay aquí.
 	 *
-	 * Extraído de `loadFromCloud` al aparecer su segundo consumidor —la escucha en
-	 * tiempo real—, y por el motivo de siempre en este repo: escrito dos veces, las dos
-	 * copias divergen, y aquí divergir significa que un dispositivo aplica un campo que
-	 * el otro no. `revVista` se actualiza aquí porque va indisolublemente unido a los
-	 * datos que se acaban de adoptar: separarlos es cómo se pierde la guarda.
+	 * ⚠️ **Es el único sitio donde se decide qué copia manda**, y lo usan los tres caminos: el
+	 * arranque, una escritura rechazada y el aviso de otro dispositivo. Cada uno tenía su
+	 * criterio, y el aviso no leía el libro: lo del móvil llegaba al PC sin sus operaciones, y el
+	 * siguiente guardado del PC las borraba de la nube por no tenerlas.
+	 *
+	 * Se lee todo primero y se decide después **sin esperar a nada**, para que un cambio hecho
+	 * durante la lectura entre en la decisión. La regla de quién gana está en `decidirCarga`.
 	 */
-	private aplicarDatosDeLaNube(userData: UserData) {
-		this.revVista = userData.rev ?? this.revVista;
-		this.holdings = this.sanitizeHoldings(userData.holdings || {});
-		this.contribution = userData.contribution || 0;
-		this.isPrivate = userData.isPrivate ?? this.isPrivate;
-		if (userData.coreAssets && Array.isArray(userData.coreAssets)) this.coreAssets = normalizeAssets(userData.coreAssets);
-		if (userData.satelliteAssets && Array.isArray(userData.satelliteAssets)) this.satelliteAssets = normalizeAssets(userData.satelliteAssets);
-		if (userData.stockAssets && Array.isArray(userData.stockAssets)) this.stockAssets = normalizeAssets(userData.stockAssets);
+	private async reconciliar(motivo: 'arranque' | 'conflicto' | 'aviso') {
+		const uid = this.user?.uid;
+		if (!uid) return;
+		// En la demo no se toca nada; `exitDemo` vuelve a pasar por aquí.
+		if (this.isDemo) {
+			this.nubeLista = false;
+			return;
+		}
 
-		// Sincronizar localStorage con los datos cargados de la nube
+		let nube: UserData | null;
+		let libroNube: Transaction[] | null;
+		let ajustesNube: HoldingEdit[] | null;
+		try {
+			[nube, libroNube, ajustesNube] = await Promise.all([
+				storageProvider.loadUserData(uid),
+				storageProvider.loadTransactions ? storageProvider.loadTransactions(uid) : [],
+				storageProvider.loadHoldingEdits
+					? storageProvider.loadHoldingEdits(uid).catch((e) => {
+							console.error('Holding edits load error:', e);
+							return null;
+						})
+					: []
+			]);
+		} catch (e) {
+			console.error('Storage load error:', e);
+			ui.addToast(get(LL).toasts.load_error(), 'error');
+			return;
+		}
+		if (this.user?.uid !== uid || this.isDemo) return;
+
+		const meta = this.meta;
+		const local = this.contenidoLocal();
+		const libroLocal = $state.snapshot(this.transactions) as Transaction[];
+		const deLaNube = nube && this.contenidoDeLaNube(nube);
+		const marcaLocal = localStorage.getItem('corebalance_updatedAt');
+		const mismoLibro = !libroNube || !hayCambios(cambiosDelLibro(baseDe(libroNube), libroLocal));
+		const iguales =
+			!!deLaNube && mismaCartera(local, deLaNube) && (meta?.uid === uid || mismoLibro);
+
+		const decision = decidirCarga({
+			meta,
+			uid,
+			nube: nube && { rev: nube.rev ?? null },
+			hayLocal: this.hayAlgo,
+			iguales,
+			localMasReciente:
+				!!marcaLocal && !!nube?.updatedAt && new Date(marcaLocal) > new Date(nube.updatedAt)
+		});
+
+		try {
+			const deOtraCuenta = !!meta?.uid && meta.uid !== uid;
+			if (decision === 'nube-con-copia' || (deOtraCuenta && meta.pendiente)) {
+				this.apartarCopia(meta?.uid ?? null, this.snapshotForTransfer());
+			} else if (!meta && decision === 'subir' && deLaNube && !iguales) {
+				// Sólo al estrenar la marca: aquí manda la hora, que puede equivocarse.
+				const { holdings, contribution, ...assets } = deLaNube;
+				this.apartarCopia(uid, {
+					v: SYNC_PAYLOAD_VERSION,
+					assets,
+					holdings,
+					contribution,
+					transactions: libroNube ?? []
+				});
+			}
+		} catch (e) {
+			// Sin copia no se sustituye nada: la nube sigue bien y lo de aquí, también.
+			console.error('Backup copy error:', e);
+			ui.addToast(get(LL).toasts.load_error(), 'error');
+			return;
+		}
+
+		const esSuyo = !meta || meta.uid === uid || (meta.uid === null && decision === 'subir');
+		if (decision !== 'subir') {
+			const c = deLaNube ?? this.contenidoDeLaNube({} as UserData);
+			if (deLaNube || decision === 'vaciar') {
+				this.holdings = c.holdings;
+				this.contribution = c.contribution;
+				this.coreAssets = c.coreAssets;
+				this.satelliteAssets = c.satelliteAssets;
+				this.stockAssets = c.stockAssets;
+				this.isPrivate = nube?.isPrivate ?? this.isPrivate;
+			}
+		}
+
+		if (libroNube) {
+			this.transactions = fusionarLibro(
+				libroNube,
+				libroLocal,
+				cambiosQueAplicar({
+					meta,
+					uid,
+					decision,
+					hayNube: nube !== null,
+					pendientes: this.cambiosPendientes(),
+					enLocal: libroLocal.length,
+					enNube: libroNube.length
+				})
+			);
+			this.baseLibro = baseDe(libroNube);
+		} else {
+			/**
+			 * ⚠️ **Una lectura fallida no es un libro vacío**: se conserva el de aquí, si es de
+			 * esta cuenta, y **se avisa**. Si tampoco se sabe qué tenía la nube, no se sube ni se
+			 * borra ninguna operación hasta que una lectura funcione.
+			 */
+			console.warn('[Portfolio] No se pudo leer el libro de movimientos de la nube. Se conserva la copia local.');
+			ui.addToast(get(LL).toasts.ledger_load_failed(), 'error');
+			if (!esSuyo) {
+				this.transactions = [];
+				this.baseLibro = null;
+			}
+		}
+
+		// Los ajustes se unen por id: quedarse con una de las dos versiones convertiría el cambio
+		// del otro dispositivo en un escalón falso del gráfico.
+		const ajustesLocales = esSuyo ? ($state.snapshot(this.holdingEdits) as HoldingEdit[]) : [];
+		this.holdingEdits = mergeHoldingEdits(ajustesLocales, ajustesNube ?? []);
+
+		const libro = this.cambiosPendientes();
+		const pendiente = decision === 'subir' || (libro ? hayCambios(libro) : this.transactions.length > 0);
+		this.guardarMeta({ uid, rev: nube?.rev ?? null, pendiente, libro });
+		this.nubeLista = true;
 		this.syncLocalStorage();
+		if (ajustesNube && ajustesLocales.length > 0) this.persistHoldingEdits();
+		if (pendiente) this.scheduleCloudSave();
+
+		const { toasts } = get(LL);
+		if (decision === 'nube-con-copia') {
+			ui.addToast(motivo === 'arranque' ? toasts.sync_local_set_aside() : toasts.sync_conflict(), 'info');
+		} else if (motivo === 'aviso' && !(iguales && mismoLibro)) {
+			ui.addToast(toasts.sync_remote_change(), 'info');
+		}
+	}
+
+	/**
+	 * Guarda aparte una versión que está a punto de dejar de verse, para que se pueda descargar.
+	 *
+	 * ⚠️ **Lanza si no puede guardarla**, y quien llama no sustituye nada: una copia que no
+	 * existe es justo lo que no se puede anunciar. Sólo se conservan las tres últimas.
+	 */
+	private apartarCopia(uid: string | null, respaldo: Respaldo) {
+		const copia = { uid, fecha: Date.now(), respaldo };
+		const todas = [copia, ...($state.snapshot(this.copias) as CopiaApartada[])].slice(0, 3);
+		try {
+			localStorage.setItem(STORAGE_KEY_COPIES, JSON.stringify(todas));
+			this.copias = todas;
+		} catch {
+			// Sin sitio para todas: la que importa es la de ahora.
+			localStorage.setItem(STORAGE_KEY_COPIES, JSON.stringify([copia]));
+			this.copias = [copia];
+		}
+	}
+
+	/** Las copias que puede ver quien está usando la app: las suyas y las hechas sin sesión. */
+	get copiasApartadas(): CopiaApartada[] {
+		return this.copias.filter((c) => c.uid === null || c.uid === this.user?.uid);
 	}
 
 	/**
@@ -807,19 +1036,20 @@ export class PortfolioStore {
 	 * de hace horas. El `visibilitychange` que ya existía refresca **precios**, no datos.
 	 * Con esto, un cambio hecho en el otro dispositivo llega solo.
 	 *
-	 * ⚠️ Se ignora un documento cuya revisión no sea **mayor** que la vista. Firestore
-	 * puede reenviar la misma instantánea, y reaplicarla pisaría lo que el usuario esté
-	 * escribiendo en ese momento con un estado idéntico pero llegado tarde.
+	 * ⚠️ Se ignora un documento cuya revisión no sea **mayor** que la vista, y se mira **en su
+	 * turno de la cola**: el aviso de una escritura propia puede llegar antes que su
+	 * confirmación, y mirado al vuelo parecería de otro dispositivo.
 	 */
 	private escucharLaNube(uid: string) {
 		this.dejarDeEscucharLaNube();
 		if (!storageProvider.subscribeUserData) return;
 		this.bajaDeEscucha = storageProvider.subscribeUserData(uid, (userData) => {
-			const revEntrante = userData.rev ?? null;
-			if (revEntrante === null || (this.revVista !== null && revEntrante <= this.revVista)) return;
-			console.log('[Portfolio] Cambio desde otro dispositivo, rev', revEntrante);
-			this.aplicarDatosDeLaNube(userData);
-			ui.addToast(get(LL).toasts.sync_remote_change(), 'info');
+			void this.enSerie(async () => {
+				if (this.user?.uid !== uid) return;
+				const rev = userData.rev ?? null;
+				if (this.nubeLista && (rev === null || rev <= (this.meta?.rev ?? 0))) return;
+				await this.reconciliar('aviso');
+			});
 		});
 	}
 
@@ -831,138 +1061,29 @@ export class PortfolioStore {
 	}
 
 	private async loadFromCloud() {
-		if (!this.user) return;
-		try {
-			// Paralelizamos la carga de todos los datos del usuario
-			const [userData, transactions, history, remoteEdits] = await Promise.all([
-				storageProvider.loadUserData(this.user.uid),
-				storageProvider.loadTransactions ? storageProvider.loadTransactions(this.user.uid) : Promise.resolve([]),
-				storageProvider.loadHistory ? storageProvider.loadHistory(this.user.uid) : Promise.resolve([]),
-				storageProvider.loadHoldingEdits ? storageProvider.loadHoldingEdits(this.user.uid) : Promise.resolve([])
-			]);
-
-			// El log de ediciones se une por id en lugar de resolverse por
-			// last-write-wins: quedarse con la versión perdedora convertiría el
-			// cambio de otro dispositivo en un escalón falso del gráfico.
-			if (remoteEdits.length > 0 || this.holdingEdits.length > 0) {
-				this.holdingEdits = mergeHoldingEdits(
-					$state.snapshot(this.holdingEdits) as HoldingEdit[],
-					remoteEdits
-				);
-				this.persistHoldingEdits();
-			}
-
-			let shouldLoadFromCloud = true;
-
-			if (userData) {
-				/*
-				 * ⚠️ **Anotar la revisión ANTES de decidir nada.** Si se sube la copia local
-				 * sin haberla leído, la escritura condicional de `_flushCloudSave` va con
-				 * `revEsperada: null` contra un documento que sí tiene revisión, la rechaza
-				 * como conflicto y el camino legítimo de «tenía trabajo sin guardar» queda
-				 * roto. Es la primera trampa que apareció al montar esto.
-				 */
-				this.revVista = userData.rev ?? null;
-
-				// Comparar timestamps: si el localStorage tiene datos MÁS RECIENTES
-				// que Firestore (ej: guardado pendiente que no llegó a completarse),
-				// subimos los datos locales en lugar de sobreescribirlos.
-				const localTimestamp = localStorage.getItem('corebalance_updatedAt');
-				const cloudTimestamp = userData.updatedAt;
-				const localIsNewer = localTimestamp && cloudTimestamp
-					? new Date(localTimestamp) > new Date(cloudTimestamp)
-					: false;
-
-				if (localIsNewer) {
-					// Los datos locales son más recientes: subimos a la nube
-					console.log('[Portfolio] localStorage más reciente que Firestore. Subiendo datos locales...');
-					await this._flushCloudSave(true);
-					shouldLoadFromCloud = false;
-				} else {
-					// Los datos de la nube son más recientes: los cargamos
-					this.aplicarDatosDeLaNube(userData);
-				}
-			} else if (Object.keys(this.holdings).length > 0 || this.coreAssets.length > 0 || this.satelliteAssets.length > 0 || this.stockAssets.length > 0) {
-				// No hay datos en la nube pero sí locales: subimos los locales
-				await this._flushCloudSave(true);
-				shouldLoadFromCloud = false;
-			}
-
-			/**
-			 * ⚠️ **Una lectura fallida no es un libro vacío.** `loadTransactions` devuelve
-			 * `null` cuando no se pudo leer —una denegación de reglas de Firestore, la red
-			 * caída—, y entonces no hay nada que comparar: se conserva la copia local que ya
-			 * cargó `loadFromStorage()`, no se persiste el vacío, y **se avisa**.
-			 *
-			 * ⚠️ Lo que se gana aquí es exactamente eso, la señal, y conviene no
-			 * exagerarlo: el `[]` que devolvía antes **no** borraba un libro local con
-			 * datos, porque el desempate por número de items ya lo protegía (`0 >= 2` es
-			 * falso). El daño estaba en callarse — en un navegador nuevo, sin copia local,
-			 * la sesión se quedaba con el libro a cero y la interfaz seguía enseñando coste
-			 * medio, rentabilidad y panel fiscal como si fueran ciertos. Dos tests que
-			 * escribí para esto pasaban también con el defecto puesto y se cayeron en el
-			 * control negativo; lo que sí es daño real está en la exportación, y lo cubre
-			 * `FirebaseStorage.test.ts`.
-			 *
-			 * Se sube la copia local si la hay, que es lo que hará que la nube deje de estar
-			 * vacía en cuanto el permiso exista.
-			 */
-			if (transactions === null) {
-				console.warn('[Portfolio] No se pudo leer el libro de movimientos de la nube. Se conserva la copia local.');
-				ui.addToast(get(LL).toasts.ledger_load_failed(), 'error');
-				if (this.transactions.length > 0) this.scheduleCloudSave();
-			} else if (shouldLoadFromCloud) {
-				// Cargar transacciones: usar las de la nube si hay más que las locales,
-				// o las locales si son más recientes.
-				const localTxJson = localStorage.getItem('corebalance_transactions');
-				const localTxCount = localTxJson ? (JSON.parse(localTxJson) as unknown[]).length : 0;
-				if (transactions.length >= localTxCount) {
-					this.transactions = transactions;
-					// Sincronizar localStorage con las transacciones de la nube
-					try { localStorage.setItem('corebalance_transactions', JSON.stringify(transactions)); } catch (_) {}
-				} else if (transactions.length > 0 && localTxCount === 0) {
-					this.transactions = transactions;
-				}
-				// Si localTxCount > transactions.length, mantenemos las locales (ya cargadas en loadFromStorage)
-				// y las subimos a la nube para sincronizar
-				if (this.user && localTxCount > transactions.length) {
-					console.log('[Portfolio] Más transacciones en local que en nube. Sincronizando...');
-					this.scheduleCloudSave();
-				}
-			}
-			
-			// Si no venía historia en el primer bloque paralelo o está vacía, intentamos cargar/migrar
-			if (history && history.length > 0) {
-				this.history = history;
-			} else {
-				await this.loadHistory();
-			}
-
-			// Tras cargar los activos del usuario, refrescamos precios si han cambiado los activos
-			await this.fetchPrices();
-		} catch (e) {
-			console.error('Storage load error:', e);
-			ui.addToast(get(LL).toasts.load_error(), 'error');
-		}
+		await this.enSerie(() => this.reconciliar('arranque'));
+		if (this.nubeLista) await this.loadHistory();
+		// Tras cargar los activos del usuario, refrescamos precios si han cambiado los activos
+		await this.fetchPrices();
 	}
 
 	private async loadHistory() {
-		if (!this.user) return;
+		const uid = this.user?.uid;
+		if (!uid || this.isDemo) return;
 		try {
-			const points = await storageProvider.loadHistory(this.user.uid);
-			if (points.length > 0) {
-				this.history = points;
-			} else {
+			let points = await storageProvider.loadHistory(uid);
+			if (points.length === 0) {
 				// Fallback a migración de historia local si no hay en nube
 				const { localDB } = await import('$lib/db/LocalDBStorage');
-				if (localDB) {
-					const localHistory = await localDB.history.get('local_user');
-					if (localHistory && localHistory.points.length > 0) {
-						this.history = localHistory.points;
-						await storageProvider.saveHistory(this.user.uid, this.history);
-					}
+				const localHistory = await localDB?.history.get('local_user');
+				if (localHistory && localHistory.points.length > 0) {
+					points = localHistory.points;
+					await storageProvider.saveHistory(uid, points);
 				}
 			}
+			if (this.user?.uid !== uid || this.isDemo) return;
+			this.history = points;
+			this.historialListo = true;
 		} catch (e) {
 			console.error('History load error:', e);
 			ui.addToast(get(LL).toasts.load_error(), 'error');
@@ -970,8 +1091,9 @@ export class PortfolioStore {
 	}
 
 	private async updateHistoryPoints() {
-		if (!this.user || this.globalCapital === 0) return;
-		if (this.history.length === 0) await this.loadHistory();
+		if (!this.user || !this.nubeLista || this.isDemo || this.cerrado || this.globalCapital === 0) return;
+		if (!this.historialListo) await this.loadHistory();
+		if (!this.historialListo || !this.user || this.isDemo) return;
 		const today = formatDate();
 
 		// El snapshot guarda el desglose por categoría y el flujo del día, no solo
@@ -1012,7 +1134,8 @@ export class PortfolioStore {
 
 	/** Sincroniza el localStorage con el estado actual en memoria. */
 	private syncLocalStorage() {
-		if (typeof localStorage === 'undefined') return;
+		// En la demo lo que hay en memoria es la cartera de ejemplo.
+		if (typeof localStorage === 'undefined' || this.isDemo || this.cerrado) return;
 		try {
 			localStorage.setItem(STORAGE_KEY_HOLDINGS, JSON.stringify(this.holdings));
 			localStorage.setItem(STORAGE_KEY_CONTRIBUTION, this.contribution.toString());
@@ -1034,6 +1157,9 @@ export class PortfolioStore {
 		// Guardar timestamp para comparar con la nube al recargar
 		const now = new Date().toISOString();
 		try { localStorage.setItem('corebalance_updatedAt', now); } catch (_) {}
+		this.edicion++;
+		// Sin marca todavía no se sabe de quién es la copia: decide la primera carga.
+		if (this.meta) this.guardarMeta({ ...this.meta, pendiente: true, libro: this.cambiosPendientes() });
 		this.syncLocalStorage();
 		this.scheduleCloudSave();
 	}
@@ -1043,8 +1169,8 @@ export class PortfolioStore {
 		for (const ticker in holdings) {
 			if (holdings[ticker]) {
 				sanitized[ticker] = {
-					shares: Math.round((holdings[ticker].shares ?? 0) * 1000) / 1000,
-					avgCost: Math.round((holdings[ticker].avgCost ?? 0) * 1000) / 1000,
+					shares: sinRuido(holdings[ticker].shares ?? 0),
+					avgCost: sinRuido(holdings[ticker].avgCost ?? 0),
 					useLedger: holdings[ticker].useLedger ?? false
 				};
 			}
@@ -1078,6 +1204,11 @@ export class PortfolioStore {
 			this.isPrivate = localStorage.getItem('corebalance_privacy') === 'true';
 			const savedPrices = localStorage.getItem(STORAGE_KEY_PRICES);
 			if (savedPrices) this.prices = JSON.parse(savedPrices) || {};
+			this.meta = leerMeta(localStorage.getItem(STORAGE_KEY_SYNC));
+			// La base sale de lo que quedó anotado sin subir: sin ello no se sabría distinguir una
+			// operación borrada aquí de una que apuntó otro dispositivo.
+			this.baseLibro = this.meta?.libro ? baseConPendientes(this.transactions, this.meta.libro) : null;
+			this.copias = JSON.parse(localStorage.getItem(STORAGE_KEY_COPIES) ?? '[]');
 		} catch (e) { console.error('Storage access error:', e); }
 	}
 
@@ -1137,6 +1268,10 @@ export class PortfolioStore {
 	 * la nube solo, sin que el traspaso tenga que saber nada de la nube.
 	 */
 	applyTransfer(payload: SyncPayload) {
+		// Un QR o un fichero equivocado no tiene vuelta atrás sin esto.
+		if (!this.isDemo && this.hayAlgo) {
+			this.apartarCopia(this.user?.uid ?? this.meta?.uid ?? null, this.snapshotForTransfer());
+		}
 		this.isDemo = false;
 		this.coreAssets = normalizeAssets(payload.assets.coreAssets ?? []);
 		this.satelliteAssets = normalizeAssets(payload.assets.satelliteAssets ?? []);
@@ -1145,30 +1280,87 @@ export class PortfolioStore {
 		this.contribution = payload.contribution ?? 0;
 		this.transactions = payload.transactions ?? [];
 		this.holdingEdits = payload.holdingEdits ?? [];
+		this.persistHoldingEdits();
 		// El historial no viaja: el del dispositivo que recibe dejaría de corresponder a
 		// esta cartera, así que se descarta y se reconstruye.
 		this.history = [];
+		// Con sesión, el de la cuenta se vuelve a leer: suele ser la misma cartera.
+		this.historialListo = false;
 		this.saveToStorage();
 	}
 
-	async logout() {
+	/** Un respaldo es un traspaso más el historial. Se puede leer sin haber iniciado sesión. */
+	respaldo(): Respaldo {
+		/*
+		 * ⚠️ **Un respaldo que miente es peor que uno que falla.** Si el libro de la nube no se ha
+		 * podido leer y aquí no hay ninguno, el fichero diría «no tenías movimientos».
+		 */
+		if (this.user && !this.baseLibro && this.transactions.length === 0) {
+			throw new Error(get(LL).sync.status_ledger_unread());
+		}
+		return {
+			...this.snapshotForTransfer(),
+			history: $state.snapshot(this.history) as HistoryPoint[],
+			exportedAt: new Date().toISOString()
+		};
+	}
+
+	/** Restaura un respaldo ya leído con `leerRespaldo`: **reemplaza** lo que haya. */
+	restaurar(respaldo: Respaldo) {
+		this.applyTransfer(respaldo);
+		if (respaldo.history?.length) {
+			this.history = respaldo.history;
+			if (this.user && this.nubeLista) {
+				this.historialListo = true;
+				storageProvider
+					.saveHistory(this.user.uid, respaldo.history)
+					.catch((e) => console.error('Update history error:', e));
+			}
+		}
+		void this.fetchPrices();
+	}
+
+	/**
+	 * Borra de este navegador todo lo que es de la persona y deja sus preferencias.
+	 *
+	 * ⚠️ Se borra **por exclusión**: era una lista de claves, y las que nacieron después —el
+	 * registro de ajustes, los mapeos de CSV— se quedaban en el ordenador al cerrar sesión.
+	 */
+	private limpiarNavegador() {
+		// Lo que quede en camino —una respuesta de precios— ya no debe escribir nada.
+		this.cleanupPolling();
+		this.cerrado = true;
+		if (typeof localStorage === 'undefined') return;
+		const preferencias = [STORAGE_KEY_THEME, NO_TRACK_KEY, 'corebalance_tour_seen', 'corebalance_currency', 'corebalance_hidden_history_lines'];
+		for (const clave of Object.keys(localStorage)) {
+			const esDatos = clave.startsWith('corebalance_') || clave.startsWith('csv_mapping_');
+			if (esDatos && !preferencias.includes(clave)) localStorage.removeItem(clave);
+		}
+	}
+
+	/**
+	 * Cierra la sesión y vacía el navegador.
+	 *
+	 * ⚠️ Devuelve `false` **sin cerrar nada** si quedan cambios que no han podido subir: al
+	 * vaciar el navegador desaparecería la única copia. Quien llama pregunta y, si la persona
+	 * insiste, repite con `aunqueSePierda`.
+	 */
+	async logout(aunqueSePierda = false): Promise<boolean> {
 		this.authLoading = true;
 		try {
-			this.cleanupPolling();
-			if (storageProvider.logout) await storageProvider.logout();
-			if (typeof localStorage !== 'undefined') {
-				localStorage.removeItem(STORAGE_KEY_HOLDINGS);
-				localStorage.removeItem(STORAGE_KEY_ASSETS);
-				localStorage.removeItem(STORAGE_KEY_CONTRIBUTION);
-				localStorage.removeItem(STORAGE_KEY_PRICES);
-				localStorage.removeItem('corebalance_transactions');
-				localStorage.removeItem('corebalance_updatedAt');
+			if (!aunqueSePierda && this.meta?.pendiente && this.user) {
+				clearTimeout(this.temporizadorDeSubida);
+				await this.enSerie(() => this.subir());
+				if (this.meta.pendiente) return false;
 			}
+			if (storageProvider.logout) await storageProvider.logout();
+			this.limpiarNavegador();
 			if (typeof sessionStorage !== 'undefined') {
 				sessionStorage.removeItem('bypassLanding');
 			}
 			if (typeof window !== 'undefined') window.location.reload();
 		} catch (e) { console.error('Logout error:', e); } finally { this.authLoading = false; }
+		return true;
 	}
 
 	async fetchPrices() {
@@ -1251,8 +1443,12 @@ export class PortfolioStore {
 			if (core.updated) this.coreAssets = core.assets;
 			if (satellite.updated) this.satelliteAssets = satellite.assets;
 			if (stock.updated) this.stockAssets = stock.assets;
-			if (core.updated || satellite.updated || stock.updated) this.saveToStorage();
-			if (typeof localStorage !== 'undefined') localStorage.setItem(STORAGE_KEY_PRICES, JSON.stringify(this.prices));
+			/*
+			 * ⚠️ `syncLocalStorage()` y no `saveToStorage()`: el TER lo pone la app, no la persona.
+			 * Contado como cambio suyo, abrir la app en un aparato con la cartera vieja la marcaba
+			 * como «lo último que has tocado», y competía con lo que de verdad se cambió en el otro.
+			 */
+			this.syncLocalStorage();
 			if (this.user) await this.updateHistoryPoints();
 		} catch (e) {
 			console.error('Fetch prices error:', e);
@@ -1485,9 +1681,9 @@ export class PortfolioStore {
 		// En modo ledger el cambio ya queda registrado como transacción.
 		if (this.holdings[ticker]?.useLedger) return null;
 
-		const before = Math.round(sharesBefore * 1000) / 1000;
-		const after = Math.round(sharesAfter * 1000) / 1000;
-		if (Math.abs(after - before) < 0.0001) return null;
+		const before = sinRuido(sharesBefore);
+		const after = sinRuido(sharesAfter);
+		if (after === before) return null;
 
 		// Durante el alta inicial no hay pasado que explicar, así que no se pregunta.
 		if (before === 0 && this.history.length === 0 && this.holdingEdits.length === 0) return null;
@@ -1537,7 +1733,7 @@ export class PortfolioStore {
 		if (typeof localStorage !== 'undefined') {
 			try { localStorage.setItem(STORAGE_KEY_EDITS, JSON.stringify(snapshot)); } catch (_) {}
 		}
-		if (this.user && storageProvider.saveHoldingEdits) {
+		if (this.user && this.nubeLista && storageProvider.saveHoldingEdits) {
 			storageProvider
 				.saveHoldingEdits(this.user.uid, snapshot)
 				.catch((e) => console.error('Holding edits save error:', e));
@@ -1546,22 +1742,20 @@ export class PortfolioStore {
 	updateContribution(value: number) { this.contribution = value; this.saveToStorage(); }
 	togglePrivacy() { this.isPrivate = !this.isPrivate; this.saveToStorage(); }
 
-	exportJSON() {
-		const data = {
-			holdings: $state.snapshot(this.holdings),
-			transactions: $state.snapshot(this.transactions),
-			contribution: this.contribution,
-			coreAssets: $state.snapshot(this.coreAssets),
-			satelliteAssets: $state.snapshot(this.satelliteAssets),
-			stockAssets: $state.snapshot(this.stockAssets),
-			isPrivate: this.isPrivate,
-			exportedAt: new Date().toISOString()
-		};
-		const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+	/** Descarga un respaldo en el formato que `leerRespaldo` sabe leer. */
+	exportJSON(respaldo?: Respaldo) {
+		let datos: Respaldo;
+		try {
+			datos = respaldo ?? this.respaldo();
+		} catch (e) {
+			ui.addToast((e as Error).message, 'error');
+			return;
+		}
+		const blob = new Blob([JSON.stringify(datos, null, 2)], { type: 'application/json' });
 		const url = URL.createObjectURL(blob);
 		const a = document.createElement('a');
 		a.href = url;
-		a.download = `corebalance_export_${new Date().toISOString().split('T')[0]}.json`;
+		a.download = `corebalance_backup_${(datos.exportedAt ?? new Date().toISOString()).split('T')[0]}.json`;
 		document.body.appendChild(a);
 		a.click();
 		document.body.removeChild(a);
@@ -1846,7 +2040,10 @@ export class PortfolioStore {
 			this.holdingEdits = this._backup.holdingEdits;
 		}
 		this.isDemo = false;
+		this.historialListo = false;
 		this.loadFromStorage();
+		// Lo que otro dispositivo cambiara mientras se miraba la demo sigue sin leerse.
+		if (this.user) void this.enSerie(() => this.reconciliar('aviso'));
 	}
 
 	/** Deletes the account permanently. Confirmation must be handled by the calling component. */
@@ -1854,12 +2051,16 @@ export class PortfolioStore {
 		this.authLoading = true;
 		try {
 			if (storageProvider.deleteAccount) {
-				await storageProvider.deleteAccount();
+				// Un guardado a medias volvería a crear los documentos recién borrados.
+				this.cerrado = true;
+				await this.enSerie(() => storageProvider.deleteAccount!());
+				this.limpiarNavegador();
 				window.location.reload();
 			}
 		} catch (e: unknown) {
-			const msg = e instanceof Error ? e.message : get(LL).toasts.load_error();
-			ui.addToast(msg, 'error');
+			this.cerrado = false;
+			console.error('Delete account error:', e);
+			ui.addToast(get(LL).toasts.delete_account_error(), 'error');
 		} finally { this.authLoading = false; }
 	}
 }

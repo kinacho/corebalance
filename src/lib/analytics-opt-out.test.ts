@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { resolverExclusion, NO_TRACK_KEY, NO_TRACK_PARAM } from './analytics-opt-out';
+import { resolverExclusion, NO_TRACK_KEY, NO_TRACK_PARAM, eventoPermitido } from './analytics-opt-out';
 
 /**
  * Lo que se prueba aquí no es la exclusión, es **que no se excluya de más**.
@@ -77,5 +77,17 @@ describe('resolverExclusion · las constantes no se mueven solas', () => {
 		// contarse sin enterarse. Si hay que cambiarlos, que sea a la vista.
 		expect(NO_TRACK_KEY).toBe('corebalance_no_track');
 		expect(NO_TRACK_PARAM).toBe('notrack');
+	});
+});
+
+describe('eventoPermitido', () => {
+	/** El QR de sincronización lleva la cartera en el fragmento, y las métricas leen la URL entera. */
+	it('nunca deja salir el fragmento de la URL', () => {
+		const evento = { type: 'pageview', url: 'https://corebalance.app/sync#eJyrVkrOz0vL' };
+		expect(eventoPermitido(evento, false)).toEqual({ type: 'pageview', url: 'https://corebalance.app/sync' });
+	});
+
+	it('una visita excluida no manda nada', () => {
+		expect(eventoPermitido({ url: 'https://corebalance.app/' }, true)).toBeNull();
 	});
 });

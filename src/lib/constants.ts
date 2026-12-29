@@ -258,6 +258,10 @@ export const STORAGE_KEY_CONTRIBUTION = 'corebalance_contribution';
 export const STORAGE_KEY_ASSETS = 'corebalance_user_assets';
 export const STORAGE_KEY_PRICES = 'corebalance_prices_cache';
 export const STORAGE_KEY_EDITS = 'corebalance_holding_edits';
+/** De quién es la copia local y qué le falta por subir. Ver `MetaSync` en `sync-merge.ts`. */
+export const STORAGE_KEY_SYNC = 'corebalance_sync';
+/** Las versiones de este navegador que se apartaron para no perderlas. */
+export const STORAGE_KEY_COPIES = 'corebalance_copias';
 
 /**
  * ⚠️ Esta clave está escrita **dos veces**: aquí y a mano en el script en línea de
