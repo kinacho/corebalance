@@ -1,0 +1,34 @@
+# Las alertas de seguridad ya abrían PR sueltos, uno por paquete: en noviembre había seis a la vez y
+# en diciembre nueve, cada uno con su CI y pisándose el lockfile. Agrupados se revisan de una sentada.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    groups:
+      seguridad:
+        applies-to: security-updates
+        patterns: ['*']
+        update-types: [minor, patch]
+      menores:
+        applies-to: version-updates
+        patterns: ['*']
+        update-types: [minor, patch]
+    ignore:
+      # Las major se hacen a mano y de una en una: ninguna es un simple cambio de número.
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+      # ⚠️ satori 0.67 descoloca las tarjetas Open Graph (se pierde el pie) y **ningún test lo ve**:
+      # el build sólo las regenera cuando cambia su fuente. Subirlo exige `npm run og` y mirarlas.
+      - dependency-name: satori
+        update-types: ['version-update:semver-minor']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']

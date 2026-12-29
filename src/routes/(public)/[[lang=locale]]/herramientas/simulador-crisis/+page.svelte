@@ -12,7 +12,7 @@
 
   // El idioma sale de la URL (lo resuelve el layout del grupo), no del store
   // global: así el HTML prerenderizado de /en/... sale de verdad en inglés.
-  let { data } = $props<{ data: { relatedReading: import('$lib/seo/related-reading').ReadingItem[] } }>();
+  let { data }: { data: { relatedReading: import('$lib/seo/related-reading').ReadingItem[] } } = $props();
   const lang = $derived(($page.data.locale ?? 'es') as Locales);
 
   const metaTitle = $derived(lang === 'en'
