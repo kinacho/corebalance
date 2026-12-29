@@ -261,6 +261,11 @@
 			portfolio.toggleLedger(asset.ticker, false);
 		} else {
 			const siembra = transactions.length === 0 && (portfolio.holdings[asset.ticker]?.shares ?? 0) > 0;
+			// Sin precio no se sabe la divisa, y darla por euros dejaría mal el coste para siempre.
+			if (siembra && !portfolio.prices[asset.ticker] && asset.manualInterestRate === undefined) {
+				ui.addToast($LL.toasts.sin_precio_libro(), 'error');
+				return;
+			}
 			const divisa = portfolio.seedLedgerFromManual(asset.ticker, Date.now());
 			if (divisa) {
 				ui.addToast($LL.toasts.sin_cambio_traspaso({ divisa }), 'error');
