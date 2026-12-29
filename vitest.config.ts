@@ -1,6 +1,11 @@
 import { defineConfig } from 'vitest/config';
 import { sveltekit } from '@sveltejs/kit/vite';
 
+// SvelteKit sólo deja importar `$lib/server` desde una prueba con esto puesto. Lo pone la CLI de
+// Vitest, pero Stryker arranca Vitest por dentro y no: su ronda moría antes de mutar nada con
+// «An impossible situation occurred» en cuanto una prueba de la API tocaba un módulo mutado.
+process.env.TEST ??= 'true';
+
 export default defineConfig({
 	plugins: [sveltekit()],
 	test: {
