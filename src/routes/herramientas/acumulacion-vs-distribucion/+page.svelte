@@ -63,7 +63,7 @@
 		<p class="intro">
 			Un fondo de acumulación no evita el impuesto: lo aplaza. Y lo aplazado sigue componiendo.
 			Esto calcula cuánto vale ese aplazamiento con tus cifras, aplicando la escala del ahorro
-			de {r.anioFiscal}.
+			vigente desde {r.escalaDesde}.
 		</p>
 	</header>
 
@@ -128,7 +128,7 @@
 		<h2>Qué hace y qué no hace este cálculo</h2>
 		<ul>
 			<li>
-				Aplica la escala progresiva del ahorro de {r.anioFiscal} año a año, no un tipo fijo: un
+				Aplica la escala progresiva del ahorro vigente desde {r.escalaDesde} año a año, no un tipo fijo: un
 				dividendo de 300 € y otro de 30.000 € no pagan lo mismo.
 			</li>
 			<li>

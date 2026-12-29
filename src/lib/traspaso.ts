@@ -94,6 +94,12 @@ export interface TransferMove {
 	lossBlocked: AntiApplicationCheck | null;
 	/** True si el ledger no tiene lotes suficientes y la plusvalía es parcial. */
 	gainIsPartial: boolean;
+	/**
+	 * True si no hay ni un lote del que leer el coste. `realizedGain` y `estimatedTax` valen 0
+	 * porque no aportan nada a la escala, y **no se pueden enseñar como cifra**: serían «no debes
+	 * nada». Mismo criterio que `estado: 'sin-libro'` en `ficha-activo.ts`.
+	 */
+	costeDesconocido: boolean;
 }
 
 export interface CategoryPlan {
@@ -120,6 +126,8 @@ export interface TaxAwareRebalanceResult {
 	taxableAmount: number;
 	netRealizedGain: number;
 	totalEstimatedTax: number;
+	/** True si a alguna venta le falta historial: `totalEstimatedTax` no es la factura entera. */
+	taxIsIncomplete: boolean;
 	blockedLosses: number;
 	hasAnythingToDo: boolean;
 	/**
@@ -289,6 +297,7 @@ export function calculateTaxAwareRebalance(
 			let estimatedTax = 0;
 			let lossBlocked: AntiApplicationCheck | null = null;
 			let gainIsPartial = false;
+			let costeDesconocido = false;
 
 			if (!taxFree) {
 				const lots = buildFifoLots(transactions, pair.from.asset.ticker);
@@ -296,7 +305,8 @@ export function calculateTaxAwareRebalance(
 				realizedGain = sale.gain;
 				// Sin ledger no hay lotes, y sin lotes no hay valor de adquisición
 				// fiable: se marca en lugar de inventar una plusvalía de cero.
-				gainIsPartial = sale.incomplete || lots.length === 0;
+				costeDesconocido = lots.length === 0;
+				gainIsPartial = sale.incomplete || costeDesconocido;
 
 				if (realizedGain < 0) {
 					const check = checkAntiApplicationRule(
@@ -330,7 +340,8 @@ export function calculateTaxAwareRebalance(
 				realizedGain,
 				estimatedTax,
 				lossBlocked,
-				gainIsPartial
+				gainIsPartial,
+				costeDesconocido
 			});
 		}
 
@@ -369,6 +380,7 @@ export function calculateTaxAwareRebalance(
 		taxableAmount: round2(sum(plans.map((p) => p.taxableAmount))),
 		netRealizedGain: round2(sum(plans.map((p) => p.netRealizedGain))),
 		totalEstimatedTax: round2(sum(plans.map((p) => p.totalEstimatedTax))),
+		taxIsIncomplete: allMoves.some((m) => m.gainIsPartial),
 		blockedLosses: round2(sum(plans.map((p) => p.blockedLosses))),
 		hasAnythingToDo: allMoves.length > 0,
 		monthsToConvergeByContribution: monthsToConverge(categories, contribution),

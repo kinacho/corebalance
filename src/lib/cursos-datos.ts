@@ -1,7 +1,7 @@
 import backtest from '$lib/data/backtest-8020.json';
 import indices from '$lib/data/indices.json';
 import ter from '$lib/data/ter-myinvestor.json';
-import { SAVINGS_TAX_BRACKETS, SAVINGS_TAX_YEAR } from '$lib/fiscal';
+import { SAVINGS_TAX_BRACKETS, SAVINGS_TAX_SINCE, SAVINGS_TAX_YEAR } from '$lib/fiscal';
 
 /**
  * Las cifras que las lecciones citan, en un solo sitio y derivadas del dato.
@@ -99,11 +99,11 @@ export const TRAMOS_AHORRO = SAVINGS_TAX_BRACKETS.map((tramo, i) => ({
 }));
 
 export const ESCALA_AHORRO = {
-	anio: SAVINGS_TAX_YEAR,
+	desde: SAVINGS_TAX_SINCE,
 	tramos: TRAMOS_AHORRO,
 	procedencia: {
 		fuente: 'Ley 35/2006 del IRPF, escala del ahorro',
-		fecha: `Ejercicio ${SAVINGS_TAX_YEAR}`
+		fecha: `Vigente desde ${SAVINGS_TAX_SINCE}, comprobada en ${SAVINGS_TAX_YEAR}`
 	} satisfies Procedencia
 };
 

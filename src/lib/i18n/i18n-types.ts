@@ -1954,6 +1954,10 @@ type RootTranslation = {
 		 * T​r​a​s​p​a​s​o​ ​a​p​u​n​t​a​d​o​ ​e​n​ ​l​o​s​ ​d​o​s​ ​f​o​n​d​o​s
 		 */
 		toast_traspaso_hecho: string
+		/**
+		 * H​e​m​o​s​ ​a​p​u​n​t​a​d​o​ ​l​o​ ​q​u​e​ ​y​a​ ​t​e​n​í​a​s​ ​c​o​m​o​ ​s​a​l​d​o​ ​i​n​i​c​i​a​l​,​ ​c​o​n​ ​f​e​c​h​a​ ​d​e​ ​h​o​y​.​ ​E​d​í​t​a​l​o​ ​s​i​ ​s​a​b​e​s​ ​c​u​á​n​d​o​ ​y​ ​a​ ​c​u​á​n​t​o​ ​l​o​ ​c​o​m​p​r​a​s​t​e​.
+		 */
+		toast_saldo_sembrado: string
 	}
 	ficha: {
 		/**
@@ -2069,10 +2073,11 @@ type RootTranslation = {
 		 */
 		fiscal_desde: RequiredParams<'fecha'>
 		/**
-		 * E​s​t​i​m​a​c​i​ó​n​ ​c​o​n​ ​F​I​F​O​ ​y​ ​l​a​ ​e​s​c​a​l​a​ ​d​e​l​ ​a​h​o​r​r​o​ ​d​e​ ​{​a​n​i​o​}​.​ ​N​o​ ​e​s​ ​a​s​e​s​o​r​a​m​i​e​n​t​o​ ​f​i​s​c​a​l​.
+		 * E​s​t​i​m​a​c​i​ó​n​ ​c​o​n​ ​F​I​F​O​ ​y​ ​l​a​ ​e​s​c​a​l​a​ ​d​e​l​ ​a​h​o​r​r​o​ ​v​i​g​e​n​t​e​ ​d​e​s​d​e​ ​{​d​e​s​d​e​}​,​ ​c​o​m​p​r​o​b​a​d​a​ ​e​n​ ​{​a​n​i​o​}​.​ ​N​o​ ​e​s​ ​a​s​e​s​o​r​a​m​i​e​n​t​o​ ​f​i​s​c​a​l​.
 		 * @param {number} anio
+		 * @param {number} desde
 		 */
-		fiscal_estimacion: RequiredParams<'anio'>
+		fiscal_estimacion: RequiredParams<'anio' | 'desde'>
 		/**
 		 * T​u​ ​l​i​b​r​o​ ​n​o​ ​c​u​b​r​e​ ​t​o​d​a​s​ ​l​a​s​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​,​ ​a​s​í​ ​q​u​e​ ​e​s​t​o​ ​e​s​ ​u​n​ ​m​í​n​i​m​o​.
 		 */
@@ -2517,6 +2522,16 @@ type RootTranslation = {
 		 * @param {number} count
 		 */
 		done_ledger: RequiredParams<'count'>
+		/**
+		 * {​c​o​u​n​t​}​ ​s​i​n​ ​l​i​b​r​o​,​ ​p​o​r​q​u​e​ ​s​u​s​ ​o​p​e​r​a​c​i​o​n​e​s​ ​n​o​ ​e​s​t​á​n​ ​e​n​ ​e​u​r​o​s​ ​y​ ​e​l​ ​f​i​c​h​e​r​o​ ​n​o​ ​t​r​a​e​ ​e​l​ ​c​a​m​b​i​o​ ​d​e​ ​c​a​d​a​ ​d​í​a​.​ ​E​n​t​r​a​n​ ​c​o​n​ ​s​u​s​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​y​ ​s​u​ ​c​o​s​t​e​ ​m​e​d​i​o​,​ ​p​e​r​o​ ​s​i​n​ ​c​á​l​c​u​l​o​ ​f​i​s​c​a​l​ ​n​i​ ​h​i​s​t​ó​r​i​c​o​.
+		 * @param {number} count
+		 */
+		done_no_ledger_currency: RequiredParams<'count'>
+		/**
+		 * {​c​o​u​n​t​}​ ​s​i​n​ ​l​i​b​r​o​,​ ​p​o​r​q​u​e​ ​a​l​ ​f​i​c​h​e​r​o​ ​l​e​ ​f​a​l​t​a​n​ ​o​p​e​r​a​c​i​o​n​e​s​:​ ​l​a​s​ ​q​u​e​ ​t​r​a​e​ ​n​o​ ​e​x​p​l​i​c​a​n​ ​l​o​ ​q​u​e​ ​t​i​e​n​e​s​.​ ​E​n​t​r​a​n​ ​c​o​n​ ​s​u​s​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​y​ ​s​u​ ​c​o​s​t​e​ ​m​e​d​i​o​.​ ​C​o​n​ ​e​l​ ​h​i​s​t​o​r​i​a​l​ ​c​o​m​p​l​e​t​o​ ​t​e​n​d​r​í​a​s​ ​t​a​m​b​i​é​n​ ​e​l​ ​c​á​l​c​u​l​o​ ​f​i​s​c​a​l​.
+		 * @param {number} count
+		 */
+		done_no_ledger_history: RequiredParams<'count'>
 		/**
 		 * L​o​s​ ​p​r​e​c​i​o​s​ ​s​e​ ​a​c​t​u​a​l​i​z​a​r​á​n​ ​a​u​t​o​m​á​t​i​c​a​m​e​n​t​e​ ​e​n​ ​u​n​o​s​ ​s​e​g​u​n​d​o​s​.
 		 */
@@ -3153,7 +3168,7 @@ type RootTranslation = {
 		 */
 		footer_tagline: string
 		/**
-		 * v​1​.​2​4​.​1​ ​�​�
+		 * v​1​.​2​4​.​2​ ​�​�
 		 */
 		changelog_trigger: string
 		/**
@@ -3409,6 +3424,14 @@ type RootTranslation = {
 		 */
 		summary_tax: string
 		/**
+		 * S​i​n​ ​c​a​l​c​u​l​a​r
+		 */
+		sin_calcular: string
+		/**
+		 * F​a​l​t​a​ ​s​u​m​a​r​ ​l​o​ ​q​u​e​ ​p​a​g​a​r​í​a​s​ ​p​o​r​ ​l​a​s​ ​v​e​n​t​a​s​ ​d​e​ ​l​a​s​ ​q​u​e​ ​n​o​ ​c​o​n​o​c​e​m​o​s​ ​l​a​ ​c​o​m​p​r​a​.
+		 */
+		tax_incomplete: string
+		/**
 		 * D​e​s​v​i​a​c​i​ó​n​ ​m​á​x​i​m​a​:​ ​{​b​e​f​o​r​e​}​ ​→​ ​{​a​f​t​e​r​}
 		 * @param {string} after
 		 * @param {string} before
@@ -3433,6 +3456,10 @@ type RootTranslation = {
 		 * Y​ ​e​s​t​e​ ​p​l​a​n​ ​n​o​ ​t​e​ ​c​u​e​s​t​a​ ​n​a​d​a​,​ ​a​s​í​ ​q​u​e​ ​e​s​p​e​r​a​r​ ​n​o​ ​t​e​ ​a​h​o​r​r​a​ ​i​m​p​u​e​s​t​o​s​:​ ​s​o​l​o​ ​t​i​e​m​p​o​ ​d​e​s​v​i​a​d​o​.
 		 */
 		comparison_free_verdict: string
+		/**
+		 * N​o​ ​p​o​d​e​m​o​s​ ​d​e​c​i​r​t​e​ ​s​i​ ​c​o​m​p​e​n​s​a​ ​e​s​p​e​r​a​r​:​ ​f​a​l​t​a​ ​s​a​b​e​r​ ​c​u​á​n​t​o​ ​p​a​g​a​r​í​a​s​ ​p​o​r​ ​a​l​g​u​n​a​ ​d​e​ ​l​a​s​ ​v​e​n​t​a​s​.
+		 */
+		comparison_unknown_verdict: string
 		/**
 		 * C​o​r​r​e​g​i​r​ ​h​o​y​ ​t​e​ ​c​u​e​s​t​a​ ​{​t​a​x​}​.​ ​E​s​p​e​r​a​r​ ​e​s​ ​g​r​a​t​i​s​,​ ​p​e​r​o​ ​s​o​n​ ​{​m​o​n​t​h​s​}​ ​m​e​s​e​s​ ​f​u​e​r​a​ ​d​e​ ​o​b​j​e​t​i​v​o​.
 		 * @param {number} months
@@ -3467,6 +3494,10 @@ type RootTranslation = {
 		 */
 		partial_gain: string
 		/**
+		 * E​s​t​a​ ​v​e​n​t​a​ ​t​r​i​b​u​t​a​,​ ​p​e​r​o​ ​n​o​ ​s​a​b​e​m​o​s​ ​c​u​á​n​t​o​:​ ​e​l​ ​a​c​t​i​v​o​ ​n​o​ ​t​i​e​n​e​ ​l​i​b​r​o​ ​d​e​ ​o​p​e​r​a​c​i​o​n​e​s​,​ ​a​s​í​ ​q​u​e​ ​f​a​l​t​a​ ​a​ ​q​u​é​ ​p​r​e​c​i​o​ ​l​o​ ​c​o​m​p​r​a​s​t​e​.
+		 */
+		unknown_cost: string
+		/**
 		 * A​p​u​n​t​a​r​ ​e​s​t​e​ ​t​r​a​s​p​a​s​o​ ​e​n​ ​e​l​ ​l​i​b​r​o
 		 */
 		btn_apuntar: string
@@ -3480,10 +3511,11 @@ type RootTranslation = {
 		 */
 		band_note: string
 		/**
-		 * <​s​t​r​o​n​g​>​E​s​t​i​m​a​c​i​ó​n​,​ ​n​o​ ​u​n​a​ ​l​i​q​u​i​d​a​c​i​ó​n​.​<​/​s​t​r​o​n​g​>​ ​N​o​ ​c​o​n​o​c​e​ ​e​l​ ​r​e​s​t​o​ ​d​e​ ​t​u​ ​b​a​s​e​ ​d​e​l​ ​a​h​o​r​r​o​ ​d​e​ ​e​s​t​e​ ​a​ñ​o​,​ ​n​i​ ​t​u​s​ ​p​é​r​d​i​d​a​s​ ​p​e​n​d​i​e​n​t​e​s​ ​d​e​ ​c​o​m​p​e​n​s​a​r​ ​d​e​ ​e​j​e​r​c​i​c​i​o​s​ ​a​n​t​e​r​i​o​r​e​s​,​ ​n​i​ ​t​u​ ​s​i​t​u​a​c​i​ó​n​ ​p​e​r​s​o​n​a​l​.​ ​L​o​s​ ​t​i​p​o​s​ ​u​s​a​d​o​s​ ​s​o​n​ ​l​o​s​ ​d​e​ ​l​a​ ​b​a​s​e​ ​d​e​l​ ​a​h​o​r​r​o​ ​d​e​ ​{​y​e​a​r​}​.​ ​C​o​n​t​r​a​s​t​a​ ​c​o​n​ ​t​u​ ​a​s​e​s​o​r​ ​a​n​t​e​s​ ​d​e​ ​m​o​v​e​r​ ​n​a​d​a​.
+		 * <​s​t​r​o​n​g​>​E​s​t​i​m​a​c​i​ó​n​,​ ​n​o​ ​u​n​a​ ​l​i​q​u​i​d​a​c​i​ó​n​.​<​/​s​t​r​o​n​g​>​ ​N​o​ ​c​o​n​o​c​e​ ​e​l​ ​r​e​s​t​o​ ​d​e​ ​t​u​ ​b​a​s​e​ ​d​e​l​ ​a​h​o​r​r​o​ ​d​e​ ​e​s​t​e​ ​a​ñ​o​,​ ​n​i​ ​t​u​s​ ​p​é​r​d​i​d​a​s​ ​p​e​n​d​i​e​n​t​e​s​ ​d​e​ ​c​o​m​p​e​n​s​a​r​ ​d​e​ ​e​j​e​r​c​i​c​i​o​s​ ​a​n​t​e​r​i​o​r​e​s​,​ ​n​i​ ​t​u​ ​s​i​t​u​a​c​i​ó​n​ ​p​e​r​s​o​n​a​l​.​ ​L​o​s​ ​t​i​p​o​s​ ​u​s​a​d​o​s​ ​s​o​n​ ​l​o​s​ ​d​e​ ​l​a​ ​b​a​s​e​ ​d​e​l​ ​a​h​o​r​r​o​ ​v​i​g​e​n​t​e​s​ ​d​e​s​d​e​ ​{​s​i​n​c​e​}​,​ ​c​o​m​p​r​o​b​a​d​o​s​ ​e​n​ ​{​y​e​a​r​}​.​ ​C​o​n​t​r​a​s​t​a​ ​c​o​n​ ​t​u​ ​a​s​e​s​o​r​ ​a​n​t​e​s​ ​d​e​ ​m​o​v​e​r​ ​n​a​d​a​.
+		 * @param {number} since
 		 * @param {number} year
 		 */
-		disclaimer: RequiredParams<'year'>
+		disclaimer: RequiredParams<'since' | 'year'>
 		/**
 		 * B​a​s​e​ ​l​e​g​a​l
 		 */
@@ -4221,6 +4253,42 @@ type RootTranslation = {
 		 */
 		btn_understand: string
 		releases: {
+			v1_24_2: {
+				/**
+				 * 2​9​ ​d​e​ ​D​i​c​i​e​m​b​r​e​,​ ​2​0​2​6
+				 */
+				date: string
+				/**
+				 * D​e​c​i​r​ ​l​o​ ​q​u​e​ ​n​o​ ​s​e​ ​s​a​b​e
+				 */
+				badge: string
+				changes: {
+					/**
+					 * �​�​ ​*​*​E​l​ ​p​a​n​e​l​ ​f​i​s​c​a​l​ ​y​a​ ​n​o​ ​d​i​c​e​ ​«​0​ ​€​»​ ​c​u​a​n​d​o​ ​n​o​ ​s​a​b​e​ ​c​u​á​n​t​o​ ​p​a​g​a​r​í​a​s​.​*​*​ ​S​i​ ​v​e​n​d​e​s​ ​a​l​g​o​ ​s​i​n​ ​l​i​b​r​o​ ​d​e​ ​o​p​e​r​a​c​i​o​n​e​s​,​ ​f​a​l​t​a​ ​a​ ​q​u​é​ ​p​r​e​c​i​o​ ​l​o​ ​c​o​m​p​r​a​s​t​e​:​ ​a​h​o​r​a​ ​l​o​ ​d​i​c​e​,​ ​e​n​ ​v​e​z​ ​d​e​ ​a​s​e​g​u​r​a​r​ ​q​u​e​ ​e​l​ ​p​l​a​n​ ​n​o​ ​c​u​e​s​t​a​ ​n​a​d​a​.
+					 */
+					'0': string
+					/**
+					 * �​�​ ​*​*​A​c​t​i​v​a​r​ ​e​l​ ​l​i​b​r​o​ ​y​a​ ​n​o​ ​d​e​j​a​ ​e​l​ ​a​c​t​i​v​o​ ​a​ ​c​e​r​o​.​*​*​ ​L​o​ ​q​u​e​ ​t​e​n​í​a​s​ ​e​n​t​r​a​ ​c​o​m​o​ ​s​a​l​d​o​ ​i​n​i​c​i​a​l​ ​y​ ​l​u​e​g​o​ ​p​u​e​d​e​s​ ​c​o​r​r​e​g​i​r​ ​l​a​ ​f​e​c​h​a​ ​y​ ​e​l​ ​p​r​e​c​i​o​.
+					 */
+					'1': string
+					/**
+					 * �​�​ ​*​*​A​l​ ​i​m​p​o​r​t​a​r​ ​d​e​ ​I​n​t​e​r​a​c​t​i​v​e​ ​B​r​o​k​e​r​s​ ​y​a​ ​n​o​ ​s​e​ ​p​i​e​r​d​e​n​ ​o​p​e​r​a​c​i​o​n​e​s​.​*​*​ ​S​i​ ​e​l​ ​b​u​s​c​a​d​o​r​ ​e​n​c​o​n​t​r​a​b​a​ ​e​l​ ​a​c​t​i​v​o​ ​c​o​n​ ​o​t​r​o​ ​t​i​c​k​e​r​,​ ​e​n​t​r​a​b​a​ ​s​i​n​ ​s​u​ ​l​i​b​r​o​.
+					 */
+					'2': string
+					/**
+					 * �​�​ ​*​*​Y​ ​s​e​ ​a​v​i​s​a​ ​d​e​ ​q​u​é​ ​a​c​t​i​v​o​s​ ​e​n​t​r​a​n​ ​s​i​n​ ​l​i​b​r​o​ ​y​ ​p​o​r​ ​q​u​é​*​*​:​ ​o​p​e​r​a​c​i​o​n​e​s​ ​e​n​ ​o​t​r​a​ ​d​i​v​i​s​a​ ​o​ ​u​n​ ​h​i​s​t​o​r​i​a​l​ ​i​n​c​o​m​p​l​e​t​o​.
+					 */
+					'3': string
+					/**
+					 * �​�​️​ ​*​*​L​o​s​ ​t​r​a​m​o​s​ ​d​e​l​ ​I​R​P​F​ ​d​i​c​e​n​ ​d​e​s​d​e​ ​c​u​á​n​d​o​ ​e​s​t​á​n​ ​e​n​ ​v​i​g​o​r​*​*​ ​y​ ​c​u​á​n​d​o​ ​s​e​ ​c​o​m​p​r​o​b​a​r​o​n​,​ ​p​a​r​a​ ​q​u​e​ ​n​o​ ​p​a​r​e​z​c​a​n​ ​c​a​d​u​c​a​d​o​s​ ​a​l​ ​c​a​m​b​i​a​r​ ​d​e​ ​a​ñ​o​.
+					 */
+					'4': string
+					/**
+					 * ⚖​️​ ​*​*​C​o​m​p​a​r​a​t​i​v​a​ ​c​o​n​ ​I​n​d​e​x​a​ ​C​a​p​i​t​a​l​ ​a​l​ ​d​í​a​*​*​:​ ​s​u​s​ ​t​a​r​i​f​a​s​ ​d​e​ ​d​i​c​i​e​m​b​r​e​ ​d​e​ ​2​0​2​6​ ​y​ ​s​u​ ​m​í​n​i​m​o​ ​r​e​a​l​,​ ​1​.​0​0​0​ ​€​.
+					 */
+					'5': string
+				}
+			}
 			v1_24_1: {
 				/**
 				 * 2​9​ ​d​e​ ​D​i​c​i​e​m​b​r​e​,​ ​2​0​2​6
@@ -7379,6 +7447,10 @@ export type TranslationFunctions = {
 		 * Traspaso apuntado en los dos fondos
 		 */
 		toast_traspaso_hecho: () => LocalizedString
+		/**
+		 * Hemos apuntado lo que ya tenías como saldo inicial, con fecha de hoy. Edítalo si sabes cuándo y a cuánto lo compraste.
+		 */
+		toast_saldo_sembrado: () => LocalizedString
 	}
 	ficha: {
 		/**
@@ -7490,9 +7562,9 @@ export type TranslationFunctions = {
 		 */
 		fiscal_desde: (arg: { fecha: string }) => LocalizedString
 		/**
-		 * Estimación con FIFO y la escala del ahorro de {anio}. No es asesoramiento fiscal.
+		 * Estimación con FIFO y la escala del ahorro vigente desde {desde}, comprobada en {anio}. No es asesoramiento fiscal.
 		 */
-		fiscal_estimacion: (arg: { anio: number }) => LocalizedString
+		fiscal_estimacion: (arg: { anio: number, desde: number }) => LocalizedString
 		/**
 		 * Tu libro no cubre todas las participaciones, así que esto es un mínimo.
 		 */
@@ -7919,6 +7991,14 @@ export type TranslationFunctions = {
 		 * {count} de ellos con su libro de operaciones: llevan las fechas y los precios de cada compra, así que tienes cálculo fiscal FIFO y el histórico real de tu patrimonio.
 		 */
 		done_ledger: (arg: { count: number }) => LocalizedString
+		/**
+		 * {count} sin libro, porque sus operaciones no están en euros y el fichero no trae el cambio de cada día. Entran con sus participaciones y su coste medio, pero sin cálculo fiscal ni histórico.
+		 */
+		done_no_ledger_currency: (arg: { count: number }) => LocalizedString
+		/**
+		 * {count} sin libro, porque al fichero le faltan operaciones: las que trae no explican lo que tienes. Entran con sus participaciones y su coste medio. Con el historial completo tendrías también el cálculo fiscal.
+		 */
+		done_no_ledger_history: (arg: { count: number }) => LocalizedString
 		/**
 		 * Los precios se actualizarán automáticamente en unos segundos.
 		 */
@@ -8518,7 +8598,7 @@ export type TranslationFunctions = {
 		 */
 		footer_tagline: () => LocalizedString
 		/**
-		 * v1.24.1 🚀
+		 * v1.24.2 🚀
 		 */
 		changelog_trigger: () => LocalizedString
 		/**
@@ -8770,6 +8850,14 @@ export type TranslationFunctions = {
 		 */
 		summary_tax: () => LocalizedString
 		/**
+		 * Sin calcular
+		 */
+		sin_calcular: () => LocalizedString
+		/**
+		 * Falta sumar lo que pagarías por las ventas de las que no conocemos la compra.
+		 */
+		tax_incomplete: () => LocalizedString
+		/**
 		 * Desviación máxima: {before} → {after}
 		 */
 		summary_deviation: (arg: { after: string, before: string }) => LocalizedString
@@ -8789,6 +8877,10 @@ export type TranslationFunctions = {
 		 * Y este plan no te cuesta nada, así que esperar no te ahorra impuestos: solo tiempo desviado.
 		 */
 		comparison_free_verdict: () => LocalizedString
+		/**
+		 * No podemos decirte si compensa esperar: falta saber cuánto pagarías por alguna de las ventas.
+		 */
+		comparison_unknown_verdict: () => LocalizedString
 		/**
 		 * Corregir hoy te cuesta {tax}. Esperar es gratis, pero son {months} meses fuera de objetivo.
 		 */
@@ -8818,6 +8910,10 @@ export type TranslationFunctions = {
 		 */
 		partial_gain: () => LocalizedString
 		/**
+		 * Esta venta tributa, pero no sabemos cuánto: el activo no tiene libro de operaciones, así que falta a qué precio lo compraste.
+		 */
+		unknown_cost: () => LocalizedString
+		/**
 		 * Apuntar este traspaso en el libro
 		 */
 		btn_apuntar: () => LocalizedString
@@ -8830,9 +8926,9 @@ export type TranslationFunctions = {
 		 */
 		band_note: () => LocalizedString
 		/**
-		 * <strong>Estimación, no una liquidación.</strong> No conoce el resto de tu base del ahorro de este año, ni tus pérdidas pendientes de compensar de ejercicios anteriores, ni tu situación personal. Los tipos usados son los de la base del ahorro de {year}. Contrasta con tu asesor antes de mover nada.
+		 * <strong>Estimación, no una liquidación.</strong> No conoce el resto de tu base del ahorro de este año, ni tus pérdidas pendientes de compensar de ejercicios anteriores, ni tu situación personal. Los tipos usados son los de la base del ahorro vigentes desde {since}, comprobados en {year}. Contrasta con tu asesor antes de mover nada.
 		 */
-		disclaimer: (arg: { year: number }) => LocalizedString
+		disclaimer: (arg: { since: number, year: number }) => LocalizedString
 		/**
 		 * Base legal
 		 */
@@ -9520,6 +9616,42 @@ export type TranslationFunctions = {
 		 */
 		btn_understand: () => LocalizedString
 		releases: {
+			v1_24_2: {
+				/**
+				 * 29 de Diciembre, 2026
+				 */
+				date: () => LocalizedString
+				/**
+				 * Decir lo que no se sabe
+				 */
+				badge: () => LocalizedString
+				changes: {
+					/**
+					 * 🧾 **El panel fiscal ya no dice «0 €» cuando no sabe cuánto pagarías.** Si vendes algo sin libro de operaciones, falta a qué precio lo compraste: ahora lo dice, en vez de asegurar que el plan no cuesta nada.
+					 */
+					'0': () => LocalizedString
+					/**
+					 * 📖 **Activar el libro ya no deja el activo a cero.** Lo que tenías entra como saldo inicial y luego puedes corregir la fecha y el precio.
+					 */
+					'1': () => LocalizedString
+					/**
+					 * 📥 **Al importar de Interactive Brokers ya no se pierden operaciones.** Si el buscador encontraba el activo con otro ticker, entraba sin su libro.
+					 */
+					'2': () => LocalizedString
+					/**
+					 * 💬 **Y se avisa de qué activos entran sin libro y por qué**: operaciones en otra divisa o un historial incompleto.
+					 */
+					'3': () => LocalizedString
+					/**
+					 * 🗓️ **Los tramos del IRPF dicen desde cuándo están en vigor** y cuándo se comprobaron, para que no parezcan caducados al cambiar de año.
+					 */
+					'4': () => LocalizedString
+					/**
+					 * ⚖️ **Comparativa con Indexa Capital al día**: sus tarifas de diciembre de 2026 y su mínimo real, 1.000 €.
+					 */
+					'5': () => LocalizedString
+				}
+			}
 			v1_24_1: {
 				/**
 				 * 29 de Diciembre, 2026

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { compararAcumulacionDistribucion } from './acumulacion-vs-distribucion';
-import { SAVINGS_TAX_YEAR } from './fiscal';
+import { SAVINGS_TAX_SINCE } from './fiscal';
 
 const base = { capital: 100_000, anios: 20, rentabilidad: 0.07, dividendo: 0.02 };
 
@@ -60,7 +60,7 @@ describe('compararAcumulacionDistribucion', () => {
 	it('declara el año de la escala aplicada', () => {
 		// La pantalla lo enseña: una cifra fiscal sin año es una cifra sin fecha de
 		// caducidad, y estas tarifas han cambiado tres veces en una década.
-		expect(compararAcumulacionDistribucion(base).anioFiscal).toBe(SAVINGS_TAX_YEAR);
+		expect(compararAcumulacionDistribucion(base).escalaDesde).toBe(SAVINGS_TAX_SINCE);
 	});
 
 	describe('entradas imposibles', () => {

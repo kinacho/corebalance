@@ -2,7 +2,7 @@
 	import { portfolio } from '$lib/stores/portfolio.svelte';
 	import { formatCurrency, formatShares } from '$lib/utils';
 	import { LL } from '$lib/i18n/i18n-svelte';
-	import { SAVINGS_TAX_YEAR } from '$lib/fiscal';
+	import { SAVINGS_TAX_SINCE, SAVINGS_TAX_YEAR } from '$lib/fiscal';
 	import type { MoveKind, TransferMove } from '$lib/traspaso';
 	import { planificarTraspaso, meritaApuntar } from '$lib/traspaso-libro';
 	import { ui } from '$lib/stores/ui.svelte';
@@ -28,6 +28,13 @@
 	);
 	const deviationAfter = $derived(
 		plan.plans.reduce((max, p) => Math.max(max, p.maxDeviationAfter), 0)
+	);
+
+	/** Hay algo que vender y no se sabe por cuánto se compró: un 0 € aquí sería inventado. */
+	const facturaDesconocida = $derived(plan.taxIsIncomplete && plan.totalEstimatedTax <= 0);
+	const esGratis = $derived(!plan.taxIsIncomplete && plan.totalEstimatedTax <= 0);
+	const factura = $derived(
+		facturaDesconocida ? $LL.traspaso.sin_calcular() : enEuros(Math.max(0, plan.totalEstimatedTax))
 	);
 
 	const hasPrices = $derived(Object.keys(portfolio.prices).length > 0);
@@ -118,8 +125,8 @@
 	{#snippet cifra()}
 		{#if plan.hasAnythingToDo}
 			<!-- ⚠️ `privacy-blur`: es dinero, y le faltaba. Toda cifra monetaria lo lleva. -->
-			<span class="cifra privacy-blur" class:libre={plan.totalEstimatedTax <= 0}>
-				{plan.totalEstimatedTax <= 0 ? enEuros(0) : enEuros(plan.totalEstimatedTax)}
+			<span class="cifra" class:privacy-blur={!facturaDesconocida} class:libre={esGratis}>
+				{factura}
 			</span>
 		{/if}
 	{/snippet}
@@ -176,12 +183,16 @@
 						<div class="summary-row">
 							<span class="summary-label">{$LL.traspaso.summary_tax()}</span>
 							<span
-								class="summary-figure privacy-blur"
-								class:zero={plan.totalEstimatedTax <= 0}
+								class="summary-figure"
+								class:privacy-blur={!facturaDesconocida}
+								class:zero={esGratis}
 							>
-								{enEuros(plan.totalEstimatedTax)}
+								{factura}
 							</span>
 						</div>
+						{#if plan.taxIsIncomplete}
+							<p class="footnote inline">{$LL.traspaso.tax_incomplete()}</p>
+						{/if}
 						<div class="summary-row muted">
 							<span class="summary-label">
 							{$LL.traspaso.summary_deviation({
@@ -214,8 +225,10 @@
 						{/if}
 
 						{#if plan.contributionUsed > 0 && plan.monthsToConvergeByContribution}
-							<p class="verdict" class:free={plan.totalEstimatedTax <= 0}>
-								{#if plan.totalEstimatedTax <= 0}
+							<p class="verdict" class:free={esGratis}>
+								{#if plan.taxIsIncomplete}
+									{$LL.traspaso.comparison_unknown_verdict()}
+								{:else if esGratis}
 									{$LL.traspaso.comparison_free_verdict()}
 								{:else}
 									{$LL.traspaso.comparison_cost_verdict({
@@ -235,7 +248,7 @@
 
 					<p class="disclaimer">
 						<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-						{@html $LL.traspaso.disclaimer({ year: SAVINGS_TAX_YEAR })}
+						{@html $LL.traspaso.disclaimer({ since: SAVINGS_TAX_SINCE, year: SAVINGS_TAX_YEAR })}
 					</p>
 					<p class="footnote sources">
 						{$LL.traspaso.sources_label()}: {$LL.traspaso.sources_body()}
@@ -272,7 +285,9 @@
 			<span class="move-kind" title={kindHint(move.kind)}>{kindLabel(move.kind)}</span>
 		</div>
 
-		{#if !move.taxFree}
+		{#if move.costeDesconocido}
+			<p class="footnote inline">{$LL.traspaso.unknown_cost()}</p>
+		{:else if !move.taxFree}
 			<div class="move-tax">
 				<span class="tax-item">
 					{move.realizedGain >= 0 ? $LL.traspaso.gain_label() : $LL.traspaso.loss_label()}

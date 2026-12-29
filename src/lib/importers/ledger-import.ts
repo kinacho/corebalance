@@ -79,6 +79,25 @@ function faltaHistorial(operaciones: OperacionCSV[]): boolean {
  */
 const esSalida = (op: OperacionCSV) => op.type === 'SELL' || op.type === 'TRANSFER_OUT';
 
+type Identificable = Pick<OperacionCSV, 'isin' | 'ticker' | 'name'>;
+
+/** Lo que el buscador —o quien importa, a mano— ha dicho que es esta línea del fichero. */
+export function resueltoDe<T>(mapa: Record<string, T>, de: Identificable): T | undefined {
+	return (de.isin && mapa[de.isin]) || (de.ticker && mapa[de.ticker]) || mapa[de.name] || undefined;
+}
+
+/**
+ * El ticker con el que entra en la cartera, o `null`.
+ *
+ * ⚠️ **La misma función para una posición y para sus operaciones, y no es por ahorrar.** Cada
+ * una tenía la suya: la de las operaciones sólo miraba el ISIN, así que con un bróker que no lo
+ * trae —Interactive Brokers— un `ITX` resuelto a `ITX.MC` dejaba las operaciones huérfanas y el
+ * activo entraba sin libro, sin un aviso.
+ */
+export function tickerDe(mapa: Record<string, { ticker: string }>, de: Identificable): string | null {
+	return resueltoDe(mapa, de)?.ticker || de.ticker?.toUpperCase() || null;
+}
+
 export function planificarImportacion(opciones: {
 	/** Posiciones ya consolidadas y con su ticker resuelto. */
 	posiciones: { ticker: string; posicion: ParsedPosition; shares: number; avgCost: number }[];

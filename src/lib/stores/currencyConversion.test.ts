@@ -190,6 +190,30 @@ describe('PortfolioStore - conversión de divisa', () => {
 		expect(store.globalInvested).toBeCloseTo(antes, 2);
 	});
 
+	it('⚠️ apagar el libro y volver a encenderlo no dobla la posición', () => {
+		store.stockAssets = [stockAsset('X')];
+		store.holdings = { X: { shares: 10, avgCost: 300, useLedger: false } };
+		store.prices = { X: { name: 'X', price: 400, currency: 'EUR', change: 0 } };
+
+		expect(store.seedLedgerFromManual('X', Date.UTC(2026, 0, 2))).toBeNull();
+		expect(store.effectiveHoldings.X.shares).toBe(10);
+
+		store.toggleLedger('X', false);
+		expect(store.seedLedgerFromManual('X', Date.UTC(2026, 1, 2))).toBeNull();
+		expect(store.transactions).toHaveLength(1);
+		expect(store.effectiveHoldings.X.shares).toBe(10);
+	});
+
+	it('un activo vacío pasa a libro aunque falte su cambio: no hay nada que apuntar', () => {
+		store.stockAssets = [stockAsset('X')];
+		store.holdings = { X: { shares: 0, avgCost: 0, useLedger: false } };
+		store.prices = { X: { name: 'X', price: 400, currency: 'SEK', change: 0 } };
+
+		expect(store.seedLedgerFromManual('X', Date.UTC(2026, 0, 2))).toBeNull();
+		expect(store.transactions).toEqual([]);
+		expect(store.holdings.X.useLedger).toBe(true);
+	});
+
 	/*
 	 * Lo que se enseña mal se corrige en el siguiente sondeo; lo que se escribe en el libro se
 	 * queda. Así que sin cambio cotizado no se escribe, ni uno a uno ni con el aproximado.
@@ -203,7 +227,7 @@ describe('PortfolioStore - conversión de divisa', () => {
 		store.prices = { X: { name: 'X', price: 400, currency, change: 0 } };
 
 		expect(store.divisaSinCambio('X')).toBe(currency);
-		store.seedLedgerFromManual('X', Date.UTC(2026, 0, 2));
+		expect(store.seedLedgerFromManual('X', Date.UTC(2026, 0, 2))).toBe(currency);
 		expect(store.transactions).toEqual([]);
 		expect(store.holdings.X).toMatchObject({ shares: 10, useLedger: false });
 

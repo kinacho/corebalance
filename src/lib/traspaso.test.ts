@@ -265,6 +265,49 @@ describe('calculateTaxAwareRebalance: prudencia', () => {
 		const result = calculateTaxAwareRebalance([{ category: 'core', positions }], [], { now: NOW });
 
 		expect(result.plans[0].moves[0].gainIsPartial).toBe(true);
+		// Y no es sólo «parcial»: no hay cifra ninguna, así que el total tampoco vale.
+		expect(result.plans[0].moves[0].costeDesconocido).toBe(true);
+		expect(result.taxIsIncomplete).toBe(true);
+	});
+
+	describe('lo que falta por saber de la factura', () => {
+		const positions = makePositions([
+			{ ticker: 'ETF', type: 'etf', value: 7000, target: 0.6, unitPrice: 100 },
+			{ ticker: 'FUND', type: 'fund', value: 3000, target: 0.4 }
+		]);
+		// Hay que vender 1.000 €, que son 10 participaciones.
+		const plan = (shares: number) =>
+			calculateTaxAwareRebalance(
+				[{ category: 'core', positions }],
+				[tx({ ticker: 'ETF', shares, price: 50, date: NOW - 300 * DAY })],
+				{ now: NOW }
+			);
+
+		it('con lotes de sobra la factura está entera', () => {
+			const result = plan(70);
+			expect(result.plans[0].moves[0]).toMatchObject({ gainIsPartial: false, costeDesconocido: false });
+			expect(result.taxIsIncomplete).toBe(false);
+			expect(result.totalEstimatedTax).toBeCloseTo(500 * 0.19, 2);
+		});
+
+		it('con lotes que no llegan hay cifra, pero incompleta', () => {
+			const result = plan(4);
+			expect(result.plans[0].moves[0]).toMatchObject({ gainIsPartial: true, costeDesconocido: false });
+			expect(result.taxIsIncomplete).toBe(true);
+			expect(result.totalEstimatedTax).toBeCloseTo(200 * 0.19, 2);
+		});
+
+		it('un traspaso sin libro no la deja incompleta: no paga nada, y eso sí se sabe', () => {
+			const fondos = makePositions([
+				{ ticker: 'A', type: 'fund', value: 7000, target: 0.6 },
+				{ ticker: 'B', type: 'fund', value: 3000, target: 0.4 }
+			]);
+			const result = calculateTaxAwareRebalance([{ category: 'core', positions: fondos }], [], {
+				now: NOW
+			});
+			expect(result.plans[0].moves[0]).toMatchObject({ taxFree: true, costeDesconocido: false });
+			expect(result.taxIsIncomplete).toBe(false);
+		});
 	});
 
 	it('no propone nada si la cartera ya está en objetivo', () => {

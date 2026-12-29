@@ -214,6 +214,41 @@ describe('TaxAwareRebalance.svelte', () => {
 		expect(container.textContent).toContain('la pérdida no se pierde');
 	});
 
+	/*
+	 * ⚠️ El cero no se quedaba en la fila: subía al total, a la cifra de la cabecera —en verde— y
+	 * al veredicto, que aseguraba que el plan «no te cuesta nada».
+	 */
+	it('⚠️ una venta sin libro no se anuncia como gratis en ningún sitio', async () => {
+		const conEtf = makePositions([
+			{ ticker: 'ETF', name: 'iShares Core MSCI World', type: 'etf', value: 7000, target: 0.6 },
+			{ ticker: 'FUND', name: 'Vanguard Global Bond Index', type: 'fund', value: 3000, target: 0.4 }
+		]);
+		store.contribution = 200;
+		store.portfolioState = { positions: conEtf };
+		store.taxAwareRebalance = calculateTaxAwareRebalance(
+			[{ category: 'core', positions: conEtf }],
+			[],
+			{ contribution: 200 }
+		);
+
+		const TaxAwareRebalance = (await import('./TaxAwareRebalance.svelte')).default;
+		const { container } = render(TaxAwareRebalance, ABIERTO);
+
+		const cifra = container.querySelector('.cifra');
+		expect(cifra?.textContent?.trim()).toBe('Sin calcular');
+		expect(cifra?.classList.contains('libre')).toBe(false);
+
+		const total = container.querySelector('.summary-figure');
+		expect(total?.textContent?.trim()).toBe('Sin calcular');
+		expect(total?.classList.contains('zero')).toBe(false);
+
+		expect(container.querySelector('.move-tax')).toBeNull();
+		expect(container.textContent).toContain('falta a qué precio lo compraste');
+		expect(container.querySelector('.verdict')?.textContent).toContain('No podemos decirte');
+		expect(container.textContent).not.toContain('no te cuesta nada');
+		store.contribution = 0;
+	});
+
 	it('dice que no hay nada que hacer cuando la cartera está en objetivo', async () => {
 		const balanced = makePositions([
 			{ ticker: 'A', name: 'Fondo A', type: 'fund', value: 6000, target: 0.6 },

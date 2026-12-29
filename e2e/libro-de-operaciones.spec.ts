@@ -167,6 +167,31 @@ test.describe('Libro de operaciones', () => {
 		await expect(panel.locator('.toggle-btn')).toBeVisible();
 	});
 
+	test('⚠️ activar el libro conserva la posición, y apagarlo y encenderlo no la dobla', async ({
+		page
+	}) => {
+		await sembrarCartera(page, CON_LIBRO);
+		await abrirDashboard(page);
+
+		await desplegarSecciones(page);
+		const tarjeta = page.locator('.asset-card', { hasText: 'iShares Core S&P 500' }).first();
+		await tarjeta.locator('.asset-icon-wrapper').click();
+		const panel = page.locator('.ledger-panel');
+		await irAlLibro(panel);
+
+		const interruptor = panel.locator('.toggle-btn');
+		const participaciones = panel.locator('.stat-card .stat-value').first();
+		await interruptor.click();
+		await expect(participaciones).toHaveText('20');
+		await expect(panel.getByText('Saldo Inicial')).toHaveCount(1);
+
+		await interruptor.click();
+		await expect(participaciones).toHaveCount(0);
+		await interruptor.click();
+		await expect(participaciones).toHaveText('20');
+		await expect(panel.getByText('Saldo Inicial')).toHaveCount(1);
+	});
+
 	/**
 	 * La ficha es lo primero que se ve al abrir un activo, y su contenido sale
 	 * entero de lo que la app ya calculaba y no enseñaba en ninguna parte.
