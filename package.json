@@ -1,7 +1,7 @@
 {
 	"name": "corebalance",
 	"private": true,
-	"version": "1.24.1",
+	"version": "1.24.2",
 	"type": "module",
 	"scripts": {
 		"dev": "npm-run-all --parallel vite:dev typesafe-i18n",
@@ -36,15 +36,15 @@
 		"@fontsource/plus-jakarta-sans": "^5.3.1",
 		"@playwright/test": "^1.66.1",
 		"@resvg/resvg-js": "^2.6.2",
-		"@sveltejs/adapter-auto": "^7.0.1",
-		"@sveltejs/adapter-vercel": "^6.3.5",
-		"@sveltejs/kit": "^2.70.4",
+		"@sveltejs/adapter-auto": "^10.0.0",
+		"@sveltejs/adapter-vercel": "^7.0.5",
+		"@sveltejs/kit": "^3.7.0",
 		"@sveltejs/vite-plugin-svelte": "^7.0.0",
 		"@tailwindcss/vite": "^4.3.5",
 		"@testing-library/jest-dom": "^6.9.1",
 		"@testing-library/svelte": "^5.4.2",
 		"@types/qrcode": "^1.5.6",
-		"@vite-pwa/sveltekit": "^1.1.0",
+		"@vite-pwa/sveltekit": "^2.0.6",
 		"@vitest/coverage-v8": "^4.1.12",
 		"fake-indexeddb": "^6.2.9",
 		"jsdom": "^29.1.1",
@@ -75,7 +75,9 @@
 		"yahoo-finance2": "^3.14.1"
 	},
 	"overrides": {
-		"cookie": "^0.7.2",
+		"@vercel/analytics": {
+			"@sveltejs/kit": "$@sveltejs/kit"
+		},
 		"@grpc/grpc-js": "^1.14.7",
 		"workbox-build": {
 			"glob": "^14.0.9"

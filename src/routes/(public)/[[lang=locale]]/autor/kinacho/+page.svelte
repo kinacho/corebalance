@@ -3,7 +3,7 @@
 	import LandingFooter from '$lib/components/landing/LandingFooter.svelte';
 	import SeoHead from '$lib/components/seo/SeoHead.svelte';
 	import { goto } from '$app/navigation';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { link } from '$lib/i18n/link';
 	import { absoluteUrl, localizePath, SITE_URL } from '$lib/i18n/routing';
 	import { AUTHOR, GITHUB_REPO } from '$lib/seo/author';
@@ -72,8 +72,8 @@
 		'@graph': [
 			{
 				'@type': 'ProfilePage',
-				'@id': `${absoluteUrl($page.url.pathname)}#profile`,
-				url: absoluteUrl($page.url.pathname),
+				'@id': `${absoluteUrl(page.url.pathname)}#profile`,
+				url: absoluteUrl(page.url.pathname),
 				inLanguage: lang,
 				name: metaTitle,
 				mainEntity: { '@id': `${SITE_URL}${AUTHOR.path}#person` }
@@ -97,7 +97,7 @@
 <SeoHead
 	title={metaTitle}
 	description={metaDesc}
-	path={$page.url.pathname}
+	path={page.url.pathname}
 	{lang}
 	image={pageOgImage('autor', lang)}
 	jsonLd={schema}

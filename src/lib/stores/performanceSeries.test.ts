@@ -3,7 +3,6 @@ import { PortfolioStore } from './portfolio.svelte';
 import type { Asset } from '$lib/types';
 import { startOfUTCDay, DAY_MS } from '$lib/history';
 
-vi.mock('$env/dynamic/private', () => ({ env: {} }));
 vi.mock('$lib/db', () => ({
 	storageProvider: { isLocal: true, onAuthStateChanged: vi.fn(), saveHoldingEdits: vi.fn() }
 }));

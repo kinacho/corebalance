@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import LandingNavBar from '$lib/components/landing/LandingNavBar.svelte';
 	import LandingFooter from '$lib/components/landing/LandingFooter.svelte';
 
-	let isEs = $derived($page.data.locale === 'es');
+	let isEs = $derived(page.data.locale === 'es');
 </script>
 
 <svelte:head>
-	<title>{$page.status === 404 ? (isEs ? 'Página no encontrada' : 'Page not found') : (isEs ? 'Error' : 'Error')} — CoreBalance</title>
+	<title>{page.status === 404 ? (isEs ? 'Página no encontrada' : 'Page not found') : (isEs ? 'Error' : 'Error')} — CoreBalance</title>
 	<!--
 		El status ya es autoritativo para un 404, así que esto es cinturón y tirantes:
 		cubre los errores que se sirven con otro código y sigue la doctrina que el
@@ -24,13 +24,13 @@
 
 	<main class="error-content">
 		<div class="container text-center">
-			<div class="error-badge">{$page.status}</div>
-			{#if $page.status === 404}
+			<div class="error-badge">{page.status}</div>
+			{#if page.status === 404}
 				<h1>{isEs ? 'Página no encontrada' : 'Page not found'}</h1>
 				<p>{isEs ? 'Lo sentimos, la página que buscas no existe o ha sido movida.' : 'Sorry, the page you are looking for does not exist or has been moved.'}</p>
 			{:else}
 				<h1>{isEs ? 'Ha ocurrido un error' : 'An error occurred'}</h1>
-				<p>{$page.error?.message || (isEs ? 'Ha ocurrido un error inesperado.' : 'An unexpected error occurred.')}</p>
+				<p>{page.error?.message || (isEs ? 'Ha ocurrido un error inesperado.' : 'An unexpected error occurred.')}</p>
 			{/if}
 			
 			<div class="actions">

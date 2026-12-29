@@ -27,7 +27,7 @@ function backendPelado() {
 
 async function cargarProvider(usarFirebase: string, backend: StorageProvider, contador?: { veces: number }) {
 	vi.resetModules();
-	vi.doMock('$env/static/public', () => ({ PUBLIC_USE_FIREBASE: usarFirebase }));
+	vi.doMock('$app/env/public', () => ({ PUBLIC_USE_FIREBASE: usarFirebase }));
 	vi.doMock('./LocalDBStorage', () => ({
 		LocalDBStorage: class {
 			constructor() {

@@ -1,5 +1,5 @@
 import type { LayoutLoad } from './$types';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { setLocale } from '$lib/i18n/i18n-svelte';
 import { loadLocaleAsync } from '$lib/i18n/i18n-util.async';
 import { DEFAULT_LOCALE } from '$lib/i18n/routing';

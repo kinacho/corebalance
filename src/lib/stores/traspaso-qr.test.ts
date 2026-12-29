@@ -3,7 +3,6 @@ import { PortfolioStore } from './portfolio.svelte';
 import { decodeSyncPayload, encodeSyncPayload, isSyncPayload } from '$lib/sync-payload';
 import type { Asset } from '$lib/types';
 
-vi.mock('$env/dynamic/private', () => ({ env: {} }));
 vi.mock('$lib/db', () => ({
 	storageProvider: { isLocal: true, onAuthStateChanged: vi.fn(), saveHoldingEdits: vi.fn() }
 }));

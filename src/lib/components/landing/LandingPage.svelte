@@ -11,7 +11,7 @@
   import Cta from './Cta.svelte';
   import LandingFooter from './LandingFooter.svelte';
   import { LL } from '$lib/i18n/i18n-svelte';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import SeoHead from '$lib/components/seo/SeoHead.svelte';
   import { AUTHOR, GITHUB_REPO } from '$lib/seo/author';
   import { FEATURE_LIST } from '$lib/seo/features';
@@ -21,8 +21,8 @@
 
   let { onStart = () => {} } = $props();
 
-  const lang = $derived(($page.data.locale ?? 'es') as Locales);
-  const alts = $derived(alternates($page.url.pathname, lang));
+  const lang = $derived((page.data.locale ?? 'es') as Locales);
+  const alts = $derived(alternates(page.url.pathname, lang));
 
   // Schema.org JSON-LD
   const schemaData = $derived({
@@ -75,7 +75,7 @@
   <SeoHead
     title={$LL.seo.title()}
     description={$LL.seo.description()}
-    path={$page.url.pathname}
+    path={page.url.pathname}
     {lang}
     image={pageOgImage('landing', lang)}
     jsonLd={schemaData}

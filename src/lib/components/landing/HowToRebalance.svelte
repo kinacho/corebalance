@@ -1,12 +1,12 @@
 <script lang="ts">
   import { LL } from '$lib/i18n/i18n-svelte';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { absoluteUrl } from '$lib/i18n/routing';
   import type { Locales } from '$lib/i18n/i18n-types';
 
-  const lang = $derived(($page.data.locale ?? 'es') as Locales);
+  const lang = $derived((page.data.locale ?? 'es') as Locales);
   /** La guía vive en la landing del idioma correspondiente, no siempre en la raíz. */
-  const sectionUrl = $derived(`${absoluteUrl($page.url.pathname)}#guia-rebalanceo`);
+  const sectionUrl = $derived(`${absoluteUrl(page.url.pathname)}#guia-rebalanceo`);
 
   const steps = $derived([
     {

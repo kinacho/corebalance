@@ -3,7 +3,6 @@ import { PortfolioStore } from './portfolio.svelte';
 import type { Transaction } from '$lib/types';
 
 // Mock dynamic environment variables and other dependencies
-vi.mock('$env/dynamic/private', () => ({ env: {} }));
 vi.mock('$lib/db', () => ({ storageProvider: { isLocal: true, onAuthStateChanged: vi.fn() } }));
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 

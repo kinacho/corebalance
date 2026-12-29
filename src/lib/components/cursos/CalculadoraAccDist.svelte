@@ -65,7 +65,7 @@
 		<p class="cifra">{eur(r.diferencia)}</p>
 		<p class="pie">
 			{(r.diferenciaPct * 100).toFixed(1)} % más en el bolsillo, tras vender y pagar. Escala del
-			ahorro de {r.anioFiscal}.
+			ahorro vigente desde {r.escalaDesde}.
 		</p>
 	</div>
 

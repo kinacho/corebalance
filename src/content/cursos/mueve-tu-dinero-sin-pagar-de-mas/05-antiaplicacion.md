@@ -30,7 +30,7 @@ Vendes con pérdidas para compensar ganancias. ¿Cuánto tienes que esperar ante
 
 Depende de qué vendiste, y la diferencia es enorme:
 
-<Cifras fuente="Ley 35/2006 del IRPF, art. 33.5 f) y g)" fecha="Vigente en 2026">
+<Cifras fuente="Ley 35/2006 del IRPF, art. 33.5 f) y g)" fecha="Comprobado en 2026">
 	<Cifra
 		valor="2"
 		unidad=" meses"

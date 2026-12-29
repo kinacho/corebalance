@@ -3,7 +3,7 @@
   import LandingFooter from '$lib/components/landing/LandingFooter.svelte';
   import RelatedReading from '$lib/components/blog/RelatedReading.svelte';
   import { goto } from '$app/navigation';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import SeoHead from '$lib/components/seo/SeoHead.svelte';
   import { pageOgImage } from '$lib/seo/og';
   import { link } from '$lib/i18n/link';
@@ -11,9 +11,9 @@
   import type { Locales } from '$lib/i18n/i18n-types';
   let { data }: { data: { relatedReading: import('$lib/seo/related-reading').ReadingItem[] } } = $props();
 
-  const lang = $derived(($page.data.locale ?? 'es') as Locales);
+  const lang = $derived((page.data.locale ?? 'es') as Locales);
   let isEs = $derived(lang === 'es');
-  const canonical = $derived(alternates($page.url.pathname, lang).canonical);
+  const canonical = $derived(alternates(page.url.pathname, lang).canonical);
   const homeUrl = $derived(absoluteUrl(localizePath('/', lang)));
 
   // Metadatos
@@ -80,7 +80,7 @@
 <SeoHead
   title={metaTitle}
   description={metaDesc}
-  path={$page.url.pathname}
+  path={page.url.pathname}
   {lang}
   image={pageOgImage('vs-indexa-capital', lang)}
   ogType="article"
@@ -157,7 +157,7 @@
             <tr>
               <td class="feature-title">{isEs ? 'Comisión de Gestión Adicional' : 'Additional Management Fee'}</td>
               <td class="highlight-col"><strong>{isEs ? '0% (Completamente gratuito)' : '0% (Completely free)'}</strong></td>
-              <td>{isEs ? '0.43% - 0.60% anual de media (según capital)' : '0.43% - 0.60% annually on average (by capital)'}</td>
+              <td>{isEs ? '0,38 % anual entre 10.000 y 100.000 € (0,52 % con menos de 2.000 €; baja con más capital), más alrededor de un 0,10 % de custodia' : '0.38% a year between €10,000 and €100,000 (0.52% below €2,000; lower for larger balances), plus about 0.10% for custody'}</td>
             </tr>
             <tr>
               <td class="feature-title">{isEs ? 'Flexibilidad de Fondos' : 'Fund Flexibility'}</td>
@@ -177,7 +177,7 @@
             <tr>
               <td class="feature-title">{isEs ? 'Capital Mínimo' : 'Minimum Capital'}</td>
               <td class="highlight-col">{isEs ? 'Desde 0 €' : 'From 0 €'}</td>
-              <td>{isEs ? 'Desde 3.000 € (para carteras diversificadas)' : 'From 3,000 € (for diversified portfolios)'}</td>
+              <td>{isEs ? 'Desde 1.000 € en carteras de fondos' : 'From €1,000 for fund portfolios'}</td>
             </tr>
             <tr>
               <td class="feature-title">{isEs ? 'Visión completa de tu patrimonio' : 'Complete view of your wealth'}</td>
@@ -194,8 +194,8 @@
       <h2>{isEs ? 'El Impacto a Largo Plazo de las Comisiones' : 'The Long-Term Impact of Fees'}</h2>
       <p class="section-desc">
         {isEs 
-          ? 'Simulación de costes de gestión acumulados en 10 años (asumiendo un coste de gestión adicional del 0.45% anual en Indexa Capital frente al coste 0% de CoreBalance).'
-          : 'Simulation of accumulated management fees over 10 years (assuming an additional annual management fee of 0.45% in Indexa Capital vs 0% in CoreBalance).'}
+          ? 'Lo que pagarías a Indexa Capital en 10 años por gestión y custodia si tu capital no cambiara, con sus tarifas de diciembre de 2026 (IVA incluido). Con CoreBalance suponemos que compras los fondos en un banco que no cobra custodia.'
+          : 'What you would pay Indexa Capital over 10 years for management and custody if your balance stayed the same, at its December 2026 rates (VAT included). For CoreBalance we assume you buy the funds at a bank that charges no custody.'}
       </p>
       <div class="table-wrapper">
         <table>
@@ -210,14 +210,14 @@
           <tbody>
             <tr>
               <td>10.000 €</td>
-              <td>~45 €</td>
-              <td>~450 €</td>
+              <td>~48 €</td>
+              <td>~480 €</td>
               <td class="highlight-col"><strong>0 €</strong></td>
             </tr>
             <tr>
               <td>50.000 €</td>
-              <td>~225 €</td>
-              <td>~2.250 €</td>
+              <td>~240 €</td>
+              <td>~2.400 €</td>
               <td class="highlight-col"><strong>0 €</strong></td>
             </tr>
             <tr>
@@ -230,7 +230,7 @@
         </table>
       </div>
       <p class="note" style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-muted); text-align: center;">
-        * {isEs ? 'Nota: La simulación no incluye el coste de los fondos subyacentes (TER), que ronda el 0.15% en ambos modelos. Solo se compara el coste por el servicio de gestión y rebalanceo.' : 'Note: This simulation does not include the underlying fund cost (TER) of approx. 0.15% which applies to both. It only compares the management fee charge.'}
+        * {isEs ? 'Nota: la simulación no incluye el coste de los fondos (TER), que se paga en los dos casos: en Indexa es de media un 0,096 % anual y en tu cartera depende de los que elijas. Fuente: ' : 'Note: the simulation leaves out the cost of the funds (TER), which you pay either way: it averages 0.096% a year at Indexa, and in your own portfolio it depends on the ones you pick. Source: '}<a href="https://support.indexacapital.com/es/esp/comisiones-indexa" target="_blank" rel="noopener noreferrer">{isEs ? 'tarifas de Indexa Capital' : 'Indexa Capital rates (in Spanish)'}</a>.
         {isEs ? 'Puedes estimar cuánto te cuesta el TER de tus fondos con nuestra ' : 'You can estimate what your funds\' TER costs you with our '}<a href={$link('/herramientas/calculadora-ter')}>{isEs ? 'calculadora de TER' : 'TER calculator'}</a>.
       </p>
     </section>

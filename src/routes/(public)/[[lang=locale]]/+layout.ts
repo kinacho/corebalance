@@ -15,7 +15,7 @@ export const prerender = true;
  * (que para estas rutas usa exactamente el mismo criterio: la URL).
  *
  * Este load sólo lo expone en `data` para que los componentes puedan leer
- * `$page.data.locale` sin depender del store global. Tener un único escritor es
+ * `page.data.locale` sin depender del store global. Tener un único escritor es
  * lo que evita que la página quede a medio traducir.
  */
 export const load: LayoutLoad = async ({ params }) => {

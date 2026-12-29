@@ -26,6 +26,7 @@
 
 	// Mapeo dinámico desde el diccionario de traducciones
 	const releaseVersions = [
+		'v1_24_2',
 		'v1_24_1',
 		'v1_24_0',
 		'v1_23_2',
@@ -166,6 +167,7 @@
 		 * entradas más abajo es lo que esta lista ya hace: lo que tiene que distinguirse es
 		 * una chapa de la de al lado.
 		 */
+		v1_24_2: '#8b5cf6',
 		v1_24_1: '#8b5cf6',
 		/* Contra su propio tinte, como los de abajo: 3,89 en oscuro y 3,62 en claro. */
 		v1_24_0: '#0e8a7d',

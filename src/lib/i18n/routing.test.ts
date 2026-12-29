@@ -174,7 +174,7 @@ describe('enlaces internos del markdown del blog', () => {
 	});
 
 	it('el build traduce esos enlaces al idioma del post', () => {
-		// Es la transformación que aplica remarkLocalizeLinks en svelte.config.js.
+		// Es la transformación que aplica remarkLocalizeLinks en kit.config.js.
 		expect(localeLink('/comparativas/corebalance-vs-excel', 'en')).toBe(
 			'/en/comparativas/corebalance-vs-excel'
 		);

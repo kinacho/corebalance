@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitest/config';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { opcionesKit } from './kit.config.js';
 
 // SvelteKit sólo deja importar `$lib/server` desde una prueba con esto puesto. Lo pone la CLI de
 // Vitest, pero Stryker arranca Vitest por dentro y no: su ronda moría antes de mutar nada con
@@ -7,7 +8,7 @@ import { sveltekit } from '@sveltejs/kit/vite';
 process.env.TEST ??= 'true';
 
 export default defineConfig({
-	plugins: [sveltekit()],
+	plugins: [sveltekit(opcionesKit())],
 	test: {
 		include: ['src/**/*.{test,spec}.{js,ts}', 'scripts/**/*.{test,spec}.{js,ts}'],
 		globals: true,

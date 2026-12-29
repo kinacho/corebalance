@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { planificarImportacion } from './ledger-import';
+import { planificarImportacion, tickerDe } from './ledger-import';
 import type { Transaction as OperacionCSV, ParsedPosition } from './types';
 
 /**
@@ -312,5 +312,23 @@ describe('planificarImportacion con traspasos', () => {
 
 		expect(resultado.conLibro).toBe(false);
 		expect(resultado.motivo).toBe('historial-incompleto');
+	});
+});
+
+describe('tickerDe: una posición y sus operaciones acaban en el mismo activo', () => {
+	const mapa = {
+		ES0148396007: { ticker: 'ITX.MC' },
+		ITX: { ticker: 'ITX.MC' },
+		'Fondo sin códigos': { ticker: '0P0000ABCD' }
+	};
+
+	it.each([
+		['por ISIN', { isin: 'ES0148396007', ticker: 'otro', name: 'Inditex' }, 'ITX.MC'],
+		['⚠️ por su ticker, cuando el bróker no trae ISIN', { isin: '', ticker: 'ITX', name: 'ITX' }, 'ITX.MC'],
+		['por su nombre, si es lo único que hay', { isin: '', name: 'Fondo sin códigos' }, '0P0000ABCD'],
+		['sin resolver, se queda con el suyo', { isin: '', ticker: 'aapl', name: 'Apple' }, 'AAPL'],
+		['y sin nada, no inventa', { isin: 'XX', name: 'Desconocido' }, null]
+	])('%s', (_, de, esperado) => {
+		expect(tickerDe(mapa, de)).toBe(esperado);
 	});
 });

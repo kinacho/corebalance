@@ -8,7 +8,7 @@
 	import ThemeToggle from '$lib/components/ThemeToggle.svelte';
   import { LL } from '$lib/i18n/i18n-svelte';
   import { link } from '$lib/i18n/link';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
 
   let { onStart = () => {} } = $props();
 
@@ -25,7 +25,7 @@
    * texto que solo se muestra en un idioma es una clave que alguien traducirá algún día,
    * y entonces el enlace aparecerá en inglés apuntando a una página que no existe.
    */
-  const isEs = $derived((($page.data.locale as string) ?? 'es') === 'es');
+  const isEs = $derived(((page.data.locale as string) ?? 'es') === 'es');
   let isScrolled = $state(false);
   let isMobileMenuOpen = $state(false);
 

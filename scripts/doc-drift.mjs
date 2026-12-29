@@ -105,7 +105,7 @@ const FICHEROS_SUELTOS = [
 	'package.json',
 	'vite.config.ts',
 	'vitest.config.ts',
-	'svelte.config.js',
+	'kit.config.js',
 	'tsconfig.json',
 	'vercel.json',
 	'firestore.rules',

@@ -523,6 +523,7 @@ const en: Translation = {
     confirm_delete_par:
       'This is one of the two legs of a transfer with {fondo}. Delete both?',
     toast_traspaso_hecho: 'Transfer recorded in both funds',
+    toast_saldo_sembrado: 'What you already held is now recorded as an opening balance dated today. Edit it if you know when and at what price you bought.',
   },
   // Asset detail
   ficha: {
@@ -557,7 +558,7 @@ const en: Translation = {
     fiscal_factura: 'What you would pay',
     fiscal_coste: 'Acquisition value',
     fiscal_desde: 'Your oldest units are from {fecha}',
-    fiscal_estimacion: 'Estimate using FIFO and the {anio} savings-income scale. Not tax advice.',
+    fiscal_estimacion: 'Estimate using FIFO and the savings-income scale in force since {desde}, checked in {anio}. Not tax advice.',
     fiscal_parcial: 'Your ledger does not cover every unit, so this is a floor.',
     fiscal_sin_libro: 'To work this out we need this asset ledger, with the date and price of every purchase.',
     fiscal_sin_libro_cta: 'Open the ledger',
@@ -675,6 +676,8 @@ const en: Translation = {
     placeholder_ticker: 'Yahoo Ticker (e.g.: IWDA.AS)',
     done_title: '{count} assets imported',
     done_ledger: '{count} of them with their transaction ledger: they carry the date and price of every purchase, so you get FIFO tax figures and the real history of your net worth.',
+    done_no_ledger_currency: '{count} without a ledger, because their trades are not in euros and the file does not include the rate for each day. They come in with their units and average cost, but without tax figures or history.',
+    done_no_ledger_history: '{count} without a ledger, because the file is missing trades: the ones it has do not add up to what you hold. They come in with their units and average cost. With the full history you would get tax figures too.',
     done_hint: 'Prices will be updated automatically in a few seconds.',
     btn_import_assets: 'Import {count} assets',
     // Direction step: the file does not tell inflows from outflows
@@ -728,6 +731,7 @@ const en: Translation = {
     asset_deleted: 'Asset deleted',
     shares_greater_than_zero: 'Shares must be greater than 0',
     sin_cambio_traspaso: "We don't have the {divisa} to euro rate right now, and without it the cost would be wrong. Try again in a moment.",
+    sin_precio_libro: "We don't have this asset's price right now, so we can't tell its currency. Try again in a moment.",
     transaction_added: 'Transaction added',
     transaction_updated: 'Transaction updated',
     transaction_deleted: 'Transaction deleted',
@@ -834,7 +838,7 @@ const en: Translation = {
     timing_period_note: 'Measured over the {days} days with real data, not annualised.',
     legal_disclaimer: '<strong>Legal Disclaimer:</strong> CoreBalance is a purely informative and educational tool. It does not constitute financial, investment, or tax advice. The data displayed may be subject to delays or inaccuracies. The developer is not responsible for any financial losses resulting from the use of this application. Always invest at your own risk.',
     footer_tagline: 'Your control center for smart and balanced asset management.',
-    changelog_trigger: 'v1.24.1 🚀',
+    changelog_trigger: 'v1.24.2 🚀',
     tutorial_trigger: '🎓 Tutorial',
     footer_made_with: 'Made with ❤️ for the investing community',
     reclassify_stocks: 'Individual Stocks',
@@ -902,11 +906,14 @@ const en: Translation = {
     loss_label: 'Loss',
     tax_label: 'Est. tax',
     summary_tax: 'Total estimated tax cost',
+    sin_calcular: 'Not calculated',
+    tax_incomplete: 'This leaves out the tax on the sales whose purchase we do not know about.',
     summary_deviation: 'Largest deviation: {before} → {after}',
     comparison_heading: 'Versus contributing only',
     comparison_months: 'Contributing {contribution} a month, you would need {months} months to get to the same place.',
     comparison_month_one: 'Contributing {contribution} a month, you would get to the same place in one month.',
     comparison_free_verdict: 'And this plan costs you nothing, so waiting saves no tax — only time spent off target.',
+    comparison_unknown_verdict: 'We cannot tell you whether waiting pays off: the tax on some of the sales is still unknown.',
     comparison_cost_verdict: 'Fixing it today costs {tax}. Waiting is free, but it means {months} months off target.',
     comparison_no_contribution: 'Set your monthly contribution in the panel above and I will tell you how long the slow route takes.',
     comparison_never: 'At your current contribution you would not reach the target band within twenty years.',
@@ -914,10 +921,11 @@ const en: Translation = {
     loss_blocked_desc: 'You bought {ticker} inside the {months}-month window of the Spanish wash-sale rule (art. 33.5 LIRPF). If you sell at a loss now, the loss is not forfeited — you still declare it — but it does not offset gains until you finally sell the repurchased units. Wait {days} more days and the loss is no longer blocked: it offsets in the tax year you sell in.',
     loss_blocked_window: 'The window is two months for ETFs and shares, and one year for fund units, which are not traded on a market.',
     partial_gain: 'Approximate gain: the transaction ledger is missing purchase history, so the acquisition value is incomplete.',
+    unknown_cost: 'This sale is taxed, but we cannot tell how much: the asset has no transaction ledger, so the purchase price is missing.',
     btn_apuntar: 'Record this transfer in the ledger',
     excluded: 'Left out of the plan: {tickers}. The app does not know how they are taxed, so it will not propose moving them.',
     band_note: 'A deviation below one percentage point counts as "on target".',
-    disclaimer: '<strong>An estimate, not a tax return.</strong> It does not know the rest of your savings tax base for this year, your carried-forward losses from previous years, or your personal situation. Rates are the {year} Spanish savings-income brackets. Check with your adviser before moving anything.',
+    disclaimer: '<strong>An estimate, not a tax return.</strong> It does not know the rest of your savings tax base for this year, your carried-forward losses from previous years, or your personal situation. Rates are the Spanish savings-income brackets in force since {since}, checked in {year}. Check with your adviser before moving anything.',
     sources_label: 'Legal basis',
     sources_body: 'Spanish income tax law: art. 94 (transfers between collective investment schemes), art. 37.2 (FIFO for homogeneous securities), art. 33.5 f) and g) (wash-sale rule) and arts. 66 and 76 (savings-income rates, state and regional).',
   },
@@ -1140,6 +1148,18 @@ const en: Translation = {
     close_aria: 'Close modal',
     btn_understand: 'Got it',
     releases: {
+      v1_24_2: {
+        date: 'December 29, 2026',
+        badge: 'Saying what we do not know',
+        changes: [
+          '🧾 **The tax panel no longer says "€0" when it cannot tell what you would pay.** If you sell something without a transaction ledger, the purchase price is missing: it now says so, instead of claiming the plan is free.',
+          '📖 **Turning on the ledger no longer sets the asset to zero.** What you held comes in as an opening balance, and you can then correct the date and price.',
+          '📥 **Importing from Interactive Brokers no longer drops trades.** If the search found the asset under another ticker, it came in without its ledger.',
+          '💬 **And you are told which assets come in without a ledger and why**: trades in another currency or an incomplete history.',
+          '🗓️ **Spanish tax brackets say since when they apply** and when they were checked, so they do not look out of date when the year changes.',
+          '⚖️ **Indexa Capital comparison brought up to date**: its December 2026 fees and its real minimum, €1,000.'
+        ]
+      },
       v1_24_1: {
         date: 'December 29, 2026',
         badge: 'A thorough check of the numbers',

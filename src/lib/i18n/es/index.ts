@@ -537,6 +537,7 @@ const es = {
     confirm_delete_par:
       'Esto es una de las dos patas de un traspaso con {fondo:string}. ¿Eliminar las dos?',
     toast_traspaso_hecho: 'Traspaso apuntado en los dos fondos',
+    toast_saldo_sembrado: 'Hemos apuntado lo que ya tenías como saldo inicial, con fecha de hoy. Edítalo si sabes cuándo y a cuánto lo compraste.',
   },
   // Ficha del activo
   ficha: {
@@ -571,7 +572,7 @@ const es = {
     fiscal_factura: 'Lo que pagarías',
     fiscal_coste: 'Valor de adquisición',
     fiscal_desde: 'Tu participación más antigua es de {fecha:string}',
-    fiscal_estimacion: 'Estimación con FIFO y la escala del ahorro de {anio:number}. No es asesoramiento fiscal.',
+    fiscal_estimacion: 'Estimación con FIFO y la escala del ahorro vigente desde {desde:number}, comprobada en {anio:number}. No es asesoramiento fiscal.',
     fiscal_parcial: 'Tu libro no cubre todas las participaciones, así que esto es un mínimo.',
     fiscal_sin_libro: 'Para calcular esto hace falta el libro de operaciones de este activo, con las fechas y los precios de cada compra.',
     fiscal_sin_libro_cta: 'Ver el libro',
@@ -689,6 +690,8 @@ const es = {
     placeholder_ticker: 'Ticker Yahoo (ej: IWDA.AS)',
     done_title: '{count:number} activos importados',
     done_ledger: '{count:number} de ellos con su libro de operaciones: llevan las fechas y los precios de cada compra, así que tienes cálculo fiscal FIFO y el histórico real de tu patrimonio.',
+    done_no_ledger_currency: '{count:number} sin libro, porque sus operaciones no están en euros y el fichero no trae el cambio de cada día. Entran con sus participaciones y su coste medio, pero sin cálculo fiscal ni histórico.',
+    done_no_ledger_history: '{count:number} sin libro, porque al fichero le faltan operaciones: las que trae no explican lo que tienes. Entran con sus participaciones y su coste medio. Con el historial completo tendrías también el cálculo fiscal.',
     done_hint: 'Los precios se actualizarán automáticamente en unos segundos.',
     btn_import_assets: 'Importar {count:number} activos',
     // Paso de dirección: el fichero no distingue entrada de salida
@@ -742,6 +745,7 @@ const es = {
     asset_deleted: 'Activo eliminado',
     shares_greater_than_zero: 'Las participaciones deben ser mayores a 0',
     sin_cambio_traspaso: 'No tenemos ahora el cambio de {divisa:string} a euros y sin él el coste quedaría mal. Prueba dentro de un momento.',
+    sin_precio_libro: 'No tenemos ahora el precio de este activo, así que no sabemos en qué divisa está. Prueba dentro de un momento.',
     transaction_added: 'Transacción añadida',
     transaction_updated: 'Transacción modificada',
     transaction_deleted: 'Transacción eliminada',
@@ -855,7 +859,7 @@ const es = {
     timing_period_note: 'Medido sobre los {days:number} días con datos reales, sin anualizar.',
     legal_disclaimer: '<strong>Aviso Legal:</strong> CoreBalance es una herramienta puramente informativa y educativa. No constituye asesoramiento financiero, de inversión ni fiscal. Los datos mostrados pueden sufrir retrasos o ser inexactos. El desarrollador no se hace responsable de posibles pérdidas financieras derivadas del uso de esta aplicación. Invierte siempre bajo tu propia responsabilidad.',
     footer_tagline: 'Tu centro de mandos para una gestión de activos inteligente y equilibrada.',
-    changelog_trigger: 'v1.24.1 🚀',
+    changelog_trigger: 'v1.24.2 🚀',
     tutorial_trigger: '🎓 Tutorial',
     footer_made_with: 'Hecho con ❤️ para la comunidad inversora',
     reclassify_stocks: 'Acciones Individuales',
@@ -923,11 +927,14 @@ const es = {
     loss_label: 'Pérdida',
     tax_label: 'Impuesto est.',
     summary_tax: 'Coste fiscal total estimado',
+    sin_calcular: 'Sin calcular',
+    tax_incomplete: 'Falta sumar lo que pagarías por las ventas de las que no conocemos la compra.',
     summary_deviation: 'Desviación máxima: {before:string} → {after:string}',
     comparison_heading: 'Contra la vía de solo aportar',
     comparison_months: 'Aportando {contribution:string} al mes tardarías {months:number} meses en llegar a lo mismo.',
     comparison_month_one: 'Aportando {contribution:string} al mes llegarías a lo mismo en un mes.',
     comparison_free_verdict: 'Y este plan no te cuesta nada, así que esperar no te ahorra impuestos: solo tiempo desviado.',
+    comparison_unknown_verdict: 'No podemos decirte si compensa esperar: falta saber cuánto pagarías por alguna de las ventas.',
     comparison_cost_verdict: 'Corregir hoy te cuesta {tax:string}. Esperar es gratis, pero son {months:number} meses fuera de objetivo.',
     comparison_no_contribution: 'Configura tu aportación mensual en el panel de arriba y te digo cuánto tardaría la vía lenta.',
     comparison_never: 'Con la aportación actual no llegarías a la banda objetivo ni en veinte años.',
@@ -935,10 +942,11 @@ const es = {
     loss_blocked_desc: 'Has comprado {ticker:string} dentro de la ventana de {months:number} meses de la regla antiaplicación (art. 33.5 LIRPF). Si vendes ahora en pérdidas, la pérdida no se pierde —se declara igual— pero no compensa ganancias hasta que vendas definitivamente las participaciones recompradas. Si esperas {days:number} días más, la pérdida ya no queda bloqueada y compensa en el ejercicio en que vendas.',
     loss_blocked_window: 'La ventana es de dos meses para ETF y acciones, y de un año para participaciones de fondos, que no cotizan en mercado.',
     partial_gain: 'Plusvalía aproximada: falta historial de compras en el libro de transacciones, así que el valor de adquisición está incompleto.',
+    unknown_cost: 'Esta venta tributa, pero no sabemos cuánto: el activo no tiene libro de operaciones, así que falta a qué precio lo compraste.',
     btn_apuntar: 'Apuntar este traspaso en el libro',
     excluded: 'Fuera del plan: {tickers:string}. La app no sabe cómo tributan, así que no propone moverlos.',
     band_note: 'Se considera «en objetivo» una desviación de menos de un punto porcentual.',
-    disclaimer: '<strong>Estimación, no una liquidación.</strong> No conoce el resto de tu base del ahorro de este año, ni tus pérdidas pendientes de compensar de ejercicios anteriores, ni tu situación personal. Los tipos usados son los de la base del ahorro de {year:number}. Contrasta con tu asesor antes de mover nada.',
+    disclaimer: '<strong>Estimación, no una liquidación.</strong> No conoce el resto de tu base del ahorro de este año, ni tus pérdidas pendientes de compensar de ejercicios anteriores, ni tu situación personal. Los tipos usados son los de la base del ahorro vigentes desde {since:number}, comprobados en {year:number}. Contrasta con tu asesor antes de mover nada.',
     sources_label: 'Base legal',
     sources_body: 'art. 94 LIRPF (traspasos entre IIC), art. 37.2 (FIFO para valores homogéneos), art. 33.5 f) y g) (regla antiaplicación) y arts. 66 y 76 (tipos de la base del ahorro, estatal y autonómico).',
   },
@@ -1178,6 +1186,18 @@ const es = {
     close_aria: 'Cerrar modal',
     btn_understand: 'Entendido',
     releases: {
+      v1_24_2: {
+        date: '29 de Diciembre, 2026',
+        badge: 'Decir lo que no se sabe',
+        changes: [
+          '🧾 **El panel fiscal ya no dice «0 €» cuando no sabe cuánto pagarías.** Si vendes algo sin libro de operaciones, falta a qué precio lo compraste: ahora lo dice, en vez de asegurar que el plan no cuesta nada.',
+          '📖 **Activar el libro ya no deja el activo a cero.** Lo que tenías entra como saldo inicial y luego puedes corregir la fecha y el precio.',
+          '📥 **Al importar de Interactive Brokers ya no se pierden operaciones.** Si el buscador encontraba el activo con otro ticker, entraba sin su libro.',
+          '💬 **Y se avisa de qué activos entran sin libro y por qué**: operaciones en otra divisa o un historial incompleto.',
+          '🗓️ **Los tramos del IRPF dicen desde cuándo están en vigor** y cuándo se comprobaron, para que no parezcan caducados al cambiar de año.',
+          '⚖️ **Comparativa con Indexa Capital al día**: sus tarifas de diciembre de 2026 y su mínimo real, 1.000 €.'
+        ]
+      },
       v1_24_1: {
         date: '29 de Diciembre, 2026',
         badge: 'Repaso a fondo de los cálculos',

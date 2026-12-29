@@ -11,7 +11,7 @@
 	import { formatCurrency, formatEUR } from '$lib/utils';
 	import { construirFicha, type FichaActivo } from '$lib/ficha-activo';
 	import { etiquetasDeRegion, etiquetasDeSector } from '$lib/etiquetas-indice';
-	import { SAVINGS_TAX_YEAR } from '$lib/fiscal';
+	import { SAVINGS_TAX_SINCE, SAVINGS_TAX_YEAR } from '$lib/fiscal';
 	import type { Asset } from '$lib/types';
 	import { onMount } from 'svelte';
 	import { slide } from 'svelte/transition';
@@ -211,7 +211,7 @@
 					{$LL.ficha.fiscal_desde({ fecha: fecha(ficha.fiscal.fechaLoteMasAntiguo) })}
 				</p>
 			{/if}
-			<p class="procedencia">{$LL.ficha.fiscal_estimacion({ anio: SAVINGS_TAX_YEAR })}</p>
+			<p class="procedencia">{$LL.ficha.fiscal_estimacion({ desde: SAVINGS_TAX_SINCE, anio: SAVINGS_TAX_YEAR })}</p>
 
 			{#if ficha.fiscal.recompra}
 				<div class="recompra" transition:slide>

@@ -1,5 +1,6 @@
-import type { Handle, RequestEvent } from '@sveltejs/kit';
-import { building } from '$app/environment';
+import type { RequestEvent } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
+import { building } from '$app/env';
 import { locales, detectLocale } from '$lib/i18n/i18n-util';
 import { loadLocaleAsync } from '$lib/i18n/i18n-util.async';
 import { setLocale } from '$lib/i18n/i18n-svelte';

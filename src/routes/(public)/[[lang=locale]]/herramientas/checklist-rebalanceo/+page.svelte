@@ -3,7 +3,7 @@
   import LandingFooter from '$lib/components/landing/LandingFooter.svelte';
   import RelatedReading from '$lib/components/blog/RelatedReading.svelte';
   import { goto } from '$app/navigation';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import SeoHead from '$lib/components/seo/SeoHead.svelte';
   import { pageOgImage } from '$lib/seo/og';
   import { link } from '$lib/i18n/link';
@@ -13,7 +13,7 @@
   // El idioma sale de la URL (lo resuelve el layout del grupo), no del store
   // global: así el HTML prerenderizado de /en/... sale de verdad en inglés.
   let { data }: { data: { relatedReading: import('$lib/seo/related-reading').ReadingItem[] } } = $props();
-  const lang = $derived(($page.data.locale ?? 'es') as Locales);
+  const lang = $derived((page.data.locale ?? 'es') as Locales);
 
   const metaTitle = $derived(lang === 'en'
     ? 'Is It Time to Rebalance Your Portfolio? | CoreBalance'
@@ -200,7 +200,7 @@
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": t.breadcrumb.home, "item": absoluteUrl(localizePath('/', lang)) },
       { "@type": "ListItem", "position": 2, "name": t.breadcrumb.tools, "item": absoluteUrl(localizePath('/herramientas', lang)) },
-      { "@type": "ListItem", "position": 3, "name": t.breadcrumb.tool, "item": absoluteUrl($page.url.pathname) }
+      { "@type": "ListItem", "position": 3, "name": t.breadcrumb.tool, "item": absoluteUrl(page.url.pathname) }
     ]
   });
 
@@ -249,7 +249,7 @@
 <SeoHead
   title={metaTitle}
   description={metaDesc}
-  path={$page.url.pathname}
+  path={page.url.pathname}
   {lang}
   image={pageOgImage('checklist', lang)}
   jsonLd={breadcrumbSchema}

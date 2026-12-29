@@ -27,6 +27,17 @@ import {
  * veces en la última década; tenerlos repartidos por la interfaz garantizaría
  * que un día unos se actualicen y otros no. Si cambian, se toca aquí y los
  * tests de este fichero dicen qué se movió.
+ *
+ * Esta fecha es la de entrada en vigor, y es la que se le dice a la gente.
+ */
+export const SAVINGS_TAX_SINCE = 2025;
+
+/**
+ * Último ejercicio para el que se han comprobado contra el BOE.
+ *
+ * ⚠️ No es «el año en curso» ni se saca del reloj: subirlo sin abrir la ley convertiría una
+ * fecha de comprobación en una promesa. Se enseña junto a `SAVINGS_TAX_SINCE` para que el
+ * 1 de enero la app no parezca caducada ni finja que alguien la ha revisado.
  */
 export const SAVINGS_TAX_YEAR = 2026;
 

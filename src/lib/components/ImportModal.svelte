@@ -5,7 +5,7 @@
 	import { LL, locale } from '$lib/i18n/i18n-svelte';
 	import { importFromCSV, importWithMapping, generateCsvSignature, reduceTransactionsToPositions } from '$lib/importers';
 	import type { ImportResult, ParsedPosition, MappingConfig, SkippedDetail } from '$lib/importers';
-	import { planificarImportacion } from '$lib/importers/ledger-import';
+	import { planificarImportacion, resueltoDe, tickerDe } from '$lib/importers/ledger-import';
 	import {
 		hayDireccionSupuesta,
 		sugerirTraspasos,
@@ -47,6 +47,9 @@
 	let importedCount = $state(0);
 	/** Cuántos activos han entrado con libro de operaciones, para decirlo al terminar. */
 	let conLibro = $state(0);
+	/** Los que traían operaciones y aun así entran sin libro, contados por motivo. */
+	let sinLibroPorDivisa = $state(0);
+	let sinLibroPorHistorial = $state(0);
 	let activeSignature = $state<string>('');
 	let savedMapping = $state<MappingConfig | undefined>(undefined);
 	let showSkippedDetails = $state(false);
@@ -147,8 +150,7 @@
 	function nombreDeOperacion(idx: number): string {
 		const op = operacionesCrudas[idx];
 		if (!op) return '';
-		const resuelto = op.isin ? resolvedMap[op.isin] : undefined;
-		return resuelto?.name || op.name || op.isin || '';
+		return resueltoDe(resolvedMap, op)?.name || op.name || op.isin || '';
 	}
 
 	/**
@@ -333,7 +335,7 @@
 	 * y ante la duda devuelve `other`, que aquí significa no proponer nada.
 	 */
 	function esTraspasable(op: { isin?: string; ticker?: string; name: string }): boolean {
-		const resuelto = resolvedMap[op.isin || ''] || resolvedMap[op.ticker || ''];
+		const resuelto = resueltoDe(resolvedMap, { ...op, isin: op.isin || '' });
 		return canBeTransferred({
 			ticker: resuelto?.ticker || op.ticker || '',
 			name: resuelto?.name || op.name,
@@ -349,16 +351,11 @@
 
 	// --- Import Logic ---
 	function getResolvedTicker(pos: ParsedPosition): string | null {
-		if (pos.isin && resolvedMap[pos.isin]) return resolvedMap[pos.isin].ticker;
-		if (pos.ticker && resolvedMap[pos.ticker]) return resolvedMap[pos.ticker].ticker;
-		if (pos.ticker) return pos.ticker;
-		return null;
+		return tickerDe(resolvedMap, pos);
 	}
 
 	function getResolvedName(pos: ParsedPosition): string {
-		if (pos.isin && resolvedMap[pos.isin]) return resolvedMap[pos.isin].name;
-		if (pos.ticker && resolvedMap[pos.ticker]) return resolvedMap[pos.ticker].name;
-		return pos.name;
+		return resueltoDe(resolvedMap, pos)?.name ?? pos.name;
 	}
 
 	function togglePosition(idx: string) {
@@ -469,10 +466,7 @@
 				avgCost: agrupado.shares > 0 ? agrupado.totalCost / agrupado.shares : 0
 			})),
 			operaciones: importResult.transactions ?? [],
-			tickerDe: (op) => {
-				const porIsin = op.isin ? resolvedMap[op.isin]?.ticker : undefined;
-				return porIsin ?? (op.ticker ? op.ticker.toUpperCase() : null) ?? null;
-			},
+			tickerDe: (op) => tickerDe(resolvedMap, op),
 			/*
 			 * ⚠️ Se recalcula sobre `importResult.transactions`, que a estas alturas ya son
 			 * las decididas: `cerrarPasoDeDireccion()` las ha escrito ahí. Volver a calcular
@@ -506,7 +500,7 @@
 				continue;
 			}
 
-			const resolved = resolvedMap[pos.isin] || resolvedMap[pos.ticker || ''];
+			const resolved = resueltoDe(resolvedMap, pos);
 
 			const asset: Asset = {
 				ticker,
@@ -547,6 +541,11 @@
 		}
 
 		conLibro = plan.filter((p) => p.conLibro).length;
+		// `sin-operaciones` no se cuenta: ese fichero nunca prometió un historial.
+		sinLibroPorDivisa = plan.filter((p) => p.motivo === 'divisa-no-base').length;
+		sinLibroPorHistorial = plan.filter(
+			(p) => p.motivo === 'historial-incompleto' || p.motivo === 'descuadre'
+		).length;
 
 		importedCount = count;
 		step = 'done';
@@ -850,7 +849,7 @@
 											onchange={(e) => {
 												const val = (e.target as HTMLInputElement).value.toUpperCase().trim();
 												if (val) {
-													resolvedMap[pos.isin || pos.ticker || String(idx)] = {
+													resolvedMap[pos.isin || pos.ticker || pos.name] = {
 														ticker: val,
 														name: getResolvedName(pos),
 														type: 'EQUITY',
@@ -875,6 +874,12 @@
 					     participaciones, enciende el panel fiscal y da historia al patrimonio. -->
 					{#if conLibro > 0}
 						<p class="done-ledger">📖 {$LL.import.done_ledger({ count: conLibro })}</p>
+					{/if}
+					{#if sinLibroPorDivisa > 0}
+						<p class="done-ledger">{$LL.import.done_no_ledger_currency({ count: sinLibroPorDivisa })}</p>
+					{/if}
+					{#if sinLibroPorHistorial > 0}
+						<p class="done-ledger">{$LL.import.done_no_ledger_history({ count: sinLibroPorHistorial })}</p>
 					{/if}
 					<p class="done-hint">{$LL.import.done_hint()}</p>
 				</div>

@@ -2,16 +2,16 @@
   import LandingNavBar from '$lib/components/landing/LandingNavBar.svelte';
   import LandingFooter from '$lib/components/landing/LandingFooter.svelte';
   import { goto } from '$app/navigation';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import SeoHead from '$lib/components/seo/SeoHead.svelte';
   import { pageOgImage } from '$lib/seo/og';
   import { link } from '$lib/i18n/link';
   import { alternates, SITE_URL, localizePath, absoluteUrl } from '$lib/i18n/routing';
   import type { Locales } from '$lib/i18n/i18n-types';
 
-  const lang = $derived(($page.data.locale ?? 'es') as Locales);
+  const lang = $derived((page.data.locale ?? 'es') as Locales);
   let isEs = $derived(lang === 'es');
-  const canonical = $derived(alternates($page.url.pathname, lang).canonical);
+  const canonical = $derived(alternates(page.url.pathname, lang).canonical);
 
   const metaTitle = $derived(
     isEs
@@ -103,7 +103,7 @@
 <SeoHead
   title={metaTitle}
   description={metaDesc}
-  path={$page.url.pathname}
+  path={page.url.pathname}
   {lang}
   image={pageOgImage('comparativas', lang)}
   jsonLd={schemaData}

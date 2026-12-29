@@ -1,4 +1,4 @@
-import { calculateSavingsTax, SAVINGS_TAX_YEAR } from './fiscal';
+import { calculateSavingsTax, SAVINGS_TAX_SINCE } from './fiscal';
 
 /**
  * Cuánto cuesta cobrar los dividendos en vez de acumularlos.
@@ -8,7 +8,7 @@ import { calculateSavingsTax, SAVINGS_TAX_YEAR } from './fiscal';
  * la base del ahorro, y lo que se lleva Hacienda deja de componer. El de acumulación lo
  * reinvierte dentro y difiere el impuesto hasta que vendes.
  *
- * ⚠️ La escala sale de `fiscal.ts` (`SAVINGS_TAX_BRACKETS`, año `SAVINGS_TAX_YEAR`), que
+ * ⚠️ La escala sale de `fiscal.ts` (`SAVINGS_TAX_BRACKETS`, desde `SAVINGS_TAX_SINCE`), que
  * es la misma que usa el motor de traspasos. **No se duplica aquí**: esas tarifas han
  * cambiado tres veces en una década y tener dos copias garantiza que una se quede vieja.
  *
@@ -54,7 +54,7 @@ export interface Comparacion {
 	/** Esa diferencia como porcentaje del neto de la distribución. */
 	diferenciaPct: number;
 	/** El año de la escala aplicada, para poder decirlo en pantalla. */
-	anioFiscal: number;
+	escalaDesde: number;
 }
 
 /** Ni negativos ni infinitos: la entrada viene de campos que el usuario teclea. */
@@ -116,6 +116,6 @@ export function compararAcumulacionDistribucion(entrada: EntradaComparacion): Co
 		},
 		diferencia,
 		diferenciaPct: netoDist > 0 ? diferencia / netoDist : 0,
-		anioFiscal: SAVINGS_TAX_YEAR
+		escalaDesde: SAVINGS_TAX_SINCE
 	};
 }

@@ -47,7 +47,7 @@ export const load: PageLoad = async ({ params }) => {
 	};
 
 	// `locale` se expone para que el selector marque el idioma correcto y los
-	// componentes puedan leerlo de `$page.data`. Quien lo *aplica* al store es el
+	// componentes puedan leerlo de `page.data`. Quien lo *aplica* al store es el
 	// layout raíz, con el valor que ya resolvió el hook a partir del slug.
 	return { post, related, locale: post.lang, langAlternates };
 };

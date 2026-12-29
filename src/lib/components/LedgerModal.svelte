@@ -252,9 +252,28 @@
 	/** Una pata de traspaso no puede cambiar de tipo: dejaría a la otra sin pareja. */
 	const editandoPata = $derived(newTx.type === 'transfer_in' || newTx.type === 'transfer_out');
 
+	/**
+	 * ⚠️ Encenderlo **siembra** la posición: el modo libro sólo mira las transacciones, así que
+	 * conmutar a secas dejaba el activo en 0 participaciones y el patrimonio con un agujero.
+	 */
 	function toggleMode() {
+		if (useLedger) {
+			portfolio.toggleLedger(asset.ticker, false);
+		} else {
+			const siembra = transactions.length === 0 && (portfolio.holdings[asset.ticker]?.shares ?? 0) > 0;
+			// Sin precio no se sabe la divisa, y darla por euros dejaría mal el coste para siempre.
+			if (siembra && !portfolio.prices[asset.ticker] && asset.manualInterestRate === undefined) {
+				ui.addToast($LL.toasts.sin_precio_libro(), 'error');
+				return;
+			}
+			const divisa = portfolio.seedLedgerFromManual(asset.ticker, Date.now());
+			if (divisa) {
+				ui.addToast($LL.toasts.sin_cambio_traspaso({ divisa }), 'error');
+				return;
+			}
+			if (siembra) ui.addToast($LL.ledger.toast_saldo_sembrado(), 'success');
+		}
 		useLedger = !useLedger;
-		portfolio.toggleLedger(asset.ticker, useLedger);
 		ui.hapticFeedback('medium');
 	}
 

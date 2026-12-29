@@ -1,10 +1,10 @@
 import tailwindcss from '@tailwindcss/vite';
-import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
-import { SvelteKitPWA } from '@vite-pwa/sveltekit';
+import { withPwa } from '@vite-pwa/sveltekit';
 import { imagetools } from 'vite-imagetools';
 import { visualizer } from 'rollup-plugin-visualizer';
 import { readFileSync } from 'node:fs';
+import { opcionesKit } from './kit.config.js';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf-8'));
 
@@ -17,9 +17,10 @@ export default defineConfig({
 	plugins: [
 		tailwindcss(),
 		imagetools(),
-		sveltekit(),
 		...(process.env.ANALYZE === 'true' ? [visualizer({ emitFile: true, filename: 'stats.html' })] : []),
-		SvelteKitPWA({
+		// Incluye dentro el plugin de SvelteKit: el service worker se genera justo antes de que el
+		// adaptador copie la salida, así que el que se despliega es siempre el de verdad.
+		withPwa(opcionesKit(), {
 			// ⚠️ `prompt`, no `autoUpdate`, y no es una preferencia estética.
 			//
 			// Con `autoUpdate` el módulo virtual recarga la pestaña **sin preguntar** en
@@ -81,7 +82,7 @@ export default defineConfig({
 			// interna (que siempre inyecta prerendered/**). Con este flag activo, el plugin
 			// delega el control de los patrones completamente al usuario. Precacheamos sólo
 			// los assets del cliente: el HTML público lo prerenderiza el build y lo sirve la CDN.
-			workbox: {
+			generateSW: {
 				// ⚠️ **Lista explícita, y la razón es que el patrón de brocha gorda que
 				// había aquí precacheaba 281 ficheros y 15,7 MB en la primera visita.**
 				//
@@ -114,9 +115,9 @@ export default defineConfig({
 					// 20 KB: sin él, la cabecera de una app que arranca offline sale con el
 					// hueco de una imagen rota.
 					'client/logo.{png,webp}',
-					// El webmanifest **no** se lista: el plugin ya lo mete en el precache por
-					// su cuenta, como `manifest.webmanifest` sin barra inicial, y añadirlo
-					// aquí lo dejaba dos veces (la copia con barra y la suya).
+					// Hasta la versión 1 del plugin no se listaba porque lo metía él por su cuenta;
+					// la 2 ya no lo hace, así que sin esta línea se queda fuera.
+					'client/manifest.webmanifest',
 					'client/{favicon.ico,favicon.png,apple-touch-icon.png,pwa-192x192.png,pwa-512x512.png}'
 				],
 				globIgnores: ['server/**'],
@@ -154,6 +155,10 @@ export default defineConfig({
 				// como Workbox resuelve por orden de registro esa ruta gana y sirve el
 				// esqueleto precacheado en TODAS las navegaciones, también online.
 				navigateFallback: null,
+				// ⚠️ Explícito porque la versión 2 del plugin dejó de activarlo sola. Sin esto cada
+				// despliegue que cambie el nombre de la caché deja la anterior —más de 2 MB— en el
+				// navegador de cada usuario para siempre, y no se ve en ninguna parte.
+				cleanupOutdatedCaches: true,
 				// ⚠️ El orden importa: Workbox resuelve por orden de registro y atiende la
 				// primera ruta que casa. La del dashboard tiene que ir antes que la
 				// genérica de navegación, o nunca se llega a ella.
@@ -288,16 +293,34 @@ export default defineConfig({
 			}
 		})
 	],
+	ssr: {
+		// ⚠️ SvelteKit 3 necesita `cookie` 2 y `yahoo-finance2` arrastra la 0.7 por medio de express.
+		// npm deja la vieja en la raíz de `node_modules`, y el servidor compilado —que vive fuera de
+		// la carpeta de SvelteKit— encontraba esa: «does not provide an export named 'parseCookie'».
+		// Metiéndola en el paquete se resuelve desde SvelteKit, sea cual sea el árbol que monte npm.
+		noExternal: ['cookie']
+	},
 	build: {
-		chunkSizeWarningLimit: 1000,
-		rollupOptions: {
-			output: {
-				// vite.config.ts - manualChunks simplificado
-				manualChunks: (id) => {
-					if (!id.includes('node_modules')) return undefined;
-					if (id.includes('firebase')) return 'firebase';
-					if (id.includes('@sveltejs') || id.includes('svelte')) return 'vendor-svelte';
-					return 'vendor';
+		chunkSizeWarningLimit: 1000
+	},
+	environments: {
+		client: {
+			build: {
+				rollupOptions: {
+					output: {
+						// ⚠️ **Solo para el navegador.** Puesto en `build` a secas se aplica también al
+						// servidor, y ahí junta en un fichero todo lo de SvelteKit, incluido el módulo
+						// que copia las variables de entorno. Ese fichero se carga al arrancar, antes de
+						// que las variables existan, y las copias se quedan en `undefined` para siempre:
+						// la app compila, responde 200 y se queda sin Redis (ni caché ni límites) y sin
+						// correo de soporte, sin un solo error. Lo vigila `e2e/entorno-servidor.spec.ts`.
+						manualChunks: (id) => {
+							if (!id.includes('node_modules')) return undefined;
+							if (id.includes('firebase')) return 'firebase';
+							if (id.includes('@sveltejs') || id.includes('svelte')) return 'vendor-svelte';
+							return 'vendor';
+						}
+					}
 				}
 			}
 		}

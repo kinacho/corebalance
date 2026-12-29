@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, fireEvent } from '@testing-library/svelte';
 import { loadLocale } from '$lib/i18n/i18n-util.sync';
 import { setLocale } from '$lib/i18n/i18n-svelte';
@@ -207,6 +207,65 @@ describe('LedgerModal.svelte', () => {
 	beforeEach(() => {
 		store.addTransaction.mockClear();
 		store.updateTransaction.mockClear();
+	});
+
+	/*
+	 * Conmutar a secas dejaba el activo en 0 participaciones: el modo libro sólo mira las
+	 * transacciones y no había ninguna.
+	 */
+	describe('el interruptor del modo libro', () => {
+		const original = store.holdings;
+		beforeEach(() => {
+			store.toggleLedger.mockClear();
+			store.seedLedgerFromManual.mockReset();
+		});
+		afterEach(() => {
+			store.holdings = original;
+			store.seedLedgerFromManual.mockReset();
+		});
+
+		const pulsar = async (useLedger: boolean) => {
+			store.holdings = {
+				...original,
+				[ACTIVO.ticker]: { ...original[ACTIVO.ticker], shares: 100, useLedger }
+			};
+			const LedgerModal = (await import('./LedgerModal.svelte')).default;
+			const { container } = render(LedgerModal, { props: { asset: ACTIVO, onClose: () => {} } });
+			await irAlLibro(container);
+			const boton = container.querySelector('.toggle-btn') as HTMLButtonElement;
+			const antes = boton.textContent?.trim();
+			await fireEvent.click(boton);
+			return { cambio: boton.textContent?.trim() !== antes };
+		};
+
+		it('⚠️ encenderlo siembra la posición en vez de sólo conmutar', async () => {
+			store.seedLedgerFromManual.mockReturnValue(null);
+			expect((await pulsar(false)).cambio).toBe(true);
+			expect(store.seedLedgerFromManual).toHaveBeenCalledWith(ACTIVO.ticker, expect.any(Number));
+			expect(store.toggleLedger).not.toHaveBeenCalled();
+		});
+
+		it('sin el cambio de la divisa no se enciende', async () => {
+			store.seedLedgerFromManual.mockReturnValue('SEK');
+			expect((await pulsar(false)).cambio).toBe(false);
+		});
+
+		it('⚠️ sin precio no se sabe la divisa, así que tampoco', async () => {
+			const { prices, transactions } = store;
+			// Sin operaciones: es cuando hay una posición que sembrar.
+			Object.assign(store, { prices: {}, transactions: [] });
+			const { cambio } = await pulsar(false);
+			Object.assign(store, { prices, transactions });
+
+			expect(cambio).toBe(false);
+			expect(store.seedLedgerFromManual).not.toHaveBeenCalled();
+		});
+
+		it('apagarlo no apunta nada', async () => {
+			expect((await pulsar(true)).cambio).toBe(true);
+			expect(store.toggleLedger).toHaveBeenCalledWith(ACTIVO.ticker, false);
+			expect(store.seedLedgerFromManual).not.toHaveBeenCalled();
+		});
 	});
 
 	/*

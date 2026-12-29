@@ -38,7 +38,7 @@ const STATIC_PAGES: Record<string, { lastmod: string; priority: string; changefr
 		changefreq: 'monthly'
 	},
 	'/comparativas/corebalance-vs-indexa-capital': {
-		lastmod: '2026-08-01',
+		lastmod: '2026-12-29',
 		priority: '0.7',
 		changefreq: 'monthly'
 	},
@@ -90,7 +90,7 @@ const POST_DRIVEN_PAGES: Record<string, { priority: string; changefreq: string }
  * coma, y un sitemap que miente sobre las fechas deja de servir para lo único que sirve.
  * Súbela cuando cambie el contenido visible de una lección.
  */
-const CURSOS_LASTMOD = '2026-08-13';
+const CURSOS_LASTMOD = '2026-12-29';
 
 interface UrlEntry {
 	loc: string;

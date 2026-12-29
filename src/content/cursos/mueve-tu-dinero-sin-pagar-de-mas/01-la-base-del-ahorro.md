@@ -41,7 +41,7 @@ Depende de los euros anteriores. Tu cartera no tributa a un tipo, tributa en una
 	unidad=" %"
 	max={35}
 	escala="rampa"
-	titulo={`Escala del ahorro · ejercicio ${ESCALA_AHORRO.anio}`}
+	titulo={`Escala del ahorro · vigente desde ${ESCALA_AHORRO.desde}`}
 	fuente={ESCALA_AHORRO.procedencia.fuente}
 	fecha={ESCALA_AHORRO.procedencia.fecha}
 	nota="Estas tarifas han cambiado tres veces en una década. En esta app viven en una constante con su año, precisamente para que nadie las lea como eternas."
