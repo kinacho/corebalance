@@ -292,15 +292,23 @@ describe('PortfolioStore · el ledger en sus bordes', () => {
 			expect(Number.isFinite(store.ledgerHoldings['AAPL'].avgCost)).toBe(true);
 		});
 
-		it('redondea a tres decimales, que es lo que la interfaz puede mostrar', () => {
+		it('redondea los importes a tres decimales y las participaciones a ocho', () => {
 			// Un tercio de título a 100,005 €: sin redondeo salen catorce decimales a pantalla.
 			store.transactions = [compra({ shares: 1 / 3, price: 100.005 })];
 			store.holdings = conLedger('AAPL');
 
 			const pos = store.ledgerHoldings['AAPL'];
-			for (const valor of [pos.shares, pos.avgCost, pos.totalCostBase, pos.accruedInterest]) {
+			expect(pos.shares).toBe(0.33333333);
+			for (const valor of [pos.avgCost, pos.totalCostBase, pos.accruedInterest]) {
 				expect(valor).toBe(Math.round(valor * 1000) / 1000);
 			}
+		});
+
+		it('⚠️ 0,0004 bitcoin no son cero', () => {
+			store.transactions = [compra({ shares: 0.0004, price: 90000 })];
+			store.holdings = conLedger('AAPL');
+
+			expect(store.ledgerHoldings['AAPL'].shares).toBe(0.0004);
 		});
 	});
 

@@ -238,7 +238,7 @@
 		top: -3px;
 		height: 17px;
 		border-radius: 4px;
-		background: rgba(255, 255, 255, 0.11);
+		background: color-mix(in srgb, var(--text-primary) 13%, transparent);
 	}
 
 	.bar {
@@ -256,7 +256,7 @@
 		width: 2px;
 		height: 19px;
 		border-radius: 1px;
-		background: #ffffff;
+		background: var(--text-primary);
 		transform: translateX(-1px);
 	}
 
@@ -292,14 +292,14 @@
 		width: 14px;
 		height: 10px;
 		border-radius: 3px;
-		background: rgba(255, 255, 255, 0.11);
+		background: color-mix(in srgb, var(--text-primary) 13%, transparent);
 	}
 
 	.tick-sw {
 		width: 2px;
 		height: 12px;
 		border-radius: 1px;
-		background: #ffffff;
+		background: var(--text-primary);
 	}
 
 	.empty {

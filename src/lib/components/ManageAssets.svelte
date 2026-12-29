@@ -1170,6 +1170,7 @@
 	}
 
 	.weight-slider {
+		min-width: 0;
 		flex: 1;
 		height: 6px;
 		-webkit-appearance: none;
@@ -1222,6 +1223,7 @@
 		border-radius: 8px;
 		padding: 0.25rem 0.15rem 0.25rem 0.35rem;
 		min-width: 62px;
+		flex-shrink: 0;
 	}
 
 	.weight-number-input {

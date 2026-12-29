@@ -1,5 +1,7 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { PortfolioStore } from './portfolio.svelte';
+import { ui } from './ui.svelte';
+import { STORAGE_KEY_ASSETS } from '$lib/constants';
 import type { Asset } from '$lib/types';
 
 vi.mock('$env/dynamic/private', () => ({ env: {} }));
@@ -114,5 +116,134 @@ describe('PortfolioStore - conversión de divisa', () => {
 		// 500 € en un fondo que cuesta 100 € por participación → 5 participaciones.
 		expect(eur.sharesToBuy).toBeCloseTo(5, 2);
 		expect(usd.sharesToBuy).toBeCloseTo(5, 2);
+	});
+
+	it('⚠️ una divisa sin cambio conocido no se toma uno a uno: queda sin valorar', () => {
+		// 10.000 coronas suecas eran 10.000 €. Sin cambio, mejor sin precio que diez veces más.
+		store.stockAssets = [stockAsset('VOLV-B.ST')];
+		store.holdings = { 'VOLV-B.ST': { shares: 100, avgCost: 90, useLedger: false } };
+		store.prices = { 'VOLV-B.ST': { name: 'Volvo', price: 100, currency: 'SEK', change: 0 } };
+		expect(store.globalCapital).toBe(0);
+		expect(store.precioEnEuros('VOLV-B.ST')).toBe(0);
+
+		store.prices = {
+			...store.prices,
+			'EURSEK=X': { name: 'EUR/SEK', price: 11, currency: 'SEK', change: 0 }
+		};
+		expect(store.globalCapital).toBeCloseTo(10000 / 11, 2);
+		expect(store.precioEnEuros('VOLV-B.ST')).toBeCloseTo(100 / 11, 6);
+	});
+
+	describe('con la divisa base en dólares', () => {
+		beforeEach(() => {
+			ui.baseCurrency = 'USD';
+			store.coreAssets = [
+				{ ...stockAsset('A.AS'), category: 'core', instrumentType: 'fund', targetWeight: 0.5 },
+				{ ...stockAsset('B.AS'), category: 'core', instrumentType: 'fund', targetWeight: 0.5 }
+			];
+			store.stockAssets = [];
+			store.holdings = {
+				'A.AS': { shares: 0, avgCost: 0, useLedger: true },
+				'B.AS': { shares: 20, avgCost: 100, useLedger: false }
+			};
+			store.transactions = [
+				{ id: '1', ticker: 'A.AS', type: 'buy', date: Date.UTC(2025, 0, 10), shares: 80, price: 50, currency: 'EUR', fees: 0, fxRate: 1 }
+			];
+			store.prices = {
+				'A.AS': { name: 'A', price: 100, currency: 'EUR', change: 0 },
+				'B.AS': { name: 'B', price: 100, currency: 'EUR', change: 0 },
+				'EURUSD=X': { name: 'EUR/USD', price: 1.25, currency: 'USD', change: 0 }
+			};
+		});
+		afterEach(() => {
+			ui.baseCurrency = 'EUR';
+		});
+
+		it('el coste del libro, que va en euros, se pasa a dólares como el valor', () => {
+			// 80 a 50 € y 20 a 100 €: 6.000 € invertidos, 10.000 € de valor.
+			expect(store.globalInvested).toBeCloseTo(6000 * 1.25, 2);
+			expect(store.globalCapital).toBeCloseTo(10000 * 1.25, 2);
+			expect(store.costeEnEuros('A.AS')).toBeCloseTo(4000, 2);
+			expect(store.costeEnEuros('B.AS')).toBeCloseTo(2000, 2);
+		});
+
+		it('⚠️ el panel fiscal sigue en euros: es la divisa de Hacienda', () => {
+			const plan = store.taxAwareRebalance;
+			// Sobran 3.000 € de A, no 3.750.
+			expect(plan.taxFreeAmount).toBeCloseTo(3000, 0);
+			ui.baseCurrency = 'EUR';
+			expect(store.taxAwareRebalance.taxFreeAmount).toBeCloseTo(plan.taxFreeAmount, 2);
+		});
+	});
+
+	it('sembrar el libro de una acción en dólares apunta el cambio de verdad', () => {
+		store.stockAssets = [stockAsset('MSFT')];
+		store.holdings = { MSFT: { shares: 10, avgCost: 300, useLedger: false } };
+		store.prices = {
+			MSFT: { name: 'Microsoft', price: 400, currency: 'USD', change: 0 },
+			'EURUSD=X': { name: 'EUR/USD', price: 1.25, currency: 'USD', change: 0 }
+		};
+		const antes = store.globalInvested;
+		store.seedLedgerFromManual('MSFT', Date.UTC(2026, 0, 2));
+
+		expect(store.transactions[0]).toMatchObject({ type: 'initial_balance', price: 300, currency: 'USD', fxRate: 0.8 });
+		expect(store.globalInvested).toBeCloseTo(antes, 2);
+	});
+
+	/*
+	 * Lo que se enseña mal se corrige en el siguiente sondeo; lo que se escribe en el libro se
+	 * queda. Así que sin cambio cotizado no se escribe, ni uno a uno ni con el aproximado.
+	 */
+	it.each([
+		['desconocida', 'SEK'],
+		['de la que sólo hay un aproximado', 'USD']
+	])('⚠️ una divisa %s no se apunta en el libro sin su cambio', (_, currency) => {
+		store.stockAssets = [stockAsset('X')];
+		store.holdings = { X: { shares: 10, avgCost: 300, useLedger: false } };
+		store.prices = { X: { name: 'X', price: 400, currency, change: 0 } };
+
+		expect(store.divisaSinCambio('X')).toBe(currency);
+		store.seedLedgerFromManual('X', Date.UTC(2026, 0, 2));
+		expect(store.transactions).toEqual([]);
+		expect(store.holdings.X).toMatchObject({ shares: 10, useLedger: false });
+
+		store.prices = { ...store.prices, [`EUR${currency}=X`]: { name: 'c', price: 4, currency, change: 0 } };
+		expect(store.divisaSinCambio('X')).toBeNull();
+		store.seedLedgerFromManual('X', Date.UTC(2026, 0, 2));
+		expect(store.transactions[0]).toMatchObject({ currency, fxRate: 0.25 });
+	});
+
+	it('⚠️ ni un traspaso: no se apunta ninguna de las dos patas', () => {
+		store.holdings = { A: { shares: 10, avgCost: 0, useLedger: true }, B: { shares: 0, avgCost: 0, useLedger: true } };
+		store.prices = {
+			A: { name: 'A', price: 10, currency: 'EUR', change: 0 },
+			B: { name: 'B', price: 10, currency: 'SEK', change: 0 }
+		};
+		const plan = {
+			origen: { ticker: 'A' }, destino: { ticker: 'B' }, fecha: Date.UTC(2026, 0, 2), importe: 100,
+			participacionesOrigen: 10, participacionesDestino: 10, precioOrigen: 10,
+			costeSuscripcion: 100, costeHeredado: null, fechaLoteHeredado: null
+		} as unknown as Parameters<typeof store.registrarTraspaso>[0];
+
+		store.registrarTraspaso(plan);
+		expect(store.transactions).toEqual([]);
+
+		store.prices = { ...store.prices, 'EURSEK=X': { name: 'c', price: 10, currency: 'SEK', change: 0 } };
+		store.registrarTraspaso(plan);
+		expect(store.transactions).toHaveLength(2);
+	});
+
+	it('⚠️ una cuenta manual guardada sin interés no convierte su saldo en beneficio', () => {
+		// Así las creaba el buscador antes de la 1.24.1; la carga las repara.
+		const cuenta: Asset = { ...stockAsset('CASH-ABC'), category: 'satellite' };
+		localStorage.setItem(STORAGE_KEY_ASSETS, JSON.stringify({ satelliteAssets: [cuenta] }));
+		(store as unknown as { loadFromStorage(): void }).loadFromStorage();
+		localStorage.clear();
+		store.holdings = { 'CASH-ABC': { shares: 5000, avgCost: 0, useLedger: false } };
+		store.prices = { 'CASH-ABC': { name: 'Cuenta', price: 1, currency: 'EUR', change: 0 } };
+
+		expect(store.satelliteAssets[0].manualInterestRate).toBe(0);
+		expect(store.globalCapital).toBe(5000);
+		expect(store.globalProfit).toBe(0);
 	});
 });

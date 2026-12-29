@@ -254,13 +254,15 @@
 		color: var(--state-negative);
 	}
 
-	.mapping-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
-	.mapping-field { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.75rem; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px; transition: all 0.2s; }
+	/* Dos columnas si caben y una si no: un `select` mide lo que su opción más larga, y a 390 px
+	   la segunda columna —ticker, nombre, divisa y tipo— quedaba fuera de la pantalla. */
+	.mapping-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0.75rem; }
+	.mapping-field { min-width: 0; display: flex; flex-direction: column; gap: 0.35rem; padding: 0.75rem; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px; transition: all 0.2s; }
 	.mapping-field.active { border-color: rgba(59, 130, 246, 0.3); background: rgba(59, 130, 246, 0.05); }
 	.mapping-field.required label::after { content: ' *'; color: var(--state-negative); }
 	
 	label { font-size: 0.65rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.02em; }
-	select { background: var(--bg-card-hover); border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--text-primary); padding: 0.45rem; font-size: 0.8rem; outline: none; cursor: pointer; }
+	select { width: 100%; min-width: 0; background: var(--bg-card-hover); border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--text-primary); padding: 0.45rem; font-size: 0.8rem; outline: none; cursor: pointer; }
 	select:focus { border-color: var(--accent-blue); }
 
 	.preview-table-container { background: var(--bg-card-hover); border-radius: 12px; border: 1px solid var(--border-subtle); padding: 0.75rem; }

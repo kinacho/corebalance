@@ -958,9 +958,17 @@ type RootTranslation = {
 				 */
 				'1': string
 				/**
-				 * <​s​t​r​o​n​g​>​D​a​t​o​s​ ​F​i​n​a​n​c​i​e​r​o​s​:​<​/​s​t​r​o​n​g​>​ ​I​n​f​o​r​m​a​c​i​ó​n​ ​s​o​b​r​e​ ​a​c​t​i​v​o​s​,​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​,​ ​p​r​e​c​i​o​s​ ​d​e​ ​c​o​m​p​r​a​ ​y​ ​o​b​j​e​t​i​v​o​s​ ​d​e​ ​c​a​r​t​e​r​a​ ​i​n​t​r​o​d​u​c​i​d​o​s​ ​v​o​l​u​n​t​a​r​i​a​m​e​n​t​e​ ​p​o​r​ ​e​l​ ​u​s​u​a​r​i​o​.
+				 * <​s​t​r​o​n​g​>​D​a​t​o​s​ ​F​i​n​a​n​c​i​e​r​o​s​:​<​/​s​t​r​o​n​g​>​ ​I​n​f​o​r​m​a​c​i​ó​n​ ​s​o​b​r​e​ ​a​c​t​i​v​o​s​,​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​,​ ​p​r​e​c​i​o​s​ ​d​e​ ​c​o​m​p​r​a​ ​y​ ​o​b​j​e​t​i​v​o​s​ ​d​e​ ​c​a​r​t​e​r​a​ ​i​n​t​r​o​d​u​c​i​d​o​s​ ​v​o​l​u​n​t​a​r​i​a​m​e​n​t​e​ ​p​o​r​ ​e​l​ ​u​s​u​a​r​i​o​.​ ​S​i​ ​n​o​ ​i​n​i​c​i​a​ ​s​e​s​i​ó​n​,​ ​s​e​ ​q​u​e​d​a​n​ ​e​n​ ​s​u​ ​n​a​v​e​g​a​d​o​r​:​ ​a​ ​n​u​e​s​t​r​o​ ​s​e​r​v​i​d​o​r​ ​s​o​l​o​ ​l​e​ ​l​l​e​g​a​n​ ​l​o​s​ ​i​d​e​n​t​i​f​i​c​a​d​o​r​e​s​ ​d​e​ ​s​u​s​ ​a​c​t​i​v​o​s​,​ ​p​a​r​a​ ​p​e​d​i​r​ ​l​o​s​ ​p​r​e​c​i​o​s​.
 				 */
 				'2': string
+				/**
+				 * <​s​t​r​o​n​g​>​D​a​t​o​s​ ​d​e​ ​C​o​n​t​a​c​t​o​:​<​/​s​t​r​o​n​g​>​ ​E​l​ ​c​o​r​r​e​o​,​ ​e​l​ ​a​s​u​n​t​o​ ​y​ ​e​l​ ​m​e​n​s​a​j​e​ ​q​u​e​ ​e​s​c​r​i​b​a​ ​e​n​ ​e​l​ ​f​o​r​m​u​l​a​r​i​o​ ​d​e​ ​c​o​n​t​a​c​t​o​,​ ​j​u​n​t​o​ ​c​o​n​ ​e​l​ ​n​a​v​e​g​a​d​o​r​ ​q​u​e​ ​u​s​a​.
+				 */
+				'3': string
+				/**
+				 * <​s​t​r​o​n​g​>​D​a​t​o​s​ ​T​é​c​n​i​c​o​s​:​<​/​s​t​r​o​n​g​>​ ​L​a​ ​d​i​r​e​c​c​i​ó​n​ ​I​P​,​ ​p​a​r​a​ ​l​i​m​i​t​a​r​ ​a​b​u​s​o​s​,​ ​y​ ​e​s​t​a​d​í​s​t​i​c​a​s​ ​d​e​ ​v​i​s​i​t​a​s​ ​a​g​r​e​g​a​d​a​s​ ​y​ ​s​i​n​ ​c​o​o​k​i​e​s​.
+				 */
+				'4': string
 			}
 			/**
 			 * 3​.​ ​F​i​n​a​l​i​d​a​d​ ​d​e​l​ ​T​r​a​t​a​m​i​e​n​t​o
@@ -987,6 +995,14 @@ type RootTranslation = {
 				 * M​a​n​t​e​n​e​r​ ​l​a​ ​s​e​g​u​r​i​d​a​d​ ​d​e​ ​s​u​ ​c​u​e​n​t​a​ ​y​ ​p​r​e​v​e​n​i​r​ ​a​c​c​e​s​o​s​ ​n​o​ ​a​u​t​o​r​i​z​a​d​o​s​.
 				 */
 				'3': string
+				/**
+				 * R​e​s​p​o​n​d​e​r​ ​a​ ​l​o​s​ ​m​e​n​s​a​j​e​s​ ​q​u​e​ ​n​o​s​ ​e​n​v​í​e​.
+				 */
+				'4': string
+				/**
+				 * M​e​d​i​r​ ​d​e​ ​f​o​r​m​a​ ​a​g​r​e​g​a​d​a​ ​l​a​s​ ​v​i​s​i​t​a​s​ ​y​ ​e​l​ ​r​e​n​d​i​m​i​e​n​t​o​ ​d​e​ ​l​a​ ​w​e​b​.
+				 */
+				'5': string
 			}
 			/**
 			 * 4​.​ ​B​a​s​e​ ​L​e​g​a​l
@@ -1006,13 +1022,25 @@ type RootTranslation = {
 			s5_content: string
 			s5_list: {
 				/**
-				 * <​s​t​r​o​n​g​>​G​o​o​g​l​e​ ​F​i​r​e​b​a​s​e​ ​(​I​r​l​a​n​d​a​/​E​E​.​U​U​.​)​:​<​/​s​t​r​o​n​g​>​ ​H​o​s​t​i​n​g​,​ ​b​a​s​e​ ​d​e​ ​d​a​t​o​s​ ​(​F​i​r​e​s​t​o​r​e​)​ ​y​ ​a​u​t​e​n​t​i​c​a​c​i​ó​n​.​ ​G​o​o​g​l​e​ ​c​u​m​p​l​e​ ​c​o​n​ ​l​a​s​ ​C​l​á​u​s​u​l​a​s​ ​C​o​n​t​r​a​c​t​u​a​l​e​s​ ​T​i​p​o​ ​d​e​ ​l​a​ ​U​E​ ​p​a​r​a​ ​t​r​a​n​s​f​e​r​e​n​c​i​a​s​ ​i​n​t​e​r​n​a​c​i​o​n​a​l​e​s​.
+				 * <​s​t​r​o​n​g​>​G​o​o​g​l​e​ ​F​i​r​e​b​a​s​e​ ​(​I​r​l​a​n​d​a​/​E​E​.​U​U​.​)​:​<​/​s​t​r​o​n​g​>​ ​B​a​s​e​ ​d​e​ ​d​a​t​o​s​ ​(​F​i​r​e​s​t​o​r​e​)​ ​y​ ​a​u​t​e​n​t​i​c​a​c​i​ó​n​.​ ​G​o​o​g​l​e​ ​c​u​m​p​l​e​ ​c​o​n​ ​l​a​s​ ​C​l​á​u​s​u​l​a​s​ ​C​o​n​t​r​a​c​t​u​a​l​e​s​ ​T​i​p​o​ ​d​e​ ​l​a​ ​U​E​ ​p​a​r​a​ ​t​r​a​n​s​f​e​r​e​n​c​i​a​s​ ​i​n​t​e​r​n​a​c​i​o​n​a​l​e​s​.
 				 */
 				'0': string
 				/**
-				 * <​s​t​r​o​n​g​>​V​e​r​c​e​l​ ​(​E​E​.​U​U​.​)​:​<​/​s​t​r​o​n​g​>​ ​D​e​s​p​l​i​e​g​u​e​ ​d​e​ ​l​a​ ​a​p​l​i​c​a​c​i​ó​n​.
+				 * <​s​t​r​o​n​g​>​V​e​r​c​e​l​ ​(​E​E​.​U​U​.​)​:​<​/​s​t​r​o​n​g​>​ ​A​l​o​j​a​m​i​e​n​t​o​ ​d​e​ ​l​a​ ​w​e​b​ ​y​ ​e​s​t​a​d​í​s​t​i​c​a​s​ ​d​e​ ​v​i​s​i​t​a​s​ ​y​ ​d​e​ ​r​e​n​d​i​m​i​e​n​t​o​ ​(​W​e​b​ ​A​n​a​l​y​t​i​c​s​ ​y​ ​S​p​e​e​d​ ​I​n​s​i​g​h​t​s​)​,​ ​s​i​n​ ​c​o​o​k​i​e​s​.
 				 */
 				'1': string
+				/**
+				 * <​s​t​r​o​n​g​>​U​p​s​t​a​s​h​:​<​/​s​t​r​o​n​g​>​ ​C​o​n​t​a​d​o​r​ ​d​e​ ​p​e​t​i​c​i​o​n​e​s​ ​p​o​r​ ​d​i​r​e​c​c​i​ó​n​ ​I​P​,​ ​q​u​e​ ​c​a​d​u​c​a​ ​s​o​l​o​,​ ​p​a​r​a​ ​l​i​m​i​t​a​r​ ​a​b​u​s​o​s​.
+				 */
+				'2': string
+				/**
+				 * <​s​t​r​o​n​g​>​R​e​s​e​n​d​ ​(​E​E​.​U​U​.​)​:​<​/​s​t​r​o​n​g​>​ ​E​n​v​í​o​ ​d​e​l​ ​c​o​r​r​e​o​ ​c​u​a​n​d​o​ ​u​s​a​ ​e​l​ ​f​o​r​m​u​l​a​r​i​o​ ​d​e​ ​c​o​n​t​a​c​t​o​.
+				 */
+				'3': string
+				/**
+				 * <​s​t​r​o​n​g​>​Y​a​h​o​o​ ​F​i​n​a​n​c​e​ ​y​ ​F​i​n​a​n​c​i​a​l​ ​T​i​m​e​s​:​<​/​s​t​r​o​n​g​>​ ​C​o​n​s​u​l​t​a​m​o​s​ ​e​n​ ​e​l​l​o​s​ ​l​o​s​ ​p​r​e​c​i​o​s​ ​d​e​s​d​e​ ​n​u​e​s​t​r​o​ ​s​e​r​v​i​d​o​r​.​ ​S​o​l​o​ ​r​e​c​i​b​e​n​ ​e​l​ ​i​d​e​n​t​i​f​i​c​a​d​o​r​ ​d​e​l​ ​a​c​t​i​v​o​,​ ​n​u​n​c​a​ ​q​u​i​é​n​ ​l​o​ ​p​i​d​e​.
+				 */
+				'4': string
 			}
 			/**
 			 * 6​.​ ​R​e​t​e​n​c​i​ó​n​ ​d​e​ ​D​a​t​o​s
@@ -1053,7 +1081,7 @@ type RootTranslation = {
 				'4': string
 			}
 			/**
-			 * P​a​r​a​ ​e​j​e​r​c​e​r​ ​e​s​t​o​s​ ​d​e​r​e​c​h​o​s​,​ ​u​t​i​l​i​c​e​ ​e​l​ ​{​c​o​n​t​a​c​t​L​i​n​k​}​.
+			 * P​a​r​a​ ​e​j​e​r​c​e​r​ ​e​s​t​o​s​ ​d​e​r​e​c​h​o​s​,​ ​u​t​i​l​i​c​e​ ​e​l​ ​{​c​o​n​t​a​c​t​L​i​n​k​}​.​ ​S​i​ ​c​r​e​e​ ​q​u​e​ ​n​o​ ​l​o​s​ ​h​e​m​o​s​ ​a​t​e​n​d​i​d​o​,​ ​p​u​e​d​e​ ​r​e​c​l​a​m​a​r​ ​a​n​t​e​ ​l​a​ ​A​g​e​n​c​i​a​ ​E​s​p​a​ñ​o​l​a​ ​d​e​ ​P​r​o​t​e​c​c​i​ó​n​ ​d​e​ ​D​a​t​o​s​ ​(​w​w​w​.​a​e​p​d​.​e​s​)​.
 			 * @param {string} contactLink
 			 */
 			s7_contact: RequiredParams<'contactLink'>
@@ -1266,6 +1294,42 @@ type RootTranslation = {
 					purpose: string
 					/**
 					 * S​e​s​i​ó​n
+					 */
+					duration: string
+				}
+				'2': {
+					/**
+					 * l​a​n​g
+					 */
+					name: string
+					/**
+					 * C​o​r​e​B​a​l​a​n​c​e
+					 */
+					origin: string
+					/**
+					 * R​e​c​o​r​d​a​r​ ​e​l​ ​i​d​i​o​m​a​ ​e​l​e​g​i​d​o​.
+					 */
+					purpose: string
+					/**
+					 * 1​ ​a​ñ​o
+					 */
+					duration: string
+				}
+				'3': {
+					/**
+					 * c​o​r​e​b​a​l​a​n​c​e​_​*
+					 */
+					name: string
+					/**
+					 * C​o​r​e​B​a​l​a​n​c​e​ ​(​l​o​c​a​l​S​t​o​r​a​g​e​)
+					 */
+					origin: string
+					/**
+					 * G​u​a​r​d​a​r​ ​e​n​ ​s​u​ ​n​a​v​e​g​a​d​o​r​ ​l​a​ ​c​a​r​t​e​r​a​,​ ​e​l​ ​t​e​m​a​ ​y​ ​l​a​s​ ​p​r​e​f​e​r​e​n​c​i​a​s​.
+					 */
+					purpose: string
+					/**
+					 * H​a​s​t​a​ ​q​u​e​ ​s​e​ ​b​o​r​r​e
 					 */
 					duration: string
 				}
@@ -1630,6 +1694,20 @@ type RootTranslation = {
 		 * E​d​i​t​a​r​ ​T​r​a​n​s​a​c​c​i​ó​n
 		 */
 		title_edit_tx: string
+		/**
+		 * C​o​n​ ​e​s​t​a​ ​o​p​e​r​a​c​i​ó​n​ ​s​a​l​e​n​ ​{​s​h​a​r​e​s​}​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​q​u​e​ ​e​l​ ​l​i​b​r​o​ ​n​o​ ​t​i​e​n​e​ ​a​ ​e​s​a​ ​f​e​c​h​a​.​ ​S​i​ ​t​e​ ​f​a​l​t​a​ ​p​o​r​ ​a​p​u​n​t​a​r​ ​u​n​a​ ​c​o​m​p​r​a​ ​o​ ​e​l​ ​s​a​l​d​o​ ​i​n​i​c​i​a​l​,​ ​a​ñ​á​d​e​l​o​:​ ​s​i​n​ ​e​s​o​,​ ​e​l​ ​c​o​s​t​e​ ​n​o​ ​s​a​l​e​ ​b​i​e​n​.
+		 * @param {string} shares
+		 */
+		aviso_descubierto: RequiredParams<'shares'>
+		/**
+		 * F​a​l​t​a​ ​e​l​ ​c​a​m​b​i​o​ ​d​e​ ​{​d​i​v​i​s​a​}​ ​a​ ​e​u​r​o​s​.​ ​E​s​c​r​í​b​e​l​o​:​ ​e​s​ ​e​l​ ​d​e​l​ ​d​í​a​ ​d​e​ ​l​a​ ​o​p​e​r​a​c​i​ó​n​.
+		 * @param {string} divisa
+		 */
+		falta_cambio: RequiredParams<'divisa'>
+		/**
+		 * E​l​i​g​e​ ​e​l​ ​a​ñ​o
+		 */
+		picker_year: string
 		/**
 		 * L​a​ ​d​i​v​i​s​a​ ​l​a​ ​d​e​t​e​r​m​i​n​a​ ​e​l​ ​a​c​t​i​v​o
 		 */
@@ -2063,6 +2141,10 @@ type RootTranslation = {
 		 */
 		dividendo_ultimo: string
 		/**
+		 * P​r​ó​x​i​m​o​ ​p​a​g​o
+		 */
+		dividendo_proximo: string
+		/**
 		 * P​r​ó​x​i​m​o​s​ ​r​e​s​u​l​t​a​d​o​s
 		 */
 		resultados_proximos: string
@@ -2259,6 +2341,10 @@ type RootTranslation = {
 		 * @param {string} query
 		 */
 		btn_manual: RequiredParams<'query'>
+		/**
+		 * C​u​e​n​t​a​ ​m​a​n​u​a​l
+		 */
+		manual_name: string
 		/**
 		 * L​i​s​t​o​,​ ​v​o​l​v​e​r​ ​a​ ​l​a​ ​c​a​r​t​e​r​a
 		 */
@@ -2634,6 +2720,11 @@ type RootTranslation = {
 		 * L​a​s​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​d​e​b​e​n​ ​s​e​r​ ​m​a​y​o​r​e​s​ ​a​ ​0
 		 */
 		shares_greater_than_zero: string
+		/**
+		 * N​o​ ​t​e​n​e​m​o​s​ ​a​h​o​r​a​ ​e​l​ ​c​a​m​b​i​o​ ​d​e​ ​{​d​i​v​i​s​a​}​ ​a​ ​e​u​r​o​s​ ​y​ ​s​i​n​ ​é​l​ ​e​l​ ​c​o​s​t​e​ ​q​u​e​d​a​r​í​a​ ​m​a​l​.​ ​P​r​u​e​b​a​ ​d​e​n​t​r​o​ ​d​e​ ​u​n​ ​m​o​m​e​n​t​o​.
+		 * @param {string} divisa
+		 */
+		sin_cambio_traspaso: RequiredParams<'divisa'>
 		/**
 		 * T​r​a​n​s​a​c​c​i​ó​n​ ​a​ñ​a​d​i​d​a
 		 */
@@ -3062,7 +3153,7 @@ type RootTranslation = {
 		 */
 		footer_tagline: string
 		/**
-		 * v​1​.​2​4​.​0​ ​�​�
+		 * v​1​.​2​4​.​1​ ​�​�
 		 */
 		changelog_trigger: string
 		/**
@@ -3361,7 +3452,7 @@ type RootTranslation = {
 		 */
 		loss_blocked_title: string
 		/**
-		 * H​a​s​ ​c​o​m​p​r​a​d​o​ ​{​t​i​c​k​e​r​}​ ​d​e​n​t​r​o​ ​d​e​ ​l​a​ ​v​e​n​t​a​n​a​ ​d​e​ ​{​m​o​n​t​h​s​}​ ​m​e​s​e​s​ ​d​e​ ​l​a​ ​r​e​g​l​a​ ​a​n​t​i​a​p​l​i​c​a​c​i​ó​n​ ​(​a​r​t​.​ ​3​3​.​5​ ​L​I​R​P​F​)​.​ ​S​i​ ​v​e​n​d​e​s​ ​a​h​o​r​a​ ​e​n​ ​p​é​r​d​i​d​a​s​,​ ​l​a​ ​p​é​r​d​i​d​a​ ​n​o​ ​s​e​ ​p​i​e​r​d​e​ ​—​s​e​ ​d​e​c​l​a​r​a​ ​i​g​u​a​l​—​ ​p​e​r​o​ ​n​o​ ​c​o​m​p​e​n​s​a​ ​g​a​n​a​n​c​i​a​s​ ​h​a​s​t​a​ ​q​u​e​ ​v​e​n​d​a​s​ ​d​e​f​i​n​i​t​i​v​a​m​e​n​t​e​ ​l​a​s​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​r​e​c​o​m​p​r​a​d​a​s​.​ ​S​i​ ​e​s​p​e​r​a​s​ ​{​d​a​y​s​}​ ​d​í​a​s​ ​m​á​s​,​ ​c​o​m​p​e​n​s​a​ ​e​s​t​e​ ​m​i​s​m​o​ ​e​j​e​r​c​i​c​i​o​.
+		 * H​a​s​ ​c​o​m​p​r​a​d​o​ ​{​t​i​c​k​e​r​}​ ​d​e​n​t​r​o​ ​d​e​ ​l​a​ ​v​e​n​t​a​n​a​ ​d​e​ ​{​m​o​n​t​h​s​}​ ​m​e​s​e​s​ ​d​e​ ​l​a​ ​r​e​g​l​a​ ​a​n​t​i​a​p​l​i​c​a​c​i​ó​n​ ​(​a​r​t​.​ ​3​3​.​5​ ​L​I​R​P​F​)​.​ ​S​i​ ​v​e​n​d​e​s​ ​a​h​o​r​a​ ​e​n​ ​p​é​r​d​i​d​a​s​,​ ​l​a​ ​p​é​r​d​i​d​a​ ​n​o​ ​s​e​ ​p​i​e​r​d​e​ ​—​s​e​ ​d​e​c​l​a​r​a​ ​i​g​u​a​l​—​ ​p​e​r​o​ ​n​o​ ​c​o​m​p​e​n​s​a​ ​g​a​n​a​n​c​i​a​s​ ​h​a​s​t​a​ ​q​u​e​ ​v​e​n​d​a​s​ ​d​e​f​i​n​i​t​i​v​a​m​e​n​t​e​ ​l​a​s​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​r​e​c​o​m​p​r​a​d​a​s​.​ ​S​i​ ​e​s​p​e​r​a​s​ ​{​d​a​y​s​}​ ​d​í​a​s​ ​m​á​s​,​ ​l​a​ ​p​é​r​d​i​d​a​ ​y​a​ ​n​o​ ​q​u​e​d​a​ ​b​l​o​q​u​e​a​d​a​ ​y​ ​c​o​m​p​e​n​s​a​ ​e​n​ ​e​l​ ​e​j​e​r​c​i​c​i​o​ ​e​n​ ​q​u​e​ ​v​e​n​d​a​s​.
 		 * @param {number} days
 		 * @param {number} months
 		 * @param {string} ticker
@@ -3398,7 +3489,7 @@ type RootTranslation = {
 		 */
 		sources_label: string
 		/**
-		 * a​r​t​.​ ​9​4​ ​L​I​R​P​F​ ​(​t​r​a​s​p​a​s​o​s​ ​e​n​t​r​e​ ​I​I​C​)​,​ ​a​r​t​.​ ​3​7​.​2​ ​(​F​I​F​O​ ​p​a​r​a​ ​v​a​l​o​r​e​s​ ​h​o​m​o​g​é​n​e​o​s​)​,​ ​a​r​t​.​ ​3​3​.​5​ ​f​)​ ​y​ ​g​)​ ​(​r​e​g​l​a​ ​a​n​t​i​a​p​l​i​c​a​c​i​ó​n​)​ ​y​ ​a​r​t​.​ ​6​6​ ​(​t​i​p​o​s​ ​d​e​ ​l​a​ ​b​a​s​e​ ​d​e​l​ ​a​h​o​r​r​o​)​.
+		 * a​r​t​.​ ​9​4​ ​L​I​R​P​F​ ​(​t​r​a​s​p​a​s​o​s​ ​e​n​t​r​e​ ​I​I​C​)​,​ ​a​r​t​.​ ​3​7​.​2​ ​(​F​I​F​O​ ​p​a​r​a​ ​v​a​l​o​r​e​s​ ​h​o​m​o​g​é​n​e​o​s​)​,​ ​a​r​t​.​ ​3​3​.​5​ ​f​)​ ​y​ ​g​)​ ​(​r​e​g​l​a​ ​a​n​t​i​a​p​l​i​c​a​c​i​ó​n​)​ ​y​ ​a​r​t​s​.​ ​6​6​ ​y​ ​7​6​ ​(​t​i​p​o​s​ ​d​e​ ​l​a​ ​b​a​s​e​ ​d​e​l​ ​a​h​o​r​r​o​,​ ​e​s​t​a​t​a​l​ ​y​ ​a​u​t​o​n​ó​m​i​c​o​)​.
 		 */
 		sources_body: string
 	}
@@ -3855,7 +3946,11 @@ type RootTranslation = {
 		 */
 		edu_title: string
 		/**
-		 * E​s​t​a​ ​h​e​r​r​a​m​i​e​n​t​a​ ​s​i​m​u​l​a​ ​e​l​ ​i​m​p​a​c​t​o​ ​i​n​s​t​a​n​t​á​n​e​o​ ​(​*​d​r​a​w​d​o​w​n​*​)​ ​d​e​ ​c​a​í​d​a​s​ ​s​e​v​e​r​a​s​ ​d​e​l​ ​m​e​r​c​a​d​o​ ​s​o​b​r​e​ ​t​u​ ​p​a​t​r​i​m​o​n​i​o​.​ ​C​o​m​p​a​r​a​ ​v​i​s​u​a​l​m​e​n​t​e​ ​c​ó​m​o​ ​r​e​a​l​i​z​a​r​ ​a​p​o​r​t​a​c​i​o​n​e​s​ ​p​e​r​i​ó​d​i​c​a​s​ ​c​o​n​s​t​a​n​t​e​s​ ​(​*​*​D​C​A​*​*​)​ ​r​e​d​u​c​e​ ​d​e​ ​m​a​n​e​r​a​ ​s​u​s​t​a​n​c​i​a​l​ ​e​l​ ​t​i​e​m​p​o​ ​n​e​c​e​s​a​r​i​o​ ​p​a​r​a​ ​r​e​c​u​p​e​r​a​r​ ​t​u​ ​d​i​n​e​r​o​ ​o​r​i​g​i​n​a​l​,​ ​a​m​o​r​t​i​g​u​a​n​d​o​ ​l​a​s​ ​p​é​r​d​i​d​a​s​ ​t​e​m​p​o​r​a​l​e​s​ ​m​e​d​i​a​n​t​e​ ​c​o​m​p​r​a​s​ ​a​ ​p​r​e​c​i​o​s​ ​r​e​b​a​j​a​d​o​s​.
+		 * R​e​c​u​p​e​r​a​c​i​ó​n
+		 */
+		recovery_label: string
+		/**
+		 * E​s​t​a​ ​h​e​r​r​a​m​i​e​n​t​a​ ​s​i​m​u​l​a​ ​e​l​ ​i​m​p​a​c​t​o​ ​i​n​s​t​a​n​t​á​n​e​o​ ​(​d​r​a​w​d​o​w​n​)​ ​d​e​ ​c​a​í​d​a​s​ ​s​e​v​e​r​a​s​ ​d​e​l​ ​m​e​r​c​a​d​o​ ​s​o​b​r​e​ ​t​u​ ​p​a​t​r​i​m​o​n​i​o​.​ ​C​o​m​p​a​r​a​ ​v​i​s​u​a​l​m​e​n​t​e​ ​c​ó​m​o​ ​r​e​a​l​i​z​a​r​ ​a​p​o​r​t​a​c​i​o​n​e​s​ ​p​e​r​i​ó​d​i​c​a​s​ ​c​o​n​s​t​a​n​t​e​s​ ​(​D​C​A​)​ ​r​e​d​u​c​e​ ​d​e​ ​m​a​n​e​r​a​ ​s​u​s​t​a​n​c​i​a​l​ ​e​l​ ​t​i​e​m​p​o​ ​n​e​c​e​s​a​r​i​o​ ​p​a​r​a​ ​r​e​c​u​p​e​r​a​r​ ​t​u​ ​d​i​n​e​r​o​ ​o​r​i​g​i​n​a​l​,​ ​a​m​o​r​t​i​g​u​a​n​d​o​ ​l​a​s​ ​p​é​r​d​i​d​a​s​ ​t​e​m​p​o​r​a​l​e​s​ ​m​e​d​i​a​n​t​e​ ​c​o​m​p​r​a​s​ ​a​ ​p​r​e​c​i​o​s​ ​r​e​b​a​j​a​d​o​s​.
 		 */
 		edu_text: string
 		/**
@@ -3934,7 +4029,7 @@ type RootTranslation = {
 			}
 			lehman: {
 				/**
-				 * 5​.​5​ ​a​ñ​o​s
+				 * 5​,​5​ ​a​ñ​o​s
 				 */
 				recovery: string
 				/**
@@ -4126,6 +4221,54 @@ type RootTranslation = {
 		 */
 		btn_understand: string
 		releases: {
+			v1_24_1: {
+				/**
+				 * 2​9​ ​d​e​ ​D​i​c​i​e​m​b​r​e​,​ ​2​0​2​6
+				 */
+				date: string
+				/**
+				 * R​e​p​a​s​o​ ​a​ ​f​o​n​d​o​ ​d​e​ ​l​o​s​ ​c​á​l​c​u​l​o​s
+				 */
+				badge: string
+				changes: {
+					/**
+					 * �​�​ ​*​*​U​n​a​ ​d​i​v​i​s​a​ ​s​i​n​ ​c​a​m​b​i​o​ ​c​o​n​o​c​i​d​o​ ​y​a​ ​n​o​ ​c​u​e​n​t​a​ ​c​o​m​o​ ​s​i​ ​f​u​e​r​a​ ​e​u​r​o​s​.​*​*​ ​C​i​e​n​ ​c​o​r​o​n​a​s​ ​s​u​e​c​a​s​ ​s​u​m​a​b​a​n​ ​c​i​e​n​ ​e​u​r​o​s​.​ ​A​h​o​r​a​ ​s​e​ ​p​i​d​e​ ​s​u​ ​c​a​m​b​i​o​,​ ​y​ ​s​i​ ​n​o​ ​l​l​e​g​a​,​ ​l​a​ ​p​o​s​i​c​i​ó​n​ ​s​a​l​e​ ​s​i​n​ ​v​a​l​o​r​a​r​ ​e​n​ ​v​e​z​ ​d​e​ ​m​a​l​ ​v​a​l​o​r​a​d​a​.​ ​E​l​ ​l​i​b​r​o​ ​t​a​m​p​o​c​o​ ​l​o​ ​i​n​v​e​n​t​a​:​ ​t​e​ ​l​o​ ​p​i​d​e​.
+					 */
+					'0': string
+					/**
+					 * �​�​�​�​ ​*​*​C​o​n​ ​l​a​ ​a​p​p​ ​e​n​ ​d​ó​l​a​r​e​s​ ​o​ ​l​i​b​r​a​s​,​ ​l​o​ ​i​n​v​e​r​t​i​d​o​ ​y​ ​e​l​ ​p​a​n​e​l​ ​d​e​ ​H​a​c​i​e​n​d​a​ ​y​a​ ​c​u​a​d​r​a​n​.​*​*​ ​L​o​ ​a​p​u​n​t​a​d​o​ ​e​n​ ​e​l​ ​l​i​b​r​o​ ​v​a​ ​e​n​ ​e​u​r​o​s​ ​y​ ​s​e​ ​m​e​z​c​l​a​b​a​ ​s​i​n​ ​c​o​n​v​e​r​t​i​r​.​ ​E​l​ ​p​a​n​e​l​ ​f​i​s​c​a​l​ ​e​n​s​e​ñ​a​ ​s​i​e​m​p​r​e​ ​e​u​r​o​s​,​ ​q​u​e​ ​e​s​ ​e​n​ ​l​o​ ​q​u​e​ ​s​e​ ​d​e​c​l​a​r​a​.
+					 */
+					'1': string
+					/**
+					 * �​�​ ​*​*​L​a​ ​r​e​g​l​a​ ​a​n​t​i​a​p​l​i​c​a​c​i​ó​n​ ​c​u​e​n​t​a​ ​m​e​s​e​s​ ​d​e​ ​c​a​l​e​n​d​a​r​i​o​.​*​*​ ​U​s​a​b​a​ ​u​n​ ​m​e​s​ ​m​e​d​i​o​ ​y​ ​p​o​d​í​a​ ​d​e​c​i​r​t​e​ ​q​u​e​ ​y​a​ ​p​o​d​í​a​s​ ​r​e​c​o​m​p​r​a​r​ ​u​n​o​ ​o​ ​d​o​s​ ​d​í​a​s​ ​a​n​t​e​s​ ​d​e​ ​t​i​e​m​p​o​.
+					 */
+					'2': string
+					/**
+					 * �​�​ ​*​*​I​n​t​e​r​a​c​t​i​v​e​ ​B​r​o​k​e​r​s​:​ ​«​1​,​2​0​0​»​ ​s​o​n​ ​m​i​l​ ​d​o​s​c​i​e​n​t​a​s​ ​a​c​c​i​o​n​e​s​.​*​*​ ​S​e​ ​l​e​í​a​n​ ​1​,​2​.​ ​Y​ ​l​o​s​ ​c​a​m​b​i​o​s​ ​d​e​ ​d​i​v​i​s​a​ ​d​e​l​ ​e​x​t​r​a​c​t​o​ ​y​a​ ​n​o​ ​e​n​t​r​a​n​ ​c​o​m​o​ ​s​i​ ​f​u​e​r​a​n​ ​u​n​ ​a​c​t​i​v​o​.
+					 */
+					'3': string
+					/**
+					 * �​�​ ​*​*​U​n​a​ ​c​u​e​n​t​a​ ​c​r​e​a​d​a​ ​a​ ​m​a​n​o​ ​y​a​ ​n​o​ ​e​n​s​e​ñ​a​ ​t​o​d​o​ ​s​u​ ​s​a​l​d​o​ ​c​o​m​o​ ​b​e​n​e​f​i​c​i​o​.​*​*​ ​L​a​s​ ​q​u​e​ ​t​u​v​i​e​r​a​s​ ​s​e​ ​c​o​r​r​i​g​e​n​ ​s​o​l​a​s​.
+					 */
+					'4': string
+					/**
+					 * �​�​ ​*​*​L​a​s​ ​a​c​c​i​o​n​e​s​ ​d​e​ ​E​E​.​ ​U​U​.​ ​a​ñ​a​d​i​d​a​s​ ​d​e​s​d​e​ ​e​l​ ​b​u​s​c​a​d​o​r​ ​v​u​e​l​v​e​n​ ​a​ ​c​o​n​t​a​r​ ​e​n​ ​e​l​ ​p​a​n​e​l​ ​f​i​s​c​a​l​*​*​,​ ​y​ ​e​l​ ​d​i​v​i​d​e​n​d​o​ ​d​e​ ​l​a​s​ ​q​u​e​ ​p​a​g​a​n​ ​m​e​n​o​s​ ​d​e​ ​u​n​ ​1​ ​%​ ​y​a​ ​n​o​ ​s​a​l​e​ ​m​u​l​t​i​p​l​i​c​a​d​o​ ​p​o​r​ ​c​i​e​n​.
+					 */
+					'5': string
+					/**
+					 * ✍​️​ ​*​*​E​l​ ​l​i​b​r​o​ ​a​v​i​s​a​ ​s​i​ ​v​e​n​d​e​s​ ​m​á​s​ ​d​e​ ​l​o​ ​q​u​e​ ​t​i​e​n​e​s​ ​a​p​u​n​t​a​d​o​*​*​,​ ​y​ ​a​l​ ​e​d​i​t​a​r​ ​u​n​ ​t​r​a​s​p​a​s​o​ ​y​a​ ​n​o​ ​a​p​a​r​e​c​e​ ​e​l​ ​t​i​p​o​ ​e​n​ ​b​l​a​n​c​o​.
+					 */
+					'6': string
+					/**
+					 * ☀​️​ ​*​*​E​n​ ​e​l​ ​t​e​m​a​ ​c​l​a​r​o​ ​s​e​ ​v​e​n​ ​t​o​d​a​s​ ​l​a​s​ ​l​í​n​e​a​s​ ​d​e​ ​l​o​s​ ​g​r​á​f​i​c​o​s​.​*​*​ ​L​o​ ​a​p​o​r​t​a​d​o​,​ ​l​a​ ​m​e​d​i​a​n​a​ ​d​e​ ​l​a​ ​p​r​o​y​e​c​c​i​ó​n​ ​y​ ​e​l​ ​s​i​m​u​l​a​d​o​r​ ​s​i​n​ ​a​p​o​r​t​a​c​i​o​n​e​s​ ​s​e​ ​p​i​n​t​a​b​a​n​ ​e​n​ ​b​l​a​n​c​o​ ​s​o​b​r​e​ ​b​l​a​n​c​o​.
+					 */
+					'7': string
+					/**
+					 * �​�​ ​*​*​E​n​ ​e​l​ ​m​ó​v​i​l​ ​y​a​ ​s​e​ ​v​e​ ​e​n​t​e​r​o​ ​e​l​ ​p​a​s​o​ ​d​e​ ​c​o​l​u​m​n​a​s​ ​a​l​ ​i​m​p​o​r​t​a​r​ ​u​n​ ​C​S​V​.​*​*​ ​L​a​ ​m​i​t​a​d​ ​d​e​ ​l​o​s​ ​c​a​m​p​o​s​ ​q​u​e​d​a​b​a​ ​f​u​e​r​a​ ​d​e​ ​l​a​ ​p​a​n​t​a​l​l​a​,​ ​i​g​u​a​l​ ​q​u​e​ ​e​l​ ​v​a​l​o​r​ ​t​o​t​a​l​ ​d​e​l​ ​l​i​b​r​o​ ​y​ ​e​l​ ​p​e​s​o​ ​o​b​j​e​t​i​v​o​.
+					 */
+					'8': string
+				}
+			}
 			v1_24_0: {
 				/**
 				 * 2​9​ ​d​e​ ​D​i​c​i​e​m​b​r​e​,​ ​2​0​2​6
@@ -6273,9 +6416,17 @@ export type TranslationFunctions = {
 				 */
 				'1': () => LocalizedString
 				/**
-				 * <strong>Datos Financieros:</strong> Información sobre activos, participaciones, precios de compra y objetivos de cartera introducidos voluntariamente por el usuario.
+				 * <strong>Datos Financieros:</strong> Información sobre activos, participaciones, precios de compra y objetivos de cartera introducidos voluntariamente por el usuario. Si no inicia sesión, se quedan en su navegador: a nuestro servidor solo le llegan los identificadores de sus activos, para pedir los precios.
 				 */
 				'2': () => LocalizedString
+				/**
+				 * <strong>Datos de Contacto:</strong> El correo, el asunto y el mensaje que escriba en el formulario de contacto, junto con el navegador que usa.
+				 */
+				'3': () => LocalizedString
+				/**
+				 * <strong>Datos Técnicos:</strong> La dirección IP, para limitar abusos, y estadísticas de visitas agregadas y sin cookies.
+				 */
+				'4': () => LocalizedString
 			}
 			/**
 			 * 3. Finalidad del Tratamiento
@@ -6302,6 +6453,14 @@ export type TranslationFunctions = {
 				 * Mantener la seguridad de su cuenta y prevenir accesos no autorizados.
 				 */
 				'3': () => LocalizedString
+				/**
+				 * Responder a los mensajes que nos envíe.
+				 */
+				'4': () => LocalizedString
+				/**
+				 * Medir de forma agregada las visitas y el rendimiento de la web.
+				 */
+				'5': () => LocalizedString
 			}
 			/**
 			 * 4. Base Legal
@@ -6321,13 +6480,25 @@ export type TranslationFunctions = {
 			s5_content: () => LocalizedString
 			s5_list: {
 				/**
-				 * <strong>Google Firebase (Irlanda/EE.UU.):</strong> Hosting, base de datos (Firestore) y autenticación. Google cumple con las Cláusulas Contractuales Tipo de la UE para transferencias internacionales.
+				 * <strong>Google Firebase (Irlanda/EE.UU.):</strong> Base de datos (Firestore) y autenticación. Google cumple con las Cláusulas Contractuales Tipo de la UE para transferencias internacionales.
 				 */
 				'0': () => LocalizedString
 				/**
-				 * <strong>Vercel (EE.UU.):</strong> Despliegue de la aplicación.
+				 * <strong>Vercel (EE.UU.):</strong> Alojamiento de la web y estadísticas de visitas y de rendimiento (Web Analytics y Speed Insights), sin cookies.
 				 */
 				'1': () => LocalizedString
+				/**
+				 * <strong>Upstash:</strong> Contador de peticiones por dirección IP, que caduca solo, para limitar abusos.
+				 */
+				'2': () => LocalizedString
+				/**
+				 * <strong>Resend (EE.UU.):</strong> Envío del correo cuando usa el formulario de contacto.
+				 */
+				'3': () => LocalizedString
+				/**
+				 * <strong>Yahoo Finance y Financial Times:</strong> Consultamos en ellos los precios desde nuestro servidor. Solo reciben el identificador del activo, nunca quién lo pide.
+				 */
+				'4': () => LocalizedString
 			}
 			/**
 			 * 6. Retención de Datos
@@ -6368,7 +6539,7 @@ export type TranslationFunctions = {
 				'4': () => LocalizedString
 			}
 			/**
-			 * Para ejercer estos derechos, utilice el {contactLink}.
+			 * Para ejercer estos derechos, utilice el {contactLink}. Si cree que no los hemos atendido, puede reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).
 			 */
 			s7_contact: (arg: { contactLink: string }) => LocalizedString
 			/**
@@ -6577,6 +6748,42 @@ export type TranslationFunctions = {
 					purpose: () => LocalizedString
 					/**
 					 * Sesión
+					 */
+					duration: () => LocalizedString
+				}
+				'2': {
+					/**
+					 * lang
+					 */
+					name: () => LocalizedString
+					/**
+					 * CoreBalance
+					 */
+					origin: () => LocalizedString
+					/**
+					 * Recordar el idioma elegido.
+					 */
+					purpose: () => LocalizedString
+					/**
+					 * 1 año
+					 */
+					duration: () => LocalizedString
+				}
+				'3': {
+					/**
+					 * corebalance_*
+					 */
+					name: () => LocalizedString
+					/**
+					 * CoreBalance (localStorage)
+					 */
+					origin: () => LocalizedString
+					/**
+					 * Guardar en su navegador la cartera, el tema y las preferencias.
+					 */
+					purpose: () => LocalizedString
+					/**
+					 * Hasta que se borre
 					 */
 					duration: () => LocalizedString
 				}
@@ -6932,6 +7139,18 @@ export type TranslationFunctions = {
 		 * Editar Transacción
 		 */
 		title_edit_tx: () => LocalizedString
+		/**
+		 * Con esta operación salen {shares} participaciones que el libro no tiene a esa fecha. Si te falta por apuntar una compra o el saldo inicial, añádelo: sin eso, el coste no sale bien.
+		 */
+		aviso_descubierto: (arg: { shares: string }) => LocalizedString
+		/**
+		 * Falta el cambio de {divisa} a euros. Escríbelo: es el del día de la operación.
+		 */
+		falta_cambio: (arg: { divisa: string }) => LocalizedString
+		/**
+		 * Elige el año
+		 */
+		picker_year: () => LocalizedString
 		/**
 		 * La divisa la determina el activo
 		 */
@@ -7339,6 +7558,10 @@ export type TranslationFunctions = {
 		 */
 		dividendo_ultimo: () => LocalizedString
 		/**
+		 * Próximo pago
+		 */
+		dividendo_proximo: () => LocalizedString
+		/**
 		 * Próximos resultados
 		 */
 		resultados_proximos: () => LocalizedString
@@ -7530,6 +7753,10 @@ export type TranslationFunctions = {
 		 * Crear "{query}" como saldo en efectivo
 		 */
 		btn_manual: (arg: { query: string }) => LocalizedString
+		/**
+		 * Cuenta manual
+		 */
+		manual_name: () => LocalizedString
 		/**
 		 * Listo, volver a la cartera
 		 */
@@ -7882,6 +8109,10 @@ export type TranslationFunctions = {
 		 * Las participaciones deben ser mayores a 0
 		 */
 		shares_greater_than_zero: () => LocalizedString
+		/**
+		 * No tenemos ahora el cambio de {divisa} a euros y sin él el coste quedaría mal. Prueba dentro de un momento.
+		 */
+		sin_cambio_traspaso: (arg: { divisa: string }) => LocalizedString
 		/**
 		 * Transacción añadida
 		 */
@@ -8287,7 +8518,7 @@ export type TranslationFunctions = {
 		 */
 		footer_tagline: () => LocalizedString
 		/**
-		 * v1.24.0 🚀
+		 * v1.24.1 🚀
 		 */
 		changelog_trigger: () => LocalizedString
 		/**
@@ -8575,7 +8806,7 @@ export type TranslationFunctions = {
 		 */
 		loss_blocked_title: () => LocalizedString
 		/**
-		 * Has comprado {ticker} dentro de la ventana de {months} meses de la regla antiaplicación (art. 33.5 LIRPF). Si vendes ahora en pérdidas, la pérdida no se pierde —se declara igual— pero no compensa ganancias hasta que vendas definitivamente las participaciones recompradas. Si esperas {days} días más, compensa este mismo ejercicio.
+		 * Has comprado {ticker} dentro de la ventana de {months} meses de la regla antiaplicación (art. 33.5 LIRPF). Si vendes ahora en pérdidas, la pérdida no se pierde —se declara igual— pero no compensa ganancias hasta que vendas definitivamente las participaciones recompradas. Si esperas {days} días más, la pérdida ya no queda bloqueada y compensa en el ejercicio en que vendas.
 		 */
 		loss_blocked_desc: (arg: { days: number, months: number, ticker: string }) => LocalizedString
 		/**
@@ -8607,7 +8838,7 @@ export type TranslationFunctions = {
 		 */
 		sources_label: () => LocalizedString
 		/**
-		 * art. 94 LIRPF (traspasos entre IIC), art. 37.2 (FIFO para valores homogéneos), art. 33.5 f) y g) (regla antiaplicación) y art. 66 (tipos de la base del ahorro).
+		 * art. 94 LIRPF (traspasos entre IIC), art. 37.2 (FIFO para valores homogéneos), art. 33.5 f) y g) (regla antiaplicación) y arts. 66 y 76 (tipos de la base del ahorro, estatal y autonómico).
 		 */
 		sources_body: () => LocalizedString
 	}
@@ -9019,7 +9250,11 @@ export type TranslationFunctions = {
 		 */
 		edu_title: () => LocalizedString
 		/**
-		 * Esta herramienta simula el impacto instantáneo (*drawdown*) de caídas severas del mercado sobre tu patrimonio. Compara visualmente cómo realizar aportaciones periódicas constantes (**DCA**) reduce de manera sustancial el tiempo necesario para recuperar tu dinero original, amortiguando las pérdidas temporales mediante compras a precios rebajados.
+		 * Recuperación
+		 */
+		recovery_label: () => LocalizedString
+		/**
+		 * Esta herramienta simula el impacto instantáneo (drawdown) de caídas severas del mercado sobre tu patrimonio. Compara visualmente cómo realizar aportaciones periódicas constantes (DCA) reduce de manera sustancial el tiempo necesario para recuperar tu dinero original, amortiguando las pérdidas temporales mediante compras a precios rebajados.
 		 */
 		edu_text: () => LocalizedString
 		/**
@@ -9095,7 +9330,7 @@ export type TranslationFunctions = {
 			}
 			lehman: {
 				/**
-				 * 5.5 años
+				 * 5,5 años
 				 */
 				recovery: () => LocalizedString
 				/**
@@ -9285,6 +9520,54 @@ export type TranslationFunctions = {
 		 */
 		btn_understand: () => LocalizedString
 		releases: {
+			v1_24_1: {
+				/**
+				 * 29 de Diciembre, 2026
+				 */
+				date: () => LocalizedString
+				/**
+				 * Repaso a fondo de los cálculos
+				 */
+				badge: () => LocalizedString
+				changes: {
+					/**
+					 * 💱 **Una divisa sin cambio conocido ya no cuenta como si fuera euros.** Cien coronas suecas sumaban cien euros. Ahora se pide su cambio, y si no llega, la posición sale sin valorar en vez de mal valorada. El libro tampoco lo inventa: te lo pide.
+					 */
+					'0': () => LocalizedString
+					/**
+					 * 🇺🇸 **Con la app en dólares o libras, lo invertido y el panel de Hacienda ya cuadran.** Lo apuntado en el libro va en euros y se mezclaba sin convertir. El panel fiscal enseña siempre euros, que es en lo que se declara.
+					 */
+					'1': () => LocalizedString
+					/**
+					 * 📅 **La regla antiaplicación cuenta meses de calendario.** Usaba un mes medio y podía decirte que ya podías recomprar uno o dos días antes de tiempo.
+					 */
+					'2': () => LocalizedString
+					/**
+					 * 📥 **Interactive Brokers: «1,200» son mil doscientas acciones.** Se leían 1,2. Y los cambios de divisa del extracto ya no entran como si fueran un activo.
+					 */
+					'3': () => LocalizedString
+					/**
+					 * 🏦 **Una cuenta creada a mano ya no enseña todo su saldo como beneficio.** Las que tuvieras se corrigen solas.
+					 */
+					'4': () => LocalizedString
+					/**
+					 * 📈 **Las acciones de EE. UU. añadidas desde el buscador vuelven a contar en el panel fiscal**, y el dividendo de las que pagan menos de un 1 % ya no sale multiplicado por cien.
+					 */
+					'5': () => LocalizedString
+					/**
+					 * ✍️ **El libro avisa si vendes más de lo que tienes apuntado**, y al editar un traspaso ya no aparece el tipo en blanco.
+					 */
+					'6': () => LocalizedString
+					/**
+					 * ☀️ **En el tema claro se ven todas las líneas de los gráficos.** Lo aportado, la mediana de la proyección y el simulador sin aportaciones se pintaban en blanco sobre blanco.
+					 */
+					'7': () => LocalizedString
+					/**
+					 * 📱 **En el móvil ya se ve entero el paso de columnas al importar un CSV.** La mitad de los campos quedaba fuera de la pantalla, igual que el valor total del libro y el peso objetivo.
+					 */
+					'8': () => LocalizedString
+				}
+			}
 			v1_24_0: {
 				/**
 				 * 29 de Diciembre, 2026

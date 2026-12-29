@@ -40,9 +40,30 @@ export function formatEUR(value: number): string {
 	return formatCurrency(value, ui.baseCurrency, 2);
 }
 
-/** Formatea un número como porcentaje */
+/** La forma de escribir números del idioma activo. */
+function formatoActivo(): 'es-ES' | 'en-US' {
+	try {
+		return get(localeStore) === 'en' ? 'en-US' : 'es-ES';
+	} catch {
+		return 'es-ES';
+	}
+}
+
+/** Un número con decimales fijos, en el idioma activo: `toFixed` escribe siempre punto. */
+export function formatNumber(value: number, decimals = 2): string {
+	return new Intl.NumberFormat(formatoActivo(), {
+		minimumFractionDigits: decimals,
+		maximumFractionDigits: decimals
+	}).format(value);
+}
+
+/** Formatea una **fracción** como porcentaje: 0,1234 es «12,34 %». */
 export function formatPercent(value: number, decimals = 2): string {
-	return (value * 100).toFixed(decimals) + '%';
+	return new Intl.NumberFormat(formatoActivo(), {
+		style: 'percent',
+		minimumFractionDigits: decimals,
+		maximumFractionDigits: decimals
+	}).format(value);
 }
 
 /**
@@ -54,23 +75,17 @@ export function formatPercent(value: number, decimals = 2): string {
  * participaciones donde había cuatrocientas veintitrés. Un factor mil en una cifra
  * que el usuario va a teclear en su banco.
  *
- * Es el mismo defecto que este repo ya tiene documentado para `formatPercent` («en
- * una app en castellano pinta 0.12%»), y se vio al meter fondos en la cartera de
- * ejemplo: con ETF y acciones las participaciones son números pequeños y el punto
+ * `formatPercent` tuvo el mismo defecto hasta la 1.24.1. Éste se vio al meter fondos en la
+ * cartera de ejemplo: con ETF y acciones las participaciones son números pequeños y el punto
  * nunca llegaba a parecer un separador de miles.
  *
- * `maximumFractionDigits: 3` recorta los ceros por sí solo, así que ya no hace falta
- * el `replace` que lo hacía a mano.
+ * Por debajo de una unidad enseña hasta ocho decimales: con tres, 0,0004 bitcoin eran «0».
  */
 export function formatShares(value: number): string {
 	if (value === 0) return '0';
-	let formatLocale = 'es-ES';
-	try {
-		if (get(localeStore) === 'en') formatLocale = 'en-US';
-	} catch {
-		formatLocale = 'es-ES';
-	}
-	return new Intl.NumberFormat(formatLocale, { maximumFractionDigits: 3 }).format(value);
+	return new Intl.NumberFormat(formatoActivo(), {
+		maximumFractionDigits: Math.abs(value) < 1 ? 8 : 3
+	}).format(value);
 }
 
 /** Determina si el mercado para un activo está abierto actualmente */

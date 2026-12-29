@@ -241,6 +241,18 @@ describe('tipoCorregidoPorMigracion', () => {
 		expect(tipoCorregidoPorMigracion(activo('0P0000ZZZZ', 'equity'))).toBeNull();
 	});
 
+	it('repara la acción de EE. UU. que el buscador guardó como other', () => {
+		expect(tipoCorregidoPorMigracion(activo('NVDA', 'other'))).toBe('equity');
+		expect(tipoCorregidoPorMigracion(activo('F', 'other'))).toBe('equity');
+	});
+
+	it('⚠️ y sólo esa: con ISIN, con sufijo o con forma de fondo se queda como está', () => {
+		expect(tipoCorregidoPorMigracion({ ...activo('NVDA', 'other'), isin: 'US67066G1040' })).toBeNull();
+		for (const t of ['VTSAX', 'BTC-USD', 'IWDA.AS', 'CASH-EUR', 'ABCDEF']) {
+			expect(tipoCorregidoPorMigracion(activo(t, 'other')), `«${t}»`).toBeNull();
+		}
+	});
+
 	it('⚠️ no toca nada que no sea un ticker 0P', () => {
 		// El control que impide que esto se convierta en un barrido: una corrección manual
 		// sobre cualquier otro activo tiene que sobrevivir.

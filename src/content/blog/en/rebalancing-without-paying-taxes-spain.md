@@ -6,7 +6,7 @@ summary:
   - "There are three techniques to rebalance while avoiding the tax toll: regular contributions, internal fund-to-fund transfers, and smart withdrawals in the drawdown phase."
   - "The article compares two investors with an identical 50,000-euro portfolio and an 80/20 split over 20 years to quantify how much deferral is worth."
 publishDate: "2026-04-27"
-updatedDate: "2026-04-27"
+updatedDate: "2026-12-29"
 author: "kinacho"
 tags: [rebalancing, taxes, tax-deferral, index-funds, capital-gains]
 lang: en
@@ -45,7 +45,7 @@ This is the ideal technique for investors in the accumulation phase (saving and 
 ### Technique 2: Rebalancing via Internal Fund Transfers
 If the drift in your portfolio is very large, or your accumulated capital is high, your monthly savings may not be sufficient to restore the portfolio to its original balance.
 * **How it works:** You instruct your platform to execute a fund transfer, moving an exact sum of money from the overweighted fund to the underweighted fund.
-* **Advantage:** Allows you to correct extreme deviations instantly without paying between **19% and 28%** capital gains tax on the gains from the selling fund.
+* **Advantage:** Allows you to correct extreme deviations instantly without paying between **19% and 30%** capital gains tax on the gains from the selling fund.
 
 ### Technique 3: Rebalancing at Withdrawal Stage via Smart Disinvestment
 When you stop accumulating and start living off your investments, tax-efficient rebalancing works in reverse.

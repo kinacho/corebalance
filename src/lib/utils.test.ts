@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { formatCurrency, formatPercent, formatShares, formatDate, formatDateTime, isMarketOpen } from './utils';
+import { formatCurrency, formatNumber, formatPercent, formatShares, formatDate, formatDateTime, isMarketOpen } from './utils';
+import { setLocale } from './i18n/i18n-svelte';
 
 describe('utils.ts', () => {
 
@@ -31,21 +32,35 @@ describe('utils.ts', () => {
 		});
 	});
 
+	// Coma y espacio duro: con `toFixed` salía «12.34%» en una aplicación en castellano.
 	describe('formatPercent', () => {
 		it('formats decimals into percentages', () => {
-			expect(formatPercent(0.1234)).toBe('12.34%');
+			expect(formatPercent(0.1234)).toBe('12,34\u00a0%');
 		});
 		it('handles zero', () => {
-			expect(formatPercent(0)).toBe('0.00%');
+			expect(formatPercent(0)).toBe('0,00\u00a0%');
 		});
 		it('handles negative values', () => {
-			expect(formatPercent(-0.05)).toBe('-5.00%');
+			expect(formatPercent(-0.05)).toBe('-5,00\u00a0%');
 		});
 		it('respects custom decimal places', () => {
-			expect(formatPercent(0.12345, 3)).toBe('12.345%');
+			expect(formatPercent(0.12345, 3)).toBe('12,345\u00a0%');
 		});
 		it('handles values greater than 1 (100%+)', () => {
-			expect(formatPercent(1.5)).toBe('150.00%');
+			expect(formatPercent(1.5)).toBe('150,00\u00a0%');
+		});
+		it('en inglés lleva punto y va pegado', () => {
+			setLocale('en');
+			expect(formatPercent(0.1234)).toBe('12.34%');
+			expect(formatNumber(1234.5, 1)).toBe('1,234.5');
+			setLocale('es');
+		});
+	});
+
+	describe('formatNumber', () => {
+		it('escribe los decimales pedidos, con coma', () => {
+			expect(formatNumber(3.14159)).toBe('3,14');
+			expect(formatNumber(2, 1)).toBe('2,0');
 		});
 	});
 
@@ -61,6 +76,10 @@ describe('utils.ts', () => {
 		});
 		it('keeps up to 3 decimal places', () => {
 			expect(formatShares(1.234)).toBe('1,234');
+		});
+		it('por debajo de una unidad enseña lo que hay: 0,0004 bitcoin no son «0»', () => {
+			expect(formatShares(0.0004)).toBe('0,0004');
+			expect(formatShares(0.05123456)).toBe('0,05123456');
 		});
 
 		/**

@@ -371,6 +371,7 @@
 		--chart-axis: rgba(255, 255, 255, 0.6);
 		--chart-ink: rgba(255, 255, 255, 0.75);
 		--chart-surface: #0d0d12;
+		--chart-area: rgba(255, 255, 255, 0.16);
 	}
 
 	/*
@@ -499,6 +500,7 @@
 		--chart-axis: rgba(17, 17, 24, 0.62);
 		--chart-ink: rgba(17, 17, 24, 0.8);
 		--chart-surface: #ffffff;
+		--chart-area: rgba(17, 17, 24, 0.1);
 	}
 
 	* {

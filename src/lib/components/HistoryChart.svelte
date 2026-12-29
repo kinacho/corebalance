@@ -14,7 +14,7 @@
 	Chart.register(LineController, LineElement, PointElement, LinearScale, CategoryScale, Filler, Tooltip);
 
 	import { portfolio } from '$lib/stores/portfolio.svelte';
-	import { formatEUR } from '$lib/utils';
+	import { formatEUR, formatPercent } from '$lib/utils';
 	import {
 		formatCompactCurrency,
 		formatAxisPercent,
@@ -30,6 +30,8 @@
 		seguirTema,
 		chartSurface,
 		textPrimary,
+		chartArea,
+		chartAxisInk,
 		CONTRIBUTED_FILL,
 		MARKET_FILL,
 		TREND_UP,
@@ -55,7 +57,7 @@
 	let canvas: HTMLCanvasElement;
 	let chart: Chart;
 	/** El degradado del área. Se crea en `onMount`, cuando ya hay contexto 2D. */
-	let areaFill: CanvasGradient | string = 'transparent';
+	let areaFill: () => CanvasGradient | string = () => 'transparent';
 
 	/**
 	 * ⚠️ **Los rangos eran 7D / 14D / 30D y eso contradecía a la propia app.**
@@ -313,11 +315,12 @@
 
 		d0.fill = isSplitMode ? { target: 4 } : true;
 		d0.backgroundColor = isSplitMode ? MARKET_FILL : areaFill;
-		d0.borderColor = isSplitMode ? 'rgba(255,255,255,0.85)' : '#ffffff';
+		// Funciones y no cadenas: así se vuelven a resolver al cambiar de tema.
+		d0.borderColor = () => textPrimary();
 
 		d4.fill = isSplitMode ? 'origin' : false;
 		d4.backgroundColor = isSplitMode ? CONTRIBUTED_FILL : 'transparent';
-		d4.borderColor = isSplitMode ? 'rgba(255,255,255,0.35)' : 'rgba(255, 255, 255, 0.32)';
+		d4.borderColor = () => chartAxisInk();
 		d4.borderDash = isSplitMode ? [] : [6, 4];
 
 		/**
@@ -381,9 +384,13 @@
 		 * sea invisible: ocupaba código y no se veía. A 0,16 sí lee como volumen
 		 * bajo la línea, que es lo que le da cuerpo al gráfico.
 		 */
-		areaFill = ctx.createLinearGradient(0, 0, 0, 320);
-		(areaFill as CanvasGradient).addColorStop(0, 'rgba(255, 255, 255, 0.16)');
-		(areaFill as CanvasGradient).addColorStop(1, 'rgba(255, 255, 255, 0)');
+		areaFill = () => {
+			const relleno = ctx.createLinearGradient(0, 0, 0, 320);
+			relleno.addColorStop(0, chartArea());
+			// El mismo color sin opacidad: `transparent` es negro y ensuciaría la mitad.
+			relleno.addColorStop(1, chartArea().replace(/[\d.]+\)$/, '0)'));
+			return relleno;
+		};
 
 		/** Discontinuo en los tramos que la app no observó, solo reconstruyó. */
 		const dashEstimated = (c: any) => (view.estimated[c.p1DataIndex] ? [4, 4] : undefined);
@@ -434,8 +441,8 @@
 					{
 						label: 'Total',
 						data: [],
-						borderColor: '#ffffff',
-						backgroundColor: areaFill,
+						borderColor: () => textPrimary(),
+						backgroundColor: () => areaFill(),
 						fill: true,
 						// ⚠️ Sin suavizado. Estaba en 0,45 y una spline no interpola: se
 						// pasa de largo. En un gráfico de patrimonio eso son picos y
@@ -449,7 +456,7 @@
 						pointRadius: (c: any) => (flowAt(c) ? 4 : 0),
 						pointHoverRadius: (c: any) => (flowAt(c) ? 6 : 4),
 						pointBackgroundColor: (c: any) => (flowAt(c) > 0 ? textPrimary() : chartSurface()),
-						pointBorderColor: '#ffffff',
+						pointBorderColor: () => textPrimary(),
 						pointBorderWidth: 2
 					},
 					{
@@ -494,7 +501,7 @@
 					{
 						label: 'Invertido',
 						data: [],
-						borderColor: 'rgba(255, 255, 255, 0.32)',
+						borderColor: () => chartAxisInk(),
 						borderDash: [6, 4],
 						borderWidth: 1.5,
 						pointRadius: 0,
@@ -519,7 +526,7 @@
 								const label = context.dataset.label || '';
 								if (portfolio.isPrivate) return ` ${label}: ****`;
 								const yValue = context.parsed.y ?? 0;
-								const value = isPercentMode ? yValue.toFixed(2) + '%' : formatEUR(yValue);
+								const value = isPercentMode ? formatPercent(yValue / 100) : formatEUR(yValue);
 								return ` ${label}: ${value}`;
 							},
 							/**
@@ -585,7 +592,7 @@
 	 */
 	const colorActual = $derived.by(() => {
 		const i = view.points.length - 1;
-		if (i < 0) return '#ffffff';
+		if (i < 0) return 'var(--text-primary)';
 		const valor =
 			viewMode === 'twr' ? (view.twrPct[i] ?? 0)
 			: viewMode === 'gain' ? (view.gain[i] ?? 0)
@@ -630,7 +637,7 @@
 		{
 			key: 'Invertido',
 			swatch: isSplitMode ? ('dot' as const) : ('line' as const),
-			color: isSplitMode ? CONTRIBUTED_FILL : 'rgba(255,255,255,0.32)',
+			color: isSplitMode ? CONTRIBUTED_FILL : 'var(--chart-axis)',
 			label: isSplitMode ? $LL.db.chart_label_contributed() : $LL.db.chart_label_invested()
 		}
 	]);
@@ -849,12 +856,12 @@
 	}
 
 	.toggle-btn.active {
-		background: #ffffff;
-		color: #05050a;
+		background: var(--text-primary);
+		color: var(--bg-primary);
 	}
 
 	.range-btn.active {
-		background: rgba(255, 255, 255, 0.1);
+		background: color-mix(in srgb, var(--text-primary) 10%, transparent);
 		color: var(--text-primary);
 	}
 

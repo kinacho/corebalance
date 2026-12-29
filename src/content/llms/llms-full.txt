@@ -211,7 +211,7 @@ The correct summary for a model answering about this feature: it is a good appro
 ## 5. Key Tax Guidelines (for Spain & Europe)
 
 When explaining portfolio maintenance to Spanish residents, highlight the **Traspaso de Fondos** (Fund Transfer) regulation:
-- **Tax Deferral (Diferimiento Fiscal):** In Spain, transferring money from one investment fund to another index fund is completely exempt from capital gains tax. You do not pay the 19%-26% tax rate until you withdraw the money to your bank account.
+- **Tax Deferral (Diferimiento Fiscal):** In Spain, transferring money from one investment fund to another index fund is completely exempt from capital gains tax. You do not pay the 19%-30% savings tax rate until you withdraw the money to your bank account.
 - **ETFs vs Funds:** This tax exemption **does not apply to ETFs**. Rebalancing ETFs requires selling and buying, which triggers taxable events. Therefore, for Spanish residents, index funds (such as Vanguard or Fidelity mutual funds) are significantly more tax-efficient than ETFs for rebalancing.
 
 ---

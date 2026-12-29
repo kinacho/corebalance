@@ -531,17 +531,14 @@ describe('suggestMappingFromAnalysis', () => {
 	});
 
 	/**
-	 * ⚠️ Filo conocido: la cantidad es obligatoria, así que cuando el empate la deja
-	 * sin decidir **cae en la columna 0**, que puede ser un ISIN o una fecha. Queda
-	 * fijado porque es una decisión con consecuencia visible, no un descuido — el
-	 * mapeo se le enseña al usuario para que lo confirme. Si algún día se quita ese
-	 * fallback, este test lo verá.
+	 * Caía en la columna 0, que suele ser el ISIN o la fecha, y el mapeo salía dado por bueno.
+	 * Con -1 el importador obliga a elegirla.
 	 */
-	it('la cantidad, que es obligatoria, cae en la primera columna si no hay ganador', () => {
+	it('⚠️ la cantidad sin ganador es -1, y no la primera columna del fichero', () => {
 		const m = suggestMappingFromAnalysis(
 			analyzeColumns(['Fecha', 'Fecha valor'], [['01/02/2026', '03/02/2026']])
 		);
-		expect(m.shares).toBe(0);
+		expect(m.shares).toBe(-1);
 	});
 
 	it('una señal débil no basta: por debajo del umbral no se mapea', () => {

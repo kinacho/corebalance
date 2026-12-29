@@ -293,6 +293,32 @@ export interface AntiApplicationCheck {
 	daysUntilSafeRepurchase: number | null;
 }
 
+/** Medianoche local: los plazos del IRPF se cuentan por días y no por horas. */
+function dia(ms: number): number {
+	return new Date(ms).setHours(0, 0, 0, 0);
+}
+
+/**
+ * El mismo día, `meses` después o antes. Si ese mes no lo tiene, su último día.
+ *
+ * ⚠️ Los plazos por meses van **de fecha a fecha** (art. 5.1 del Código Civil), y aquí se medían
+ * con un mes medio de 30,44 días: dos meses eran 60,88 días y no los 62 que hay de julio a
+ * septiembre. El error caía siempre del lado malo —decir «ya puedes recomprar» uno o dos días
+ * antes de tiempo—, que es el único que cuesta dinero.
+ */
+export function sumarMeses(ms: number, meses: number): number {
+	const f = new Date(ms);
+	const mes = new Date(f.getFullYear(), f.getMonth() + meses, 1);
+	const ultimo = new Date(mes.getFullYear(), mes.getMonth() + 1, 0).getDate();
+	return mes.setDate(Math.min(f.getDate(), ultimo));
+}
+
+/** El primer día en el que ya no se está a `meses` o menos de esa fecha. */
+export function primerDiaFuera(ms: number, meses: number): number {
+	const f = new Date(sumarMeses(ms, meses));
+	return f.setDate(f.getDate() + 1);
+}
+
 /**
  * Comprueba la regla antiaplicación (art. 33.5.f y 33.5.g LIRPF) para una venta
  * con pérdidas.
@@ -317,7 +343,8 @@ export function checkAntiApplicationRule(
 	saleDate: number
 ): AntiApplicationCheck {
 	const windowMonths = antiApplicationWindowMonths(type);
-	const windowMs = windowMonths * 30.44 * DAY_MS;
+	const desde = sumarMeses(saleDate, -windowMonths);
+	const hasta = sumarMeses(saleDate, windowMonths);
 
 	/*
 	 * ⚠️ Una **entrada** de traspaso sí bloquea: es una adquisición de valores
@@ -331,7 +358,8 @@ export function checkAntiApplicationRule(
 				t.ticker === ticker &&
 				(t.type === 'buy' || esEntradaDeTraspaso(t.type)) &&
 				t.shares > 0 &&
-				Math.abs(t.date - saleDate) <= windowMs
+				dia(t.date) >= desde &&
+				dia(t.date) <= hasta
 		)
 		.map((t) => ({ date: t.date, shares: t.shares }))
 		.sort(porFechaAscendente);
@@ -341,8 +369,11 @@ export function checkAntiApplicationRule(
 	let daysUntilSafeRepurchase: number | null = null;
 	if (blockingPurchases.length > 0) {
 		const latest = blockingPurchases[blockingPurchases.length - 1].date;
-		const safeFrom = latest + windowMs;
-		daysUntilSafeRepurchase = Math.max(0, Math.ceil((safeFrom - saleDate) / DAY_MS));
+		// `round` y no una resta a secas: entre medias puede haber un cambio de hora.
+		daysUntilSafeRepurchase = Math.max(
+			0,
+			Math.round((primerDiaFuera(latest, windowMonths) - dia(saleDate)) / DAY_MS)
+		);
 	}
 
 	return {

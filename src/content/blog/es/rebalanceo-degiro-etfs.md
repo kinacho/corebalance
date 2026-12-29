@@ -6,7 +6,7 @@ summary:
   - "La estrategia eficiente es rebalancear exclusivamente con aportaciones nuevas, dirigiendo cada compra al activo más infraponderado."
   - "Si las aportaciones no bastan: amplía tus bandas de tolerancia, aprovecha la selección de ETFs sin comisión del bróker y ten en cuenta el redondeo a participaciones enteras."
 publishDate: "2026-05-21"
-updatedDate: "2026-05-21"
+updatedDate: "2026-12-29"
 author: "kinacho"
 tags: [rebalanceo, degiro, etfs, comisiones, impuestos]
 lang: es
@@ -25,7 +25,7 @@ Sin embargo, gestionar una cartera de ETFs en España e incurrir en rebalanceos 
 
 Si resides fiscalmente en España, la diferencia más crucial entre un fondo indexado y un ETF es su **tratamiento fiscal al traspasar**:
 * **Fondos indexados:** Permiten realizar [traspasos](/blog/traspasos-fondos-indexados-hacienda) exentos de tributación (puedes mover capital de un fondo a otro sin pagar impuestos por las plusvalías).
-* **ETFs:** **No disfrutan de esta exención.** Cada vez que quieras mover dinero de un ETF a otro, debes vender el primero (lo cual obliga a declarar las ganancias patrimoniales y pagar a Hacienda entre un 19% y un 28% de impuestos) y comprar el segundo con el saldo restante.
+* **ETFs:** **No disfrutan de esta exención.** Cada vez que quieras mover dinero de un ETF a otro, debes vender el primero (lo cual obliga a declarar las ganancias patrimoniales y pagar a Hacienda entre un 19% y un 30% de impuestos) y comprar el segundo con el saldo restante.
 
 A este peaje fiscal debemos sumarle la **fricción de las comisiones del bróker**: DeGiro cobra una comisión por cada transacción de compra y de venta (salvo en su selección de ETFs seleccionados bajo ciertas condiciones).
 
@@ -66,7 +66,7 @@ Si tu cartera es muy grande y tus aportaciones mensuales no son suficientes para
 En lugar de rebalancear cuando un activo se desvíe un 5%, amplía el límite al **10% absoluto** para carteras de ETFs. Dado que vender implica pagar impuestos, es preferible tolerar un desvío de riesgo ligeramente mayor antes de asumir el peaje fiscal de una venta forzosa.
 
 ### B. Aprovecha la selección de ETFs de DeGiro (Selección Core)
-DeGiro cuenta con una lista de **ETFs con condiciones de comisión de transacción reducida** (sujeta a política de uso aceptable). Si tu cartera está compuesta por ETFs de esta lista (como el clásico *Vanguard FTSE All-World* o el *iShares Core [MSCI World](/blog/cartera-msci-world-emerging-markets)*), realizar compras mensuales para rebalancear no te costará comisiones de corretaje. Asegúrate de leer las condiciones de la promoción de DeGiro para evitar sorpresas.
+DeGiro cuenta con una lista de **ETFs con condiciones de comisión de transacción reducida** (sujeta a política de uso aceptable). Si tu cartera está compuesta por ETFs de esta lista (como el clásico *Vanguard FTSE All-World* o el *iShares Core [MSCI World](/blog/cartera-msci-world-emerging-markets)*), las compras mensuales para rebalancear no pagan comisión de corretaje, aunque sí **1 € de gastos de tramitación por orden**. Con aportaciones pequeñas ese euro pesa: agruparlas sale más barato. Lee las condiciones de DeGiro, porque dependen también de la bolsa en la que compres.
 
 ### C. El problema de las participaciones enteras (Redondeo)
 A diferencia de los fondos indexados, que permiten comprar fracciones de participaciones (puedes invertir exactamente 123.45 € en un fondo Vanguard), **los ETFs cotizan como acciones y solo se pueden comprar en unidades enteras**.

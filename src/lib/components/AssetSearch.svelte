@@ -106,7 +106,10 @@
 			// El `type` de Yahoo es la señal más fiable que vamos a tener de si esto
 			// es un fondo traspasable o un ETF que tributa, y solo la tenemos aquí:
 			// después ya no vuelve. Guardarla ahora ahorra adivinarla luego.
-			instrumentType: resolveInstrumentType(result.ticker, result.name, result.type),
+			instrumentType: resolveInstrumentType(result.ticker, result.name, result.quoteType ?? result.type),
+			// Una cuenta sin interés sigue siendo una cuenta: sin esto se trataba como un título
+			// comprado a cero y el saldo entero salía como beneficio.
+			...(result.type === 'CASH' ? { manualInterestRate: 0 } : {}),
 			indexKey: resolveIndexKey(result.ticker, result.name)
 		};
 
@@ -120,6 +123,23 @@
 		if (e.key === 'Escape') onClose();
 	}
 </script>
+
+<!-- También sin resultados: es cuando hace falta, y ahí no salía. -->
+{#snippet altaManual()}
+	{@const nombre = query.trim() || $LL.search.manual_name()}
+	<button
+		class="btn-manual-add"
+		onclick={() =>
+			addResult({
+				ticker: 'CASH-' + Math.random().toString(36).substring(2, 7).toUpperCase(),
+				name: nombre,
+				type: 'CASH',
+				exchange: 'Manual'
+			})}
+	>
+		<span class="plus">➕</span> {$LL.search.btn_manual({ query: nombre })}
+	</button>
+{/snippet}
 
 <svelte:window onkeydown={handleKeydown} />
 
@@ -203,6 +223,7 @@
 					<span class="empty-icon">📭</span>
 					<p>{$LL.search.no_results({ query })}</p>
 					<p class="empty-hint">{$LL.search.no_results_hint()}</p>
+					{@render altaManual()}
 				</div>
 			{:else}
 				<div class="search-hint">
@@ -210,18 +231,7 @@
 					<p>{$LL.search.hint_chars()}</p>
 					<p class="hint-examples">{$LL.search.hint_examples()}</p>
 
-					<button class="btn-manual-add" onclick={() => {
-						const name = query.trim() || 'Cuenta Manual';
-						const ticker = 'CASH-' + Math.random().toString(36).substring(2, 7).toUpperCase();
-						addResult({
-							ticker,
-							name,
-							type: 'CASH',
-							exchange: 'Manual'
-						});
-					}}>
-						<span class="plus">➕</span> {$LL.search.btn_manual({ query: query || 'Cuenta Manual' })}
-					</button>
+					{@render altaManual()}
 				</div>
 			{/if}
 		</div>
@@ -355,7 +365,7 @@
 		width: 100%;
 		padding: 0.75rem 2.5rem 0.75rem 2.25rem;
 		background: var(--bg-card-hover);
-		border: 1.5px solid rgba(255, 255, 255, 0.08);
+		border: 1.5px solid color-mix(in srgb, var(--text-primary) 8%, transparent);
 		border-radius: 14px;
 		color: var(--text-primary);
 		font-size: 1rem;
@@ -631,7 +641,7 @@
 		background: transparent;
 	}
 	.search-results::-webkit-scrollbar-thumb {
-		background: rgba(255, 255, 255, 0.1);
+		background: color-mix(in srgb, var(--text-primary) 10%, transparent);
 		border-radius: 3px;
 	}
 </style>

@@ -188,6 +188,35 @@ for (const t of cashTickers) {
 	// Crear un mapa de cotizaciones para acceso rápido
 	const quoteMap = new Map(quotesResult.map((q: any) => [q.symbol, q]));
 
+	/**
+	 * El cambio de las divisas que no están en la lista fija.
+	 *
+	 * ⚠️ Sin esto, una acción en coronas llegaba con su precio y sin nada con lo que pasarlo a
+	 * euros, y la app la sumaba **uno a uno**. Sólo el cambio, sin histórico: nadie lo dibuja.
+	 */
+	const paresQueFaltan = [
+		...new Set(
+			quotesResult.map((q: any) => `EUR${correctSubunitCurrencies(0, [], q.currency ?? 'EUR').currency}=X`)
+		)
+	].filter((par) => par !== 'EUREUR=X' && !tickers.includes(par));
+	if (paresQueFaltan.length > 0) {
+		try {
+			for (const q of (await yahooFinance.quote(paresQueFaltan)) as any[]) {
+				if (!(q?.regularMarketPrice > 0)) continue;
+				prices[q.symbol] = {
+					price: q.regularMarketPrice,
+					currency: q.currency ?? 'EUR',
+					name: q.shortName ?? q.symbol,
+					change: q.regularMarketChangePercent ?? 0,
+					lastUpdate: Date.now()
+				};
+			}
+		} catch (e) {
+			console.error('Error obteniendo cambios de divisa:', e);
+			errors.push(`Sin cambio de divisa para ${paresQueFaltan.join(', ')}.`);
+		}
+	}
+
 	// 2. Obtener los históricos (sparklines y YTD) usando caché individual
 	const now = Date.now();
 	const currentYear = new Date().getFullYear();

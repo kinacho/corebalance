@@ -6,7 +6,7 @@ summary:
   - "Hay tres métodos para volver al objetivo: nuevas aportaciones (el más eficiente), traspasos entre fondos (exclusivo de los fondos en España) y vender y comprar (el clásico, el que tributa)."
   - "Con aportaciones periódicas destinas el dinero nuevo a los activos infraponderados y corriges la desviación sin vender nada."
 publishDate: "2026-01-22"
-updatedDate: "2026-01-22"
+updatedDate: "2026-12-29"
 author: "kinacho"
 tags: [rebalanceo, cartera, etfs, fondos-indexados, bogleheads]
 lang: es
@@ -68,7 +68,7 @@ Si eres residente fiscal en España y utilizas fondos indexados, puedes ordenar 
 ### Método C: Vender y comprar (Rebalanceo clásico)
 Consiste en vender la parte proporcional del fondo que ha subido de más y, con ese dinero en efectivo, comprar el fondo que está por debajo.
 * **Pros:** Funciona siempre, sin importar el tamaño de la cartera o del desvío.
-* **Contras:** Si hay ganancias, Hacienda te retendrá entre un **19% y un 28%** en concepto de IRPF (en España). Además, pagarás comisiones de venta y compra doblemente (especialmente relevante si inviertes en ETFs o acciones individuales).
+* **Contras:** Si hay ganancias, Hacienda te retendrá entre un **19% y un 30%** en concepto de IRPF (en España). Además, pagarás comisiones de venta y compra doblemente (especialmente relevante si inviertes en ETFs o acciones individuales).
 
 ---
 

@@ -7,7 +7,7 @@
 	import { portfolio } from '$lib/stores/portfolio.svelte';
 	import { LL } from '$lib/i18n/i18n-svelte';
 	import { leerRespaldo } from '$lib/respaldo';
-	import { formatDateTime } from '../utils';
+	import { formatDateTime, formatNumber } from '../utils';
 
 	interface Props {
 		onClose: () => void;
@@ -63,7 +63,7 @@
 
 			if (url.length > MAX_SYNC_URL_LENGTH) {
 				qrState = 'error';
-				qrStatus = $LL.sync.qr_too_large({ size: (json.length / 1024).toFixed(1) });
+				qrStatus = $LL.sync.qr_too_large({ size: formatNumber(json.length / 1024, 1) });
 				return;
 			}
 

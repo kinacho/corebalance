@@ -7,7 +7,7 @@ import type { BrokerInfo, ParsedPosition, ImportResult, MappingConfig, SkippedDe
 import {
 	parseCSVBlocks, detectDelimiter, parseNumber, normalizeHeader, normalizeText,
 	findField, isValidISIN, extractISIN, createSkipRow, parseBrokerDate,
-	analyzeColumns, suggestMappingFromAnalysis, normalizeCurrency
+	analyzeColumns, suggestMappingFromAnalysis, normalizeCurrency, parseNumeroAmericano
 } from './csv-utils';
 import { reduceTransactionsToPositions } from './aggregator';
 
@@ -684,6 +684,20 @@ const trading212Detector: BrokerDetector = {
 
 // ─── Interactive Brokers ────────────────────────────────────────────────
 
+/**
+ * Cambios de divisa, opciones y futuros comparten tabla con las acciones en IBKR.
+ *
+ * ⚠️ Sin esto, cada cambio de euros a dólares para comprar una acción entraba como un activo
+ * llamado «EUR.USD», con miles de títulos y sin precio posible.
+ */
+function noEsUnaPosicion(categoria: string, symbol: string): boolean {
+	const divisa = '(EUR|USD|GBP|CHF|JPY|CAD|AUD|NZD|SEK|NOK|DKK|PLN|HKD|SGD|CZK|HUF|MXN|ILS|ZAR|CNH)';
+	return (
+		/forex|^cash$|option|future|warrant|^cfd/i.test(categoria.trim()) ||
+		new RegExp(`^${divisa}\\.${divisa}$`).test(symbol.trim().toUpperCase())
+	);
+}
+
 const ibDetector: BrokerDetector = {
 	id: 'interactive_brokers',
 	name: 'Interactive Brokers',
@@ -779,12 +793,16 @@ const ibDetector: BrokerDetector = {
 				for (const [rowIdx, row] of block.rows.entries()) {
 					try {
 						const symbol = findField(block.headers, row, 'Symbol', 'Ticker');
-						const qty = parseNumber(findField(block.headers, row, 'Quantity', 'Qty'));
-						const price = parseNumber(findField(block.headers, row, 'T. Price', 'Trade Price', 'Price'));
+						const qty = parseNumeroAmericano(findField(block.headers, row, 'Quantity', 'Qty'));
+						const price = parseNumeroAmericano(findField(block.headers, row, 'T. Price', 'Trade Price', 'Price'));
 						const currency = findField(block.headers, row, 'Currency') || 'USD';
 						
 						if (!symbol) {
 							skipRow(rowIdx, row, 'Sin símbolo/ticker');
+							continue;
+						}
+						if (noEsUnaPosicion(findField(block.headers, row, 'Asset Category', 'Asset Class'), symbol)) {
+							skipRow(rowIdx, row, `${symbol}: divisas y derivados no se importan`);
 							continue;
 						}
 						if (qty === 0) {
@@ -847,8 +865,8 @@ const ibDetector: BrokerDetector = {
 				for (const [rowIdx, row] of block.rows.entries()) {
 					try {
 						const symbol = findField(block.headers, row, 'Symbol', 'Ticker');
-						const positionSize = parseNumber(findField(block.headers, row, 'Position', 'Quantity'));
-						const avgCost = parseNumber(findField(block.headers, row, 'Average Cost', 'Avg Cost', 'Cost Basis Per Share'));
+						const positionSize = parseNumeroAmericano(findField(block.headers, row, 'Position', 'Quantity'));
+						const avgCost = parseNumeroAmericano(findField(block.headers, row, 'Average Cost', 'Avg Cost', 'Cost Basis Per Share'));
 						const currency = findField(block.headers, row, 'Currency') || 'USD';
 						
 						let isin = findField(block.headers, row, 'ISIN');
@@ -858,6 +876,10 @@ const ibDetector: BrokerDetector = {
 
 						if (!symbol) {
 							skipRow(rowIdx, row, 'Sin símbolo/ticker');
+							continue;
+						}
+						if (noEsUnaPosicion(findField(block.headers, row, 'Asset Category', 'Asset Class'), symbol)) {
+							skipRow(rowIdx, row, `${symbol}: divisas y derivados no se importan`);
 							continue;
 						}
 						if (positionSize <= 0) {

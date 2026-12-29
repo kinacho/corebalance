@@ -43,6 +43,8 @@ export const chartGrid = () => cssVar('--chart-grid', 'rgba(255, 255, 255, 0.05)
 export const chartAxisInk = () => cssVar('--chart-axis', 'rgba(255, 255, 255, 0.6)');
 export const chartInk = () => cssVar('--chart-ink', 'rgba(255, 255, 255, 0.75)');
 export const chartSurface = () => cssVar('--chart-surface', '#0d0d12');
+/** El color del que parte el degradado bajo la línea. Siempre `rgba(…)`. */
+export const chartArea = () => cssVar('--chart-area', 'rgba(255, 255, 255, 0.16)');
 export const textPrimary = () => cssVar('--text-primary', '#ffffff');
 
 /**
@@ -75,6 +77,7 @@ export const EVENTO_TEMA = 'corebalance:tema';
  * `chart: any` con su propia nota.
  */
 type GraficoConCromo = {
+	config?: unknown;
 	options: unknown;
 	update: (modo?: 'none') => void;
 };
@@ -82,8 +85,14 @@ type GraficoConCromo = {
 export function reaplicarCromo(chart: GraficoConCromo): void {
 	const opts = chart.options as Record<string, any>;
 
-	for (const escala of Object.values(opts.scales ?? {}) as Record<string, any>[]) {
+	// Los colores que son función se dejan: se vuelven a resolver solos en el `update()`, y
+	// pisarlos borraba la línea del cero del gráfico de desviación. Se miran en la
+	// configuración cruda, porque leerlos de `options` ya devuelve la función ejecutada.
+	const crudas = (chart.config as Record<string, any> | undefined)?.options?.scales ?? {};
+
+	for (const [id, escala] of Object.entries(opts.scales ?? {}) as [string, Record<string, any>][]) {
 		if (escala?.ticks) escala.ticks.color = chartAxisInk();
+		if (typeof crudas[id]?.grid?.color === 'function') continue;
 		if (escala?.grid?.color) escala.grid.color = chartGrid();
 	}
 

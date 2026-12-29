@@ -12,7 +12,10 @@ const MAX_QUERY_LENGTH = 100;
 export interface SearchResult {
 	ticker: string;
 	name: string;
-	type: string; // 'ETF', 'EQUITY', 'MUTUALFUND', 'CRYPTOCURRENCY', etc.
+	/** Para enseñarlo: «Acción», «Fondo»… */
+	type: string;
+	/** Tal como lo da Yahoo. Es lo que se clasifica; el rótulo de arriba no. */
+	quoteType?: string;
 	exchange: string;
 	currency?: string;
 }
@@ -59,6 +62,7 @@ export const GET: RequestHandler = async ({ url, getClientAddress }) => {
 				ticker: q.symbol,
 				name: q.longname || q.shortname || q.symbol,
 				type: mapQuoteType(q.quoteType || q.typeDisp || ''),
+				quoteType: q.quoteType || undefined,
 				exchange: q.exchDisp || q.exchange || '',
 				currency: q.currency || undefined
 			}));
@@ -82,6 +86,7 @@ export const GET: RequestHandler = async ({ url, getClientAddress }) => {
 				ticker: activo.isin,
 				name: activo.name,
 				type: activo.type,
+				quoteType: 'MUTUALFUND',
 				exchange: 'Financial Times',
 				currency: activo.currency
 			};

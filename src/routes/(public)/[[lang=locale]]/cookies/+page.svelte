@@ -3,7 +3,8 @@
   import LandingFooter from '$lib/components/landing/LandingFooter.svelte';
   import { LL } from '$lib/i18n/i18n-svelte';
 
-  const lastUpdateDate = new Date();
+  // Fija: es cuándo cambió el texto, no cuándo se compiló. Súbela al editarlo.
+  const lastUpdateDate = new Date(2026, 11, 29);
 </script>
 
 <svelte:head>

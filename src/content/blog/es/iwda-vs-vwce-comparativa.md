@@ -6,7 +6,7 @@ summary:
   - "Con IWDA necesitas un segundo ETF de emergentes y rebalancear entre los dos; con VWCE compras un único fondo y te olvidas."
   - "Elige VWCE si quieres máxima simplicidad, e IWDA más emergentes si quieres controlar tú el peso de los países en desarrollo."
 publishDate: "2026-06-16"
-updatedDate: "2026-06-16"
+updatedDate: "2026-12-29"
 author: "kinacho"
 tags: [etfs, ucits, iwda, vwce, comparativa]
 lang: es
@@ -65,13 +65,13 @@ Si compras **IWDA**, únicamente inviertes en países desarrollados. Para lograr
 
 Veamos los costes de cada enfoque:
 
-* **VWCE (1 ETF):** Tiene un TER (Total Expense Ratio) de **0,22% anual**. Pagas una comisión de bróker por cada compra.
+* **VWCE (1 ETF):** Tiene un TER (Total Expense Ratio) de **0,14% anual** desde julio de 2026. Pagas una comisión de bróker por cada compra.
 * **IWDA + EMIM (2 ETFs):**
   * TER de IWDA: **0,20%**.
   * TER de EMIM: **0,18%**.
-  * [TER](/herramientas/calculadora-ter) ponderado para una distribución 88/12: `(0,88 × 0,20%) + (0,12 × 0,18%) = 0,197%`.
+  * [TER](/herramientas/calculadora-ter) ponderado para una distribución 88/12: `(0,88 × 0,20%) + (0,12 × 0,18%) = 0,198%`.
 
-**Veredicto sobre los costes:** La cartera de 2 ETFs es marginalmente más barata en términos de comisiones internas del fondo (0,197% vs. 0,22%). Sin embargo, este pequeño ahorro (alrededor de 2,30 € por cada 10.000 € invertidos al año) puede verse fácilmente anulado si tu bróker cobra por transacción, ya que debes comprar dos ETFs en lugar de uno.
+**Veredicto sobre los costes:** VWCE es hoy la opción más barata: 0,14% frente a 0,198%, casi 6 € menos al año por cada 10.000 € invertidos. Hasta julio de 2026 era al revés, porque Vanguard cobraba más. Y si tu bróker cobra por transacción, la diferencia crece, ya que con la otra cartera compras dos ETFs en lugar de uno.
 
 ---
 
@@ -83,7 +83,7 @@ Veamos los costes de cada enfoque:
 | **Política de dividendos** | Acumulación (reinvertidos) | Acumulación (reinvertidos) |
 | **Índice** | MSCI World | FTSE All-World |
 | **Clase de activo** | Renta Variable Desarrollada | RV Desarrollada + Emergentes |
-| **TER** | 0,20% | 0,22% |
+| **TER** | 0,20% | 0,14% |
 | **Número de posiciones** | ~1.500 | ~3.600 |
 | **Rebalanceo** | Manual (necesita 2.º ETF) | Automático (todo-en-uno) |
 

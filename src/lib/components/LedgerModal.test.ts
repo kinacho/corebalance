@@ -152,7 +152,15 @@ const store = {
 	concentracion: null,
 	fundamentals: {} as Record<string, unknown>,
 	posicionDe: () => undefined,
-	asegurarFundamentales: vi.fn()
+	asegurarFundamentales: vi.fn(),
+	cambioAEuros: () => 1,
+	/** Cuántos euros vale la divisa del activo; `null` es que no ha llegado su cambio. */
+	cambio: 1 as number | null,
+	cambioParaApuntar: (): number | null => store.cambio,
+	divisaSinCambio: (): string | null => (store.cambio === null ? 'SEK' : null),
+	precioEnEuros: (ticker: string) => store.pricesWithFx[ticker]?.price ?? 0,
+	costeEnEuros: (ticker: string) =>
+		(store.effectiveHoldings[ticker]?.shares ?? 0) * (store.effectiveHoldings[ticker]?.avgCost ?? 0)
 };
 
 vi.mock('$lib/stores/portfolio.svelte', () => ({
@@ -199,6 +207,36 @@ describe('LedgerModal.svelte', () => {
 	beforeEach(() => {
 		store.addTransaction.mockClear();
 		store.updateTransaction.mockClear();
+	});
+
+	/*
+	 * Antes entraba uno a uno: 1.000 coronas eran 1.000 €, para siempre y sin decirlo.
+	 */
+	it('⚠️ sin el cambio de la divisa no guarda la operación, y con él escrito sí', async () => {
+		const LedgerModal = (await import('./LedgerModal.svelte')).default;
+		const precios = store.prices as Record<string, { price: number; currency: string }>;
+		const antes = precios[ACTIVO.ticker];
+		precios[ACTIVO.ticker] = { price: 100, currency: 'SEK' };
+		store.cambio = null;
+		try {
+			const { container } = render(LedgerModal, { props: { asset: ACTIVO, onClose: () => {} } });
+			await abrirFormularioConDatos(container, '10');
+			const guardar = container.querySelector('.submit-tx-btn') as HTMLButtonElement;
+			const cambio = container.querySelector('.fx-input') as HTMLInputElement;
+			expect(cambio.value).toBe('');
+
+			await fireEvent.click(guardar);
+			expect(store.addTransaction).not.toHaveBeenCalled();
+			expect(formularioAbierto(container)).toBe(true);
+
+			await fireEvent.input(cambio, { target: { value: '0.09' } });
+			await fireEvent.click(guardar);
+			expect(store.addTransaction).toHaveBeenCalledTimes(1);
+			expect(store.addTransaction.mock.calls[0][0]).toMatchObject({ currency: 'SEK', fxRate: 0.09 });
+		} finally {
+			precios[ACTIVO.ticker] = antes;
+			store.cambio = 1;
+		}
 	});
 
 	it('no cierra ni borra el formulario cuando el activo cambia de identidad pero no de ticker', async () => {

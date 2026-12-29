@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { portfolio } from '$lib/stores/portfolio.svelte';
-	import { formatEUR, formatShares } from '$lib/utils';
+	import { formatCurrency, formatShares } from '$lib/utils';
 	import { LL } from '$lib/i18n/i18n-svelte';
 	import { SAVINGS_TAX_YEAR } from '$lib/fiscal';
 	import type { MoveKind, TransferMove } from '$lib/traspaso';
@@ -14,6 +14,8 @@
 		$props();
 
 	const plan = $derived(portfolio.taxAwareRebalance);
+	/** El plan fiscal va en euros aunque la cartera se mire en otra divisa. */
+	const enEuros = (valor: number) => formatCurrency(valor, 'EUR');
 	const allMoves = $derived(plan.plans.flatMap((p) => p.moves));
 	const freeMoves = $derived(allMoves.filter((m) => m.taxFree));
 	const taxableMoves = $derived(allMoves.filter((m) => !m.taxFree));
@@ -58,16 +60,13 @@
 	}
 
 	function apuntar(move: TransferMove) {
-		const antes = portfolio.effectiveHoldings[move.to.ticker];
-		const participacionesDestino = antes?.shares ?? 0;
-
 		const plan = planificarTraspaso({
 			origen: move.from,
 			destino: move.to,
 			transacciones: portfolio.transactions,
 			participacionesOrigen: portfolio.effectiveHoldings[move.from.ticker]?.shares ?? 0,
-			precioOrigen: portfolio.pricesWithFx[move.from.ticker]?.price ?? 0,
-			precioDestinoHoy: portfolio.pricesWithFx[move.to.ticker]?.price ?? 0,
+			precioOrigen: portfolio.precioEnEuros(move.from.ticker),
+			precioDestinoHoy: portfolio.precioEnEuros(move.to.ticker),
 			// El plan viene expresado en euros, que es la forma en la que el usuario ya lo
 			// está leyendo en esta tarjeta.
 			cuanto: { modo: 'importe', importe: move.amount },
@@ -77,13 +76,19 @@
 			 * desde el formulario del libro, que es donde están los dos campos.
 			 */
 			destinoAntes: {
-				participaciones: participacionesDestino,
-				costeTotalBase: antes?.totalCostBase ?? participacionesDestino * (antes?.avgCost ?? 0)
+				participaciones: portfolio.effectiveHoldings[move.to.ticker]?.shares ?? 0,
+				costeTotalBase: portfolio.costeEnEuros(move.to.ticker)
 			},
 			fecha: Date.now()
 		});
 
 		if (!meritaApuntar(plan)) return;
+
+		const divisa = portfolio.divisaSinCambio(move.from.ticker, move.to.ticker);
+		if (divisa) {
+			ui.addToast($LL.toasts.sin_cambio_traspaso({ divisa }), 'error');
+			return;
+		}
 
 		if (!(portfolio.holdings[move.to.ticker]?.useLedger ?? false)) {
 			portfolio.seedLedgerFromManual(move.to.ticker, plan.fecha);
@@ -114,7 +119,7 @@
 		{#if plan.hasAnythingToDo}
 			<!-- ⚠️ `privacy-blur`: es dinero, y le faltaba. Toda cifra monetaria lo lleva. -->
 			<span class="cifra privacy-blur" class:libre={plan.totalEstimatedTax <= 0}>
-				{plan.totalEstimatedTax <= 0 ? formatEUR(0) : formatEUR(plan.totalEstimatedTax)}
+				{plan.totalEstimatedTax <= 0 ? enEuros(0) : enEuros(plan.totalEstimatedTax)}
 			</span>
 		{/if}
 	{/snippet}
@@ -132,7 +137,7 @@
 							<h3 class="section-heading free">
 								<span class="dot free"></span>
 								{$LL.traspaso.free_heading()}
-								<span class="heading-amount privacy-blur">{formatEUR(plan.taxFreeAmount)}</span>
+								<span class="heading-amount privacy-blur">{enEuros(plan.taxFreeAmount)}</span>
 							</h3>
 							{#each freeMoves as move (move.from.ticker + move.to.ticker)}
 								{@render moveRow(move)}
@@ -145,7 +150,7 @@
 							<h3 class="section-heading taxed">
 								<span class="dot taxed"></span>
 								{$LL.traspaso.taxable_heading()}
-								<span class="heading-amount privacy-blur">{formatEUR(plan.taxableAmount)}</span>
+								<span class="heading-amount privacy-blur">{enEuros(plan.taxableAmount)}</span>
 							</h3>
 							{#each taxableMoves as move (move.from.ticker + move.to.ticker)}
 								{@render moveRow(move)}
@@ -174,17 +179,11 @@
 								class="summary-figure privacy-blur"
 								class:zero={plan.totalEstimatedTax <= 0}
 							>
-								{formatEUR(plan.totalEstimatedTax)}
+								{enEuros(plan.totalEstimatedTax)}
 							</span>
 						</div>
 						<div class="summary-row muted">
 							<span class="summary-label">
-							<!--
-								⚠️ `$LL.dashboard.percent()` y **no** `formatPercent()` de utils, que
-								formatea con `toFixed` y por tanto con **punto decimal**: en una app en
-								castellano pintaba «54.0%». Es el defecto que este repo ya tiene
-								documentado y que un test de la ficha cazó en su día; aquí seguía vivo.
-							-->
 							{$LL.traspaso.summary_deviation({
 									before: $LL.dashboard.percent(deviationBefore),
 									after: $LL.dashboard.percent(deviationAfter)
@@ -202,13 +201,13 @@
 						{:else if plan.monthsToConvergeByContribution === 1}
 							<p class="comparison-text">
 								{$LL.traspaso.comparison_month_one({
-									contribution: formatEUR(plan.contributionUsed)
+									contribution: enEuros(plan.contributionUsed)
 								})}
 							</p>
 						{:else}
 							<p class="comparison-text">
 								{$LL.traspaso.comparison_months({
-									contribution: formatEUR(plan.contributionUsed),
+									contribution: enEuros(plan.contributionUsed),
 									months: plan.monthsToConvergeByContribution
 								})}
 							</p>
@@ -220,7 +219,7 @@
 									{$LL.traspaso.comparison_free_verdict()}
 								{:else}
 									{$LL.traspaso.comparison_cost_verdict({
-										tax: formatEUR(plan.totalEstimatedTax),
+										tax: enEuros(plan.totalEstimatedTax),
 										months: plan.monthsToConvergeByContribution
 									})}
 								{/if}
@@ -269,7 +268,7 @@
 		</div>
 
 		<div class="move-numbers">
-			<span class="move-amount privacy-blur">{formatEUR(move.amount)}</span>
+			<span class="move-amount privacy-blur">{enEuros(move.amount)}</span>
 			<span class="move-kind" title={kindHint(move.kind)}>{kindLabel(move.kind)}</span>
 		</div>
 
@@ -278,12 +277,12 @@
 				<span class="tax-item">
 					{move.realizedGain >= 0 ? $LL.traspaso.gain_label() : $LL.traspaso.loss_label()}
 					<strong class="privacy-blur" class:negative={move.realizedGain < 0}>
-						{formatEUR(Math.abs(move.realizedGain))}
+						{enEuros(Math.abs(move.realizedGain))}
 					</strong>
 				</span>
 				<span class="tax-item">
 					{$LL.traspaso.tax_label()}
-					<strong class="privacy-blur">{formatEUR(move.estimatedTax)}</strong>
+					<strong class="privacy-blur">{enEuros(move.estimatedTax)}</strong>
 				</span>
 			</div>
 			{#if move.gainIsPartial}

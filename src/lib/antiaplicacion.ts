@@ -1,4 +1,4 @@
-import { antiApplicationWindowMonths, checkAntiApplicationRule } from './fiscal';
+import { antiApplicationWindowMonths, checkAntiApplicationRule, primerDiaFuera } from './fiscal';
 import type { Transaction } from './types';
 
 /**
@@ -50,12 +50,15 @@ function aMilis(iso: string | null | undefined): number | null {
 	if (!iso) return null;
 	const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso.trim());
 	if (!m) return null;
-	const t = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+	// En hora local, que es en la que cuenta los días `fiscal.ts`.
+	const t = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).getTime();
 	return Number.isFinite(t) ? t : null;
 }
 
 function aIso(ms: number): string {
-	return new Date(ms).toISOString().slice(0, 10);
+	const f = new Date(ms);
+	const dos = (n: number) => String(n).padStart(2, '0');
+	return `${f.getFullYear()}-${dos(f.getMonth() + 1)}-${dos(f.getDate())}`;
 }
 
 const DIA = 24 * 60 * 60 * 1000;
@@ -68,8 +71,7 @@ export function consultarAntiaplicacion(
 
 	const tipo = consulta.tipo === 'etf' ? 'etf' : 'fund';
 	const ventanaMeses = antiApplicationWindowMonths(tipo);
-	// El mismo mes medio que usa `fiscal.ts`, para que las dos den la misma frontera.
-	const seguroDesdeMs = venta + Math.ceil(ventanaMeses * 30.44) * DIA;
+	const seguroDesdeMs = primerDiaFuera(venta, ventanaMeses);
 
 	const recompra = aMilis(consulta.fechaRecompra);
 	let bloqueada = false;

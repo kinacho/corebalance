@@ -426,7 +426,7 @@
 		background: var(--bg-overlay);
 		padding-top: 0.75rem;
 		padding-bottom: 0.75rem;
-		border-bottom-color: rgba(255, 255, 255, 0.15);
+		border-bottom-color: color-mix(in srgb, var(--text-primary) 15%, transparent);
 		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 	}
 
@@ -541,12 +541,12 @@
 	.action-btn:hover {
 		background: var(--bg-card-hover);
 		color: var(--text-primary);
-		border-color: rgba(255, 255, 255, 0.15);
+		border-color: color-mix(in srgb, var(--text-primary) 15%, transparent);
 	}
 
 	.action-btn:active {
 		transform: scale(0.92);
-		background: rgba(255, 255, 255, 0.12);
+		background: color-mix(in srgb, var(--text-primary) 12%, transparent);
 	}
 
 	.action-btn:disabled {
@@ -708,7 +708,7 @@
 
 	.currency-select {
 		background: var(--bg-overlay);
-		border: 1px solid rgba(255, 255, 255, 0.15);
+		border: 1px solid color-mix(in srgb, var(--text-primary) 15%, transparent);
 		border-radius: 8px;
 		padding: 0.3rem 0.5rem;
 		font-size: 0.8rem;
@@ -759,7 +759,7 @@
 	.mini-spinner {
 		width: 14px;
 		height: 14px;
-		border: 2px solid rgba(255, 255, 255, 0.2);
+		border: 2px solid color-mix(in srgb, var(--text-primary) 20%, transparent);
 		border-top-color: currentColor;
 		border-radius: 50%;
 		animation: spin 0.8s linear infinite;

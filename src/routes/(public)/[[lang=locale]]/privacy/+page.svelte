@@ -4,7 +4,8 @@
   import { LL } from '$lib/i18n/i18n-svelte';
   import { ui } from '$lib/stores/ui.svelte';
 
-  const lastUpdateDate = new Date();
+  // Fija: es cuándo cambió el texto, no cuándo se compiló. Súbela al editarlo.
+  const lastUpdateDate = new Date(2026, 11, 29);
 
   function openContact() {
     ui.supportType = 'contact';

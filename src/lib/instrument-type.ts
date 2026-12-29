@@ -107,9 +107,9 @@ const TICKER_0P_CON_SUFIJO = /^0P[A-Z0-9]{6,}\.[A-Z]{1,4}$/;
  * Lo que costaba: `traspaso.ts` excluye `other` de cualquier plan, y `equity` aplica la
  * ventana de antiaplicación de 2 meses en vez de la de 12 que le toca a un fondo.
  *
- * ⚠️ **Es deliberadamente quirúrgico, y esa estrechez es la garantía.** Solo actúa sobre
- * tickers `0P…` **con sufijo** —la única forma que el regex viejo no veía— así que no
- * puede tocar un activo al que no le afectara el defecto. Volver a deducir el tipo de
+ * ⚠️ **Es deliberadamente quirúrgico, y esa estrechez es la garantía.** Actúa sobre los
+ * tickers `0P…` **con sufijo** —la única forma que el regex viejo no veía— y sobre las
+ * acciones que el buscador guardó como `other` (abajo), y sobre nada más. Volver a deducir el tipo de
  * todos sería más simple y estaría mal: `normalizeAssets` respeta a propósito las
  * correcciones manuales de Gestionar Activos, y un barrido las borraría.
  *
@@ -121,7 +121,17 @@ const TICKER_0P_CON_SUFIJO = /^0P[A-Z0-9]{6,}\.[A-Z]{1,4}$/;
  * @returns El tipo corregido, o `null` si este activo no hay que tocarlo.
  */
 export function tipoCorregidoPorMigracion(asset: Asset): InstrumentType | null {
-	if (!TICKER_0P_CON_SUFIJO.test((asset.ticker || '').toUpperCase().trim())) return null;
+	const ticker = (asset.ticker || '').toUpperCase().trim();
+	/*
+	 * Hasta la 1.24 el buscador clasificaba con el rótulo traducido —«Acción»— en vez de con el
+	 * tipo de Yahoo, y una acción de EE. UU. se guardaba como `other`: fuera de todo plan y sin
+	 * que nada lo dijera. Sólo se tocan las que pudieron entrar por ahí: sin ISIN, que el
+	 * importador sí pone, y con ticker pelado. Cinco letras acabadas en X es un fondo de allí.
+	 */
+	if (asset.instrumentType === 'other' && !asset.isin && /^[A-Z]{1,5}$/.test(ticker) && !/^[A-Z]{4}X$/.test(ticker)) {
+		return 'equity';
+	}
+	if (!TICKER_0P_CON_SUFIJO.test(ticker)) return null;
 	if (asset.instrumentType === 'fund') return null;
 	return 'fund';
 }

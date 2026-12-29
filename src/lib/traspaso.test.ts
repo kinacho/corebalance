@@ -356,6 +356,21 @@ describe('comparación con la vía de solo aportar', () => {
 		expect(result.monthsToConvergeByContribution!).toBeLessThanOrEqual(240);
 	});
 
+	it('⚠️ un bloque sin objetivos no impide converger', () => {
+		// La «desviación» de una acción suelta es su propio peso en el bloque, que ninguna
+		// aportación baja: bastaba con tener una para que el panel dijera «nunca».
+		const sueltas = makePositions([{ ticker: 'SUELTA', type: 'equity', value: 500, target: 0 }]);
+		const result = calculateTaxAwareRebalance(
+			[
+				{ category: 'core', positions },
+				{ category: 'stocks', positions: sueltas }
+			],
+			[],
+			{ now: NOW, contribution: 200 }
+		);
+		expect(result.monthsToConvergeByContribution).toBeGreaterThan(0);
+	});
+
 	it('una aportación mayor converge antes', () => {
 		const slow = calculateTaxAwareRebalance([{ category: 'core', positions }], [], {
 			now: NOW,
