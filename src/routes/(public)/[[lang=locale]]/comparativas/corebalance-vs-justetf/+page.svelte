@@ -9,7 +9,7 @@
   import { link } from '$lib/i18n/link';
   import { alternates, SITE_URL, localizePath, absoluteUrl } from '$lib/i18n/routing';
   import type { Locales } from '$lib/i18n/i18n-types';
-  let { data } = $props<{ data: { relatedReading: import('$lib/seo/related-reading').ReadingItem[] } }>();
+  let { data }: { data: { relatedReading: import('$lib/seo/related-reading').ReadingItem[] } } = $props();
 
   const lang = $derived(($page.data.locale ?? 'es') as Locales);
   let isEs = $derived(lang === 'es');

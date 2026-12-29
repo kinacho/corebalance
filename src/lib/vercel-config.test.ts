@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import * as fs from 'fs';
 import * as path from 'path';
+import { SECURITY_HEADERS } from './security-headers';
 
 /**
  * Guarda de `vercel.json`.
@@ -120,6 +121,22 @@ describe('vercel.json', () => {
 			'`git.deploymentEnabled: false` apaga TODOS los despliegues automáticos, ' +
 				'no la publicación de deployments en GitHub. Ver CLAUDE.md.'
 		).not.toBe(false);
+	});
+
+	/**
+	 * Lo prerenderizado lo sirve la CDN sin pasar por `hooks.server.ts`: si este bloque falta o se
+	 * queda atrás, la landing y el blog pierden la CSP **sin que nada lo diga**. Así estuvieron
+	 * hasta el 29-dic-2026.
+	 */
+	it('pone a las páginas estáticas las mismas cabeceras de seguridad que el hook', () => {
+		const bloques = (config.headers ?? []) as Array<{
+			source: string;
+			headers: Array<{ key: string; value: string }>;
+		}>;
+		const todas = bloques.find((h) => h.source === '/(.*)');
+		expect(Object.fromEntries((todas?.headers ?? []).map((h) => [h.key, h.value]))).toEqual(
+			SECURITY_HEADERS
+		);
 	});
 
 	it('conserva las cabeceras de assetlinks.json y del manifest', () => {

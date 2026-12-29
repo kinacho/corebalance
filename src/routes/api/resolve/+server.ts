@@ -8,6 +8,24 @@ import { FT_ONLY_ASSETS, isFtOnlyAsset } from '$lib/ft-assets';
 const RATE_LIMIT = 5;
 const RATE_WINDOW_SECS = 60;
 
+const MAX_POR_LISTA = 30;
+const MAX_LARGO = 40;
+
+/**
+ * Se queda con lo que puede ser un identificador, sin repetidos.
+ *
+ * ⚠️ El tipo de `ResolveRequest` describe lo que manda *nuestra* interfaz, no lo que llega: con
+ * `{"isins":[1]}` reventaba `isin.trim()` fuera del `try`, y con una cadena en vez de una lista
+ * se iteraba letra a letra, una búsqueda a Yahoo por cada una.
+ */
+function identificadores(lista: unknown): string[] {
+	if (!Array.isArray(lista)) return [];
+	const validos = lista.filter(
+		(x): x is string => typeof x === 'string' && x.trim() !== '' && x.trim().length <= MAX_LARGO
+	);
+	return [...new Set(validos)].slice(0, MAX_POR_LISTA);
+}
+
 interface ResolveRequest {
 	/** ISINs a resolver */
 	isins?: string[];
@@ -41,15 +59,15 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 		return json({ error: 'Demasiadas peticiones. Inténtalo en un minuto.' }, { status: 429 });
 	}
 	
-	let body: ResolveRequest;
+	let body: ResolveRequest | null;
 	try {
 		body = await request.json();
 	} catch {
 		return json({ error: 'Cuerpo de la petición inválido.' }, { status: 400 });
 	}
 	
-	const isins = (body.isins || []).slice(0, 30); // Máximo 30 ISINs por petición
-	const tickers = (body.tickers || []).slice(0, 30);
+	const isins = identificadores(body?.isins);
+	const tickers = identificadores(body?.tickers);
 	
 	if (isins.length === 0 && tickers.length === 0) {
 		return json({ resolved: [] });

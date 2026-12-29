@@ -22,21 +22,33 @@ afterEach(() => {
 });
 
 describe('con Redis configurado', () => {
+	/** Un Upstash de mentira con lo único que importa aquí: el contador y su fecha de muerte. */
 	const nuevoRedis = () => {
-		const cuentas = new Map<string, number>();
-		return {
-			cuentas,
-			incr: vi.fn(async (k: string) => {
-				const n = (cuentas.get(k) ?? 0) + 1;
-				cuentas.set(k, n);
-				return n;
-			}),
-			expire: vi.fn(async () => 1),
-			del: vi.fn(async (k: string) => {
-				cuentas.delete(k);
-				return 1;
-			})
+		const claves = new Map<string, { n: number; ex: number | null }>();
+		const multi = () => {
+			const ordenes: Array<() => unknown> = [];
+			const tx = {
+				set(k: string, n: number, { nx, ex }: { nx: true; ex: number }) {
+					ordenes.push(() => {
+						if (nx && claves.has(k)) return null;
+						claves.set(k, { n, ex });
+						return 'OK';
+					});
+					return tx;
+				},
+				incr(k: string) {
+					ordenes.push(() => {
+						const actual = claves.get(k) ?? { n: 0, ex: null };
+						claves.set(k, { ...actual, n: actual.n + 1 });
+						return actual.n + 1;
+					});
+					return tx;
+				},
+				exec: async () => ordenes.map((o) => o())
+			};
+			return tx;
 		};
+		return { claves, multi };
 	};
 
 	it('deja pasar hasta el límite y corta a partir de ahí', async () => {
@@ -49,15 +61,21 @@ describe('con Redis configurado', () => {
 		expect(await checkRateLimit('1.1.1.1', CONFIG)).toBe(false);
 	});
 
-	it('pone caducidad sólo en la primera petición de la ventana', async () => {
+	/**
+	 * ⚠️ El modo de fallo feo: una clave sin caducidad no se reinicia nunca y bloquea esa IP
+	 * **para siempre**. Con `incr` y `expire` por separado bastaba con que la función muriese
+	 * entre las dos. Aquí se exige que la clave nazca ya con su fecha de muerte, y que las
+	 * visitas siguientes no la aplacen.
+	 */
+	it('la clave nace con caducidad, en la misma transacción que cuenta', async () => {
 		const redis = nuevoRedis();
 		const checkRateLimit = await cargar(redis);
 
 		await checkRateLimit('2.2.2.2', CONFIG);
-		await checkRateLimit('2.2.2.2', CONFIG);
+		expect(redis.claves.get('rl:test:2.2.2.2')).toEqual({ n: 1, ex: 60 });
 
-		expect(redis.expire).toHaveBeenCalledTimes(1);
-		expect(redis.expire).toHaveBeenCalledWith('rl:test:2.2.2.2', 60);
+		await checkRateLimit('2.2.2.2', { ...CONFIG, windowSeconds: 999 });
+		expect(redis.claves.get('rl:test:2.2.2.2')).toEqual({ n: 2, ex: 60 });
 	});
 
 	it('separa por IP y por prefijo, que es lo que evita que un endpoint agote a otro', async () => {
@@ -67,7 +85,7 @@ describe('con Redis configurado', () => {
 		await checkRateLimit('3.3.3.3', CONFIG);
 		await checkRateLimit('3.3.3.3', { ...CONFIG, prefix: 'otro' });
 
-		expect([...redis.cuentas.keys()]).toEqual(['rl:test:3.3.3.3', 'rl:otro:3.3.3.3']);
+		expect([...redis.claves.keys()]).toEqual(['rl:test:3.3.3.3', 'rl:otro:3.3.3.3']);
 	});
 
 	/**
@@ -77,48 +95,38 @@ describe('con Redis configurado', () => {
 	 */
 	it('si Redis se cae, deja pasar en vez de bloquear el servicio', async () => {
 		const checkRateLimit = await cargar({
-			incr: vi.fn(async () => {
+			multi: () => {
 				throw new Error('Upstash no responde');
-			}),
-			expire: vi.fn(),
-			del: vi.fn()
+			}
 		});
 
 		expect(await checkRateLimit('4.4.4.4', CONFIG)).toBe(true);
 	});
+});
 
-	/**
-	 * ⚠️ El modo de fallo feo, y la razón de que exista `del` en el camino de error.
-	 *
-	 * `incr` y `expire` son dos peticiones HTTP distintas contra Upstash. Si la
-	 * primera funciona y la segunda no, la clave queda **sin caducidad**: el contador
-	 * ya no se reinicia nunca, sigue creciendo con cada visita y, en cuanto pasa el
-	 * límite, esa IP queda bloqueada **para siempre**. No es hipotético: es un blip de
-	 * red entre dos llamadas. Antes se tragaba la excepción y devolvía «pasa», con lo
-	 * que el problema no se veía hasta que un usuario dejaba de poder usar la app.
-	 */
-	it('si falla al poner la caducidad, borra la clave en vez de dejarla inmortal', async () => {
-		const cuentas = new Map<string, number>();
-		const redis = {
-			incr: vi.fn(async (k: string) => {
-				const n = (cuentas.get(k) ?? 0) + 1;
-				cuentas.set(k, n);
-				return n;
-			}),
-			expire: vi.fn(async () => {
-				throw new Error('blip de red');
-			}),
-			del: vi.fn(async (k: string) => {
-				cuentas.delete(k);
-				return 1;
-			})
-		};
-		const checkRateLimit = await cargar(redis);
+describe('claveDeCliente', () => {
+	const clave = async (ip: string) => {
+		vi.resetModules();
+		vi.doMock('./redis', () => ({ redis: null }));
+		return (await import('./rateLimit')).claveDeCliente(ip);
+	};
 
-		expect(await checkRateLimit('5.5.5.5', CONFIG)).toBe(true);
-		expect(redis.del).toHaveBeenCalledWith('rl:test:5.5.5.5');
-		// Y la clave no se queda contando para siempre.
-		expect(cuentas.has('rl:test:5.5.5.5')).toBe(false);
+	it('una IPv4 se cuenta entera, también vestida de IPv6', async () => {
+		expect(await clave('1.2.3.4')).toBe('1.2.3.4');
+		expect(await clave('::ffff:1.2.3.4')).toBe('::ffff:1.2.3.4');
+	});
+
+	it('una casa entera en IPv6 es un solo cliente, y la de al lado es otro', async () => {
+		const casa = '2001:db8:1:2::/64';
+		expect(await clave('2001:db8:1:2:aaaa:bbbb:cccc:dddd')).toBe(casa);
+		expect(await clave('2001:db8:1:2::1')).toBe(casa);
+		expect(await clave('2001:0DB8:0001:0002::9')).toBe(casa);
+		expect(await clave('2001:db8:1:3::1')).not.toBe(casa);
+	});
+
+	it('entiende la forma abreviada cuando el hueco cae dentro del prefijo', async () => {
+		expect(await clave('::1')).toBe('0:0:0:0::/64');
+		expect(await clave('2001:db8::1')).toBe('2001:db8:0:0::/64');
 	});
 });
 

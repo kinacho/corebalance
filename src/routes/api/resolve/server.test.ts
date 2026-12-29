@@ -81,4 +81,19 @@ describe('POST /api/resolve', () => {
 		} as any);
 		expect(r.status).toBe(400);
 	});
+
+	/** El tipo describe lo que manda nuestra interfaz, no lo que llega de internet. */
+	it('la basura no lo tumba ni se convierte en búsquedas', async () => {
+		for (const cuerpo of [null, { isins: [1, null, {}, '  '] }, { isins: 'IE00BK5BQT80' }, { tickers: ['x'.repeat(41)] }]) {
+			const r = await resolver(cuerpo);
+			expect(r.status).toBe(200);
+			expect((await r.json()).resolved).toEqual([]);
+		}
+		expect(search).not.toHaveBeenCalled();
+	});
+
+	it('un identificador repetido se busca una sola vez', async () => {
+		await resolver({ isins: ['IE00BK5BQT80', 'IE00BK5BQT80'] });
+		expect(search).toHaveBeenCalledTimes(1);
+	});
 });

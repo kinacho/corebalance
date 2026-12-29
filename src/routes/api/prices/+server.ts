@@ -47,6 +47,7 @@ import {
 	SPARKLINE_DIAS_DEFECTO
 } from './priceHelpers';
 import { FT_ONLY_ASSETS, isFtOnlyAsset } from '$lib/ft-assets';
+import { precioFTConMemoria } from './cacheFt';
 
 // --- Rate Limiting ---
 const RATE_LIMIT = 30;       // max requests
@@ -143,7 +144,10 @@ for (const t of cashTickers) {
 		const resultadosFt = await Promise.all(
 			ftOnlyTickers.map(async (ticker) => ({
 				ticker,
-				datos: await fetchFTPrice(ticker.toUpperCase())
+				// ⚠️ Por ISIN **en mayúsculas**: el `Set` de arriba distingue «IE00B2…» de «ie00B2…»
+				// y `isFtOnlyAsset` no, así que cincuenta variantes del mismo ISIN en una sola
+				// petición eran cincuenta descargas a FT. La memoria las junta en una.
+				datos: await precioFTConMemoria(ticker.toUpperCase(), fetchFTPrice, Date.now())
 			}))
 		);
 		for (const { ticker, datos } of resultadosFt) {
@@ -176,7 +180,8 @@ for (const t of cashTickers) {
 		quotesResult = await yahooFinance.quote(tickersParaYahoo);
 	} catch (error: any) {
 		console.error("Error en bulk quote:", error);
-		errors.push("Error general obteniendo cotizaciones: " + error.message);
+		// Sin `error.message`: la librería mete ahí el cuerpo crudo de la respuesta de Yahoo.
+		errors.push('Error general obteniendo cotizaciones.');
 		return json({ prices, timestamp: new Date().toISOString(), errors }, { status: 500 });
 	}
 
@@ -377,7 +382,7 @@ for (const t of cashTickers) {
 	const ftFetchResultsArray = await Promise.all(
 		ftTickersToFetch.map(async (ticker) => {
 			const isin = RELIABLE_FT_MAPPINGS[ticker];
-			const ftData = await fetchFTPrice(isin);
+			const ftData = await precioFTConMemoria(isin, fetchFTPrice, Date.now());
 			return { ticker, ftData };
 		})
 	);

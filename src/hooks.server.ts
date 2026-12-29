@@ -1,4 +1,4 @@
-﻿import type { Handle, RequestEvent } from '@sveltejs/kit';
+import type { Handle, RequestEvent } from '@sveltejs/kit';
 import { building } from '$app/environment';
 import { locales, detectLocale } from '$lib/i18n/i18n-util';
 import { loadLocaleAsync } from '$lib/i18n/i18n-util.async';
@@ -9,6 +9,7 @@ import {
 import type { Locales } from '$lib/i18n/i18n-types';
 import { isBilingualRoute, isLocaleCookieRoute, localeFromPath } from '$lib/i18n/routing';
 import { postLocale } from '$lib/blog-locales';
+import { SECURITY_HEADERS } from '$lib/security-headers';
 
 /**
  * Resuelve el idioma dando prioridad a la URL sobre la cookie.
@@ -28,7 +29,15 @@ const getLocale = (event: RequestEvent): Locales => {
 	// 2. Un post del blog está escrito en un solo idioma: ese es el idioma de la página.
 	const blogMatch = path.match(/^\/blog\/([^/]+)\/?$/);
 	if (blogMatch) {
-		const lang = postLocale(decodeURIComponent(blogMatch[1]));
+		// Una URL con el escape roto (`/blog/%E0%A4%A`) hace lanzar a `decodeURIComponent`, y una
+		// excepción aquí convierte un enlace mal copiado en un 500. No es un post: que siga.
+		let slug = '';
+		try {
+			slug = decodeURIComponent(blogMatch[1]);
+		} catch {
+			/* ver arriba */
+		}
+		const lang = postLocale(slug);
 		if (lang) return lang;
 	}
 
@@ -153,62 +162,10 @@ export const handle: Handle = async ({ event, resolve }) => {
 		response.headers.set('X-Robots-Tag', 'noindex, nofollow');
 	}
 
-	// --- Cabeceras de Seguridad ---
-	response.headers.set('X-Frame-Options', 'SAMEORIGIN');
-	response.headers.set('X-Content-Type-Options', 'nosniff');
-	response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-	response.headers.set('X-XSS-Protection', '1; mode=block');
-	response.headers.set('Permissions-Policy', 'camera=(self), microphone=(), geolocation=()');
-	response.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
-	
-	// --- Configuración de Content Security Policy (CSP) ---
-	const cspDirectives = {
-		'default-src': ["'self'"],
-		'script-src': [
-			"'self'", 
-			"'unsafe-inline'", 
-			"https://apis.google.com", 
-			"https://www.gstatic.com", 
-			"https://*.googleapis.com", 
-			"https://*.firebaseapp.com",
-			"https://va.vercel-scripts.com"
-		],
-		'script-src-elem': [
-			"'self'", 
-			"'unsafe-inline'", 
-			"https://apis.google.com", 
-			"https://www.gstatic.com", 
-			"https://*.googleapis.com", 
-			"https://*.firebaseapp.com",
-			"https://va.vercel-scripts.com"
-		],
-		'connect-src': [
-			"'self'", 
-			"*.firebaseio.com", 
-			"*.googleapis.com", 
-			"*.google.com", 
-			"https://*.firebaseapp.com",
-			"https://securetoken.googleapis.com",
-			"https://identitytoolkit.googleapis.com",
-			"https://*.vercel-analytics.com"
-		],
-		'img-src': ["'self'", "data:", "https:"],
-		'font-src': ["'self'", "https://fonts.gstatic.com"],
-		'frame-src': [
-			"'self'", 
-			"https://*.firebaseapp.com", 
-			"https://*.google.com",
-			"https://content.googleapis.com"
-		],
-		'frame-ancestors': ["'self'"],
-		'style-src': ["'self'", "'unsafe-inline'"]
-	};
-
-	const cspString = Object.entries(cspDirectives)
-		.map(([key, values]) => `${key} ${values.join(' ')}`)
-		.join('; ');
-	
-	response.headers.set('Content-Security-Policy', cspString);
+	// Las mismas que `vercel.json` pone a lo prerenderizado, que no pasa por aquí.
+	for (const [nombre, valor] of Object.entries(SECURITY_HEADERS)) {
+		response.headers.set(nombre, valor);
+	}
 
 	return response;
 };

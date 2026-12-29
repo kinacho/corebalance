@@ -45,10 +45,11 @@ on:
 permissions:
   contents: read
 
+# La imagen va fijada por lo mismo que en `ci.yml`.
 jobs:
   comprobar:
     name: DNS, rutas, service worker y versión desplegada
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
 
     # `deployment_status` llega también en previews y en estados que no son «listo».
@@ -65,9 +66,9 @@ jobs:
       # En `deployment_status` el checkout se sitúa en el commit desplegado, que es
       # justo lo que hace falta: la comprobación de versión compara el
       # `package.json` de ese commit con el `softwareVersion` que sirve la landing.
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
 
@@ -81,7 +82,9 @@ jobs:
       # promocionarse este despliegue?» tiene sentido. Sin esto, bajar el cron a
       # media hora habría cambiado un rojo falso por otro.
       - name: Comprobar producción
-        run: |
-          npm run smoke:prod -- \
-            --base "${{ github.event.inputs.base || 'https://corebalance.app' }}" \
-            ${{ github.event_name == 'schedule' && '--version-aviso' || '' }}
+        env:
+          # Por variable y no interpolado en el script: lo que se escribe en un `run:` con
+          # `${{ }}` se ejecuta como shell, venga lo que venga dentro.
+          BASE: ${{ github.event.inputs.base || 'https://corebalance.app' }}
+          BLANDA: ${{ github.event_name == 'schedule' && '--version-aviso' || '' }}
+        run: npm run smoke:prod -- --base "$BASE" $BLANDA

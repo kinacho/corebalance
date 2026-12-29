@@ -5,11 +5,11 @@
   import { goto } from '$app/navigation';
   import { localeLink, localizePath } from '$lib/i18n/routing';
 
-  let { posts = [], lang = 'es', tools = [] } = $props<{
+  let { posts = [], lang = 'es', tools = [] }: {
     posts: Post[];
     lang: 'es' | 'en';
     tools: Tool[];
-  }>();
+  } = $props();
 
   // Diccionario simple de traducciones internas
   const t = $derived(lang === 'en' ? {

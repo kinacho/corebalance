@@ -101,7 +101,8 @@ export const GET: RequestHandler = async ({ url, getClientAddress }) => {
 	} catch (error: any) {
 		console.error('Yahoo search error:', error);
 		return json(
-			{ results: [], error: error.message || 'Error de búsqueda' },
+			// El detalle va al log: `error.message` puede llevar el cuerpo crudo de Yahoo.
+			{ results: [], error: 'Error de búsqueda' },
 			{ status: 500 }
 		);
 	}

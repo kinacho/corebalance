@@ -97,7 +97,8 @@ describe('Search API', () => {
 		const response = await GET({ url, getClientAddress: mockGetClientAddress } as any);
 		expect(response.status).toBe(500);
 		const data = await response.json();
-		expect(data.error).toBe('Mocked error');
+		// El detalle se queda en el log: puede llevar el cuerpo crudo de la respuesta de Yahoo.
+		expect(data.error).toBe('Error de búsqueda');
 	});
 
 	it('returns 400 for very long queries', async () => {

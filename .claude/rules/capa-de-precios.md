@@ -11,7 +11,13 @@ paths:
 
 ### Price layer (server)
 
-Endpoints in `src/routes/api/` — `prices`, `search`, `resolve` (ISIN→ticker), `support` (Resend email). All rate-limited via `src/lib/server/rateLimit.ts` (Redis INCR/EXPIRE, permissive in-memory fallback).
+Endpoints in `src/routes/api/` — `prices`, `search`, `resolve` (ISIN→ticker), `support` (Resend email). All rate-limited via `src/lib/server/rateLimit.ts` (Redis, permissive in-memory fallback).
+
+- ⚠️ **The counter is created and incremented in one Redis transaction (SET NX EX + INCR), not with INCR followed by EXPIRE.** If the function died between those two calls the key was left without a TTL and that client stayed blocked forever. And the client is `claveDeCliente(ip)`, which groups IPv6 by /64: a home connection owns a whole /64, so a limit per address was no limit at all.
+- **`support` has its own caps on top (1/min and 5/day per client, 80/day in total)** because each accepted request spends the project's email quota, and it demands `application/json` — without that, any web page could submit the form from a visitor's browser.
+- **FT prices are remembered for 60 s per instance (`src/routes/api/prices/cacheFt.ts`).** A fund's NAV moves once a day and the client polls every 30 s, so each open tab was downloading the same FT page 120 times an hour. It stores the *promise*, so simultaneous calls share one download, and never remembers a failure: those funds have no fallback underneath.
+- **Every outgoing request has a deadline** (10 s Yahoo, 8 s FT, body included). Without one, a source that accepts the connection and never answers holds the function until Vercel kills it.
+
 
 - `api/prices/priceHelpers.ts` — Yahoo bulk quotes, plus **Financial Times HTML scraping** for funds Yahoo prices badly (`RELIABLE_FT_MAPPINGS`). The FT scraper regexes HTML and silently falls back to Yahoo when FT changes markup. Subunit currencies (GBp etc.) are normalized by `correctSubunitCurrencies()`.
 - ⚠️ **FT-only funds (`src/lib/ft-assets.ts`) are the second FT path, and the reason they exist is share classes, not funds.** Yahoo carries *seven* share classes of Seilern World Growth but **not** the `EUR U R` one (`IE00B2NXKW18`), and searching that ISIN returns nothing at all. That matters far more than it sounds: classes of the same fund quote at wildly different NAVs — 116,01 € the `EUR U C`, 141,67 € the `EUR U I`, 463 € the `U R` — so pricing a holding with the wrong class is not a rounding error, it values the position at a quarter of what it is. "Yahoo has the fund" is not the same as "Yahoo has what this person holds".

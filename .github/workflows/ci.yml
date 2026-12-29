@@ -23,19 +23,24 @@ concurrency:
 permissions:
   contents: read
 
+# ⚠️ **La imagen va fijada (`ubuntu-24.04`), no `ubuntu-latest`.** En noviembre de 2026 esa etiqueta
+# pasó a apuntar a Ubuntu 26.04, la versión de Playwright de entonces no tenía Chromium para ella, y
+# el job de E2E dejó de arrancar **sin que nadie tocara el repo**. Como es un check obligatorio, eso
+# bloqueó durante más de un mes todos los merges, parches de seguridad incluidos. Subirla es una
+# decisión con su PR, donde se ve si algo se rompe; que cambie sola no.
 jobs:
   verificar:
     name: Tipos, tests, build y auditoría SEO
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       # `node-version-file` en vez de una versión escrita aquí: así la de CI y la
       # de la máquina de desarrollo salen del mismo sitio y no pueden divergir sin
       # que se note.
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -98,13 +103,13 @@ jobs:
   # que no alargan el pipeline, y un fallo aquí se lee sin mezclarse con los unitarios.
   e2e:
     name: E2E sobre el build (Playwright)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -131,7 +136,7 @@ jobs:
       # que un servicio de fuera decida el color de este check.
       - name: Caché del navegador de Playwright
         id: cache-navegador
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           # La versión de Playwright manda: al subirla, el binario cambia y la caché
@@ -152,7 +157,7 @@ jobs:
 
       - name: Guardar el informe si algo falla
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-report
           path: playwright-report/

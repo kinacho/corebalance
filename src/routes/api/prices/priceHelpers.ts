@@ -109,10 +109,9 @@ export async function fetchFTPrice(
 ): Promise<{ price: number; change: number } | null> {
 	try {
 		const url = `https://markets.ft.com/data/funds/tearsheet/summary?s=${isin}:EUR`;
-		const controller = new AbortController();
-		const timeout = setTimeout(() => controller.abort(), 8000);
-		const res = await fetchImpl(url, { cache: 'no-store', signal: controller.signal });
-		clearTimeout(timeout);
+		// La señal cubre también `res.text()`. Con un `clearTimeout` al llegar las cabeceras, como
+		// estaba, un cuerpo que se quedara a medias no caducaba nunca.
+		const res = await fetchImpl(url, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
 		if (!res.ok) return null;
 		return parseFTPriceHtml(await res.text());
 	} catch (e) {

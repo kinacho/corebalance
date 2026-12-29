@@ -67,6 +67,17 @@ export const BASE = `https://${HOST}`;
  */
 export const MARCA_OFFLINE = 'data-offline-fallback';
 
+/** Lo mínimo que tiene que llevar cualquier respuesta HTML. El valor lo fija `vercel-config.test.ts`. */
+export const CABECERAS_DE_SEGURIDAD = [
+	'content-security-policy',
+	'x-frame-options',
+	'x-content-type-options',
+	'referrer-policy'
+];
+
+/** Un ETF grande y líquido: si éste no tiene precio, el problema no es el ticker. */
+export const TICKER_TESTIGO = 'VWCE.DE';
+
 /** Tipos de registro DNS que devuelve la API JSON de DoH. */
 const TIPO_A = 1;
 const TIPO_CNAME = 5;
@@ -454,6 +465,46 @@ export async function runSmoke({
 				'service worker',
 				`falta la caché \`corebalance-dashboard-shell\`: sin ella el dashboard sin red cae en la página offline ` +
 					`teniendo los datos en IndexedDB.`
+			);
+		}
+	});
+
+	// ── Cabeceras de seguridad, en los dos caminos que las ponen ──────────────
+	//
+	// ⚠️ `/` es un fichero estático y `/dashboard` lo responde una función: el primero las
+	// recibe de `vercel.json` y el segundo de `hooks.server.ts`. Durante meses sólo existió el
+	// segundo y nada lo delató, porque ni `vite preview` ni el build aplican `vercel.json`.
+	//
+	// En las ejecuciones por cron es aviso y no error, por lo mismo que la versión: entre un
+	// merge que cambia cabeceras y el final del build de Vercel, ver las viejas es legítimo. Y
+	// no se pierde nada, porque sólo un despliegue puede cambiarlas y ése sí las comprueba.
+	await aislada('cabeceras', async () => {
+		for (const ruta of ['/', '/dashboard']) {
+			const { headers } = await get(`${base}${ruta}`);
+			const presentes = new Set(Object.keys(headers ?? {}).map((h) => h.toLowerCase()));
+			const faltan = CABECERAS_DE_SEGURIDAD.filter((h) => !presentes.has(h));
+			if (faltan.length > 0) {
+				(versionBlanda ? aviso : fallo)('cabeceras', `${ruta} se sirve sin ${faltan.join(', ')}.`);
+			}
+		}
+	});
+
+	// ── Los precios, que es lo que la app necesita para decir algo ────────────
+	//
+	// El resto de este script puede estar en verde con la app inservible: `/dashboard` es una
+	// cáscara estática, así que su 200 no dice nada de Yahoo ni de Redis.
+	await aislada('precios', async () => {
+		const respuesta = await get(`${base}/api/prices?tickers=${TICKER_TESTIGO}`);
+		if (respuesta.status !== 200) {
+			fallo('precios', `/api/prices responde ${respuesta.status} en vez de 200.`);
+			return;
+		}
+		const precio = JSON.parse(respuesta.body)?.prices?.[TICKER_TESTIGO]?.price;
+		if (!(precio > 0)) {
+			fallo(
+				'precios',
+				`/api/prices responde 200 pero sin precio para ${TICKER_TESTIGO}: la app abre y no puede valorar nada. ` +
+					`El sospechoso habitual es Yahoo cambiando su API o bloqueando la IP del servidor.`
 			);
 		}
 	});
