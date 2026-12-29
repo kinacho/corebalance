@@ -53,4 +53,21 @@ describe('precioFTConMemoria', () => {
 		await expect(precioFTConMemoria('X', pedir, AHORA)).rejects.toThrow('red');
 		expect(await precioFTConMemoria('X', pedir, AHORA)).toEqual(PRECIO);
 	});
+
+	it('el fallo tardío de una petición caducada no borra la que la sustituyó', async () => {
+		let fallarLaVieja!: () => void;
+		const vieja = precioFTConMemoria(
+			'IE1',
+			() => new Promise((_, rechazar) => (fallarLaVieja = () => rechazar(new Error('tarde')))),
+			0
+		);
+		const pedir = vi.fn(async () => ({ price: 12, change: 0 }));
+		await precioFTConMemoria('IE1', pedir, FT_TTL_MS + 1);
+
+		fallarLaVieja();
+		await expect(vieja).rejects.toThrow('tarde');
+
+		await precioFTConMemoria('IE1', pedir, FT_TTL_MS + 2);
+		expect(pedir).toHaveBeenCalledTimes(1);
+	});
 });
