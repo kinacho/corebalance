@@ -362,11 +362,11 @@
 								-->
 								<path d={geometry.p80} fill={INVESTED_FILL} opacity="0.34" />
 								<path d={geometry.p50} fill={GROWTH_FILL} opacity="0.30" />
-								<path d={geometry.median} fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round" />
+								<path d={geometry.median} fill="none" stroke="var(--text-primary)" stroke-width="1.8" stroke-linejoin="round" />
 								<path
 									d={geometry.contributed}
 									fill="none"
-									stroke="rgba(255,255,255,0.45)"
+									stroke="var(--chart-axis)"
 									stroke-width="1.3"
 									stroke-dasharray="5 4"
 									stroke-linejoin="round"
@@ -386,7 +386,7 @@
 										x2={geometry.x(hovered)}
 										y1={geometry.y(b.p90)}
 										y2={geometry.y(b.p10)}
-										stroke="rgba(255,255,255,0.55)"
+										stroke="var(--chart-axis)"
 										stroke-width="1"
 									/>
 								{/if}
@@ -396,7 +396,7 @@
 										cx={geometry.x(hovered)}
 										cy={geometry.y(geometry.pts[hovered].p50)}
 										r="3.5"
-										fill="#ffffff"
+										fill="var(--text-primary)"
 									/>
 								{/if}
 
@@ -601,7 +601,7 @@
 		width: 13px;
 		height: 2px;
 		border-radius: 1px;
-		background: #ffffff;
+		background: var(--text-primary);
 	}
 
 	.legend-swatch.is-dashed {
@@ -609,7 +609,7 @@
 		height: 0;
 		border-radius: 0;
 		background: none;
-		border-top: 2px dashed rgba(255, 255, 255, 0.45);
+		border-top: 2px dashed var(--chart-axis);
 	}
 
 	.metric-range {

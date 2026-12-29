@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { Chart, DoughnutController, ArcElement, Tooltip, Legend } from 'chart.js';
 	import { CHART_NEUTRAL, MAX_CHART_SLICES } from '$lib/constants';
+	import { formatPercent } from '$lib/utils';
 	import { applyChartDefaults, tooltipStyle, motionAllowed, seguirTema, chartSurface } from '$lib/chart-theme';
 	import { LL } from '$lib/i18n/i18n-svelte';
 
@@ -84,7 +85,7 @@
 						// El borde de cada arco es el hueco entre porciones, así que va del
 						// color del lienzo: fijo a oscuro dibujaba un anillo negro alrededor
 						// de cada porción en tema claro.
-						borderColor: chartSurface(),
+						borderColor: () => chartSurface(),
 						borderWidth: 2,
 						hoverBorderWidth: 2,
 						hoverOffset: 10,
@@ -109,7 +110,7 @@
 						...tooltipStyle,
 						displayColors: true,
 						callbacks: {
-							label: (ctx: { parsed: number }) => ` ${ctx.parsed.toFixed(2)}%`
+							label: (ctx: { parsed: number }) => ` ${formatPercent(ctx.parsed / 100)}`
 						}
 					}
 				},
@@ -190,7 +191,7 @@
 				>
 					<span class="legend-dot" style="--dot: {slice.color}"></span>
 					<span class="legend-label">{slice.label}</span>
-					<span class="legend-value">{slice.value.toFixed(2)}%</span>
+					<span class="legend-value">{formatPercent(slice.value / 100)}</span>
 				</button>
 			</li>
 		{/each}

@@ -1,5 +1,11 @@
 import { test, expect } from './util/test-base';
-import { sembrarCartera, abrirDashboard, CON_OBJETIVOS } from './util/cartera';
+import {
+	sembrarCartera,
+	sembrarHistorial,
+	recogerErrores,
+	abrirDashboard,
+	CON_OBJETIVOS
+} from './util/cartera';
 
 /**
  * El tema claro, y lo que de él solo un navegador puede afirmar.
@@ -297,5 +303,23 @@ test.describe('Tema claro y oscuro', () => {
 		});
 
 		expect(malos, malos.join('\n')).toHaveLength(0);
+	});
+
+	/**
+	 * La rejilla del gráfico de desviación se calcula marca a marca, y al repintar por un
+	 * cambio de tema no hay marca: lanzaba, y el lienzo se quedaba con los colores de antes.
+	 */
+	test('cambiar de tema con el gráfico de desviación dibujado no lanza nada', async ({ page }) => {
+		await sembrarCartera(page, CON_OBJETIVOS);
+		await sembrarHistorial(page, 25);
+		const errores = recogerErrores(page);
+		await abrirDashboard(page);
+		await expect(page.getByText(/Fuera de banda desde/)).toBeVisible();
+
+		const tema = () => page.evaluate(() => document.documentElement.dataset.theme);
+		const antes = await tema();
+		await page.getByRole('button', { name: /tema/i }).first().click();
+		await expect.poll(tema).not.toBe(antes);
+		expect(errores).toEqual([]);
 	});
 });

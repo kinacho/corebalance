@@ -27,6 +27,7 @@
 		chartAxisInk,
 		chartGrid
 	} from '$lib/chart-theme';
+	import { formatNumber } from '$lib/utils';
 	import { LL, locale } from '$lib/i18n/i18n-svelte';
 
 	/**
@@ -122,8 +123,8 @@
 		 */
 		// Los colores de la banda se leen del tema en cada `sync()`: así
 		// cambian al alternar claro/oscuro sin destruir el gráfico.
-		const bandBorder = chartAxisInk();
-		const bandFill = chartGrid();
+		const bandBorder = () => chartAxisInk();
+		const bandFill = () => chartGrid();
 
 		chart.data.datasets = [
 			{
@@ -209,7 +210,7 @@
 								const v = ctx.parsed.y;
 								if (v === null) return '';
 								const signo = v > 0 ? '+' : v < 0 ? '−' : '';
-								return ` ${ctx.dataset.label}: ${signo}${Math.abs(v).toFixed(1)} pp`;
+								return ` ${ctx.dataset.label}: ${signo}${formatNumber(Math.abs(v), 1)} pp`;
 							}
 						}
 					}
@@ -224,8 +225,10 @@
 							 * pesa más que el resto de la rejilla. Es más barato y más
 							 * fiable que un dataset de ceros, que aparecería en el tooltip.
 							 */
-							color: (ctx: { tick: { value: number } }) =>
-								ctx.tick.value === 0 ? chartAxisInk() : chartGrid(),
+							// Sin `tick` al repintar por un cambio de tema: ahí lanzaba y el gráfico se
+							// quedaba con los colores del tema anterior.
+							color: (ctx: { tick?: { value: number } }) =>
+								ctx.tick?.value === 0 ? chartAxisInk() : chartGrid(),
 							drawTicks: false
 						},
 						ticks: {
