@@ -59,6 +59,7 @@ export default defineConfig({
 				// acaba siendo un consejo de rebalanceo equivocado.
 				'src/routes/api/prices/priceHelpers.ts',
 				'src/routes/api/prices/+server.ts',
+				'src/routes/api/prices/cacheFt.ts',
 				// Añadidos el 9-ago-2026, tras la revisión del subsistema de importación (15
 				// defectos, casi todos «el mismo predicado escrito varias veces y arreglado en
 				// una sola copia»). Es la ruta de alta de la mayoría de carteras reales y su
@@ -158,14 +159,14 @@ export default defineConfig({
 				'src/lib/asset-icon.ts': { statements: 100, branches: 100, functions: 100 },
 				// Medido al nacer, 7-ago-2026.
 				'src/lib/weights.ts': { statements: 100, branches: 93, functions: 100 },
-				// Medidos al nacer la suite, 7-ago-2026. Las funciones no llegan a 100 en
-				// `priceHelpers` por el callback del `setTimeout` que aborta la petición a
-				// FT: sólo corre cuando FT tarda más de ocho segundos.
-				'src/routes/api/prices/priceHelpers.ts': { statements: 98, branches: 91, functions: 88 },
+				// Subido el 29-dic-2026 al sustituir el `setTimeout` que abortaba a mano por
+				// `AbortSignal.timeout`: era el único código que ningún test ejecutaba.
+				'src/routes/api/prices/priceHelpers.ts': { statements: 100, branches: 97, functions: 100 },
+				'src/routes/api/prices/cacheFt.ts': { statements: 100, branches: 100, functions: 100 },
 				// El endpoint es el más bajo de la lista y es honesto que lo sea: le quedan
 				// sin cubrir el troceado en lotes, el fallback de YTD para ETPs de cripto y
 				// la rama de Redis, que necesitan otro arnés.
-				'src/routes/api/prices/+server.ts': { statements: 84, branches: 65, functions: 92 },
+				'src/routes/api/prices/+server.ts': { statements: 85, branches: 69, functions: 93 },
 				/**
 				 * Medidos al añadirlos, 9-ago-2026, y **con `training/` apartado**: los dos tests
 				 * de integración con CSV reales se omiten en CI y en cualquier clon limpio, así

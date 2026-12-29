@@ -10,36 +10,56 @@ export interface RateLimitConfig {
 }
 
 /**
+ * Identidad con la que se cuenta a un cliente.
+ *
+ * ⚠️ En IPv6 se cuenta por bloque /64, no por dirección completa: es el bloque mínimo que un
+ * operador entrega a una sola casa o a un solo servidor, así que quien tiene uno dispone de
+ * 2^64 direcciones y puede estrenar una en cada petición. Contando la dirección entera, el
+ * límite no limita a nadie que quiera saltárselo. En IPv4 no hay nada que agrupar.
+ */
+export function claveDeCliente(ip: string): string {
+	// `::ffff:1.2.3.4` es una IPv4 vestida de IPv6: agruparla por /64 metería a todo el
+	// tráfico IPv4 en el mismo cubo.
+	if (!ip.includes(':') || ip.includes('.')) return ip;
+	const [izquierda, derecha] = ip.toLowerCase().split('%')[0].split('::');
+	const grupos = izquierda ? izquierda.split(':') : [];
+	if (derecha !== undefined) {
+		const cola = derecha ? derecha.split(':') : [];
+		while (grupos.length + cola.length < 8) grupos.push('0');
+		grupos.push(...cola);
+	}
+	return `${grupos
+		.slice(0, 4)
+		.map((g) => g.replace(/^0+(?=.)/, ''))
+		.join(':')}::/64`;
+}
+
+/**
  * Comprueba si la IP ha superado el rate limit establecido.
  * Utiliza Redis si está configurado; de lo contrario, recurre a un fallback en memoria.
  */
 export async function checkRateLimit(ip: string, config: RateLimitConfig): Promise<boolean> {
+	const cliente = claveDeCliente(ip);
+
 	if (redis) {
-		const key = `rl:${config.prefix}:${ip}`;
+		const key = `rl:${config.prefix}:${cliente}`;
 		try {
-			const count = await redis.incr(key);
-			if (count === 1) {
-				/**
-				 * ⚠️ `incr` y `expire` son dos peticiones HTTP distintas contra Upstash, y
-				 * si la primera funciona y la segunda no, la clave queda **sin caducidad**:
-				 * el contador ya no se reinicia nunca, sigue creciendo con cada visita y en
-				 * cuanto pasa del límite esa IP queda bloqueada **para siempre**. Basta un
-				 * blip de red entre las dos llamadas.
-				 *
-				 * Antes esto vivía dentro del `try` general, así que el fallo se tragaba
-				 * como cualquier otro y se devolvía «pasa» — el problema no se veía hasta
-				 * que un usuario dejaba de poder usar la app, sin nada en los logs que lo
-				 * relacionara. Ahora se borra la clave: perder el contador de esta ventana
-				 * es infinitamente más barato que dejar una clave inmortal.
-				 */
-				try {
-					await redis.expire(key, config.windowSeconds);
-				} catch (e) {
-					console.error(`No se pudo caducar la clave de rate limit ${key}:`, e);
-					await redis.del(key).catch(() => {});
-					return true;
-				}
-			}
+			/**
+			 * ⚠️ La caducidad y el incremento van en **una sola transacción**, y es lo que
+			 * impide que una IP quede bloqueada para siempre.
+			 *
+			 * Antes eran dos peticiones HTTP (`incr` y luego `expire`): si la primera salía y
+			 * la segunda no, la clave quedaba sin caducidad y el contador no se reiniciaba
+			 * nunca. Se cubrió el caso de que `expire` lanzara, pero no el de que la función
+			 * serverless **muriese entre las dos** —un timeout, un despliegue—, donde no queda
+			 * nadie vivo para ejecutar el `catch`. `SET … NX EX` crea la ventana ya con fecha
+			 * de muerte y sólo si no existía; `INCR` conserva el TTL que encuentre.
+			 */
+			const [, count] = await redis
+				.multi()
+				.set(key, 0, { nx: true, ex: config.windowSeconds })
+				.incr(key)
+				.exec<[unknown, number]>();
 			return count <= config.limit;
 		} catch (e) {
 			console.error(`Error en Redis rate limit para ${config.prefix}:`, e);
@@ -49,7 +69,7 @@ export async function checkRateLimit(ip: string, config: RateLimitConfig): Promi
 
 	// Fallback local en memoria para desarrollo
 	const now = Date.now();
-	const key = `${config.prefix}:${ip}`;
+	const key = `${config.prefix}:${cliente}`;
 	const requests = memoryLimits.get(key) || [];
 	const recent = requests.filter(t => now - t < config.windowSeconds * 1000);
 	

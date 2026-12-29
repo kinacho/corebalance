@@ -21,6 +21,7 @@ vi.mock('./priceHelpers', async (importOriginal) => ({
 
 import { GET } from './+server';
 import { FT_ONLY_ASSETS } from '$lib/ft-assets';
+import { vaciarMemoriaFT } from './cacheFt';
 
 /** Una cotización de Yahoo con lo mínimo que el endpoint lee. */
 const cotizacion = (symbol: string, extra: Record<string, unknown> = {}) => ({
@@ -51,6 +52,7 @@ beforeEach(() => {
 	quote.mockReset();
 	chart.mockReset();
 	fetchFTPrice.mockReset();
+	vaciarMemoriaFT();
 	chart.mockResolvedValue(historicoSano);
 	fetchFTPrice.mockResolvedValue(null);
 	quote.mockImplementation(async (tickers: string[]) => tickers.map((t) => cotizacion(t)));
@@ -174,10 +176,13 @@ describe('GET /api/prices', () => {
 	});
 
 	it('propaga un fallo general de Yahoo como 500 y no como una respuesta vacía', async () => {
-		quote.mockRejectedValue(new Error('Yahoo caído'));
+		quote.mockRejectedValue(new Error('<html>cuerpo crudo de Yahoo</html>'));
 		const r = await pedir('VWCE.DE');
 		expect(r.status).toBe(500);
-		expect((await r.json()).errors.join(' ')).toContain('Yahoo caído');
+		const errores = (await r.json()).errors.join(' ');
+		expect(errores).toContain('Error general obteniendo cotizaciones');
+		// La librería mete en el mensaje el cuerpo de la respuesta: eso va al log, no al cliente.
+		expect(errores).not.toContain('cuerpo crudo');
 	});
 
 	it('aplica la corrección de subunidades de punta a punta', async () => {
@@ -305,6 +310,20 @@ describe('GET /api/prices', () => {
 		 * su maquetación, éstos no tienen debajo a nadie. Lo que no puede pasar es que
 		 * el activo desaparezca en silencio, que era el defecto de esta misma mañana.
 		 */
+		/**
+		 * ⚠️ El `Set` que quita duplicados distingue mayúsculas y `isFtOnlyAsset` no: cincuenta
+		 * variantes del mismo ISIN eran cincuenta descargas a FT en una sola petición, y el
+		 * premio era que bloquearan la IP del servidor.
+		 */
+		it('las variantes de mayúsculas del mismo ISIN son una sola descarga', async () => {
+			fetchFTPrice.mockResolvedValue({ price: 463.15, change: -0.18 });
+			const variantes = [ISIN, ISIN.toLowerCase(), `i${ISIN.slice(1)}`, `I${ISIN.slice(1).toLowerCase()}`];
+			const { prices } = await (await pedir(variantes.join(','))).json();
+
+			expect(fetchFTPrice).toHaveBeenCalledTimes(1);
+			for (const v of variantes) expect(prices[v].price).toBe(463.15);
+		});
+
 		it('si FT no da precio, lo dice en errores en vez de callarse', async () => {
 			fetchFTPrice.mockResolvedValue(null);
 			const { prices, errors } = await (await pedir(ISIN)).json();
