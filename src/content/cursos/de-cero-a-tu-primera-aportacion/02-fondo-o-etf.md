@@ -55,7 +55,7 @@ En cualquier comparación escrita para el mercado estadounidense gana el ETF: al
 
 Un ETF **no** entra en ese régimen, aunque replique el mismo índice y se llame casi igual: venderlo para comprar otro es vender, y se tributa ese año. Con fondos puedes cambiar de producto, rebalancear o corregir un error sin que Hacienda pase por caja; con ETFs, cada cambio de idea tiene precio. Y no es simbólico — con 8.000 € de plusvalía acumulada, esto cuesta el mismo cambio por las dos vías:
 
-<Cifras fuente="Escala del ahorro del IRPF (Ley 35/2006), calculada sobre 8.000 € de ganancia" fecha="Ejercicio 2026">
+<Cifras fuente="Escala del ahorro del IRPF (Ley 35/2006), calculada sobre 8.000 € de ganancia" fecha="Vigente desde 2025, comprobada en 2026">
 	<Cifra valor="0" unidad=" €" etiqueta="Traspasar de fondo a fondo" matiz="La ganancia se arrastra al fondo nuevo." tono="bien" />
 	<Cifra valor="1.560" unidad=" €" etiqueta="Vender un ETF y comprar otro" matiz="19 % hasta 6.000 € y 21 % sobre el resto." tono="mal" />
 </Cifras>

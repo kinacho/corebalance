@@ -38,7 +38,7 @@ const STATIC_PAGES: Record<string, { lastmod: string; priority: string; changefr
 		changefreq: 'monthly'
 	},
 	'/comparativas/corebalance-vs-indexa-capital': {
-		lastmod: '2026-08-01',
+		lastmod: '2026-12-29',
 		priority: '0.7',
 		changefreq: 'monthly'
 	},

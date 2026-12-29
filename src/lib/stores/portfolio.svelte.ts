@@ -1614,21 +1614,23 @@ export class PortfolioStore {
 	 * manuales y el libro está vacío. Es la trampa del traspaso hacia un fondo en
 	 * modo manual, que es el caso normal: el destino casi nunca lleva libro.
 	 *
-	 * El saldo inicial es exactamente la pieza que la app ya tiene para esto —es
-	 * cómo entra una cartera importada—, así que se siembra con lo que hubiera y
-	 * luego se conmuta. No hace nada si ya está en modo libro, ni si falta el cambio de su
-	 * divisa: quien llama lo pregunta antes con `divisaSinCambio` para poder decirlo.
+	 * El saldo inicial es exactamente la pieza que la app ya tiene para esto, así que se
+	 * siembra con lo que hubiera y luego se conmuta. **Sólo si no hay nada apuntado**: quien
+	 * apaga el modo libro y lo vuelve a encender conserva sus operaciones, y sembrar encima
+	 * le doblaría la posición.
+	 *
+	 * Devuelve la divisa cuyo cambio falta —y entonces no ha tocado nada—, o `null`.
 	 */
-	seedLedgerFromManual(ticker: string, fecha: number) {
-		if (this.holdings[ticker]?.useLedger) return;
-
+	seedLedgerFromManual(ticker: string, fecha: number): string | null {
 		const manual = this.holdings[ticker];
-		const shares = manual?.shares ?? 0;
-		const currency = this.prices[ticker]?.currency || 'EUR';
-		const fxRate = this.cambioParaApuntar(currency);
-		if (fxRate === null) return;
+		if (manual?.useLedger) return null;
 
-		if (shares > 0) {
+		const shares = manual?.shares ?? 0;
+		if (shares > 0 && !this.transactions.some((t) => t.ticker === ticker)) {
+			const currency = this.prices[ticker]?.currency || 'EUR';
+			const fxRate = this.cambioParaApuntar(currency);
+			if (fxRate === null) return currency;
+
 			// El coste medio manual está en divisa del activo, que es lo que espera una
 			// transacción: `avgCost` se compara con el precio de cotización.
 			this.addTransaction({
@@ -1644,6 +1646,7 @@ export class PortfolioStore {
 			});
 		}
 		this.toggleLedger(ticker, true);
+		return null;
 	}
 
 	/**
