@@ -130,7 +130,7 @@
 							y={pieza.y + pieza.radio * formas[i].abajo + 46 + 18 * j}>{renglon}</text
 						>
 					{/each}
-				{:else}
+				{:else if vivas[i].nombre}
 					<title>{vivas[i].nombre.replace('\n', ' ')}</title>
 				{/if}
 			</g>
