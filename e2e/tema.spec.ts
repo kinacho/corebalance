@@ -68,8 +68,11 @@ test.describe('Tema claro y oscuro', () => {
 
 		await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 
-		await page.locator('.theme-toggle').first().click();
-		await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+		// Con la máquina cargada el primer clic llega antes de que la página responda (5 de cada 60).
+		await expect(async () => {
+			await page.locator('.theme-toggle').first().click();
+			await expect(page.locator('html')).toHaveAttribute('data-theme', 'light', { timeout: 500 });
+		}).toPass();
 
 		await page.reload();
 		await expect(
@@ -110,11 +113,11 @@ test.describe('Tema claro y oscuro', () => {
 		 * —blanco sobre blanco— y **nada más de la app se ve mal**, así que no lo nota
 		 * nadie.
 		 *
-		 * ⚠️ **Sin sembrar cartera, y eso es deliberado.** Con una semilla de un solo
-		 * activo y sin histórico, los lienzos apenas dibujan cromo y el brillo se
-		 * mueve 9 puntos o ninguno; el dashboard por defecto dibuja el histórico con
-		 * su rejilla y sus ejes, y ahí el cambio es de **~155 puntos**. Un test cuya
-		 * señal es del tamaño del ruido no distingue nada.
+		 * ⚠️ **Con más de un año de historia, y eso es deliberado.** Sin ella los
+		 * lienzos apenas dibujan cromo y el brillo se mueve 9 puntos o ninguno; con
+		 * la rejilla y los ejes del histórico el cambio es de más de cien. Un test
+		 * cuya señal es del tamaño del ruido no distingue nada. Antes medía el
+		 * gráfico vacío de una cartera sin poner, que ya no se dibuja.
 		 *
 		 * ⚠️ **No sirve leer `window.Chart`**: no es global, y un chequeo así devuelve
 		 * cero instancias y pasa siempre. Tampoco sirve «los píxeles han cambiado»:
@@ -129,8 +132,10 @@ test.describe('Tema claro y oscuro', () => {
 			sessionStorage.setItem('bypassLanding', 'true');
 			localStorage.setItem('corebalance_tour_seen', 'true');
 		});
-		await page.goto('/dashboard');
-		await page.waitForTimeout(4500);
+		await sembrarCartera(page, CON_OBJETIVOS);
+		await sembrarHistorial(page, 400);
+		await abrirDashboard(page);
+		await page.waitForTimeout(2500);
 		await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 
 		const antes = await brilloDeLienzos(page);
