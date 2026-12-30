@@ -3638,6 +3638,23 @@ type RootTranslation = {
 		 */
 		accion_ajustar: string
 		/**
+		 * R​e​c​u​é​r​d​a​m​e​l​o​ ​c​a​d​a​ ​m​e​s
+		 */
+		accion_calendario: string
+		/**
+		 * R​e​v​i​s​a​r​ ​m​i​ ​c​a​r​t​e​r​a
+		 */
+		cita_titulo: string
+		/**
+		 * M​i​r​a​ ​q​u​é​ ​t​o​c​a​ ​e​s​t​e​ ​m​e​s​:​ ​q​u​é​ ​c​o​m​p​r​a​r​,​ ​q​u​é​ ​t​r​a​s​p​a​s​a​r​ ​o​ ​n​a​d​a​.
+		 */
+		cita_detalle: string
+		/**
+		 * A​b​r​e​ ​e​l​ ​a​r​c​h​i​v​o​ ​q​u​e​ ​s​e​ ​h​a​ ​d​e​s​c​a​r​g​a​d​o​ ​y​ ​t​u​ ​c​a​l​e​n​d​a​r​i​o​ ​t​e​ ​a​v​i​s​a​r​á​ ​e​l​ ​d​í​a​ ​{​d​i​a​}​ ​d​e​ ​c​a​d​a​ ​m​e​s​.
+		 * @param {number} dia
+		 */
+		cita_descargada: RequiredParams<'dia'>
+		/**
 		 * E​l​i​g​e​ ​u​n​o​ ​d​e​ ​l​o​s​ ​d​o​s​.​ ​A​l​ ​a​p​u​n​t​a​r​l​o​,​ ​e​l​ ​o​t​r​o​ ​s​e​ ​v​u​e​l​v​e​ ​a​ ​c​a​l​c​u​l​a​r​.
 		 */
 		uno_u_otro: string
@@ -9584,6 +9601,22 @@ export type TranslationFunctions = {
 		 * Ajustar objetivos
 		 */
 		accion_ajustar: () => LocalizedString
+		/**
+		 * Recuérdamelo cada mes
+		 */
+		accion_calendario: () => LocalizedString
+		/**
+		 * Revisar mi cartera
+		 */
+		cita_titulo: () => LocalizedString
+		/**
+		 * Mira qué toca este mes: qué comprar, qué traspasar o nada.
+		 */
+		cita_detalle: () => LocalizedString
+		/**
+		 * Abre el archivo que se ha descargado y tu calendario te avisará el día {dia} de cada mes.
+		 */
+		cita_descargada: (arg: { dia: number }) => LocalizedString
 		/**
 		 * Elige uno de los dos. Al apuntarlo, el otro se vuelve a calcular.
 		 */

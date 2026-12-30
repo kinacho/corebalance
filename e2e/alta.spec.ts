@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
 
 /**
@@ -34,6 +35,8 @@ test('⚠️ de cero a la respuesta del mes sin salir del panel', async ({ page 
 	await page.locator('.search-panel').getByText('Fondo Global Uno').click();
 	await page.locator('.search-panel').getByText('Fondo Emergente Dos').click();
 	await page.keyboard.press('Escape');
+	// Sin participaciones no hay gráfico: en escritorio salía uno vacío, con un eje de -0,5 a 1 €.
+	await expect(page.locator('.history-section')).toBeHidden();
 
 	// El cursor ya está en la primera casilla vacía: se sigue con el teclado.
 	const casilla = page.locator('[data-participaciones="MUNDO.F"]');
@@ -49,9 +52,18 @@ test('⚠️ de cero a la respuesta del mes sin salir del panel', async ({ page 
 	await page.keyboard.press('Escape');
 	await expect(page.locator('.manage-panel')).toHaveCount(0);
 	await expect(page.locator('#tour-que-hago .titular')).toHaveText('No toques nada');
+
+	// Sin nada que hacer, el aviso del mes que viene se descarga de verdad.
+	const descarga = page.waitForEvent('download');
+	await page.locator('#tour-que-hago .accion').click();
+	const cita = await readFile(await (await descarga).path(), 'utf8');
+	expect(cita).toContain('RRULE:FREQ=MONTHLY');
+	expect(cita).toContain('SUMMARY:Revisar mi cartera');
+
 	await page.locator('#contribution-input').fill('300');
 	await expect(page.locator('#tour-que-hago .titular')).toHaveText('Pon 300 € en Emergente Dos');
 
 	await page.reload();
+	await expect(page.locator('.history-section')).toBeVisible();
 	await expect(page.locator('#tour-global-summary .summary-value')).toHaveText(/10\.000,00/);
 });

@@ -367,7 +367,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
         </nav>
       </div>
 
-      {#if !hayValor}
+      {#if portfolio.respuestaDelMes.tipo === 'sin-participaciones'}
         <p class="aun-nada" class:tab-hidden={activeTab !== "charts"}>{$LL.db.charts_empty()}</p>
       {/if}
 
@@ -1325,7 +1325,8 @@ import { formatCompactCurrency } from "$lib/chart-format";
     .mobile-tabs {
       display: none;
     }
-    .tab-hidden {
+    /* Las pestañas son del móvil; lo que no tiene datos sigue sin dibujarse también aquí. */
+    .tab-hidden:not(.sin-datos) {
       display: block !important;
     }
 

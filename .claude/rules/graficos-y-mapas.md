@@ -135,6 +135,7 @@ La primera pantalla enseñaba cuánto tienes y dejaba «qué hago» repartido en
 - ⚠️ **Con dos fondos la desviación empata siempre** (lo que le sobra a uno le falta al otro) y decidía el último decimal: la frase podía cambiar de fondo en cada sondeo. Gana el que pesa de más.
 - **`src/lib/aportacion-libro.ts` y `apuntarAportacion()` cierran el ciclo.** Hasta ahora la app recomendaba una compra y no se enteraba de que la habías hecho. Escribe lo que hay en las casillas, no lo que se sugería. Si el fondo no llevaba libro, lo siembra con lo que había **en la misma escritura**; sin coste medio no escribe nada y dice de qué fondo falta (`impedimentoParaApuntar()`).
 - ⚠️ **El formulario lee la sugerencia una sola vez, al abrirse.** Si la siguiera, el sondeo de 30 segundos borraría lo tecleado: el mismo defecto que cerraba solo el formulario del libro.
+- **Sin nada pendiente ofrece un recordatorio mensual** (`src/lib/calendario.ts`, un `.ics` hecho en el navegador). ⚠️ No lleva importes ni nombres de fondos, porque un calendario se comparte, y el día se queda en el 28 como mucho: con un 31 no avisaría en los meses cortos.
 - **La superficie invertida (`--papel`, `--tinta`, `--tinta-suave`) es solo de la respuesta.** Si otra caja la usa, deja de haber una respuesta.
 
 #### El alta, en una sola fila (30-dic-2026)

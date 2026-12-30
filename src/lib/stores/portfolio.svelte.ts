@@ -49,6 +49,7 @@ import {
 import type { HistoryPoint, UserData } from '$lib/db/types';
 import { ConflictoDeSincronizacion } from '$lib/db/types';
 import { formatDate } from '$lib/utils';
+import { descargar } from '$lib/descargar';
 import { resolveAssetIcon } from '$lib/asset-icon';
 import { ui } from '$lib/stores/ui.svelte';
 import { goto } from '$app/navigation';
@@ -2240,15 +2241,11 @@ export class PortfolioStore {
 			ui.addToast((e as Error).message, 'error');
 			return;
 		}
-		const blob = new Blob([JSON.stringify(datos, null, 2)], { type: 'application/json' });
-		const url = URL.createObjectURL(blob);
-		const a = document.createElement('a');
-		a.href = url;
-		a.download = `corebalance_backup_${(datos.exportedAt ?? new Date().toISOString()).split('T')[0]}.json`;
-		document.body.appendChild(a);
-		a.click();
-		document.body.removeChild(a);
-		URL.revokeObjectURL(url);
+		descargar(
+			`corebalance_backup_${(datos.exportedAt ?? new Date().toISOString()).split('T')[0]}.json`,
+			JSON.stringify(datos, null, 2),
+			'application/json'
+		);
 		ui.addToast(get(LL).toasts.portfolio_exported(), 'success');
 	}
 

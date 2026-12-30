@@ -85,6 +85,29 @@ describe('la respuesta', () => {
 		expect(texto(panel().querySelector('.porque'))).toBe('Cada fondo pesa justo lo que querías.');
 	});
 
+	it('⚠️ el recordatorio sale cuando no queda nada por hacer, y nunca en lugar de lo que toca', async () => {
+		expect(panel().querySelector('.accion')).toBeNull();
+
+		portfolio.contribution = 0;
+		const entregado = vi.fn();
+		URL.createObjectURL = (fichero) => (entregado(fichero), 'blob:x');
+		URL.revokeObjectURL = () => {};
+		const pulsado = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+		await fireEvent.click(panel().querySelector('.accion')!);
+
+		expect(pulsado).toHaveBeenCalledOnce();
+		const fichero = entregado.mock.calls[0][0] as Blob;
+		expect(fichero.type).toBe('text/calendar');
+		const ics = await new Promise<string>((listo) => {
+			const lector = new FileReader();
+			lector.onload = () => listo(lector.result as string);
+			lector.readAsText(fichero);
+		});
+		expect(ics).toContain('SUMMARY:Revisar mi cartera');
+		// Un calendario se comparte: ni fondos ni importes.
+		expect(ics).not.toMatch(/Mundo|Emergentes|€/);
+	});
+
 	it('sin objetivos pide ponerlos y abre dónde, sin enseñar un reparto de ceros', async () => {
 		portfolio.coreAssets = portfolio.coreAssets.map((a) => ({ ...a, targetWeight: 0 }));
 		const c = panel();

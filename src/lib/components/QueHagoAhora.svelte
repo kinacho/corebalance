@@ -3,6 +3,8 @@
 	import { ui } from '$lib/stores/ui.svelte';
 	import { formatCurrency, formatNumber } from '$lib/utils';
 	import { descriptiveAssetLabel } from '$lib/asset-label';
+	import { citaMensual, diaDeRevision } from '$lib/calendario';
+	import { descargar } from '$lib/descargar';
 	import { LL, locale } from '$lib/i18n/i18n-svelte';
 	import RebalancePanel from './RebalancePanel.svelte';
 	import TaxAwareRebalance from './TaxAwareRebalance.svelte';
@@ -162,6 +164,16 @@
 		respuesta.tipo === 'en-su-sitio' || ('enBanda' in respuesta && respuesta.enBanda)
 	);
 
+	/** Sin nada que hacer este mes, lo único que queda es acordarse del siguiente. */
+	const nadaPendiente = $derived(respuesta.tipo === 'hecho' || respuesta.tipo === 'en-su-sitio');
+
+	function ponerEnElCalendario() {
+		const hoy = new Date();
+		const textos = { titulo: $LL.mes.cita_titulo(), detalle: $LL.mes.cita_detalle() };
+		descargar('corebalance-cada-mes.ics', citaMensual(hoy, textos), 'text/calendar');
+		ui.addToast($LL.mes.cita_descargada({ dia: diaDeRevision(hoy) }), 'success');
+	}
+
 	function abrirGestion() {
 		window.dispatchEvent(new CustomEvent('tour-step', { detail: { target: 'manage' } }));
 	}
@@ -177,7 +189,11 @@
 		<p class="rotulo">{$LL.mes.rotulo()}</p>
 		<h2 id="respuesta-del-mes" class="titular">{@render frase(titular)}</h2>
 		{#if porque.length > 0}<p class="porque">{@render frase(porque)}</p>{/if}
-		{#if accion}<button class="accion" onclick={abrirGestion}>{accion}</button>{/if}
+		{#if accion}
+			<button class="accion" onclick={abrirGestion}>{accion}</button>
+		{:else if nadaPendiente}
+			<button class="accion" onclick={ponerEnElCalendario}>{$LL.mes.accion_calendario()}</button>
+		{/if}
 	</header>
 
 	{#if hayCaminos}
