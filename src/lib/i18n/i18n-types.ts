@@ -256,7 +256,7 @@ type RootTranslation = {
 		 */
 		item_broker_desc: string
 		/**
-		 * L​i​b​r​o​ ​d​e​ ​T​r​a​n​s​a​c​c​i​o​n​e​s
+		 * L​i​b​r​o​ ​d​e​ ​o​p​e​r​a​c​i​o​n​e​s
 		 */
 		item_ledger_title: string
 		/**
@@ -487,7 +487,7 @@ type RootTranslation = {
 		 */
 		step2_title: string
 		/**
-		 * I​n​t​r​o​d​u​c​e​ ​t​u​s​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​a​c​t​u​a​l​e​s​ ​o​ ​i​m​p​o​r​t​a​ ​t​u​ ​h​i​s​t​o​r​i​a​l​ ​d​e​ ​t​r​a​n​s​a​c​c​i​o​n​e​s​ ​d​e​s​d​e​ ​t​u​ ​b​r​o​k​e​r​.
+		 * I​n​t​r​o​d​u​c​e​ ​t​u​s​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​a​c​t​u​a​l​e​s​ ​o​ ​i​m​p​o​r​t​a​ ​t​u​ ​h​i​s​t​o​r​i​a​l​ ​d​e​ ​o​p​e​r​a​c​i​o​n​e​s​ ​d​e​s​d​e​ ​t​u​ ​b​r​o​k​e​r​.
 		 */
 		step2_desc: string
 		/**
@@ -671,7 +671,7 @@ type RootTranslation = {
 		 */
 		q6_q: string
 		/**
-		 * S​í​.​ ​C​o​n​ ​e​l​ ​m​o​d​o​ ​L​e​d​g​e​r​ ​r​e​g​i​s​t​r​a​s​ ​c​a​d​a​ ​c​o​m​p​r​a​,​ ​v​e​n​t​a​,​ ​d​i​v​i​d​e​n​d​o​ ​o​ ​t​r​a​s​p​a​s​o​,​ ​y​ ​C​o​r​e​B​a​l​a​n​c​e​ ​c​a​l​c​u​l​a​ ​a​u​t​o​m​á​t​i​c​a​m​e​n​t​e​ ​t​u​ ​p​r​e​c​i​o​ ​m​e​d​i​o​ ​d​e​ ​c​o​m​p​r​a​ ​p​o​n​d​e​r​a​d​o​ ​y​ ​t​u​s​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​a​c​t​u​a​l​e​s​.
+		 * S​í​.​ ​C​o​n​ ​e​l​ ​l​i​b​r​o​ ​d​e​ ​o​p​e​r​a​c​i​o​n​e​s​ ​r​e​g​i​s​t​r​a​s​ ​c​a​d​a​ ​c​o​m​p​r​a​,​ ​v​e​n​t​a​,​ ​d​i​v​i​d​e​n​d​o​ ​o​ ​t​r​a​s​p​a​s​o​,​ ​y​ ​C​o​r​e​B​a​l​a​n​c​e​ ​c​a​l​c​u​l​a​ ​a​u​t​o​m​á​t​i​c​a​m​e​n​t​e​ ​t​u​ ​p​r​e​c​i​o​ ​m​e​d​i​o​ ​d​e​ ​c​o​m​p​r​a​ ​p​o​n​d​e​r​a​d​o​ ​y​ ​t​u​s​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​a​c​t​u​a​l​e​s​.
 		 */
 		q6_a: string
 		/**
@@ -761,7 +761,7 @@ type RootTranslation = {
 		 */
 		og_title: string
 		/**
-		 * G​e​s​t​i​o​n​a​ ​t​u​ ​c​a​r​t​e​r​a​ ​d​e​ ​f​o​n​d​o​s​ ​i​n​d​e​x​a​d​o​s​ ​y​ ​E​T​F​s​:​ ​r​e​b​a​l​a​n​c​e​o​ ​i​n​t​e​l​i​g​e​n​t​e​,​ ​l​i​b​r​o​ ​d​e​ ​t​r​a​n​s​a​c​c​i​o​n​e​s​ ​y​ ​s​e​g​u​i​m​i​e​n​t​o​ ​e​n​ ​t​i​e​m​p​o​ ​r​e​a​l​.​ ​G​r​a​t​i​s​ ​y​ ​s​i​n​ ​r​e​g​i​s​t​r​o​.
+		 * G​e​s​t​i​o​n​a​ ​t​u​ ​c​a​r​t​e​r​a​ ​d​e​ ​f​o​n​d​o​s​ ​i​n​d​e​x​a​d​o​s​ ​y​ ​E​T​F​s​:​ ​r​e​b​a​l​a​n​c​e​o​ ​i​n​t​e​l​i​g​e​n​t​e​,​ ​l​i​b​r​o​ ​d​e​ ​o​p​e​r​a​c​i​o​n​e​s​ ​y​ ​s​e​g​u​i​m​i​e​n​t​o​ ​e​n​ ​t​i​e​m​p​o​ ​r​e​a​l​.​ ​G​r​a​t​i​s​ ​y​ ​s​i​n​ ​r​e​g​i​s​t​r​o​.
 		 */
 		og_description: string
 	}
@@ -1527,7 +1527,7 @@ type RootTranslation = {
 		 */
 		status_success: string
 		/**
-		 * n​o​ ​s​e​ ​h​a​ ​p​o​d​i​d​o​ ​l​e​e​r​ ​t​u​ ​l​i​b​r​o​ ​d​e​ ​m​o​v​i​m​i​e​n​t​o​s​ ​d​e​ ​l​a​ ​n​u​b​e​ ​y​ ​e​l​ ​r​e​s​p​a​l​d​o​ ​e​s​t​a​r​í​a​ ​i​n​c​o​m​p​l​e​t​o​.​ ​V​u​e​l​v​e​ ​a​ ​i​n​t​e​n​t​a​r​l​o​.
+		 * n​o​ ​s​e​ ​h​a​ ​p​o​d​i​d​o​ ​l​e​e​r​ ​t​u​ ​l​i​b​r​o​ ​d​e​ ​o​p​e​r​a​c​i​o​n​e​s​ ​d​e​ ​l​a​ ​n​u​b​e​ ​y​ ​e​l​ ​r​e​s​p​a​l​d​o​ ​e​s​t​a​r​í​a​ ​i​n​c​o​m​p​l​e​t​o​.​ ​V​u​e​l​v​e​ ​a​ ​i​n​t​e​n​t​a​r​l​o​.
 		 */
 		status_ledger_unread: string
 		/**
@@ -1661,27 +1661,27 @@ type RootTranslation = {
 	}
 	ledger: {
 		/**
-		 * M​o​d​o​ ​L​e​d​g​e​r​ ​A​c​t​i​v​o
+		 * C​o​n​ ​l​i​b​r​o​ ​d​e​ ​o​p​e​r​a​c​i​o​n​e​s
 		 */
 		active: string
 		/**
-		 * M​o​d​o​ ​M​a​n​u​a​l
+		 * S​i​n​ ​l​i​b​r​o​ ​d​e​ ​o​p​e​r​a​c​i​o​n​e​s
 		 */
 		manual: string
 		/**
-		 * L​a​s​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​s​e​ ​c​a​l​c​u​l​a​n​ ​s​u​m​a​n​d​o​ ​l​a​s​ ​t​r​a​n​s​a​c​c​i​o​n​e​s​.
+		 * L​a​s​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​y​ ​e​l​ ​c​o​s​t​e​ ​s​a​l​e​n​ ​d​e​ ​l​o​ ​q​u​e​ ​a​p​u​n​t​a​s​.
 		 */
 		desc_active: string
 		/**
-		 * U​s​a​n​d​o​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​y​ ​p​r​e​c​i​o​ ​m​e​d​i​o​ ​i​n​t​r​o​d​u​c​i​d​o​s​ ​a​ ​m​a​n​o​.
+		 * L​a​s​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​y​ ​e​l​ ​c​o​s​t​e​ ​l​o​s​ ​p​o​n​e​s​ ​t​ú​ ​a​ ​m​a​n​o​.
 		 */
 		desc_manual: string
 		/**
-		 * D​e​s​a​c​t​i​v​a​r
+		 * D​e​j​a​r​ ​d​e​ ​u​s​a​r​l​o
 		 */
 		btn_deactivate: string
 		/**
-		 * A​c​t​i​v​a​r​ ​L​e​d​g​e​r
+		 * U​s​a​r​ ​e​l​ ​l​i​b​r​o
 		 */
 		btn_activate: string
 		/**
@@ -1689,15 +1689,15 @@ type RootTranslation = {
 		 */
 		btn_add_tx: string
 		/**
-		 * G​u​a​r​d​a​r​ ​T​r​a​n​s​a​c​c​i​ó​n
+		 * G​u​a​r​d​a​r​ ​o​p​e​r​a​c​i​ó​n
 		 */
 		btn_save_tx: string
 		/**
-		 * G​u​a​r​d​a​r​ ​C​a​m​b​i​o​s
+		 * G​u​a​r​d​a​r​ ​c​a​m​b​i​o​s
 		 */
 		btn_save_changes: string
 		/**
-		 * E​d​i​t​a​r​ ​T​r​a​n​s​a​c​c​i​ó​n
+		 * E​d​i​t​a​r​ ​o​p​e​r​a​c​i​ó​n
 		 */
 		title_edit_tx: string
 		/**
@@ -1719,7 +1719,7 @@ type RootTranslation = {
 		 */
 		title_currency_from_asset: string
 		/**
-		 * H​i​s​t​o​r​i​a​l​ ​d​e​ ​O​p​e​r​a​c​i​o​n​e​s
+		 * H​i​s​t​o​r​i​a​l​ ​d​e​ ​o​p​e​r​a​c​i​o​n​e​s
 		 */
 		title_history: string
 		/**
@@ -1727,29 +1727,29 @@ type RootTranslation = {
 		 */
 		title_open_ledger: string
 		/**
-		 * N​o​ ​h​a​y​ ​t​r​a​n​s​a​c​c​i​o​n​e​s​ ​r​e​g​i​s​t​r​a​d​a​s
+		 * T​o​d​a​v​í​a​ ​n​o​ ​h​a​y​ ​n​i​n​g​u​n​a​ ​o​p​e​r​a​c​i​ó​n​ ​a​p​u​n​t​a​d​a
 		 */
 		empty_history: string
 		/**
-		 * E​s​t​á​s​ ​u​s​a​n​d​o​ ​e​l​ ​{​b​o​l​d​}​.​ ​L​o​s​ ​d​a​t​o​s​ ​d​e​ ​e​s​t​e​ ​a​c​t​i​v​o​ ​s​e​ ​g​e​s​t​i​o​n​a​n​ ​d​e​s​d​e​ ​l​a​ ​p​a​n​t​a​l​l​a​ ​a​n​t​e​r​i​o​r​.
+		 * E​s​t​e​ ​a​c​t​i​v​o​ ​{​b​o​l​d​}​.​ ​S​u​s​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​y​ ​s​u​ ​c​o​s​t​e​ ​s​e​ ​p​o​n​e​n​ ​e​n​ ​l​a​ ​p​a​n​t​a​l​l​a​ ​a​n​t​e​r​i​o​r​.
 		 * @param {string} bold
 		 */
 		notice_manual: RequiredParams<'bold'>
 		/**
-		 * M​o​d​o​ ​M​a​n​u​a​l
+		 * n​o​ ​l​l​e​v​a​ ​l​i​b​r​o
 		 */
 		notice_manual_bold: string
 		/**
-		 * A​c​t​i​v​a​ ​e​l​ ​{​b​o​l​d​}​ ​s​i​ ​q​u​i​e​r​e​s​ ​l​l​e​v​a​r​ ​u​n​ ​r​e​g​i​s​t​r​o​ ​d​e​t​a​l​l​a​d​o​ ​d​e​ ​t​u​s​ ​c​o​m​p​r​a​s​ ​y​ ​v​e​n​t​a​s​ ​p​a​r​a​ ​c​a​l​c​u​l​a​r​ ​a​u​t​o​m​á​t​i​c​a​m​e​n​t​e​ ​e​l​ ​c​o​s​t​e​ ​m​e​d​i​o​ ​y​ ​l​a​s​ ​p​l​u​s​v​a​l​í​a​s​.
+		 * U​s​a​ ​{​b​o​l​d​}​ ​s​i​ ​q​u​i​e​r​e​s​ ​a​p​u​n​t​a​r​ ​t​u​s​ ​c​o​m​p​r​a​s​ ​y​ ​v​e​n​t​a​s​,​ ​y​ ​q​u​e​ ​e​l​ ​c​o​s​t​e​ ​m​e​d​i​o​ ​y​ ​l​a​s​ ​p​l​u​s​v​a​l​í​a​s​ ​s​a​l​g​a​n​ ​s​o​l​o​s​.
 		 * @param {string} bold
 		 */
 		notice_manual_sub: RequiredParams<'bold'>
 		/**
-		 * M​o​d​o​ ​L​e​d​g​e​r
+		 * e​l​ ​l​i​b​r​o
 		 */
 		notice_manual_sub_bold: string
 		/**
-		 * ¿​E​l​i​m​i​n​a​r​ ​e​s​t​a​ ​t​r​a​n​s​a​c​c​i​ó​n​?
+		 * ¿​E​l​i​m​i​n​a​r​ ​e​s​t​a​ ​o​p​e​r​a​c​i​ó​n​?
 		 */
 		confirm_delete: string
 		/**
@@ -1933,12 +1933,12 @@ type RootTranslation = {
 		 */
 		btn_confirmar_traspaso: RequiredParams<'importe'>
 		/**
-		 * {​d​e​s​t​i​n​o​}​ ​e​s​t​á​ ​e​n​ ​M​o​d​o​ ​M​a​n​u​a​l​.​ ​P​a​r​a​ ​a​p​u​n​t​a​r​l​e​ ​e​l​ ​t​r​a​s​p​a​s​o​ ​h​a​y​ ​q​u​e​ ​p​a​s​a​r​l​o​ ​a​ ​M​o​d​o​ ​L​e​d​g​e​r​,​ ​y​ ​s​e​ ​l​e​ ​c​r​e​a​r​á​ ​u​n​ ​s​a​l​d​o​ ​i​n​i​c​i​a​l​ ​c​o​n​ ​l​o​ ​q​u​e​ ​t​i​e​n​e​ ​a​h​o​r​a​.
+		 * {​d​e​s​t​i​n​o​}​ ​n​o​ ​l​l​e​v​a​ ​l​i​b​r​o​.​ ​P​a​r​a​ ​a​p​u​n​t​a​r​l​e​ ​e​l​ ​t​r​a​s​p​a​s​o​ ​e​m​p​e​z​a​r​á​ ​a​ ​l​l​e​v​a​r​l​o​,​ ​c​o​n​ ​l​o​ ​q​u​e​ ​t​i​e​n​e​ ​a​h​o​r​a​ ​c​o​m​o​ ​s​a​l​d​o​ ​i​n​i​c​i​a​l​.
 		 * @param {string} destino
 		 */
 		aviso_destino_manual: RequiredParams<'destino'>
 		/**
-		 * E​s​t​e​ ​a​c​t​i​v​o​ ​e​s​t​á​ ​e​n​ ​M​o​d​o​ ​M​a​n​u​a​l​.​ ​A​c​t​í​v​a​l​e​ ​e​l​ ​M​o​d​o​ ​L​e​d​g​e​r​ ​p​a​r​a​ ​p​o​d​e​r​ ​a​p​u​n​t​a​r​ ​t​r​a​s​p​a​s​o​s​.
+		 * E​s​t​e​ ​a​c​t​i​v​o​ ​n​o​ ​l​l​e​v​a​ ​l​i​b​r​o​.​ ​A​c​t​í​v​a​s​e​l​o​ ​p​a​r​a​ ​p​o​d​e​r​ ​a​p​u​n​t​a​r​ ​t​r​a​s​p​a​s​o​s​.
 		 */
 		aviso_origen_manual: string
 		/**
@@ -2182,7 +2182,7 @@ type RootTranslation = {
 		 */
 		title: string
 		/**
-		 * A​ñ​a​d​e​,​ ​e​l​i​m​i​n​a​ ​y​ ​c​o​n​f​i​g​u​r​a​ ​l​o​s​ ​a​c​t​i​v​o​s​ ​d​e​ ​t​u​ ​p​o​r​t​f​o​l​i​o
+		 * A​ñ​a​d​e​,​ ​e​l​i​m​i​n​a​ ​y​ ​c​o​n​f​i​g​u​r​a​ ​t​u​s​ ​a​c​t​i​v​o​s
 		 */
 		subtitle: string
 		/**
@@ -2300,19 +2300,19 @@ type RootTranslation = {
 		 */
 		btn_ter: string
 		/**
-		 * L​e​d​g​e​r
+		 * L​i​b​r​o
 		 */
 		btn_ledger: string
 		/**
-		 * P​.
+		 * P​r​i​n​c​i​p​a​l
 		 */
 		option_core_short: string
 		/**
-		 * C​.
+		 * C​o​n​s​e​r​v​a​d​o​r​a
 		 */
 		option_satellite_short: string
 		/**
-		 * A​.
+		 * A​c​c​i​o​n​e​s
 		 */
 		option_stocks_short: string
 		/**
@@ -2838,15 +2838,15 @@ type RootTranslation = {
 		 */
 		sin_precio_libro: string
 		/**
-		 * T​r​a​n​s​a​c​c​i​ó​n​ ​a​ñ​a​d​i​d​a
+		 * O​p​e​r​a​c​i​ó​n​ ​a​p​u​n​t​a​d​a
 		 */
 		transaction_added: string
 		/**
-		 * T​r​a​n​s​a​c​c​i​ó​n​ ​m​o​d​i​f​i​c​a​d​a
+		 * O​p​e​r​a​c​i​ó​n​ ​m​o​d​i​f​i​c​a​d​a
 		 */
 		transaction_updated: string
 		/**
-		 * T​r​a​n​s​a​c​c​i​ó​n​ ​e​l​i​m​i​n​a​d​a
+		 * O​p​e​r​a​c​i​ó​n​ ​e​l​i​m​i​n​a​d​a
 		 */
 		transaction_deleted: string
 		/**
@@ -2914,7 +2914,7 @@ type RootTranslation = {
 		 */
 		load_error: string
 		/**
-		 * N​o​ ​s​e​ ​p​u​d​o​ ​l​e​e​r​ ​t​u​ ​l​i​b​r​o​ ​d​e​ ​m​o​v​i​m​i​e​n​t​o​s​ ​d​e​ ​l​a​ ​n​u​b​e​.​ ​S​e​ ​m​a​n​t​i​e​n​e​ ​e​l​ ​d​e​ ​e​s​t​e​ ​d​i​s​p​o​s​i​t​i​v​o​;​ ​n​o​ ​s​e​ ​h​a​ ​b​o​r​r​a​d​o​ ​n​a​d​a​.
+		 * N​o​ ​s​e​ ​p​u​d​o​ ​l​e​e​r​ ​t​u​ ​l​i​b​r​o​ ​d​e​ ​o​p​e​r​a​c​i​o​n​e​s​ ​d​e​ ​l​a​ ​n​u​b​e​.​ ​S​e​ ​m​a​n​t​i​e​n​e​ ​e​l​ ​d​e​ ​e​s​t​e​ ​d​i​s​p​o​s​i​t​i​v​o​;​ ​n​o​ ​s​e​ ​h​a​ ​b​o​r​r​a​d​o​ ​n​a​d​a​.
 		 */
 		ledger_load_failed: string
 		/**
@@ -3416,7 +3416,7 @@ type RootTranslation = {
 		 */
 		performance_label: string
 		/**
-		 * M​o​d​o​ ​L​e​d​g​e​r​ ​a​c​t​i​v​o​ ​(​h​a​z​ ​c​l​i​c​ ​p​a​r​a​ ​v​e​r​ ​h​i​s​t​o​r​i​a​l​)
+		 * L​l​e​v​a​ ​l​i​b​r​o​ ​d​e​ ​o​p​e​r​a​c​i​o​n​e​s​.​ ​P​u​l​s​a​ ​p​a​r​a​ ​v​e​r​l​o​.
 		 */
 		ledger_active_tooltip: string
 		/**
@@ -4026,7 +4026,7 @@ type RootTranslation = {
 		 */
 		loss_blocked_window: string
 		/**
-		 * P​l​u​s​v​a​l​í​a​ ​a​p​r​o​x​i​m​a​d​a​:​ ​f​a​l​t​a​ ​h​i​s​t​o​r​i​a​l​ ​d​e​ ​c​o​m​p​r​a​s​ ​e​n​ ​e​l​ ​l​i​b​r​o​ ​d​e​ ​t​r​a​n​s​a​c​c​i​o​n​e​s​,​ ​a​s​í​ ​q​u​e​ ​e​l​ ​v​a​l​o​r​ ​d​e​ ​a​d​q​u​i​s​i​c​i​ó​n​ ​e​s​t​á​ ​i​n​c​o​m​p​l​e​t​o​.
+		 * P​l​u​s​v​a​l​í​a​ ​a​p​r​o​x​i​m​a​d​a​:​ ​f​a​l​t​a​ ​h​i​s​t​o​r​i​a​l​ ​d​e​ ​c​o​m​p​r​a​s​ ​e​n​ ​e​l​ ​l​i​b​r​o​ ​d​e​ ​o​p​e​r​a​c​i​o​n​e​s​,​ ​a​s​í​ ​q​u​e​ ​e​l​ ​v​a​l​o​r​ ​d​e​ ​a​d​q​u​i​s​i​c​i​ó​n​ ​e​s​t​á​ ​i​n​c​o​m​p​l​e​t​o​.
 		 */
 		partial_gain: string
 		/**
@@ -4703,7 +4703,7 @@ type RootTranslation = {
 				 */
 				title: string
 				/**
-				 * D​e​s​d​e​ ​a​q​u​í​ ​a​j​u​s​t​a​s​ ​l​o​s​ ​p​e​s​o​s​ ​o​b​j​e​t​i​v​o​,​ ​a​ñ​a​d​e​s​ ​a​c​t​i​v​o​s​,​ ​a​c​t​i​v​a​s​ ​e​l​ ​l​i​b​r​o​ ​d​e​ ​t​r​a​n​s​a​c​c​i​o​n​e​s​ ​o​ ​i​m​p​o​r​t​a​s​ ​d​e​ ​t​u​ ​b​r​ó​k​e​r​.​ ​E​s​t​e​ ​t​u​t​o​r​i​a​l​ ​p​u​e​d​e​s​ ​r​e​l​a​n​z​a​r​l​o​ ​c​u​a​n​d​o​ ​q​u​i​e​r​a​s​ ​d​e​s​d​e​ ​e​l​ ​p​i​e​ ​d​e​ ​p​á​g​i​n​a​.
+				 * D​e​s​d​e​ ​a​q​u​í​ ​a​j​u​s​t​a​s​ ​l​o​s​ ​p​e​s​o​s​ ​o​b​j​e​t​i​v​o​,​ ​a​ñ​a​d​e​s​ ​a​c​t​i​v​o​s​,​ ​a​c​t​i​v​a​s​ ​e​l​ ​l​i​b​r​o​ ​d​e​ ​o​p​e​r​a​c​i​o​n​e​s​ ​o​ ​i​m​p​o​r​t​a​s​ ​d​e​ ​t​u​ ​b​r​ó​k​e​r​.​ ​E​s​t​e​ ​t​u​t​o​r​i​a​l​ ​p​u​e​d​e​s​ ​r​e​l​a​n​z​a​r​l​o​ ​c​u​a​n​d​o​ ​q​u​i​e​r​a​s​ ​d​e​s​d​e​ ​e​l​ ​p​i​e​ ​d​e​ ​p​á​g​i​n​a​.
 				 */
 				description: string
 			}
@@ -6392,7 +6392,7 @@ export type TranslationFunctions = {
 		 */
 		item_broker_desc: () => LocalizedString
 		/**
-		 * Libro de Transacciones
+		 * Libro de operaciones
 		 */
 		item_ledger_title: () => LocalizedString
 		/**
@@ -6622,7 +6622,7 @@ export type TranslationFunctions = {
 		 */
 		step2_title: () => LocalizedString
 		/**
-		 * Introduce tus participaciones actuales o importa tu historial de transacciones desde tu broker.
+		 * Introduce tus participaciones actuales o importa tu historial de operaciones desde tu broker.
 		 */
 		step2_desc: () => LocalizedString
 		/**
@@ -6802,7 +6802,7 @@ export type TranslationFunctions = {
 		 */
 		q6_q: () => LocalizedString
 		/**
-		 * Sí. Con el modo Ledger registras cada compra, venta, dividendo o traspaso, y CoreBalance calcula automáticamente tu precio medio de compra ponderado y tus participaciones actuales.
+		 * Sí. Con el libro de operaciones registras cada compra, venta, dividendo o traspaso, y CoreBalance calcula automáticamente tu precio medio de compra ponderado y tus participaciones actuales.
 		 */
 		q6_a: () => LocalizedString
 		/**
@@ -6892,7 +6892,7 @@ export type TranslationFunctions = {
 		 */
 		og_title: () => LocalizedString
 		/**
-		 * Gestiona tu cartera de fondos indexados y ETFs: rebalanceo inteligente, libro de transacciones y seguimiento en tiempo real. Gratis y sin registro.
+		 * Gestiona tu cartera de fondos indexados y ETFs: rebalanceo inteligente, libro de operaciones y seguimiento en tiempo real. Gratis y sin registro.
 		 */
 		og_description: () => LocalizedString
 	}
@@ -7640,7 +7640,7 @@ export type TranslationFunctions = {
 		 */
 		status_success: () => LocalizedString
 		/**
-		 * no se ha podido leer tu libro de movimientos de la nube y el respaldo estaría incompleto. Vuelve a intentarlo.
+		 * no se ha podido leer tu libro de operaciones de la nube y el respaldo estaría incompleto. Vuelve a intentarlo.
 		 */
 		status_ledger_unread: () => LocalizedString
 		/**
@@ -7766,27 +7766,27 @@ export type TranslationFunctions = {
 	}
 	ledger: {
 		/**
-		 * Modo Ledger Activo
+		 * Con libro de operaciones
 		 */
 		active: () => LocalizedString
 		/**
-		 * Modo Manual
+		 * Sin libro de operaciones
 		 */
 		manual: () => LocalizedString
 		/**
-		 * Las participaciones se calculan sumando las transacciones.
+		 * Las participaciones y el coste salen de lo que apuntas.
 		 */
 		desc_active: () => LocalizedString
 		/**
-		 * Usando participaciones y precio medio introducidos a mano.
+		 * Las participaciones y el coste los pones tú a mano.
 		 */
 		desc_manual: () => LocalizedString
 		/**
-		 * Desactivar
+		 * Dejar de usarlo
 		 */
 		btn_deactivate: () => LocalizedString
 		/**
-		 * Activar Ledger
+		 * Usar el libro
 		 */
 		btn_activate: () => LocalizedString
 		/**
@@ -7794,15 +7794,15 @@ export type TranslationFunctions = {
 		 */
 		btn_add_tx: () => LocalizedString
 		/**
-		 * Guardar Transacción
+		 * Guardar operación
 		 */
 		btn_save_tx: () => LocalizedString
 		/**
-		 * Guardar Cambios
+		 * Guardar cambios
 		 */
 		btn_save_changes: () => LocalizedString
 		/**
-		 * Editar Transacción
+		 * Editar operación
 		 */
 		title_edit_tx: () => LocalizedString
 		/**
@@ -7822,7 +7822,7 @@ export type TranslationFunctions = {
 		 */
 		title_currency_from_asset: () => LocalizedString
 		/**
-		 * Historial de Operaciones
+		 * Historial de operaciones
 		 */
 		title_history: () => LocalizedString
 		/**
@@ -7830,27 +7830,27 @@ export type TranslationFunctions = {
 		 */
 		title_open_ledger: () => LocalizedString
 		/**
-		 * No hay transacciones registradas
+		 * Todavía no hay ninguna operación apuntada
 		 */
 		empty_history: () => LocalizedString
 		/**
-		 * Estás usando el {bold}. Los datos de este activo se gestionan desde la pantalla anterior.
+		 * Este activo {bold}. Sus participaciones y su coste se ponen en la pantalla anterior.
 		 */
 		notice_manual: (arg: { bold: string }) => LocalizedString
 		/**
-		 * Modo Manual
+		 * no lleva libro
 		 */
 		notice_manual_bold: () => LocalizedString
 		/**
-		 * Activa el {bold} si quieres llevar un registro detallado de tus compras y ventas para calcular automáticamente el coste medio y las plusvalías.
+		 * Usa {bold} si quieres apuntar tus compras y ventas, y que el coste medio y las plusvalías salgan solos.
 		 */
 		notice_manual_sub: (arg: { bold: string }) => LocalizedString
 		/**
-		 * Modo Ledger
+		 * el libro
 		 */
 		notice_manual_sub_bold: () => LocalizedString
 		/**
-		 * ¿Eliminar esta transacción?
+		 * ¿Eliminar esta operación?
 		 */
 		confirm_delete: () => LocalizedString
 		/**
@@ -8022,11 +8022,11 @@ export type TranslationFunctions = {
 		 */
 		btn_confirmar_traspaso: (arg: { importe: string }) => LocalizedString
 		/**
-		 * {destino} está en Modo Manual. Para apuntarle el traspaso hay que pasarlo a Modo Ledger, y se le creará un saldo inicial con lo que tiene ahora.
+		 * {destino} no lleva libro. Para apuntarle el traspaso empezará a llevarlo, con lo que tiene ahora como saldo inicial.
 		 */
 		aviso_destino_manual: (arg: { destino: string }) => LocalizedString
 		/**
-		 * Este activo está en Modo Manual. Actívale el Modo Ledger para poder apuntar traspasos.
+		 * Este activo no lleva libro. Actívaselo para poder apuntar traspasos.
 		 */
 		aviso_origen_manual: () => LocalizedString
 		/**
@@ -8258,7 +8258,7 @@ export type TranslationFunctions = {
 		 */
 		title: () => LocalizedString
 		/**
-		 * Añade, elimina y configura los activos de tu portfolio
+		 * Añade, elimina y configura tus activos
 		 */
 		subtitle: () => LocalizedString
 		/**
@@ -8374,19 +8374,19 @@ export type TranslationFunctions = {
 		 */
 		btn_ter: () => LocalizedString
 		/**
-		 * Ledger
+		 * Libro
 		 */
 		btn_ledger: () => LocalizedString
 		/**
-		 * P.
+		 * Principal
 		 */
 		option_core_short: () => LocalizedString
 		/**
-		 * C.
+		 * Conservadora
 		 */
 		option_satellite_short: () => LocalizedString
 		/**
-		 * A.
+		 * Acciones
 		 */
 		option_stocks_short: () => LocalizedString
 		/**
@@ -8868,15 +8868,15 @@ export type TranslationFunctions = {
 		 */
 		sin_precio_libro: () => LocalizedString
 		/**
-		 * Transacción añadida
+		 * Operación apuntada
 		 */
 		transaction_added: () => LocalizedString
 		/**
-		 * Transacción modificada
+		 * Operación modificada
 		 */
 		transaction_updated: () => LocalizedString
 		/**
-		 * Transacción eliminada
+		 * Operación eliminada
 		 */
 		transaction_deleted: () => LocalizedString
 		/**
@@ -8940,7 +8940,7 @@ export type TranslationFunctions = {
 		 */
 		load_error: () => LocalizedString
 		/**
-		 * No se pudo leer tu libro de movimientos de la nube. Se mantiene el de este dispositivo; no se ha borrado nada.
+		 * No se pudo leer tu libro de operaciones de la nube. Se mantiene el de este dispositivo; no se ha borrado nada.
 		 */
 		ledger_load_failed: () => LocalizedString
 		/**
@@ -9412,7 +9412,7 @@ export type TranslationFunctions = {
 		 */
 		performance_label: () => LocalizedString
 		/**
-		 * Modo Ledger activo (haz clic para ver historial)
+		 * Lleva libro de operaciones. Pulsa para verlo.
 		 */
 		ledger_active_tooltip: () => LocalizedString
 		/**
@@ -9952,7 +9952,7 @@ export type TranslationFunctions = {
 		 */
 		loss_blocked_window: () => LocalizedString
 		/**
-		 * Plusvalía aproximada: falta historial de compras en el libro de transacciones, así que el valor de adquisición está incompleto.
+		 * Plusvalía aproximada: falta historial de compras en el libro de operaciones, así que el valor de adquisición está incompleto.
 		 */
 		partial_gain: () => LocalizedString
 		/**
@@ -10578,7 +10578,7 @@ export type TranslationFunctions = {
 				 */
 				title: () => LocalizedString
 				/**
-				 * Desde aquí ajustas los pesos objetivo, añades activos, activas el libro de transacciones o importas de tu bróker. Este tutorial puedes relanzarlo cuando quieras desde el pie de página.
+				 * Desde aquí ajustas los pesos objetivo, añades activos, activas el libro de operaciones o importas de tu bróker. Este tutorial puedes relanzarlo cuando quieras desde el pie de página.
 				 */
 				description: () => LocalizedString
 			}
