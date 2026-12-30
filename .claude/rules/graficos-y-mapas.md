@@ -173,8 +173,21 @@ La portada tenía la estructura de cualquier portada: héroe, ventajas en tarjet
 - ⚠️ **Se vuelve a montar con `{#key}` cuando cambian los objetivos o el orden de las piezas**, y no con cada precio: remontarlo quita la animación de nivelarse, que es lo que se quiere ver al apuntar una aportación.
 - **El ejemplo de la portada usa `calculateRebalance()`**, el mismo motor que la app: si el motor cambia, el ejemplo lo cuenta.
 - ⚠️ **Los paneles que enseña la portada son fotos de la app de verdad**, en `static/portada/`, y las hace `scripts/capturar-portada.mjs`. Al tocar uno de esos tres paneles hay que repetirlas: nada se pone rojo si se quedan viejas.
+- ⚠️ **Sus botones no hacen nada hasta que carga el JavaScript**, y medido eso son dos segundos en un móvil medio y cinco en uno modesto. Un guion de `src/app.html` guarda lo que se toque entretanto y `src/routes/+layout.svelte` lo cumple; mientras, el botón lleva `aria-busy`. `e2e/portada.spec.ts` lo prueba reteniendo los ficheros.
 - **Los titulares van en `--fuente-titular`**, estrecha y negra. Los bloques de color son `--bloque-azul` y `--bloque-rojo`, iguales en los dos temas y con su tinta `--bloque-tinta`. ⚠️ `contraste.mjs` mide esas tintas contra su bloque, no contra la página: están en su lista `TINTAS`.
 - ⚠️ **Un botón que cambia de fondo y de tinta al pasar por encima lleva `se-invierte`.** Con la transición general el fondo tardaba y la letra no: dos décimas de blanco sobre blanco, que encontró `a11y:vivo`.
+
+#### El camino de vuelta (30-dic-2026)
+
+«Tu desviación, día a día» acababa en hoy. Ahora sigue, a trazos, hasta el día en que la cartera vuelve a su objetivo, y se elige por dónde: aportando cada mes o traspasando hoy.
+
+- **La aritmética no está en el componente.** `trayectoriaAportando()` y `pesosTrasMover()` (`traspaso.ts`) dan los pesos, y `caminoAportando()` / `caminoTraspasando()` (`drift.ts`) los convierten en días y puntos. Los meses son los mismos que dice la respuesta de arriba.
+- ⚠️ **El futuro es un supuesto y se dice tres veces**: a trazos, con la raya de «hoy» y con una frase debajo. También en la imagen que se comparte.
+- ⚠️ **Nunca ocupa más que el pasado** (`mesesQueSeVen()`), con un mínimo de tres meses. Si no cabe entero, el texto sigue diciendo los meses que son.
+- **Traspasar solo se ofrece cuando la respuesta también lo hace.**
+- ⚠️ **Hoy está en las dos series, la real y la supuesta**, y el tooltip lo decía dos veces: el filtro mira también el día.
+- **La imagen (`src/lib/imagen-compartir.ts`) no lleva ni un importe**, solo porcentajes y nombres de fondos. `e2e/camino-de-vuelta.spec.ts` lee todo lo que se escribe en ese lienzo.
+- ⚠️ **Un lienzo no se repinta cuando llega la tipografía.** Los gráficos que se dibujaban antes se quedaban con la letra del sistema; `seguirTema()` los repinta. Lo encontró esa misma prueba, comparando el dibujo antes y después de cambiar de camino.
 
 #### Las novedades al volver (30-dic-2026)
 

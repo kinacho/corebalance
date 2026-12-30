@@ -9,7 +9,7 @@
 	},
 	"rumbo-es-claro": {
 		"ancho": 356,
-		"alto": 379
+		"alto": 613
 	},
 	"que-hago-es-oscuro": {
 		"ancho": 406,
@@ -21,7 +21,7 @@
 	},
 	"rumbo-es-oscuro": {
 		"ancho": 356,
-		"alto": 379
+		"alto": 613
 	},
 	"que-hago-en-claro": {
 		"ancho": 406,
@@ -33,7 +33,7 @@
 	},
 	"rumbo-en-claro": {
 		"ancho": 356,
-		"alto": 355
+		"alto": 589
 	},
 	"que-hago-en-oscuro": {
 		"ancho": 406,
@@ -45,6 +45,6 @@
 	},
 	"rumbo-en-oscuro": {
 		"ancho": 356,
-		"alto": 355
+		"alto": 589
 	}
 }

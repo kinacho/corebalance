@@ -33,7 +33,7 @@ export const CHART_FONT = "'Plus Jakarta Sans', system-ui, -apple-system, sans-s
  * `fallback` es lo que se devuelve fuera del navegador (SSR, jsdom sin estilos) y
  * es siempre el valor del tema oscuro, que es el que `:root` sirve.
  */
-function cssVar(nombre: string, fallback: string): string {
+export function cssVar(nombre: string, fallback: string): string {
 	if (typeof document === 'undefined') return fallback;
 	const v = getComputedStyle(document.documentElement).getPropertyValue(nombre).trim();
 	return v || fallback;
@@ -118,6 +118,9 @@ export function reaplicarCromo(chart: GraficoConCromo): void {
  *
  * Toma un *getter* y no el gráfico: cuando se llama, dentro de `onMount`, la
  * variable `chart` puede reasignarse después.
+ *
+ * ⚠️ También lo repinta cuando llega la tipografía. Un lienzo no se entera solo: el que se dibuja
+ * antes se queda con la letra del sistema hasta el siguiente cambio de datos.
  */
 export function seguirTema(
 	obtenerChart: () => GraficoConCromo | null | undefined
@@ -128,7 +131,20 @@ export function seguirTema(
 		if (c) reaplicarCromo(c);
 	};
 	window.addEventListener(EVENTO_TEMA, alCambiar);
-	return () => window.removeEventListener(EVENTO_TEMA, alCambiar);
+
+	let montado = true;
+	const letra = `600 11px ${CHART_FONT}`;
+	if (document.fonts && !document.fonts.check(letra)) {
+		document.fonts.load(letra).then(
+			() => montado && obtenerChart()?.update('none'),
+			() => {} // Sin la fuente se queda la del sistema, que es lo que ya hay pintado.
+		);
+	}
+
+	return () => {
+		montado = false;
+		window.removeEventListener(EVENTO_TEMA, alCambiar);
+	};
 }
 
 /**

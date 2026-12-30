@@ -231,7 +231,7 @@ type RootTranslation = {
 		 */
 		rumbo_desc: string
 		/**
-		 * G​r​á​f​i​c​o​ ​d​e​ ​C​o​r​e​B​a​l​a​n​c​e​ ​c​o​n​ ​l​a​ ​d​e​s​v​i​a​c​i​ó​n​ ​d​e​ ​c​a​d​a​ ​f​o​n​d​o​ ​r​e​s​p​e​c​t​o​ ​a​ ​s​u​ ​o​b​j​e​t​i​v​o​ ​a​ ​l​o​ ​l​a​r​g​o​ ​d​e​l​ ​t​i​e​m​p​o​.
+		 * G​r​á​f​i​c​o​ ​d​e​ ​C​o​r​e​B​a​l​a​n​c​e​ ​c​o​n​ ​l​a​ ​d​e​s​v​i​a​c​i​ó​n​ ​d​e​ ​c​a​d​a​ ​f​o​n​d​o​ ​r​e​s​p​e​c​t​o​ ​a​ ​s​u​ ​o​b​j​e​t​i​v​o​ ​a​ ​l​o​ ​l​a​r​g​o​ ​d​e​l​ ​t​i​e​m​p​o​,​ ​y​ ​e​l​ ​c​a​m​i​n​o​ ​p​a​r​a​ ​v​o​l​v​e​r​ ​a​ ​é​l​.
 		 */
 		rumbo_alt: string
 		/**
@@ -3049,6 +3049,64 @@ type RootTranslation = {
 		 * P​u​n​t​o​s​ ​p​o​r​c​e​n​t​u​a​l​e​s​ ​r​e​s​p​e​c​t​o​ ​a​ ​t​u​ ​o​b​j​e​t​i​v​o
 		 */
 		drift_axis: string
+		/**
+		 * Y​ ​a​ ​p​a​r​t​i​r​ ​d​e​ ​a​q​u​í
+		 */
+		camino_titulo: string
+		/**
+		 * h​o​y
+		 */
+		camino_hoy: string
+		/**
+		 * A​p​o​r​t​a​n​d​o​ ​c​a​d​a​ ​m​e​s
+		 */
+		camino_aportar: string
+		/**
+		 * C​u​a​d​r​a​d​a​ ​e​n​ ​{​m​e​s​e​s​}​ ​{​{​m​e​s​|​m​e​s​e​s​}​}
+		 * @param {number} meses
+		 */
+		camino_aportar_meses: RequiredParams<'meses'>
+		/**
+		 * N​o​ ​l​l​e​g​a​ ​a​ ​c​u​a​d​r​a​r​s​e​ ​n​i​ ​e​n​ ​v​e​i​n​t​e​ ​a​ñ​o​s
+		 */
+		camino_aportar_nunca: string
+		/**
+		 * T​r​a​s​p​a​s​a​n​d​o​ ​h​o​y
+		 */
+		camino_traspasar: string
+		/**
+		 * C​u​a​d​r​a​d​a​ ​h​o​y​,​ ​s​i​n​ ​i​m​p​u​e​s​t​o​s
+		 */
+		camino_traspasar_cuadrada: string
+		/**
+		 * S​e​ ​q​u​e​d​a​ ​a​ ​{​p​p​}​ ​p​u​n​t​o​s​,​ ​s​i​n​ ​i​m​p​u​e​s​t​o​s
+		 * @param {string} pp
+		 */
+		camino_traspasar_queda: RequiredParams<'pp'>
+		/**
+		 * D​e​s​d​e​ ​h​o​y​ ​e​s​ ​u​n​ ​s​u​p​u​e​s​t​o​:​ ​c​a​d​a​ ​p​u​n​t​o​ ​e​s​ ​u​n​a​ ​a​p​o​r​t​a​c​i​ó​n​ ​y​ ​l​o​s​ ​p​r​e​c​i​o​s​ ​n​o​ ​s​e​ ​m​u​e​v​e​n​.
+		 */
+		camino_supuesto_aportar: string
+		/**
+		 * D​e​s​d​e​ ​h​o​y​ ​e​s​ ​u​n​ ​s​u​p​u​e​s​t​o​:​ ​l​o​s​ ​p​r​e​c​i​o​s​ ​n​o​ ​s​e​ ​m​u​e​v​e​n​.
+		 */
+		camino_supuesto_traspasar: string
+		/**
+		 * s​u​p​u​e​s​t​o
+		 */
+		camino_supuesto: string
+		/**
+		 * C​o​m​p​a​r​t​i​r​ ​c​o​m​o​ ​i​m​a​g​e​n
+		 */
+		camino_compartir: string
+		/**
+		 * L​l​e​v​a​ ​p​o​r​c​e​n​t​a​j​e​s​ ​y​ ​n​o​m​b​r​e​s​ ​d​e​ ​f​o​n​d​o​s​,​ ​n​i​n​g​ú​n​ ​i​m​p​o​r​t​e​.
+		 */
+		camino_compartir_nota: string
+		/**
+		 * M​i​ ​c​a​r​t​e​r​a​,​ ​d​e​ ​v​u​e​l​t​a​ ​a​ ​s​u​ ​o​b​j​e​t​i​v​o
+		 */
+		camino_imagen_titulo: string
 		/**
 		 * C​o​m​p​o​s​i​c​i​ó​n
 		 */
@@ -6255,7 +6313,7 @@ export type TranslationFunctions = {
 		 */
 		rumbo_desc: () => LocalizedString
 		/**
-		 * Gráfico de CoreBalance con la desviación de cada fondo respecto a su objetivo a lo largo del tiempo.
+		 * Gráfico de CoreBalance con la desviación de cada fondo respecto a su objetivo a lo largo del tiempo, y el camino para volver a él.
 		 */
 		rumbo_alt: () => LocalizedString
 		/**
@@ -8948,6 +9006,62 @@ export type TranslationFunctions = {
 		 * Puntos porcentuales respecto a tu objetivo
 		 */
 		drift_axis: () => LocalizedString
+		/**
+		 * Y a partir de aquí
+		 */
+		camino_titulo: () => LocalizedString
+		/**
+		 * hoy
+		 */
+		camino_hoy: () => LocalizedString
+		/**
+		 * Aportando cada mes
+		 */
+		camino_aportar: () => LocalizedString
+		/**
+		 * Cuadrada en {meses} {{mes|meses}}
+		 */
+		camino_aportar_meses: (arg: { meses: number }) => LocalizedString
+		/**
+		 * No llega a cuadrarse ni en veinte años
+		 */
+		camino_aportar_nunca: () => LocalizedString
+		/**
+		 * Traspasando hoy
+		 */
+		camino_traspasar: () => LocalizedString
+		/**
+		 * Cuadrada hoy, sin impuestos
+		 */
+		camino_traspasar_cuadrada: () => LocalizedString
+		/**
+		 * Se queda a {pp} puntos, sin impuestos
+		 */
+		camino_traspasar_queda: (arg: { pp: string }) => LocalizedString
+		/**
+		 * Desde hoy es un supuesto: cada punto es una aportación y los precios no se mueven.
+		 */
+		camino_supuesto_aportar: () => LocalizedString
+		/**
+		 * Desde hoy es un supuesto: los precios no se mueven.
+		 */
+		camino_supuesto_traspasar: () => LocalizedString
+		/**
+		 * supuesto
+		 */
+		camino_supuesto: () => LocalizedString
+		/**
+		 * Compartir como imagen
+		 */
+		camino_compartir: () => LocalizedString
+		/**
+		 * Lleva porcentajes y nombres de fondos, ningún importe.
+		 */
+		camino_compartir_nota: () => LocalizedString
+		/**
+		 * Mi cartera, de vuelta a su objetivo
+		 */
+		camino_imagen_titulo: () => LocalizedString
 		/**
 		 * Composición
 		 */

@@ -21,6 +21,7 @@
 
 import type { DailyPoint } from './history/types';
 import { isWithinBand } from './composition';
+import { sumarMeses } from './fiscal';
 
 export interface DriftAsset {
 	ticker: string;
@@ -144,4 +145,89 @@ export function buildDriftSeries(
 export function driftAxisMax(maxAbsPp: number, bandPp: number): number {
 	const base = Math.max(maxAbsPp, bandPp);
 	return Math.max(1, base * 1.15);
+}
+
+/** Lo que viene detrás del último día con datos. Es un supuesto y así se rotula. */
+export interface Camino {
+	/** Los días que se añaden al eje, sin contar el de hoy. */
+	fechas: string[];
+	/** Puntos porcentuales por activo. El índice 0 es hoy; `null` donde no pasa nada. */
+	valores: Record<string, (number | null)[]>;
+}
+
+/** Más de un año por delante no es un plan, es una adivinanza. */
+const MESES_MAXIMOS = 12;
+const MESES_MINIMOS = 3;
+
+/**
+ * Cuántos meses de futuro se dibujan. ⚠️ Nunca más que los que hay de pasado, salvo los tres
+ * primeros: con un mes de historial y doce por delante, lo que de verdad ocurrió sería una raya
+ * pegada al borde.
+ */
+export function mesesQueSeVen(meses: number | null, diasDeHistorial: number): number {
+	const caben = Math.max(MESES_MINIMOS, Math.ceil(diasDeHistorial / 30));
+	return Math.min(meses ?? MESES_MAXIMOS, caben, MESES_MAXIMOS);
+}
+
+const comoFecha = (iso: string) => {
+	const [anyo, mes, dia] = iso.split('-').map(Number);
+	return new Date(anyo, mes - 1, dia);
+};
+const comoIso = (d: Date) =>
+	`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+function camino(
+	desde: string,
+	objetivos: Pick<DriftAsset, 'ticker' | 'target'>[],
+	marcas: { dia: string; pesos: Record<string, number> }[]
+): Camino {
+	const dias = [desde];
+	const hasta = marcas[marcas.length - 1].dia;
+	for (const d = comoFecha(desde); dias[dias.length - 1] < hasta; ) {
+		d.setDate(d.getDate() + 1);
+		dias.push(comoIso(d));
+	}
+
+	const valores: Camino['valores'] = {};
+	for (const { ticker, target } of objetivos) {
+		const linea = dias.map((): number | null => null);
+		for (const { dia, pesos } of marcas) {
+			if (pesos[ticker] !== undefined) linea[dias.indexOf(dia)] = (pesos[ticker] - target) * 100;
+		}
+		valores[ticker] = linea;
+	}
+	return { fechas: dias.slice(1), valores };
+}
+
+/** Un valor por aportación: hoy, dentro de un mes, de dos… */
+export function caminoAportando(
+	desde: string,
+	objetivos: Pick<DriftAsset, 'ticker' | 'target'>[],
+	pesosPorMes: Record<string, number>[]
+): Camino | null {
+	if (pesosPorMes.length < 2) return null;
+	const hoy = comoFecha(desde).getTime();
+	return camino(
+		desde,
+		objetivos,
+		pesosPorMes.map((pesos, i) => ({ dia: comoIso(new Date(sumarMeses(hoy, i))), pesos }))
+	);
+}
+
+/** De un día para otro, y luego quieto. */
+export function caminoTraspasando(
+	desde: string,
+	objetivos: Pick<DriftAsset, 'ticker' | 'target'>[],
+	antes: Record<string, number>,
+	despues: Record<string, number>,
+	meses: number
+): Camino {
+	const manana = comoFecha(desde);
+	manana.setDate(manana.getDate() + 1);
+	const fin = new Date(sumarMeses(comoFecha(desde).getTime(), meses));
+	return camino(desde, objetivos, [
+		{ dia: desde, pesos: antes },
+		{ dia: comoIso(manana), pesos: despues },
+		{ dia: comoIso(fin), pesos: despues }
+	]);
 }

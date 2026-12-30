@@ -58,7 +58,12 @@ import { resolveInstrumentType, tipoCorregidoPorMigracion } from '$lib/instrumen
 import { calculateLookThrough } from '$lib/lookthrough';
 import { calcularConcentracion } from '$lib/concentracion';
 import { INDICES_COMPARABLES, resolveIndexKey, priceProxyOf } from '$lib/lookthrough';
-import { aportacionParaCuadrarEn, calculateTaxAwareRebalance } from '$lib/traspaso';
+import {
+	aportacionParaCuadrarEn,
+	calculateTaxAwareRebalance,
+	pesosTrasMover,
+	trayectoriaAportando
+} from '$lib/traspaso';
 import { respuestaDelMes } from '$lib/respuesta-del-mes';
 import {
 	aportadoEnElMes,
@@ -837,6 +842,24 @@ export class PortfolioStore {
 		const euros = aportacionParaCuadrarEn(this.categoriasEnEuros, meses);
 		const cambio = this.cambioAEuros(ui.baseCurrency);
 		return euros === null || !(cambio > 0) ? null : Math.ceil(euros / cambio / 10) * 10;
+	}
+
+	/** Los pesos hoy y tras cada una de las próximas `meses` aportaciones. */
+	pesosAportando(meses: number): Record<string, number>[] {
+		return trayectoriaAportando(
+			this.categoriasEnEuros,
+			this.taxAwareRebalance.contributionUsed,
+			meses
+		);
+	}
+
+	/** Los pesos de hoy y los que quedarían haciendo ya todo lo que no tributa. */
+	pesosTraspasando(): { antes: Record<string, number>; despues: Record<string, number> } {
+		const gratis = this.taxAwareRebalance.plans.flatMap((p) => p.moves).filter((m) => m.taxFree);
+		return {
+			antes: pesosTrasMover(this.categoriasEnEuros, []),
+			despues: pesosTrasMover(this.categoriasEnEuros, gratis)
+		};
 	}
 
 	/** Lo que toca hacer este mes, en una respuesta. Ver `respuesta-del-mes.ts`. */

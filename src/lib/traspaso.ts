@@ -538,6 +538,25 @@ export function trayectoriaAportando(
 	return camino;
 }
 
+/** El peso de cada activo con objetivo una vez hechos esos movimientos, sin aportar nada. */
+export function pesosTrasMover(
+	categories: CategoryInput[],
+	moves: Pick<TransferMove, 'from' | 'to' | 'amount'>[]
+): Record<string, number> {
+	const pesos: Record<string, number> = {};
+	for (const { positions } of categories) {
+		const total = sum(positions.map((p) => p.totalValue));
+		if (total <= 0) continue;
+		for (const p of positions.filter(conObjetivo)) {
+			const { ticker } = p.asset;
+			const entra = sum(moves.filter((m) => m.to.ticker === ticker).map((m) => m.amount));
+			const sale = sum(moves.filter((m) => m.from.ticker === ticker).map((m) => m.amount));
+			pesos[ticker] = (p.totalValue + entra - sale) / total;
+		}
+	}
+	return pesos;
+}
+
 /** Se redondea hacia arriba: nadie programa una transferencia de 1.873,42 €. */
 const ESCALON_APORTACION = 10;
 

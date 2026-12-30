@@ -3,6 +3,7 @@ import {
 	aportacionParaCuadrarEn,
 	calculateTaxAwareRebalance,
 	DEVIATION_BAND,
+	pesosTrasMover,
 	trayectoriaAportando
 } from './traspaso';
 import type { Asset, InstrumentType, PortfolioPosition, Transaction } from './types';
@@ -1017,6 +1018,37 @@ describe('una sola simulación para todo lo que mira hacia delante', () => {
 			{ ticker: 'SUELTA', type: 'equity', value: 1000, target: 0 }
 		]);
 		expect(Object.keys(trayectoriaAportando([{ category: 'core', positions }], 300, 1)[1])).toEqual(['A']);
+	});
+
+	it('⚠️ tras los traspasos del plan los pesos quedan en el objetivo', () => {
+		const positions = makePositions([
+			{ ticker: 'A', type: 'fund', value: 9000, target: 0.7 },
+			{ ticker: 'B', type: 'fund', value: 800, target: 0.2 },
+			{ ticker: 'C', type: 'fund', value: 200, target: 0.1 }
+		]);
+		const cartera = [{ category: 'core' as const, positions }];
+		const { plans } = calculateTaxAwareRebalance(cartera, [], { now: NOW });
+		const moves = plans.flatMap((p) => p.moves);
+		expect(moves).toHaveLength(2);
+		expect(pesosTrasMover(cartera, [])).toEqual({ A: 0.9, B: 0.08, C: 0.02 });
+		const despues = pesosTrasMover(cartera, moves);
+		expect(despues.A).toBeCloseTo(0.7, 4);
+		expect(despues.B).toBeCloseTo(0.2, 4);
+		expect(despues.C).toBeCloseTo(0.1, 4);
+	});
+
+	it('una categoría sin valor o sin objetivos no da pesos', () => {
+		const vacia = makePositions([{ ticker: 'A', type: 'fund', value: 0, target: 1 }]);
+		const suelta = makePositions([{ ticker: 'S', type: 'equity', value: 500, target: 0 }]);
+		expect(
+			pesosTrasMover(
+				[
+					{ category: 'core', positions: vacia },
+					{ category: 'stocks', positions: suelta }
+				],
+				[]
+			)
+		).toEqual({});
 	});
 
 	it('⚠️ la aportación que hace falta llega a tiempo, y diez euros menos no', () => {

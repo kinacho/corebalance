@@ -106,7 +106,7 @@ for (const lang of ['es', 'en']) {
 			content: `
 				.dashboard-header, .tabs-sticky-nav, .leccion-link, .is-lookthrough .head-text,
 				.is-lookthrough h4, .is-lookthrough .ranking ~ *, .is-drift > h4, .is-drift > .chart-sub,
-				#tour-tax .summary ~ *, .summary-row ~ *, .move .apuntar-btn { display: none !important; }
+				#tour-tax .summary ~ *, .summary-row ~ *, .move .apuntar-btn, .is-drift .compartir { display: none !important; }
 				.is-lookthrough, .is-drift { padding: 20px !important; background: var(--bg-elevated) !important; }`
 		});
 

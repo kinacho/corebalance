@@ -1,5 +1,5 @@
-import { describe, it, expect, vi } from 'vitest';
-import { reaplicarCromo, chartAxisInk, chartGrid } from './chart-theme';
+import { afterEach, describe, it, expect, vi } from 'vitest';
+import { reaplicarCromo, chartAxisInk, chartGrid, seguirTema } from './chart-theme';
 
 /**
  * Chart.js devuelve en `chart.options` las opciones **ya resueltas**: leer ahí un color que
@@ -35,5 +35,38 @@ describe('reaplicarCromo', () => {
 		const update = vi.fn();
 		expect(() => reaplicarCromo({ options: {}, update })).not.toThrow();
 		expect(update).toHaveBeenCalled();
+	});
+});
+
+describe('seguirTema y la tipografía', () => {
+	const conFuentes = (cargada: boolean) => {
+		let llega = () => {};
+		const load = vi.fn(() => new Promise<void>((listo) => (llega = listo)));
+		Object.assign(document, { fonts: { check: () => cargada, load } });
+		return { load, llega: async () => (llega(), await Promise.resolve(), await Promise.resolve()) };
+	};
+	afterEach(() => Reflect.deleteProperty(document, 'fonts'));
+
+	it('⚠️ repinta cuando llega: el lienzo se quedaba con la letra del sistema', async () => {
+		const { llega } = conFuentes(false);
+		const g = grafico('x');
+		seguirTema(() => g);
+		expect(g.update).not.toHaveBeenCalled();
+		await llega();
+		expect(g.update).toHaveBeenCalledExactlyOnceWith('none');
+	});
+
+	it('no toca un gráfico que ya se ha desmontado', async () => {
+		const { llega } = conFuentes(false);
+		const g = grafico('x');
+		seguirTema(() => g)();
+		await llega();
+		expect(g.update).not.toHaveBeenCalled();
+	});
+
+	it('si ya estaba, no la pide', () => {
+		const { load } = conFuentes(true);
+		seguirTema(() => grafico('x'));
+		expect(load).not.toHaveBeenCalled();
 	});
 });
