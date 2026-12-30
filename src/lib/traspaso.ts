@@ -139,7 +139,7 @@ export interface TaxAwareRebalanceResult {
 	contributionUsed: number;
 }
 
-interface CategoryInput {
+export interface CategoryInput {
 	category: AssetCategory;
 	positions: PortfolioPosition[];
 }
@@ -421,17 +421,17 @@ function residualDeviation(positions: PortfolioPosition[], moves: TransferMove[]
 }
 
 /**
- * Cuántos meses de aportaciones harían falta para meter todas las desviaciones
- * en la banda, sin vender nada.
+ * La cartera mes a mes si solo se aporta, sin vender nada.
  *
- * Es la cifra que da sentido a la comparación: el usuario no está eligiendo
- * entre «pagar impuestos» y «no pagarlos», está eligiendo entre corregir hoy y
- * corregir en N meses. Asume **precios constantes** y que la aportación se
- * reparte como lo hace el motor de aportaciones (proporcional al déficit). No
- * pretende predecir el futuro: pretende dimensionar la espera.
+ * Asume **precios constantes** y que la aportación se reparte como lo hace el motor de
+ * aportaciones (proporcional al déficit). No pretende predecir el futuro: pretende dimensionar la
+ * espera. De aquí salen los meses del panel, la aportación que haría falta y el camino de vuelta
+ * del gráfico, para que las tres cifras no puedan contradecirse.
+ *
+ * Devuelve `null` si no hay nada que simular.
  */
-function monthsToConverge(categories: CategoryInput[], contribution: number): number | null {
-	if (contribution <= 0) return null;
+function simular(categories: CategoryInput[], contribution: number) {
+	if (!(contribution > 0)) return null;
 
 	// Se reparte la aportación entre categorías en proporción a su capital, que es
 	// lo que mantiene la proporción entre categorías que el usuario ya tiene.
@@ -444,6 +444,7 @@ function monthsToConverge(categories: CategoryInput[], contribution: number): nu
 	if (totalCapital <= 0) return null;
 
 	const state = categories.map((c, i) => ({
+		tickers: c.positions.map((p) => p.asset.ticker),
 		values: c.positions.map((p) => p.totalValue),
 		weights: c.positions.map((p) => p.asset.targetWeight),
 		medidas: c.positions.map(conObjetivo),
@@ -451,43 +452,116 @@ function monthsToConverge(categories: CategoryInput[], contribution: number): nu
 		share: capitals[i] / totalCapital
 	}));
 
-	const withinBand = () =>
-		state.every((category) => {
-			const total = sum(category.values);
-			if (total <= 0) return true;
-			// Sólo lo que tiene objetivo, como `maxDeviation`: un activo suelto pesa lo que pesa y
-			// ninguna aportación lo corrige, así que contarlo daba «nunca» a cualquiera que tuviera uno.
-			return category.values.every(
-				(value, i) =>
-					!category.medidas[i] ||
-					Math.abs(value / total - category.weights[i]) <= DEVIATION_BAND
-			);
-		});
+	return {
+		/**
+		 * La peor desviación de lo que tiene objetivo, como `maxDeviation`: un activo suelto pesa lo
+		 * que pesa y ninguna aportación lo corrige, así que contarlo daba «nunca» a cualquiera que
+		 * tuviera uno.
+		 */
+		desviacion(): number {
+			let max = 0;
+			for (const category of state) {
+				const total = sum(category.values);
+				if (total <= 0) continue;
+				category.values.forEach((value, i) => {
+					if (category.medidas[i]) max = Math.max(max, Math.abs(value / total - category.weights[i]));
+				});
+			}
+			return max;
+		},
+		/** El peso de cada activo con objetivo dentro de su categoría. */
+		pesos(): Record<string, number> {
+			const pesos: Record<string, number> = {};
+			for (const category of state) {
+				const total = sum(category.values);
+				category.values.forEach((value, i) => {
+					if (category.medidas[i] && total > 0) pesos[category.tickers[i]] = value / total;
+				});
+			}
+			return pesos;
+		},
+		avanzarUnMes(): void {
+			for (const category of state) {
+				const budget = contribution * category.share;
+				if (budget <= 0) continue;
 
-	if (withinBand()) return 0;
+				const futureTotal = sum(category.values) + budget;
+				const deficits = category.values.map((value, i) =>
+					category.buyable[i] ? Math.max(0, futureTotal * category.weights[i] - value) : 0
+				);
+				const totalDeficit = sum(deficits);
+				if (totalDeficit <= 0) continue;
 
-	for (let month = 1; month <= MAX_CONVERGENCE_MONTHS; month++) {
-		for (const category of state) {
-			const budget = contribution * category.share;
-			if (budget <= 0) continue;
-
-			const futureTotal = sum(category.values) + budget;
-			const deficits = category.values.map((value, i) =>
-				category.buyable[i] ? Math.max(0, futureTotal * category.weights[i] - value) : 0
-			);
-			const totalDeficit = sum(deficits);
-			if (totalDeficit <= 0) continue;
-
-			const factor = totalDeficit > budget ? budget / totalDeficit : 1;
-			for (let i = 0; i < category.values.length; i++) {
-				category.values[i] += deficits[i] * factor;
+				const factor = totalDeficit > budget ? budget / totalDeficit : 1;
+				for (let i = 0; i < category.values.length; i++) {
+					category.values[i] += deficits[i] * factor;
+				}
 			}
 		}
+	};
+}
 
-		if (withinBand()) return month;
+/**
+ * Cuántos meses de aportaciones harían falta para meter todas las desviaciones en la banda, sin
+ * vender nada. Es la cifra que da sentido a la comparación: el usuario no está eligiendo entre
+ * «pagar impuestos» y «no pagarlos», está eligiendo entre corregir hoy y corregir en N meses.
+ */
+function monthsToConverge(
+	categories: CategoryInput[],
+	contribution: number,
+	tope = MAX_CONVERGENCE_MONTHS
+): number | null {
+	const simulacion = simular(categories, contribution);
+	if (!simulacion) return null;
+
+	for (let month = 0; month <= tope; month++) {
+		if (month > 0) simulacion.avanzarUnMes();
+		if (simulacion.desviacion() <= DEVIATION_BAND) return month;
 	}
-
 	return null;
+}
+
+/** El peso de cada activo con objetivo al cabo de 0, 1, 2… `meses` aportando `contribution`. */
+export function trayectoriaAportando(
+	categories: CategoryInput[],
+	contribution: number,
+	meses: number
+): Record<string, number>[] {
+	const simulacion = simular(categories, contribution);
+	if (!simulacion) return [];
+
+	const camino = [simulacion.pesos()];
+	for (let month = 1; month <= meses; month++) {
+		simulacion.avanzarUnMes();
+		camino.push(simulacion.pesos());
+	}
+	return camino;
+}
+
+/** Se redondea hacia arriba: nadie programa una transferencia de 1.873,42 €. */
+const ESCALON_APORTACION = 10;
+
+/**
+ * La pregunta al revés: cuánto habría que aportar al mes para tenerla cuadrada en `meses`.
+ *
+ * `null` si ya lo está o si ninguna cantidad lo consigue —por ejemplo, porque lo que falta comprar
+ * no tiene precio—. El resultado se comprueba con la misma simulación antes de devolverlo.
+ */
+export function aportacionParaCuadrarEn(categories: CategoryInput[], meses: number): number | null {
+	const basta = (aportacion: number) => monthsToConverge(categories, aportacion, meses) !== null;
+	const capital = sum(categories.flatMap((c) => c.positions.map((p) => p.totalValue)));
+	if (capital <= 0 || monthsToConverge(categories, ESCALON_APORTACION, 0) !== null) return null;
+
+	// Con cien veces lo que ya hay, lo que no se haya cuadrado no se cuadra aportando.
+	let alto = Math.ceil((capital * 100) / ESCALON_APORTACION);
+	if (!basta(alto * ESCALON_APORTACION)) return null;
+	let bajo = 0;
+	while (alto - bajo > 1) {
+		const medio = Math.floor((alto + bajo) / 2);
+		if (basta(medio * ESCALON_APORTACION)) alto = medio;
+		else bajo = medio;
+	}
+	return alto * ESCALON_APORTACION;
 }
 
 function sum(values: number[]): number {

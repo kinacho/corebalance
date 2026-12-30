@@ -139,25 +139,11 @@
         }
       },
       {
-        element: '#tour-rebalance',
-        // `abrir-rebalance` despliega el panel: resaltar una cabecera plegada de 86 px
-        // mientras el globo habla de «cuánto comprar este mes» enseña justo lo que no
-        // se está explicando. Lo escucha el propio panel, que es quien tiene el estado.
-        prepara: ['rebalance', 'abrir-rebalance'],
+        element: '#tour-que-hago',
         popover: {
           title: t.tour.steps.rebalance.title(),
           description: t.tour.steps.rebalance.description(),
-          side: "top" as const,
-          align: 'center' as const
-        }
-      },
-      {
-        element: '#tour-tax',
-        prepara: ['rebalance', 'abrir-tax'],
-        popover: {
-          title: t.tour.steps.tax.title(),
-          description: t.tour.steps.tax.description(),
-          side: "top" as const,
+          side: "bottom" as const,
           align: 'center' as const
         }
       },

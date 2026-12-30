@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/svelte';
 import { loadLocale } from '$lib/i18n/i18n-util.sync';
 import { setLocale } from '$lib/i18n/i18n-svelte';
+import { ui } from '$lib/stores/ui.svelte';
 import { calculateTaxAwareRebalance } from '$lib/traspaso';
 import type { InstrumentType, PortfolioPosition } from '$lib/types';
 
@@ -11,9 +12,7 @@ setLocale('es');
 /**
  * Los motores de `traspaso.ts` y `fiscal.ts` ya tienen sus propias pruebas. Esto
  * cubre el tramo que falta y que no cubre ninguna otra: que el plan calculado
- * llegue a la pantalla. La cartera de la demo viene justo en objetivo, así que
- * en el navegador este componente siempre dice «nada que mover» y el camino con
- * movimientos no se ejercitaba en ningún sitio.
+ * llegue a la pantalla, y que lo que se apunta desde él sea lo que decía.
  */
 
 function makePositions(
@@ -63,22 +62,15 @@ const store = {
 	>,
 	transactions: [] as unknown[],
 	contribution: 0,
-	/*
-	 * `holdings` decide si «apuntar este traspaso en el libro» aparece: exige el
-	 * origen en modo libro, porque de ahí sale el coste heredado. Vacío por defecto,
-	 * así que el botón no sale — lo que este fichero mide es el plan, y el botón tiene
-	 * su propio caso más abajo.
-	 */
-	holdings: {} as Record<string, { shares: number; avgCost: number; useLedger?: boolean }>,
 	effectiveHoldings: {} as Record<string, { shares: number; avgCost: number }>,
 	pricesWithFx: { WORLD: { price: 100, currency: 'EUR' } } as Record<
 		string,
 		{ price: number; currency: string }
 	>,
 	registrarTraspaso: vi.fn(),
-	seedLedgerFromManual: vi.fn(),
+	impedimentoParaApuntar: vi.fn((): unknown => null),
+	libroConSiembra: vi.fn((): unknown[] => []),
 	cambioAEuros: () => 1,
-	divisaSinCambio: vi.fn((): string | null => null),
 	precioEnEuros: (ticker: string): number => store.pricesWithFx[ticker]?.price ?? 0,
 	costeEnEuros: (ticker: string): number =>
 		(store.effectiveHoldings[ticker]?.shares ?? 0) * (store.effectiveHoldings[ticker]?.avgCost ?? 0),
@@ -98,56 +90,31 @@ vi.mock('$lib/stores/portfolio.svelte', () => ({
 	}
 }));
 
-/**
- * El panel ya no decide si está abierto: la columna abre **una herramienta a la vez**, así
- * que `abierto` y `onAlternar` vienen del padre. Se renderiza abierto porque lo que este
- * fichero comprueba es su contenido.
- */
-const ABIERTO = { props: { abierto: true, onAlternar: () => {} } };
-
 describe('TaxAwareRebalance.svelte', () => {
 	it('muestra el traspaso y lo marca como exento', async () => {
 		const TaxAwareRebalance = (await import('./TaxAwareRebalance.svelte')).default;
-		const { container } = render(TaxAwareRebalance, ABIERTO);
+		const { container } = render(TaxAwareRebalance);
 
 		// Los dos extremos del movimiento y el importe exacto que hay que mover.
-		expect(container.textContent).toContain('Vanguard Global Stock Index');
-		expect(container.textContent).toContain('Vanguard Global Bond Index');
+		expect(container.textContent).toContain('Vanguard Global Stock');
+		expect(container.textContent).toContain('Vanguard Global Bond');
 		expect(container.textContent).toMatch(/1\.?000/);
 		expect(container.textContent).toContain('Sin coste fiscal');
 		expect(container.textContent).toContain('Traspaso');
 
-		/*
-		 * Y la cifra de la cabecera dice que cuesta cero. `.cifra` es la clase compartida
-		 * de `layout.css`: estaba escrita dos veces con tintes distintos —token en un panel
-		 * y literales `rgba(...)` en el otro— y esa divergencia es lo que `a11y:contrast`
-		 * pone rojo.
-		 */
-		const cifra = container.querySelector('.cifra');
-		expect(cifra).not.toBeNull();
-		expect(cifra?.classList.contains('libre')).toBe(true);
-		/*
-		 * ⚠️ Y lleva `privacy-blur`, que es el arreglo de verdad: este panel enseñaba
-		 * **dinero sin difuminar** en modo privado, contra la convención del repo, y nadie
-		 * lo comprobaba.
-		 */
-		expect(cifra?.classList.contains('privacy-blur')).toBe(true);
+		// Y dice que cuesta cero, difuminable en modo privado como todo el dinero.
+		const cifra = container.querySelector('.summary-figure')!;
+		expect(cifra.textContent).toContain('0,00');
+		expect([...cifra.classList]).toEqual(expect.arrayContaining(['zero', 'privacy-blur']));
 	});
 
 	it('no ofrece la sección de ventas cuando todo es traspasable', async () => {
 		const TaxAwareRebalance = (await import('./TaxAwareRebalance.svelte')).default;
-		const { container } = render(TaxAwareRebalance, ABIERTO);
+		const { container } = render(TaxAwareRebalance);
 		expect(container.textContent).not.toContain('Obliga a vender');
 	});
 
-	it('pide una aportación para poder comparar las dos vías', async () => {
-		const TaxAwareRebalance = (await import('./TaxAwareRebalance.svelte')).default;
-		const { container } = render(TaxAwareRebalance, ABIERTO);
-		// Sin aportación configurada no se puede decir «tardarías N meses».
-		expect(container.textContent).toContain('Configura tu aportación mensual');
-	});
-
-	it('con aportación, compara contra los meses que tardaría aportando', async () => {
+	it('con aportación, dice que esperar no ahorra impuestos si moverlo es gratis', async () => {
 		store.contribution = 200;
 		store.taxAwareRebalance = calculateTaxAwareRebalance(
 			[{ category: 'core', positions: DEVIATED }],
@@ -156,10 +123,8 @@ describe('TaxAwareRebalance.svelte', () => {
 		);
 
 		const TaxAwareRebalance = (await import('./TaxAwareRebalance.svelte')).default;
-		const { container } = render(TaxAwareRebalance, ABIERTO);
+		const { container } = render(TaxAwareRebalance);
 
-		expect(container.textContent).toContain('meses en llegar a lo mismo');
-		// El veredicto de que esperar no ahorra impuestos, porque el plan es gratis.
 		expect(container.textContent).toContain('esperar no te ahorra impuestos');
 	});
 
@@ -204,7 +169,7 @@ describe('TaxAwareRebalance.svelte', () => {
 		);
 
 		const TaxAwareRebalance = (await import('./TaxAwareRebalance.svelte')).default;
-		const { container } = render(TaxAwareRebalance, ABIERTO);
+		const { container } = render(TaxAwareRebalance);
 
 		expect(container.textContent).toContain('Obliga a vender');
 		expect(container.textContent).toContain('Esta pérdida no la podrías compensar todavía');
@@ -215,7 +180,7 @@ describe('TaxAwareRebalance.svelte', () => {
 	});
 
 	/*
-	 * ⚠️ El cero no se quedaba en la fila: subía al total, a la cifra de la cabecera —en verde— y
+	 * ⚠️ El cero no se quedaba en la fila: subía al total, en verde, y
 	 * al veredicto, que aseguraba que el plan «no te cuesta nada».
 	 */
 	it('⚠️ una venta sin libro no se anuncia como gratis en ningún sitio', async () => {
@@ -232,11 +197,7 @@ describe('TaxAwareRebalance.svelte', () => {
 		);
 
 		const TaxAwareRebalance = (await import('./TaxAwareRebalance.svelte')).default;
-		const { container } = render(TaxAwareRebalance, ABIERTO);
-
-		const cifra = container.querySelector('.cifra');
-		expect(cifra?.textContent?.trim()).toBe('Sin calcular');
-		expect(cifra?.classList.contains('libre')).toBe(false);
+		const { container } = render(TaxAwareRebalance);
 
 		const total = container.querySelector('.summary-figure');
 		expect(total?.textContent?.trim()).toBe('Sin calcular');
@@ -249,37 +210,21 @@ describe('TaxAwareRebalance.svelte', () => {
 		store.contribution = 0;
 	});
 
-	it('dice que no hay nada que hacer cuando la cartera está en objetivo', async () => {
+	it('con la cartera en objetivo no se dibuja: lo dice la respuesta de arriba', async () => {
 		const balanced = makePositions([
 			{ ticker: 'A', name: 'Fondo A', type: 'fund', value: 6000, target: 0.6 },
 			{ ticker: 'B', name: 'Fondo B', type: 'fund', value: 4000, target: 0.4 }
 		]);
-		store.portfolioState = { positions: balanced };
-		store.taxAwareRebalance = calculateTaxAwareRebalance(
-			[{ category: 'core', positions: balanced }],
-			[],
-			{}
-		);
+		store.taxAwareRebalance = calculateTaxAwareRebalance([{ category: 'core', positions: balanced }], [], {});
 
 		const TaxAwareRebalance = (await import('./TaxAwareRebalance.svelte')).default;
-		const { container } = render(TaxAwareRebalance, ABIERTO);
-
-		expect(container.textContent).toContain('ya está en su objetivo');
-		expect(container.querySelector('.badge')).toBeNull();
-	});
-
-	it('avisa si todavía no hay precios, en vez de dar un plan sobre ceros', async () => {
-		store.prices = {};
-		const TaxAwareRebalance = (await import('./TaxAwareRebalance.svelte')).default;
-		const { container } = render(TaxAwareRebalance, ABIERTO);
-		expect(container.textContent).toContain('Esperando precios');
-		store.prices = { WORLD: { price: 100, currency: 'EUR', name: 'World', change: 0 } };
+		expect(render(TaxAwareRebalance).container.querySelector('section')).toBeNull();
 	});
 
 	/**
 	 * El plan se calculaba desde la 1.13 y **no se podía ejecutar**: había que abrir
 	 * dos libros y apuntar dos movimientos a mano, con las participaciones sacadas a
-	 * ojo. Estos dos casos fijan cuándo se ofrece hacerlo de un clic y cuándo no.
+	 * ojo. Estos dos casos fijan qué se escribe de un clic y cuándo no se escribe nada.
 	 */
 	describe('apuntar el traspaso en el libro', () => {
 		function restaurarDesviada() {
@@ -291,57 +236,44 @@ describe('TaxAwareRebalance.svelte', () => {
 			);
 		}
 
-		it('no se ofrece si el origen no lleva libro: no habría coste que heredar', async () => {
-			/*
-			 * ⚠️ Y ese es el punto entero de la 1.22.0: sin lotes FIFO en el origen, el
-			 * destino nacería contando desde el precio de hoy y su ficha diría
-			 * «plusvalía 0 €». Mejor no ofrecerlo que apuntarlo mal.
-			 */
+		it('⚠️ si falta algo no escribe, y dice de qué fondo falta', async () => {
 			restaurarDesviada();
-			store.holdings = {};
+			store.registrarTraspaso.mockClear();
+			const avisos = vi.spyOn(ui, 'addToast').mockImplementation(() => {});
+			store.impedimentoParaApuntar.mockReturnValueOnce({ motivo: 'coste', ticker: 'WORLD' });
 
 			const TaxAwareRebalance = (await import('./TaxAwareRebalance.svelte')).default;
-			const { container } = render(TaxAwareRebalance, ABIERTO);
+			const { container } = render(TaxAwareRebalance);
+			await fireEvent.click(container.querySelector('.apuntar-btn')!);
 
-			expect(container.querySelector('.apuntar-btn')).toBeNull();
+			expect(store.registrarTraspaso).not.toHaveBeenCalled();
+			expect(avisos).toHaveBeenCalledWith(expect.stringContaining('coste medio de Vanguard Global Stock'), 'error');
+			avisos.mockRestore();
 		});
 
-		it('se ofrece cuando el origen lleva libro, y escribe el par al pulsarlo', async () => {
+		it('⚠️ apunta el par con el coste y la fecha del libro sembrado, no del que hay', async () => {
 			restaurarDesviada();
-			store.holdings = { WORLD: { shares: 70, avgCost: 100, useLedger: true } };
 			store.effectiveHoldings = { WORLD: { shares: 70, avgCost: 100 } };
 			store.pricesWithFx = {
 				WORLD: { price: 100, currency: 'EUR' },
 				BONDS: { price: 100, currency: 'EUR' }
 			};
-			store.transactions = [
+			// El origen está en modo manual: su compra solo existe en el libro ya sembrado.
+			store.transactions = [];
+			store.libroConSiembra.mockReturnValue([
 				{
-					id: 'c1',
-					ticker: 'WORLD',
-					type: 'buy',
+					id: 'c1', ticker: 'WORLD', type: 'initial_balance',
 					// Fecha fija: el coste heredado arrastra su fecha, o sea aritmética de fechas.
-					date: Date.UTC(2023, 2, 12),
-					shares: 70,
-					price: 60,
-					currency: 'EUR',
-					fees: 0,
-					fxRate: 1
+					date: Date.UTC(2023, 2, 12), shares: 70, price: 60, currency: 'EUR', fees: 0, fxRate: 1
 				}
-			];
+			]);
 			store.registrarTraspaso.mockClear();
 
 			const TaxAwareRebalance = (await import('./TaxAwareRebalance.svelte')).default;
-			const { container } = render(TaxAwareRebalance, ABIERTO);
+			const { container } = render(TaxAwareRebalance);
 
 			const boton = container.querySelector('.apuntar-btn') as HTMLButtonElement;
 			expect(boton).not.toBeNull();
-
-			// Sin el cambio de una de las dos divisas no se siembra ni se apunta nada.
-			store.seedLedgerFromManual.mockClear();
-			store.divisaSinCambio.mockReturnValueOnce('SEK');
-			await fireEvent.click(boton);
-			expect(store.seedLedgerFromManual).not.toHaveBeenCalled();
-			expect(store.registrarTraspaso).not.toHaveBeenCalled();
 
 			await fireEvent.click(boton);
 
@@ -351,13 +283,8 @@ describe('TaxAwareRebalance.svelte', () => {
 			expect(plan.destino.ticker).toBe('BONDS');
 			expect(plan.sinTributar).toBe(true);
 			// El coste y la fecha heredados, que es lo que hace honesta la ficha del destino.
-			expect(plan.costeHeredado).toBeGreaterThan(0);
 			expect(plan.fechaLoteHeredado).toBe(Date.UTC(2023, 2, 12));
-			// El destino no lleva libro, así que hay que sembrarlo antes de escribir.
-			expect(store.seedLedgerFromManual).toHaveBeenCalledWith('BONDS', expect.any(Number));
-
-			store.transactions = [];
-			store.holdings = {};
+			expect(plan.costeHeredado).toBeCloseTo(600, 6); // 10 de las 70, a 60 €
 		});
 	});
 });

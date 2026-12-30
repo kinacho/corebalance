@@ -8,8 +8,7 @@
   import HistoryChart from "$lib/components/HistoryChart.svelte";
   import PendingEditsPanel from "$lib/components/PendingEditsPanel.svelte";
   import TimingCost from "$lib/components/TimingCost.svelte";
-  import RebalancePanel from "$lib/components/RebalancePanel.svelte";
-  import TaxAwareRebalance from "$lib/components/TaxAwareRebalance.svelte";
+  import QueHagoAhora from "$lib/components/QueHagoAhora.svelte";
   import DeviationTreemap from "$lib/components/DeviationTreemap.svelte";
 import CompositionBars from "$lib/components/CompositionBars.svelte";
 import DriftChart from "$lib/components/DriftChart.svelte";
@@ -75,8 +74,8 @@ import { formatCompactCurrency } from "$lib/chart-format";
    * ⚠️ Vive aquí y no dentro de cada panel porque es una decisión entre hermanos, y
    * porque es lo que acota el alto de la columna: `.sidebar` es `position: sticky` desde
    * hace tiempo y era decorativo, porque un elemento pegajoso más alto que la ventana no
-   * tiene recorrido. Con cinco acordeones independientes el peor caso era la **suma** de
-   * los cinco; ahora es el **mayor** de los cinco.
+   * tiene recorrido. Con acordeones independientes el peor caso era la **suma** de
+   * todos; ahora es el **mayor**.
    *
    * Arranca en `null` —todas cerradas, como hasta ahora— a propósito: abrir una por
    * defecto sube la columna en reposo unos 250 px y cambia lo que fotografían
@@ -84,11 +83,11 @@ import { formatCompactCurrency } from "$lib/chart-format";
    * cerrada ya informa.
    */
   let herramientaAbierta = $state<
-    "rebalance" | "tax" | "concentracion" | "projections" | "crisis" | null
+    "concentracion" | "projections" | "crisis" | null
   >(null);
 
   function alternarHerramienta(
-    id: "rebalance" | "tax" | "concentracion" | "projections" | "crisis",
+    id: "concentracion" | "projections" | "crisis",
     abrir: boolean,
   ) {
     herramientaAbierta = abrir ? id : null;
@@ -210,8 +209,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
         return;
       }
 
-      // Los dos paneles plegables se abren solos: escuchan `abrir-rebalance` y
-      // `abrir-tax`, que es donde vive su estado.
+      // Los paneles plegables se abren solos: escuchan su propio `abrir-…`.
 
       /**
        * ⚠️ **Solo ids de pestaña reales.** Antes se asignaba `activeTab = target` con
@@ -219,7 +217,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
        * dejar `activeTab` en un valor que no casa con ninguna: las tres secciones se
        * comparan con `!==`, así que **se ocultan todas a la vez** y la página se queda
        * en blanco bajo la cabecera. Lo provocó al primer intento el propio arreglo del
-       * tutorial —mandando `abrir-rebalance`, que no es una pestaña— y se vio midiendo
+       * tutorial —mandando un `abrir-…`, que no es una pestaña— y se vio midiendo
        * el paso: caja 0×0 donde debía haber un panel.
        */
       if (window.innerWidth < 1024 && DASHBOARD_TABS.some((t) => t.id === target)) {
@@ -319,6 +317,9 @@ import { formatCompactCurrency } from "$lib/chart-format";
       <!-- Hero Stats Section -->
       <HeroSummary />
 
+      <!-- La respuesta del mes, fuera de las pestañas: es a lo que se viene. -->
+      <QueHagoAhora />
+
       <!-- Navigation (Mobile Only) -->
       <div bind:this={scrollAnchor}></div>
       <div class="tabs-sticky-nav" bind:this={tabsEl}>
@@ -331,8 +332,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
             >
               <!-- Iconos de trazo, no emojis: un emoji lo dibuja la fuente del
                    sistema, cambia de estilo en cada plataforma y no hereda el
-                   color del estado activo. Los `icon` de `DASHBOARD_TABS` siguen
-                   ahí porque los usa el tour. -->
+                   color del estado activo. -->
               <span class="tab-icon" aria-hidden="true">
                 {#if tab.id === "assets"}
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -518,24 +518,11 @@ import { formatCompactCurrency } from "$lib/chart-format";
         -->
         <aside class="sidebar" class:tab-hidden={activeTab !== "rebalance"}>
           <!--
-            Grupo 1: lo que habla de TU dinero. Las tres sacan su cifra del store, así que
-            pueden afirmarla en la cabecera cerrada.
+            Grupo 1: lo que habla de TU dinero. Su cifra sale del store, así que puede
+            afirmarla en la cabecera cerrada.
           -->
           <section class="grupo">
             <h2 class="grupo-rotulo">{$LL.db.tools_group_portfolio()}</h2>
-
-            <RebalancePanel
-              result={portfolio.rebalanceResult}
-              contribution={portfolio.contribution}
-              onContributionChange={(val) => portfolio.updateContribution(val)}
-              abierto={herramientaAbierta === "rebalance"}
-              onAlternar={(abrir) => alternarHerramienta("rebalance", abrir)}
-            />
-
-            <TaxAwareRebalance
-              abierto={herramientaAbierta === "tax"}
-              onAlternar={(abrir) => alternarHerramienta("tax", abrir)}
-            />
 
             <!--
               El solapamiento de toda la cartera: qué parte del dinero acaba en la
@@ -831,6 +818,11 @@ import { formatCompactCurrency } from "$lib/chart-format";
    * rótulo **más pequeño en escritorio** que en el teléfono. Mismo dibujo que los
    * `.section-heading` que ya había dentro de los paneles.
    */
+  /* El solapamiento no se dibuja sin empresas que cruzar, y su rótulo se quedaba solo. */
+  .grupo:has(> .grupo-rotulo:only-child) {
+    display: none;
+  }
+
   .grupo-rotulo {
     font-size: var(--texto-xs);
     font-weight: 700;

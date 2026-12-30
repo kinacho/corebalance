@@ -363,8 +363,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: 1.25rem;
-		padding: 1.5rem 1rem;
-		margin-bottom: 1.5rem;
+		padding: 1.25rem 1rem;
 		border-radius: var(--radio-l);
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
@@ -409,8 +408,8 @@
 
 	.hero-metrics {
 		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: 0.6rem;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0.75rem;
 	}
 
 	.metric-card {
@@ -426,7 +425,7 @@
 			border-color 0.2s ease;
 		min-width: 0;
 		/*
-		 * Dos de las cuatro cajas se dibujan como `<button>`, así que aquí va su reseteo:
+		 * La que se puede abrir se dibuja como `<button>`, así que aquí va su reseteo:
 		 * sin él heredan el centrado y la tipografía del agente de usuario. `position` es
 		 * para el chevron, que se posiciona absoluto para no meterse en la columna del
 		 * rótulo.
@@ -445,7 +444,7 @@
 	/*
 	 * El borde solo se mueve en las cajas que se pueden abrir: es la señal de que hay
 	 * algo detrás. Antes `:hover` declaraba el mismo `border-color` que el reposo, o sea
-	 * que no hacía nada en ninguna de las cuatro.
+	 * que no hacía nada en ninguna.
 	 */
 	.metric-card.interactiva {
 		cursor: pointer;
@@ -646,23 +645,20 @@
 		font-weight: 700;
 	}
 
-
-
-
-
-
-
-
 	/*
 	 * El estado va en el color del texto con su signo delante, que es la única forma en
 	 * la que este proyecto usa `--state-positive` / `--state-negative`: son la capa de
 	 * «sube o baja», nunca el color de una entidad.
 	 */
 	.bloque-cifra.positive,
-	.bloque-pct.positive,
+	.bloque-pct.positive {
+		color: var(--state-positive);
+	}
 
 	.bloque-cifra.negative,
-	.bloque-pct.negative,
+	.bloque-pct.negative {
+		color: var(--state-negative);
+	}
 
 	.hero-actions {
 		display: flex;
@@ -777,6 +773,33 @@
 		font-weight: 800;
 	}
 
+	/*
+	 * En el teléfono el resumen se queda en lo justo: lo que tiene que caber en la primera pantalla es
+	 * la respuesta de debajo, y con cuatro cajas de dos en dos quedaba fuera.
+	 */
+	@media (max-width: 767px) {
+		.hero-summary {
+			gap: 0.9rem;
+		}
+
+		.metric-card,
+		.metric-card:hover {
+			padding: 0;
+			border: 0;
+			border-radius: 0;
+			background: none;
+		}
+
+		.metric-value {
+			font-size: var(--texto-m);
+		}
+
+		.metric-spark,
+		.hero-actions {
+			display: none;
+		}
+	}
+
 	/* Tablet / Small Desktop */
 	@media (min-width: 768px) {
 		.hero-summary {
@@ -822,7 +845,7 @@
 
 		.hero-metrics {
 			display: grid;
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 			gap: 1.5rem;
 		}
 

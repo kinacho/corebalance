@@ -56,7 +56,14 @@ import { resolveInstrumentType, tipoCorregidoPorMigracion } from '$lib/instrumen
 import { calculateLookThrough } from '$lib/lookthrough';
 import { calcularConcentracion } from '$lib/concentracion';
 import { INDICES_COMPARABLES, resolveIndexKey, priceProxyOf } from '$lib/lookthrough';
-import { calculateTaxAwareRebalance } from '$lib/traspaso';
+import { aportacionParaCuadrarEn, calculateTaxAwareRebalance } from '$lib/traspaso';
+import { respuestaDelMes } from '$lib/respuesta-del-mes';
+import {
+	aportadoEnElMes,
+	filaCompleta,
+	operacionesDeAportacion,
+	type FilaDeAportacion
+} from '$lib/aportacion-libro';
 import { meritaApuntar, type PlanDeTraspaso } from '$lib/traspaso-libro';
 
 /** Una versión de la cartera que se apartó en vez de pisarse. Ver `apartarCopia`. */
@@ -171,6 +178,11 @@ const CAMBIO_APROXIMADO: Record<string, number> = {
 	AUD: 1.65,
 	JPY: 160
 };
+
+/** Lo que falta para poder escribir en el libro de un activo. */
+export type Impedimento =
+	| { motivo: 'divisa'; divisa: string }
+	| { motivo: 'precio' | 'coste' | 'libro'; ticker: string };
 
 export class PortfolioStore {
 	// --- State (Runes) ---
@@ -806,17 +818,43 @@ export class PortfolioStore {
 		}));
 	}
 
+	private categoriasEnEuros = $derived.by(() => [
+		{ category: 'core' as const, positions: this.posicionesEnEuros(this.portfolioState) },
+		{ category: 'satellite' as const, positions: this.posicionesEnEuros(this.satelliteState) },
+		{ category: 'stocks' as const, positions: this.posicionesEnEuros(this.stockState) }
+	]);
+
 	taxAwareRebalance = $derived.by(() =>
-		calculateTaxAwareRebalance(
-			[
-				{ category: 'core' as const, positions: this.posicionesEnEuros(this.portfolioState) },
-				{ category: 'satellite' as const, positions: this.posicionesEnEuros(this.satelliteState) },
-				{ category: 'stocks' as const, positions: this.posicionesEnEuros(this.stockState) }
-			],
-			this.transactions,
-			{ contribution: this.contribution * this.cambioAEuros(ui.baseCurrency) }
-		)
+		calculateTaxAwareRebalance(this.categoriasEnEuros, this.transactions, {
+			contribution: this.contribution * this.cambioAEuros(ui.baseCurrency)
+		})
 	);
+
+	/** Cuánto habría que aportar al mes para tenerla cuadrada en `meses`, en la divisa que se mira. */
+	aportacionParaCuadrarEn(meses: number): number | null {
+		const euros = aportacionParaCuadrarEn(this.categoriasEnEuros, meses);
+		const cambio = this.cambioAEuros(ui.baseCurrency);
+		return euros === null || !(cambio > 0) ? null : Math.ceil(euros / cambio / 10) * 10;
+	}
+
+	/** Lo que toca hacer este mes, en una respuesta. Ver `respuesta-del-mes.ts`. */
+	respuestaDelMes = $derived.by(() =>
+		respuestaDelMes({
+			nucleo: this.portfolioState.positions,
+			resto: [...this.satelliteState.positions, ...this.stockState.positions],
+			hayPrecios: Object.keys(this.prices).length > 0,
+			aportacion: this.rebalanceResult,
+			plan: this.taxAwareRebalance,
+			aportadoEsteMes: this.aportadoEsteMes
+		})
+	);
+
+	/** Euros ya apuntados este mes como compra en el núcleo, que es donde va la aportación. */
+	aportadoEsteMes = $derived.by(() => {
+		// El mes cambia sin que cambie nada más: se mira de nuevo con cada sondeo de precios.
+		void this.timestamp;
+		return aportadoEnElMes(this.transactions, this.coreAssets.map((a) => a.ticker), Date.now());
+	});
 
 	/**
 	 * Exposición real por región y sector, y solapamiento entre posiciones.
@@ -1899,30 +1937,117 @@ export class PortfolioStore {
 	 * Devuelve la divisa cuyo cambio falta —y entonces no ha tocado nada—, o `null`.
 	 */
 	seedLedgerFromManual(ticker: string, fecha: number): string | null {
+		if (this.holdings[ticker]?.useLedger) return null;
+		const siembra = this.siembraDe(ticker, fecha);
+		if (siembra === 'sin-cambio') return this.prices[ticker]?.currency || 'EUR';
+
+		this.escribirEnElLibro(siembra ? [siembra] : [], [ticker]);
+		return null;
+	}
+
+	/** El saldo inicial con el que un activo manual entraría en modo libro, o `null` si no lleva. */
+	private siembraDe(ticker: string, fecha: number): Transaction | null | 'sin-cambio' {
 		const manual = this.holdings[ticker];
-		if (manual?.useLedger) return null;
-
 		const shares = manual?.shares ?? 0;
-		if (shares > 0 && !this.transactions.some((t) => t.ticker === ticker)) {
-			const currency = this.prices[ticker]?.currency || 'EUR';
-			const fxRate = this.cambioParaApuntar(currency);
-			if (fxRate === null) return currency;
+		if (manual?.useLedger || !(shares > 0) || this.transactions.some((t) => t.ticker === ticker)) return null;
 
-			// El coste medio manual está en divisa del activo, que es lo que espera una
-			// transacción: `avgCost` se compara con el precio de cotización.
-			this.addTransaction({
-				id: crypto.randomUUID(),
-				ticker,
-				type: 'initial_balance',
-				date: fecha,
-				shares,
-				price: manual?.avgCost ?? 0,
-				currency,
-				fees: 0,
-				fxRate
-			});
+		const currency = this.prices[ticker]?.currency || 'EUR';
+		const fxRate = this.cambioParaApuntar(currency);
+		if (fxRate === null) return 'sin-cambio';
+
+		// El coste medio manual está en divisa del activo, que es lo que espera una
+		// transacción: `avgCost` se compara con el precio de cotización.
+		return {
+			id: crypto.randomUUID(),
+			ticker,
+			type: 'initial_balance',
+			date: fecha,
+			shares,
+			price: manual?.avgCost ?? 0,
+			currency,
+			fees: 0,
+			fxRate
+		};
+	}
+
+	/** Operaciones nuevas y paso a modo libro **en una sola escritura**. */
+	private escribirEnElLibro(operaciones: Transaction[], tickers: string[]) {
+		this.transactions = [...this.transactions, ...operaciones];
+		const holdings = { ...this.holdings };
+		for (const ticker of tickers) {
+			holdings[ticker] = { ...(holdings[ticker] ?? { shares: 0, avgCost: 0 }), useLedger: true };
 		}
-		this.toggleLedger(ticker, true);
+		this.holdings = holdings;
+		this.saveToStorage();
+	}
+
+	/** El libro tal y como quedaría con estos activos ya sembrados, para planificar sobre él. */
+	libroConSiembra(tickers: string[], fecha: number): Transaction[] {
+		const siembras = tickers.map((t) => this.siembraDe(t, fecha));
+		return [...this.transactions, ...siembras.filter((s): s is Transaction => !!s && s !== 'sin-cambio')];
+	}
+
+	/**
+	 * Qué impide apuntar en el libro de estos activos. `null` si se puede.
+	 *
+	 * ⚠️ Lo que se escribe aquí decide el coste y la plusvalía para siempre, así que lo que no se
+	 * sabe se pide antes: sin coste medio, el saldo inicial entraría a 0 € y el libro daría por
+	 * ganancia el valor entero; y un libro apagado que no cuadra con las participaciones puestas a
+	 * mano las cambiaría al encenderse.
+	 */
+	impedimentoParaApuntar(...tickers: string[]): Impedimento | null {
+		const base = this.cambioParaApuntar(ui.baseCurrency);
+		if (base === null) return { motivo: 'divisa', divisa: ui.baseCurrency };
+
+		for (const ticker of tickers) {
+			const activo = [...this.coreAssets, ...this.satelliteAssets, ...this.stockAssets].find((a) => a.ticker === ticker);
+			if (!this.prices[ticker] && activo?.manualInterestRate === undefined) return { motivo: 'precio', ticker };
+
+			const divisa = this.divisaSinCambio(ticker);
+			if (divisa) return { motivo: 'divisa', divisa };
+
+			const manual = this.holdings[ticker];
+			if (!manual || manual.useLedger) continue;
+			if (this.transactions.some((t) => t.ticker === ticker)) {
+				const enLibro = this.ledgerHoldings[ticker]?.shares ?? 0;
+				if (Math.abs(enLibro - manual.shares) > 0.001) return { motivo: 'libro', ticker };
+			} else if (manual.shares > 0 && !(manual.avgCost > 0)) {
+				return { motivo: 'coste', ticker };
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * Apunta la aportación del mes: una compra por activo, todas o ninguna, en una sola escritura.
+	 * Los importes llegan en la divisa en la que se mira la cartera. Devuelve lo que lo impide.
+	 */
+	apuntarAportacion(filas: FilaDeAportacion[], fecha: number): Impedimento | null {
+		const completas = filas.filter(filaCompleta);
+		if (completas.length === 0) return null;
+
+		const tickers = completas.map((f) => f.ticker);
+		const impedimento = this.impedimentoParaApuntar(...tickers);
+		if (impedimento) return impedimento;
+
+		const aEuros = this.cambioParaApuntar(ui.baseCurrency)!;
+		const compras = operacionesDeAportacion(
+			completas.map((f) => ({ ...f, importe: f.importe * aEuros })),
+			{
+				fecha,
+				divisaDe: (ticker) => {
+					const currency = this.prices[ticker]?.currency || 'EUR';
+					return { currency, fxRate: this.cambioParaApuntar(currency)! };
+				},
+				nuevoId: () => crypto.randomUUID()
+			}
+		);
+		// El saldo inicial va delante: con la misma fecha, el orden del array es el del libro.
+		const siembras = tickers.map((t) => this.siembraDe(t, fecha));
+		this.escribirEnElLibro(
+			[...siembras.filter((t): t is Transaction => !!t && t !== 'sin-cambio'), ...compras],
+			tickers
+		);
 		return null;
 	}
 
@@ -1934,14 +2059,15 @@ export class PortfolioStore {
 	 * plan llega ya calculado por `planificarTraspaso`, que es quien reusa
 	 * `buildFifoLots` + `simulateSale`: aquí no se reimplementa FIFO.
 	 *
-	 * Una sola escritura para las dos, por el mismo motivo que `addTransactions`:
+	 * Una sola escritura para todo —y con ella el paso a modo libro de quien fuera en manual—:
 	 * dos llamadas serían dos guardados y dos recálculos de `ledgerHoldings`, que es
 	 * un `$derived` sobre todo el array — y, peor, dejarían un instante en el que la
 	 * cartera tiene el dinero en ningún sitio.
 	 */
 	registrarTraspaso(plan: PlanDeTraspaso) {
 		if (!meritaApuntar(plan)) return;
-		if (this.divisaSinCambio(plan.origen.ticker, plan.destino.ticker)) return;
+		const pareja = [plan.origen.ticker, plan.destino.ticker];
+		if (this.divisaSinCambio(...pareja)) return;
 
 		const transferId = crypto.randomUUID();
 		// El plan viene en euros y las filas del libro van en la divisa del fondo.
@@ -2000,7 +2126,11 @@ export class PortfolioStore {
 			...(plan.fechaLoteHeredado !== null ? { carriedLotDate: plan.fechaLoteHeredado } : {})
 		};
 
-		this.addTransactions([salida, entrada]);
+		const siembras = pareja.map((t) => this.siembraDe(t, plan.fecha));
+		this.escribirEnElLibro(
+			[...siembras.filter((t): t is Transaction => !!t && t !== 'sin-cambio'), salida, entrada],
+			pareja
+		);
 	}
 
 	/**

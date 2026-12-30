@@ -161,6 +161,11 @@
 
 		--border-subtle: rgba(255, 255, 255, 0.08);
 
+		/* La respuesta del mes: la única superficie invertida, clara sobre oscuro y al revés. */
+		--papel: #f2f1ec;
+		--tinta: #101014;
+		--tinta-suave: #4b4b57;
+
 		/*
 		 * El borde que WCAG 1.4.11 exige a 3:1: límites de controles interactivos,
 		 * estados activos y —sobre todo— el anillo de foco. Medido 3,39 sobre el
@@ -471,6 +476,10 @@
 		 * no va de texto.
 		 */
 		--border-subtle: rgba(17, 17, 24, 0.16);
+
+		--papel: #14141a;
+		--tinta: #ffffff;
+		--tinta-suave: #c4c4d2;
 		--border-strong: #8a8aa0;
 		--track: rgba(17, 17, 24, 0.18);
 
@@ -815,8 +824,6 @@
 	.bloque-cifra,
 	.bloque-pct,
 	.bloque-aportado-valor,
-	.mover-valor,
-	.mover-pct,
 	.aviso-coste {
 		font-variant-numeric: tabular-nums;
 	}

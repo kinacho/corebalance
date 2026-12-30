@@ -279,9 +279,9 @@ export const STORAGE_KEY_COMPARED_INDEX = 'corebalance_comparar_indice';
 
 /** Tabs del dashboard */
 export const DASHBOARD_TABS = [
-	{ id: 'assets', label: 'Activos', icon: '📊' },
-	{ id: 'rebalance', label: 'Estrategia', icon: '🎯' },
-	{ id: 'charts', label: 'Gráficos', icon: '🍩' }
+	{ id: 'assets' },
+	{ id: 'rebalance' },
+	{ id: 'charts' }
 ] as const;
 
 export type TabId = 'assets' | 'rebalance' | 'charts';

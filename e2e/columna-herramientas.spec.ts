@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
-import { sembrarCartera, abrirDashboard, FONDOS_DESVIADOS } from './util/cartera';
+import { sembrarCartera, abrirDashboard, CON_OBJETIVOS, FONDOS_DESVIADOS } from './util/cartera';
 
 /**
  * La columna de herramientas abre **una a la vez**, y eso hay que comprobarlo en un
  * navegador por dos razones distintas.
  *
  * La primera es que es la afirmación de diseño de todo el rediseño y no la comprobaba
- * nadie: cinco paneles independientes se convirtieron en cinco que se excluyen, con el
+ * nadie: varios paneles independientes se convirtieron en otros que se excluyen, con el
  * estado en el padre.
  *
  * La segunda es el riesgo que solo existe en el teléfono: al abrir una, la que estuviera
@@ -14,11 +14,10 @@ import { sembrarCartera, abrirDashboard, FONDOS_DESVIADOS } from './util/cartera
  * de tocar puede irse de la pantalla. Un unitario no lo ve —no hay layout— y una captura
  * tampoco, porque lo que falla es el movimiento entre dos estados.
  *
- * Se siembran `FONDOS_DESVIADOS` para que el panel fiscal tenga algo que proponer: con la
- * cartera en objetivo su cifra de cabecera no se dibuja, y este fichero mide cabeceras.
+ * Se siembran `FONDOS_DESVIADOS` porque el solapamiento solo se dibuja con fondos indexados.
  */
 
-const PANELES = ['#tour-rebalance', '#tour-tax', '#tour-concentracion', '#tour-projections', '#tour-crisis'];
+const PANELES = ['#tour-concentracion', '#tour-projections', '#tour-crisis'];
 
 /** Los ids de los paneles que están abiertos ahora mismo. */
 const abiertos = (page: import('@playwright/test').Page) =>
@@ -37,8 +36,8 @@ test.describe('columna de herramientas', () => {
 	test('solo una herramienta puede estar abierta a la vez', async ({ page }) => {
 		expect(await abiertos(page)).toEqual([]);
 
-		await page.locator('#tour-rebalance .panel-header').click();
-		expect(await abiertos(page)).toEqual(['#tour-rebalance']);
+		await page.locator('#tour-concentracion .panel-header').click();
+		expect(await abiertos(page)).toEqual(['#tour-concentracion']);
 
 		// Abrir otra cierra la anterior: es la afirmación de diseño.
 		await page.locator('#tour-crisis .panel-header').click();
@@ -57,27 +56,30 @@ test.describe('columna de herramientas', () => {
 		 * plegadas y los guards de contraste miden cero por no haber mirado.
 		 */
 		await page.evaluate(() =>
-			window.dispatchEvent(new CustomEvent('tour-step', { detail: { target: 'abrir-tax' } }))
+			window.dispatchEvent(new CustomEvent('tour-step', { detail: { target: 'abrir-concentracion' } }))
 		);
-		await expect(page.locator('#tour-tax')).toHaveAttribute('data-abierta', 'true');
-		expect(await abiertos(page)).toEqual(['#tour-tax']);
+		await expect(page.locator('#tour-concentracion')).toHaveAttribute('data-abierta', 'true');
+		expect(await abiertos(page)).toEqual(['#tour-concentracion']);
 	});
 
 	test('la cabecera cerrada dice una cifra o un supuesto, y los distingue', async ({ page }) => {
 		/*
-		 * La política honesta: las tres primeras hablan de la cartera (clase `.cifra`), y
+		 * La política honesta: la primera habla de la cartera (clase `.cifra`), y
 		 * los dos simuladores enseñan **sus supuestos** (clase `.supuesto`), porque sus
 		 * números salen de deslizadores locales que ni se guardan. Que no se puedan
 		 * confundir es el punto, así que se comprueba que ningún simulador dibuja `.cifra`.
 		 */
-		await expect(page.locator('#tour-tax .cifra')).toHaveCount(1);
+		// Con dos fondos que se pisan: sin solapamiento no hay cifra que enseñar.
+		await sembrarCartera(page, CON_OBJETIVOS);
+		await abrirDashboard(page);
+		await expect(page.locator('#tour-concentracion .cifra')).toHaveCount(1);
 		await expect(page.locator('#tour-projections .supuesto')).toHaveCount(1);
 		await expect(page.locator('#tour-crisis .supuesto')).toHaveCount(1);
 		await expect(page.locator('#tour-projections .cifra')).toHaveCount(0);
 		await expect(page.locator('#tour-crisis .cifra')).toHaveCount(0);
 
-		// Y el dinero va difuminado en modo privado. Al panel fiscal le faltaba.
-		await expect(page.locator('#tour-tax .cifra')).toHaveClass(/privacy-blur/);
+		// Y va difuminada en modo privado.
+		await expect(page.locator('#tour-concentracion .cifra')).toHaveClass(/privacy-blur/);
 	});
 });
 
@@ -89,7 +91,7 @@ test.describe('columna de herramientas en móvil', () => {
 		await abrirDashboard(page);
 		// En móvil la columna es la pestaña «rebalance» del carrusel de pestañas.
 		await page.locator('.mobile-tabs button, .tabs-sticky-nav button').nth(1).click();
-		await page.locator('#tour-rebalance').waitFor({ state: 'visible' });
+		await page.locator('#tour-concentracion').waitFor({ state: 'visible' });
 	});
 
 	test('la cabecera con cifra no estrangula el texto ni encoge el objetivo táctil', async ({
@@ -124,7 +126,7 @@ test.describe('columna de herramientas en móvil', () => {
 	test('⚠️ tampoco entre dos vecinas, donde el navegador no lo compensa', async ({ page }) => {
 		// Medido antes de seguir la cabecera desde la app: de 430 a −273.
 		for (const [abierta, tocada] of [
-			['rebalance', 'tax'],
+			['concentracion', 'projections'],
 			['projections', 'crisis']
 		]) {
 			await page.evaluate(
@@ -156,9 +158,9 @@ test.describe('columna de herramientas en móvil', () => {
 		 * que se abre el **primero** de la columna y se toca el **último**.
 		 */
 		await page.evaluate(() =>
-			window.dispatchEvent(new CustomEvent('tour-step', { detail: { target: 'abrir-rebalance' } }))
+			window.dispatchEvent(new CustomEvent('tour-step', { detail: { target: 'abrir-concentracion' } }))
 		);
-		await expect(page.locator('#tour-rebalance')).toHaveAttribute('data-abierta', 'true');
+		await expect(page.locator('#tour-concentracion')).toHaveAttribute('data-abierta', 'true');
 		await page.locator('#tour-crisis .panel-header').scrollIntoViewIfNeeded();
 
 		const salto = await page.evaluate(async () => {

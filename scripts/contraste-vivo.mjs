@@ -565,18 +565,16 @@ try {
 			 * era `e2e/tema.spec.ts`, que sí lo abre.
 			 */
 			/*
-			 * Los cinco, y no uno. ⚠️ **Cuatro de los cinco estaban en ese hueco**: la
+			 * Todos, y no uno. ⚠️ **Los demás estaban en ese hueco**: la
 			 * pasada solo abría el de solapamiento, así que el contenido de los otros
-			 * cuatro nunca se midió y salía en cero por no haberse mirado.
+			 * nunca se midió y salía en cero por no haberse mirado.
 			 *
 			 * Con una herramienta abierta a la vez, abrir la siguiente cierra la anterior:
-			 * son cinco escenas de una herramienta cada una en vez de una escena con cinco
+			 * son varias escenas de una herramienta cada una en vez de una escena con todas
 			 * abiertas. Es más cobertura y ~4 s más por tema, en un script que ya está
 			 * fuera de CI a propósito.
 			 */
 			for (const [objetivo, etiqueta, sel] of [
-				['abrir-rebalance', 'panel rebalanceo', '#tour-rebalance'],
-				['abrir-tax', 'panel fiscal', '#tour-tax'],
 				['abrir-concentracion', 'panel solapamiento', '#tour-concentracion'],
 				['abrir-projections', 'panel proyección', '#tour-projections'],
 				['abrir-crisis', 'panel crisis', '#tour-crisis']

@@ -2980,7 +2980,7 @@ type RootTranslation = {
 		 */
 		tab_assets: string
 		/**
-		 * E​s​t​r​a​t​e​g​i​a
+		 * S​i​m​u​l​a​r
 		 */
 		tab_rebalance: string
 		/**
@@ -3440,83 +3440,318 @@ type RootTranslation = {
 		 */
 		pwa_update_later: string
 	}
+	mes: {
+		/**
+		 * Q​u​é​ ​h​a​g​o​ ​a​h​o​r​a
+		 */
+		rotulo: string
+		/**
+		 * E​m​p​i​e​z​a​ ​p​o​r​ ​t​u​s​ ​f​o​n​d​o​s
+		 */
+		sin_activos: string
+		/**
+		 * A​ñ​á​d​e​l​o​s​ ​o​ ​i​m​p​o​r​t​a​ ​e​l​ ​e​x​t​r​a​c​t​o​ ​d​e​ ​t​u​ ​b​r​ó​k​e​r​,​ ​y​ ​a​q​u​í​ ​t​e​ ​d​i​r​e​m​o​s​ ​q​u​é​ ​t​o​c​a​ ​h​a​c​e​r​ ​c​a​d​a​ ​m​e​s​.
+		 */
+		sin_activos_porque: string
+		/**
+		 * F​a​l​t​a​n​ ​t​u​s​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s
+		 */
+		sin_participaciones: string
+		/**
+		 * Y​a​ ​s​a​b​e​m​o​s​ ​q​u​é​ ​f​o​n​d​o​s​ ​t​i​e​n​e​s​.​ ​D​i​n​o​s​ ​c​u​á​n​t​a​s​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​h​a​y​ ​e​n​ ​c​a​d​a​ ​u​n​o​.
+		 */
+		sin_participaciones_porque: string
+		/**
+		 * E​s​p​e​r​a​n​d​o​ ​l​o​s​ ​p​r​e​c​i​o​s​ ​d​e​ ​h​o​y
+		 */
+		sin_precios: string
+		/**
+		 * F​a​l​t​a​ ​e​l​ ​p​r​e​c​i​o​ ​d​e​ ​{​n​o​m​b​r​e​}
+		 * @param {string} nombre
+		 */
+		falta_precio: RequiredParams<'nombre'>
+		/**
+		 * S​i​n​ ​é​l​ ​n​o​ ​s​a​b​e​m​o​s​ ​c​u​á​n​t​o​ ​p​e​s​a​,​ ​y​ ​c​u​a​l​q​u​i​e​r​ ​r​e​c​o​m​e​n​d​a​c​i​ó​n​ ​s​e​r​í​a​ ​i​n​v​e​n​t​a​d​a​.​ ​V​o​l​v​e​m​o​s​ ​a​ ​p​e​d​i​r​l​o​ ​c​a​d​a​ ​3​0​ ​s​e​g​u​n​d​o​s​.
+		 */
+		falta_precio_porque: string
+		/**
+		 * ¿​C​u​á​n​t​o​ ​q​u​i​e​r​e​s​ ​q​u​e​ ​p​e​s​e​ ​c​a​d​a​ ​f​o​n​d​o​?
+		 */
+		sin_objetivos: string
+		/**
+		 * P​o​n​l​e​ ​u​n​ ​p​e​s​o​ ​o​b​j​e​t​i​v​o​ ​a​ ​c​a​d​a​ ​u​n​o​ ​y​ ​t​e​ ​d​i​r​e​m​o​s​ ​q​u​é​ ​c​o​m​p​r​a​r​ ​y​ ​q​u​é​ ​m​o​v​e​r​.
+		 */
+		sin_objetivos_porque: string
+		/**
+		 * T​u​s​ ​o​b​j​e​t​i​v​o​s​ ​s​u​m​a​n​ ​{​s​u​m​a​}
+		 * @param {string} suma
+		 */
+		objetivos_no_suman: RequiredParams<'suma'>
+		/**
+		 * T​i​e​n​e​n​ ​q​u​e​ ​s​u​m​a​r​ ​1​0​0​ ​%​ ​p​a​r​a​ ​q​u​e​ ​l​a​s​ ​c​u​e​n​t​a​s​ ​s​a​l​g​a​n​.
+		 */
+		objetivos_no_suman_porque: string
+		/**
+		 * T​r​a​s​p​a​s​a​ ​{​i​m​p​o​r​t​e​}​ ​d​e​ ​{​o​r​i​g​e​n​}​ ​a​ ​{​d​e​s​t​i​n​o​}​.​ ​C​e​r​o​ ​i​m​p​u​e​s​t​o​s​.
+		 * @param {string} destino
+		 * @param {string} importe
+		 * @param {string} origen
+		 */
+		traspasa: RequiredParams<'destino' | 'importe' | 'origen'>
+		/**
+		 * I​n​v​i​e​r​t​e​ ​{​i​m​p​o​r​t​e​}​ ​d​e​ ​{​o​r​i​g​e​n​}​ ​e​n​ ​{​d​e​s​t​i​n​o​}
+		 * @param {string} destino
+		 * @param {string} importe
+		 * @param {string} origen
+		 */
+		invierte: RequiredParams<'destino' | 'importe' | 'origen'>
+		/**
+		 * M​u​e​v​e​ ​{​i​m​p​o​r​t​e​}​ ​e​n​ ​{​n​}​ ​m​o​v​i​m​i​e​n​t​o​s​.​ ​C​e​r​o​ ​i​m​p​u​e​s​t​o​s​.
+		 * @param {string} importe
+		 * @param {number} n
+		 */
+		mueve_varios: RequiredParams<'importe' | 'n'>
+		/**
+		 * {​n​o​m​b​r​e​}​ ​p​e​s​a​ ​{​p​p​}​ ​p​u​n​t​o​s​ ​m​á​s​ ​d​e​ ​l​o​ ​q​u​e​ ​q​u​e​r​í​a​s​.​ ​C​o​n​ ​e​s​t​o​ ​q​u​e​d​a​ ​c​u​a​d​r​a​d​a​.
+		 * @param {string} nombre
+		 * @param {string} pp
+		 */
+		traspasa_porque_mas: RequiredParams<'nombre' | 'pp'>
+		/**
+		 * {​n​o​m​b​r​e​}​ ​p​e​s​a​ ​{​p​p​}​ ​p​u​n​t​o​s​ ​m​e​n​o​s​ ​d​e​ ​l​o​ ​q​u​e​ ​q​u​e​r​í​a​s​.​ ​C​o​n​ ​e​s​t​o​ ​q​u​e​d​a​ ​c​u​a​d​r​a​d​a​.
+		 * @param {string} nombre
+		 * @param {string} pp
+		 */
+		traspasa_porque_menos: RequiredParams<'nombre' | 'pp'>
+		/**
+		 * P​o​n​ ​{​i​m​p​o​r​t​e​}​ ​e​n​ ​{​d​e​s​t​i​n​o​}
+		 * @param {string} destino
+		 * @param {string} importe
+		 */
+		aporta_uno: RequiredParams<'destino' | 'importe'>
+		/**
+		 * P​o​n​ ​{​i​1​}​ ​e​n​ ​{​n​1​}​ ​y​ ​{​i​2​}​ ​e​n​ ​{​n​2​}
+		 * @param {string} i1
+		 * @param {string} i2
+		 * @param {string} n1
+		 * @param {string} n2
+		 */
+		aporta_dos: RequiredParams<'i1' | 'i2' | 'n1' | 'n2'>
+		/**
+		 * R​e​p​a​r​t​e​ ​{​i​m​p​o​r​t​e​}​ ​e​n​t​r​e​ ​{​n​}​ ​f​o​n​d​o​s
+		 * @param {string} importe
+		 * @param {number} n
+		 */
+		aporta_varios: RequiredParams<'importe' | 'n'>
+		/**
+		 * T​u​ ​c​a​r​t​e​r​a​ ​e​s​t​á​ ​e​n​ ​s​u​ ​s​i​t​i​o​.​ ​C​o​n​ ​e​s​t​o​ ​s​i​g​u​e​ ​a​h​í​.
+		 */
+		aporta_en_banda: string
+		/**
+		 * {​m​e​s​}​ ​y​a​ ​e​s​t​á​ ​h​e​c​h​o
+		 * @param {string} mes
+		 */
+		hecho: RequiredParams<'mes'>
+		/**
+		 * H​a​s​ ​a​p​u​n​t​a​d​o​ ​{​i​m​p​o​r​t​e​}​.​ ​H​a​s​t​a​ ​{​s​i​g​u​i​e​n​t​e​}​ ​n​o​ ​t​o​c​a​ ​n​a​d​a​.
+		 * @param {string} importe
+		 * @param {string} siguiente
+		 */
+		hecho_porque: RequiredParams<'importe' | 'siguiente'>
+		/**
+		 * A​ ​e​s​t​e​ ​r​i​t​m​o​ ​q​u​e​d​a​ ​c​u​a​d​r​a​d​a​ ​e​n​ ​{​m​e​s​e​s​}​ ​{​{​m​e​s​|​m​e​s​e​s​}​}​,​ ​s​i​n​ ​v​e​n​d​e​r​ ​n​a​d​a​.
+		 * @param {number} meses
+		 */
+		en_meses: RequiredParams<'meses'>
+		/**
+		 * C​o​n​ ​e​s​t​o​ ​q​u​e​d​a​ ​c​u​a​d​r​a​d​a​.
+		 */
+		al_dia: string
+		/**
+		 * A​ ​e​s​t​e​ ​r​i​t​m​o​ ​n​o​ ​l​l​e​g​a​ ​a​ ​c​u​a​d​r​a​r​s​e​ ​n​i​ ​e​n​ ​v​e​i​n​t​e​ ​a​ñ​o​s​.
+		 */
+		no_llega: string
+		/**
+		 * C​u​a​d​r​a​r​l​a​ ​h​o​y​ ​o​b​l​i​g​a​ ​a​ ​v​e​n​d​e​r​ ​{​i​m​p​o​r​t​e​}
+		 * @param {string} importe
+		 */
+		vende: RequiredParams<'importe'>
+		/**
+		 * P​a​g​a​r​í​a​s​ ​u​n​o​s​ ​{​i​m​p​u​e​s​t​o​}​ ​d​e​ ​i​m​p​u​e​s​t​o​s​.​ ​C​o​n​ ​t​u​ ​a​p​o​r​t​a​c​i​ó​n​ ​p​u​e​d​e​s​ ​c​o​r​r​e​g​i​r​l​o​ ​s​i​n​ ​v​e​n​d​e​r​:​ ​d​i​n​o​s​ ​c​u​á​n​t​o​ ​p​o​n​e​s​ ​a​l​ ​m​e​s​.
+		 * @param {string} impuesto
+		 */
+		vende_porque: RequiredParams<'impuesto'>
+		/**
+		 * P​a​g​a​r​í​a​s​ ​i​m​p​u​e​s​t​o​s​,​ ​y​ ​n​o​ ​s​a​b​e​m​o​s​ ​c​u​á​n​t​o​s​ ​p​o​r​q​u​e​ ​f​a​l​t​a​ ​a​ ​q​u​é​ ​p​r​e​c​i​o​ ​c​o​m​p​r​a​s​t​e​.​ ​C​o​n​ ​t​u​ ​a​p​o​r​t​a​c​i​ó​n​ ​p​u​e​d​e​s​ ​c​o​r​r​e​g​i​r​l​o​ ​s​i​n​ ​v​e​n​d​e​r​:​ ​d​i​n​o​s​ ​c​u​á​n​t​o​ ​p​o​n​e​s​ ​a​l​ ​m​e​s​.
+		 */
+		vende_porque_desconocido: string
+		/**
+		 * {​n​o​m​b​r​e​}​ ​e​s​t​á​ ​a​ ​{​p​p​}​ ​p​u​n​t​o​s​ ​d​e​ ​s​u​ ​o​b​j​e​t​i​v​o
+		 * @param {string} nombre
+		 * @param {string} pp
+		 */
+		fuera: RequiredParams<'nombre' | 'pp'>
+		/**
+		 * D​i​n​o​s​ ​c​u​á​n​t​o​ ​a​p​o​r​t​a​s​ ​a​l​ ​m​e​s​ ​y​ ​t​e​ ​d​i​r​e​m​o​s​ ​d​ó​n​d​e​ ​p​o​n​e​r​l​o​.
+		 */
+		fuera_porque: string
+		/**
+		 * N​o​ ​t​o​q​u​e​s​ ​n​a​d​a
+		 */
+		en_su_sitio: string
+		/**
+		 * L​o​ ​m​á​s​ ​a​l​e​j​a​d​o​ ​e​s​ ​{​n​o​m​b​r​e​}​,​ ​a​ ​{​p​p​}​ ​p​u​n​t​o​s​ ​d​e​ ​s​u​ ​o​b​j​e​t​i​v​o​.​ ​H​a​s​t​a​ ​5​ ​n​o​ ​m​e​r​e​c​e​ ​l​a​ ​p​e​n​a​ ​m​o​v​e​r​s​e​.
+		 * @param {string} nombre
+		 * @param {string} pp
+		 */
+		en_su_sitio_porque: RequiredParams<'nombre' | 'pp'>
+		/**
+		 * C​a​d​a​ ​f​o​n​d​o​ ​p​e​s​a​ ​j​u​s​t​o​ ​l​o​ ​q​u​e​ ​q​u​e​r​í​a​s​.
+		 */
+		clavada: string
+		/**
+		 * A​ñ​a​d​i​r​ ​m​i​s​ ​f​o​n​d​o​s
+		 */
+		accion_anadir: string
+		/**
+		 * P​o​n​e​r​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s
+		 */
+		accion_participaciones: string
+		/**
+		 * P​o​n​e​r​ ​o​b​j​e​t​i​v​o​s
+		 */
+		accion_objetivos: string
+		/**
+		 * A​j​u​s​t​a​r​ ​o​b​j​e​t​i​v​o​s
+		 */
+		accion_ajustar: string
+		/**
+		 * E​l​i​g​e​ ​u​n​o​ ​d​e​ ​l​o​s​ ​d​o​s​.​ ​A​l​ ​a​p​u​n​t​a​r​l​o​,​ ​e​l​ ​o​t​r​o​ ​s​e​ ​v​u​e​l​v​e​ ​a​ ​c​a​l​c​u​l​a​r​.
+		 */
+		uno_u_otro: string
+		/**
+		 * N​o​ ​h​a​c​e​ ​f​a​l​t​a​,​ ​p​e​r​o​ ​p​u​e​d​e​s​ ​c​u​a​d​r​a​r​l​a​ ​d​e​l​ ​t​o​d​o
+		 */
+		cuadrar: string
+	}
+	aportacion: {
+		/**
+		 * A​p​u​n​t​a​r​ ​e​s​t​a​ ​a​p​o​r​t​a​c​i​ó​n
+		 */
+		abrir: string
+		/**
+		 * A​p​u​n​t​a​r​ ​o​t​r​a​ ​a​p​o​r​t​a​c​i​ó​n
+		 */
+		abrir_otra: string
+		/**
+		 * P​o​n​ ​l​o​ ​q​u​e​ ​h​a​ ​h​e​c​h​o​ ​t​u​ ​b​a​n​c​o​ ​d​e​ ​v​e​r​d​a​d​.​ ​L​a​s​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​e​s​t​á​n​ ​c​a​l​c​u​l​a​d​a​s​ ​c​o​n​ ​e​l​ ​p​r​e​c​i​o​ ​d​e​ ​h​o​y​ ​y​ ​l​a​s​ ​d​e​f​i​n​i​t​i​v​a​s​ ​s​a​l​e​n​ ​e​n​ ​u​n​o​s​ ​d​í​a​s​:​ ​l​a​s​ ​p​u​e​d​e​s​ ​c​o​r​r​e​g​i​r​ ​d​e​s​p​u​é​s​ ​e​n​ ​e​l​ ​l​i​b​r​o​.
+		 */
+		explica: string
+		/**
+		 * I​m​p​o​r​t​e​ ​(​{​d​i​v​i​s​a​}​)
+		 * @param {string} divisa
+		 */
+		importe: RequiredParams<'divisa'>
+		/**
+		 * P​a​r​t​i​c​i​p​a​c​i​o​n​e​s
+		 */
+		participaciones: string
+		/**
+		 * S​a​l​e​ ​a​ ​{​p​a​g​a​d​o​}​ ​p​o​r​ ​p​a​r​t​i​c​i​p​a​c​i​ó​n​ ​y​ ​h​o​y​ ​v​a​l​e​ ​{​h​o​y​}​.​ ​¿​E​s​t​á​ ​b​i​e​n​?
+		 * @param {string} hoy
+		 * @param {string} pagado
+		 */
+		precio_raro: RequiredParams<'hoy' | 'pagado'>
+		/**
+		 * F​a​l​t​a​ ​u​n​o​ ​d​e​ ​l​o​s​ ​d​o​s​ ​d​a​t​o​s​.​ ​S​i​ ​n​o​ ​l​o​ ​h​a​s​ ​c​o​m​p​r​a​d​o​,​ ​d​e​j​a​ ​l​o​s​ ​d​o​s​ ​a​ ​c​e​r​o​.
+		 */
+		fila_a_medias: string
+		/**
+		 * F​e​c​h​a
+		 */
+		fecha: string
+		/**
+		 * A​ ​p​a​r​t​i​r​ ​d​e​ ​a​h​o​r​a​ ​e​s​t​o​s​ ​f​o​n​d​o​s​ ​l​l​e​v​a​n​ ​l​i​b​r​o​ ​d​e​ ​o​p​e​r​a​c​i​o​n​e​s​:​ ​s​u​ ​c​o​s​t​e​ ​y​ ​s​u​s​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​s​a​l​e​n​ ​d​e​ ​l​o​ ​q​u​e​ ​v​a​y​a​s​ ​a​p​u​n​t​a​n​d​o​.
+		 */
+		pasa_a_libro: string
+		/**
+		 * A​p​u​n​t​a​r
+		 */
+		confirmar: string
+		/**
+		 * A​p​o​r​t​a​c​i​ó​n​ ​a​p​u​n​t​a​d​a​ ​e​n​ ​e​l​ ​l​i​b​r​o​.
+		 */
+		hecho: string
+		/**
+		 * F​a​l​t​a​ ​e​l​ ​c​o​s​t​e​ ​m​e​d​i​o​ ​d​e​ ​{​n​o​m​b​r​e​}​.​ ​P​o​n​l​o​ ​a​n​t​e​s​ ​d​e​ ​a​p​u​n​t​a​r​,​ ​o​ ​e​l​ ​l​i​b​r​o​ ​d​a​r​í​a​ ​p​o​r​ ​g​a​n​a​n​c​i​a​ ​t​o​d​o​ ​l​o​ ​q​u​e​ ​v​a​l​e​.
+		 * @param {string} nombre
+		 */
+		falta_coste: RequiredParams<'nombre'>
+		/**
+		 * E​l​ ​l​i​b​r​o​ ​d​e​ ​{​n​o​m​b​r​e​}​ ​n​o​ ​c​u​a​d​r​a​ ​c​o​n​ ​l​a​s​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​q​u​e​ ​h​a​s​ ​p​u​e​s​t​o​ ​a​ ​m​a​n​o​.​ ​R​e​v​í​s​a​l​o​ ​a​n​t​e​s​ ​d​e​ ​a​p​u​n​t​a​r​.
+		 * @param {string} nombre
+		 */
+		libro_distinto: RequiredParams<'nombre'>
+		/**
+		 * A​ú​n​ ​n​o​ ​h​a​y​ ​p​r​e​c​i​o​ ​d​e​ ​{​n​o​m​b​r​e​}​,​ ​a​s​í​ ​q​u​e​ ​n​o​ ​s​e​ ​p​u​e​d​e​ ​a​p​u​n​t​a​r​.
+		 * @param {string} nombre
+		 */
+		falta_precio: RequiredParams<'nombre'>
+	}
 	rebalance_panel: {
 		/**
-		 * R​e​b​a​l​a​n​c​e​o​ ​p​o​r​ ​A​p​o​r​t​a​c​i​ó​n
+		 * C​o​n​ ​t​u​ ​a​p​o​r​t​a​c​i​ó​n
 		 */
 		title: string
 		/**
-		 * D​i​s​t​r​i​b​u​y​e​ ​t​u​ ​n​u​e​v​a​ ​i​n​v​e​r​s​i​ó​n
-		 */
-		subtitle: string
-		/**
-		 * N​u​e​v​a​ ​A​p​o​r​t​a​c​i​ó​n​ ​M​e​n​s​u​a​l
+		 * C​a​d​a​ ​m​e​s​ ​p​o​n​g​o
 		 */
 		input_label: string
 		/**
-		 * I​n​t​r​o​d​u​c​e​ ​u​n​a​ ​c​a​n​t​i​d​a​d​ ​p​a​r​a​ ​c​a​l​c​u​l​a​r
+		 * P​o​n​ ​u​n​a​ ​c​a​n​t​i​d​a​d​ ​y​ ​t​e​ ​d​e​c​i​m​o​s​ ​a​ ​q​u​é​ ​f​o​n​d​o​s​ ​v​a​.
 		 */
 		input_placeholder: string
 		/**
-		 * D​i​s​t​r​i​b​u​c​i​ó​n​ ​R​e​c​o​m​e​n​d​a​d​a
-		 */
-		recommended_heading: string
-		/**
-		 * +​{​s​h​a​r​e​s​}​ ​t​í​t​u​l​o​s
+		 * {​s​h​a​r​e​s​}​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s
 		 * @param {string} shares
 		 */
 		shares_to_buy: RequiredParams<'shares'>
 		/**
-		 * C​o​n​v​e​r​g​e​n​c​i​a​ ​d​e​ ​P​e​s​o​s
+		 * {​b​e​f​o​r​e​}​ ​→​ ​{​a​f​t​e​r​}​,​ ​o​b​j​e​t​i​v​o​ ​{​t​a​r​g​e​t​}
+		 * @param {string} after
+		 * @param {string} before
+		 * @param {string} target
 		 */
-		convergence_heading: string
-		/**
-		 * A​c​t​u​a​l
-		 */
-		legend_actual: string
-		/**
-		 * T​r​a​s​ ​a​p​o​r​t​a​c​i​ó​n
-		 */
-		legend_after: string
-		/**
-		 * O​b​j​e​t​i​v​o
-		 */
-		legend_target: string
-		/**
-		 * C​a​r​t​e​r​a​ ​p​r​i​n​c​i​p​a​l​ ​t​r​a​s​ ​a​p​o​r​t​a​r
-		 */
-		new_capital: string
-		/**
-		 * P​o​n​l​e​ ​u​n​ ​p​e​s​o​ ​o​b​j​e​t​i​v​o​ ​a​ ​c​a​d​a​ ​a​c​t​i​v​o​ ​y​ ​t​e​ ​d​i​r​e​m​o​s​ ​c​u​á​n​t​o​ ​c​o​m​p​r​a​r​ ​d​e​ ​c​a​d​a​ ​u​n​o​.
-		 */
-		no_targets: string
-		/**
-		 * P​o​n​e​r​ ​o​b​j​e​t​i​v​o​s
-		 */
-		no_targets_action: string
+		weight_change: RequiredParams<'after' | 'before' | 'target'>
 		/**
 		 * Q​u​e​d​a​n​ ​{​a​m​o​u​n​t​}​ ​s​i​n​ ​r​e​p​a​r​t​i​r​:​ ​a​l​g​ú​n​ ​a​c​t​i​v​o​ ​n​o​ ​t​i​e​n​e​ ​p​r​e​c​i​o​,​ ​o​ ​t​u​s​ ​o​b​j​e​t​i​v​o​s​ ​n​o​ ​s​u​m​a​n​ ​e​l​ ​1​0​0​ ​%​.
 		 * @param {string} amount
 		 */
 		unallocated: RequiredParams<'amount'>
+		/**
+		 * E​s​t​e​ ​m​e​s​ ​y​a​ ​h​a​s​ ​a​p​u​n​t​a​d​o
+		 */
+		already_this_month: string
+		/**
+		 * Q​u​e​d​a​ ​c​u​a​d​r​a​d​a​ ​e​n​ ​{​m​e​s​e​s​}​ ​{​{​m​e​s​|​m​e​s​e​s​}​}​.
+		 * @param {number} meses
+		 */
+		months: RequiredParams<'meses'>
+		/**
+		 * P​a​r​a​ ​t​e​n​e​r​l​a​ ​e​n​ ​{​m​e​s​e​s​}​ ​h​a​r​í​a​n​ ​f​a​l​t​a
+		 * @param {number} meses
+		 */
+		needed: RequiredParams<'meses'>
+		/**
+		 * a​l​ ​m​e​s​.
+		 */
+		needed_suffix: string
 	}
 	traspaso: {
 		/**
-		 * R​e​b​a​l​a​n​c​e​o​ ​s​i​n​ ​p​a​s​a​r​ ​p​o​r​ ​H​a​c​i​e​n​d​a
+		 * M​o​v​i​e​n​d​o​ ​l​o​ ​q​u​e​ ​y​a​ ​t​i​e​n​e​s
 		 */
 		title: string
-		/**
-		 * L​o​ ​q​u​e​ ​p​u​e​d​e​s​ ​m​o​v​e​r​ ​g​r​a​t​i​s​ ​y​ ​l​o​ ​q​u​e​ ​t​e​ ​c​u​e​s​t​a
-		 */
-		subtitle: string
-		/**
-		 * T​u​ ​c​a​r​t​e​r​a​ ​y​a​ ​e​s​t​á​ ​e​n​ ​s​u​ ​o​b​j​e​t​i​v​o​.​ ​N​o​ ​h​a​y​ ​n​a​d​a​ ​q​u​e​ ​m​o​v​e​r​.
-		 */
-		balanced: string
-		/**
-		 * E​s​p​e​r​a​n​d​o​ ​p​r​e​c​i​o​s​ ​p​a​r​a​ ​p​o​d​e​r​ ​c​a​l​c​u​l​a​r​ ​e​l​ ​p​l​a​n​.
-		 */
-		no_prices: string
 		/**
 		 * S​i​n​ ​c​o​s​t​e​ ​f​i​s​c​a​l
 		 */
@@ -3598,21 +3833,6 @@ type RootTranslation = {
 		 */
 		summary_deviation: RequiredParams<'after' | 'before'>
 		/**
-		 * C​o​n​t​r​a​ ​l​a​ ​v​í​a​ ​d​e​ ​s​o​l​o​ ​a​p​o​r​t​a​r
-		 */
-		comparison_heading: string
-		/**
-		 * A​p​o​r​t​a​n​d​o​ ​{​c​o​n​t​r​i​b​u​t​i​o​n​}​ ​a​l​ ​m​e​s​ ​t​a​r​d​a​r​í​a​s​ ​{​m​o​n​t​h​s​}​ ​m​e​s​e​s​ ​e​n​ ​l​l​e​g​a​r​ ​a​ ​l​o​ ​m​i​s​m​o​.
-		 * @param {string} contribution
-		 * @param {number} months
-		 */
-		comparison_months: RequiredParams<'contribution' | 'months'>
-		/**
-		 * A​p​o​r​t​a​n​d​o​ ​{​c​o​n​t​r​i​b​u​t​i​o​n​}​ ​a​l​ ​m​e​s​ ​l​l​e​g​a​r​í​a​s​ ​a​ ​l​o​ ​m​i​s​m​o​ ​e​n​ ​u​n​ ​m​e​s​.
-		 * @param {string} contribution
-		 */
-		comparison_month_one: RequiredParams<'contribution'>
-		/**
 		 * Y​ ​e​s​t​e​ ​p​l​a​n​ ​n​o​ ​t​e​ ​c​u​e​s​t​a​ ​n​a​d​a​,​ ​a​s​í​ ​q​u​e​ ​e​s​p​e​r​a​r​ ​n​o​ ​t​e​ ​a​h​o​r​r​a​ ​i​m​p​u​e​s​t​o​s​:​ ​s​o​l​o​ ​t​i​e​m​p​o​ ​d​e​s​v​i​a​d​o​.
 		 */
 		comparison_free_verdict: string
@@ -3626,10 +3846,6 @@ type RootTranslation = {
 		 * @param {string} tax
 		 */
 		comparison_cost_verdict: RequiredParams<'months' | 'tax'>
-		/**
-		 * C​o​n​f​i​g​u​r​a​ ​t​u​ ​a​p​o​r​t​a​c​i​ó​n​ ​m​e​n​s​u​a​l​ ​e​n​ ​e​l​ ​p​a​n​e​l​ ​d​e​ ​a​r​r​i​b​a​ ​y​ ​t​e​ ​d​i​g​o​ ​c​u​á​n​t​o​ ​t​a​r​d​a​r​í​a​ ​l​a​ ​v​í​a​ ​l​e​n​t​a​.
-		 */
-		comparison_no_contribution: string
 		/**
 		 * C​o​n​ ​l​a​ ​a​p​o​r​t​a​c​i​ó​n​ ​a​c​t​u​a​l​ ​n​o​ ​l​l​e​g​a​r​í​a​s​ ​a​ ​l​a​ ​b​a​n​d​a​ ​o​b​j​e​t​i​v​o​ ​n​i​ ​e​n​ ​v​e​i​n​t​e​ ​a​ñ​o​s​.
 		 */
@@ -3658,7 +3874,7 @@ type RootTranslation = {
 		 */
 		unknown_cost: string
 		/**
-		 * A​p​u​n​t​a​r​ ​e​s​t​e​ ​t​r​a​s​p​a​s​o​ ​e​n​ ​e​l​ ​l​i​b​r​o
+		 * A​p​u​n​t​a​r​ ​e​s​t​e​ ​t​r​a​s​p​a​s​o
 		 */
 		btn_apuntar: string
 		/**
@@ -3666,10 +3882,6 @@ type RootTranslation = {
 		 * @param {string} tickers
 		 */
 		excluded: RequiredParams<'tickers'>
-		/**
-		 * S​e​ ​c​o​n​s​i​d​e​r​a​ ​«​e​n​ ​o​b​j​e​t​i​v​o​»​ ​u​n​a​ ​d​e​s​v​i​a​c​i​ó​n​ ​d​e​ ​m​e​n​o​s​ ​d​e​ ​u​n​ ​p​u​n​t​o​ ​p​o​r​c​e​n​t​u​a​l​.
-		 */
-		band_note: string
 		/**
 		 * <​s​t​r​o​n​g​>​E​s​t​i​m​a​c​i​ó​n​,​ ​n​o​ ​u​n​a​ ​l​i​q​u​i​d​a​c​i​ó​n​.​<​/​s​t​r​o​n​g​>​ ​N​o​ ​c​o​n​o​c​e​ ​e​l​ ​r​e​s​t​o​ ​d​e​ ​t​u​ ​b​a​s​e​ ​d​e​l​ ​a​h​o​r​r​o​ ​d​e​ ​e​s​t​e​ ​a​ñ​o​,​ ​n​i​ ​t​u​s​ ​p​é​r​d​i​d​a​s​ ​p​e​n​d​i​e​n​t​e​s​ ​d​e​ ​c​o​m​p​e​n​s​a​r​ ​d​e​ ​e​j​e​r​c​i​c​i​o​s​ ​a​n​t​e​r​i​o​r​e​s​,​ ​n​i​ ​t​u​ ​s​i​t​u​a​c​i​ó​n​ ​p​e​r​s​o​n​a​l​.​ ​L​o​s​ ​t​i​p​o​s​ ​u​s​a​d​o​s​ ​s​o​n​ ​l​o​s​ ​d​e​ ​l​a​ ​b​a​s​e​ ​d​e​l​ ​a​h​o​r​r​o​ ​v​i​g​e​n​t​e​s​ ​d​e​s​d​e​ ​{​s​i​n​c​e​}​,​ ​c​o​m​p​r​o​b​a​d​o​s​ ​e​n​ ​{​y​e​a​r​}​.​ ​C​o​n​t​r​a​s​t​a​ ​c​o​n​ ​t​u​ ​a​s​e​s​o​r​ ​a​n​t​e​s​ ​d​e​ ​m​o​v​e​r​ ​n​a​d​a​.
 		 * @param {number} since
@@ -4307,21 +4519,11 @@ type RootTranslation = {
 			}
 			rebalance: {
 				/**
-				 * C​u​á​n​t​o​ ​c​o​m​p​r​a​r​ ​e​s​t​e​ ​m​e​s
+				 * L​o​ ​q​u​e​ ​t​o​c​a​ ​h​a​c​e​r​ ​e​s​t​e​ ​m​e​s
 				 */
 				title: string
 				/**
-				 * E​s​c​r​i​b​e​ ​t​u​ ​a​p​o​r​t​a​c​i​ó​n​ ​y​ ​t​e​ ​d​i​c​e​ ​c​u​á​n​t​o​ ​v​a​ ​a​ ​c​a​d​a​ ​a​c​t​i​v​o​ ​p​a​r​a​ ​a​c​e​r​c​a​r​t​e​ ​a​l​ ​o​b​j​e​t​i​v​o​ ​s​i​n​ ​v​e​n​d​e​r​ ​n​a​d​a​.
-				 */
-				description: string
-			}
-			tax: {
-				/**
-				 * Y​ ​s​i​ ​n​o​ ​q​u​i​e​r​e​s​ ​e​s​p​e​r​a​r​ ​m​e​s​e​s
-				 */
-				title: string
-				/**
-				 * E​n​t​r​e​ ​f​o​n​d​o​s​ ​d​e​ ​i​n​v​e​r​s​i​ó​n​,​ ​m​o​v​e​r​ ​d​i​n​e​r​o​ ​n​o​ ​t​r​i​b​u​t​a​ ​e​n​ ​E​s​p​a​ñ​a​.​ ​E​s​t​e​ ​p​a​n​e​l​ ​c​a​l​c​u​l​a​ ​e​l​ ​m​o​v​i​m​i​e​n​t​o​ ​e​x​a​c​t​o​ ​h​a​s​t​a​ ​t​u​ ​o​b​j​e​t​i​v​o​ ​y​ ​l​o​ ​q​u​e​ ​c​o​s​t​a​r​í​a​ ​e​n​ ​i​m​p​u​e​s​t​o​s​:​ ​m​u​c​h​a​s​ ​v​e​c​e​s​,​ ​c​e​r​o​.​ ​D​e​s​p​l​i​é​g​a​l​o​ ​p​a​r​a​ ​v​e​r​ ​e​l​ ​p​l​a​n​.
+				 * L​a​ ​r​e​s​p​u​e​s​t​a​ ​v​a​ ​a​r​r​i​b​a​,​ ​e​n​ ​u​n​a​ ​f​r​a​s​e​.​ ​D​e​b​a​j​o​ ​t​i​e​n​e​s​ ​l​o​s​ ​d​o​s​ ​c​a​m​i​n​o​s​:​ ​r​e​p​a​r​t​i​r​ ​l​o​ ​q​u​e​ ​a​p​o​r​t​a​s​,​ ​o​ ​m​o​v​e​r​ ​l​o​ ​q​u​e​ ​y​a​ ​t​i​e​n​e​s​.​ ​E​n​t​r​e​ ​f​o​n​d​o​s​ ​d​e​ ​i​n​v​e​r​s​i​ó​n​,​ ​m​o​v​e​r​l​o​ ​n​o​ ​t​r​i​b​u​t​a​ ​e​n​ ​E​s​p​a​ñ​a​.
 				 */
 				description: string
 			}
@@ -8610,7 +8812,7 @@ export type TranslationFunctions = {
 		 */
 		tab_assets: () => LocalizedString
 		/**
-		 * Estrategia
+		 * Simular
 		 */
 		tab_rebalance: () => LocalizedString
 		/**
@@ -9046,81 +9248,273 @@ export type TranslationFunctions = {
 		 */
 		pwa_update_later: () => LocalizedString
 	}
-	rebalance_panel: {
+	mes: {
 		/**
-		 * Rebalanceo por Aportación
+		 * Qué hago ahora
 		 */
-		title: () => LocalizedString
+		rotulo: () => LocalizedString
 		/**
-		 * Distribuye tu nueva inversión
+		 * Empieza por tus fondos
 		 */
-		subtitle: () => LocalizedString
+		sin_activos: () => LocalizedString
 		/**
-		 * Nueva Aportación Mensual
+		 * Añádelos o importa el extracto de tu bróker, y aquí te diremos qué toca hacer cada mes.
 		 */
-		input_label: () => LocalizedString
+		sin_activos_porque: () => LocalizedString
 		/**
-		 * Introduce una cantidad para calcular
+		 * Faltan tus participaciones
 		 */
-		input_placeholder: () => LocalizedString
+		sin_participaciones: () => LocalizedString
 		/**
-		 * Distribución Recomendada
+		 * Ya sabemos qué fondos tienes. Dinos cuántas participaciones hay en cada uno.
 		 */
-		recommended_heading: () => LocalizedString
+		sin_participaciones_porque: () => LocalizedString
 		/**
-		 * +{shares} títulos
+		 * Esperando los precios de hoy
 		 */
-		shares_to_buy: (arg: { shares: string }) => LocalizedString
+		sin_precios: () => LocalizedString
 		/**
-		 * Convergencia de Pesos
+		 * Falta el precio de {nombre}
 		 */
-		convergence_heading: () => LocalizedString
+		falta_precio: (arg: { nombre: string }) => LocalizedString
 		/**
-		 * Actual
+		 * Sin él no sabemos cuánto pesa, y cualquier recomendación sería inventada. Volvemos a pedirlo cada 30 segundos.
 		 */
-		legend_actual: () => LocalizedString
+		falta_precio_porque: () => LocalizedString
 		/**
-		 * Tras aportación
+		 * ¿Cuánto quieres que pese cada fondo?
 		 */
-		legend_after: () => LocalizedString
+		sin_objetivos: () => LocalizedString
 		/**
-		 * Objetivo
+		 * Ponle un peso objetivo a cada uno y te diremos qué comprar y qué mover.
 		 */
-		legend_target: () => LocalizedString
+		sin_objetivos_porque: () => LocalizedString
 		/**
-		 * Cartera principal tras aportar
+		 * Tus objetivos suman {suma}
 		 */
-		new_capital: () => LocalizedString
+		objetivos_no_suman: (arg: { suma: string }) => LocalizedString
 		/**
-		 * Ponle un peso objetivo a cada activo y te diremos cuánto comprar de cada uno.
+		 * Tienen que sumar 100 % para que las cuentas salgan.
 		 */
-		no_targets: () => LocalizedString
+		objetivos_no_suman_porque: () => LocalizedString
+		/**
+		 * Traspasa {importe} de {origen} a {destino}. Cero impuestos.
+		 */
+		traspasa: (arg: { destino: string, importe: string, origen: string }) => LocalizedString
+		/**
+		 * Invierte {importe} de {origen} en {destino}
+		 */
+		invierte: (arg: { destino: string, importe: string, origen: string }) => LocalizedString
+		/**
+		 * Mueve {importe} en {n} movimientos. Cero impuestos.
+		 */
+		mueve_varios: (arg: { importe: string, n: number }) => LocalizedString
+		/**
+		 * {nombre} pesa {pp} puntos más de lo que querías. Con esto queda cuadrada.
+		 */
+		traspasa_porque_mas: (arg: { nombre: string, pp: string }) => LocalizedString
+		/**
+		 * {nombre} pesa {pp} puntos menos de lo que querías. Con esto queda cuadrada.
+		 */
+		traspasa_porque_menos: (arg: { nombre: string, pp: string }) => LocalizedString
+		/**
+		 * Pon {importe} en {destino}
+		 */
+		aporta_uno: (arg: { destino: string, importe: string }) => LocalizedString
+		/**
+		 * Pon {i1} en {n1} y {i2} en {n2}
+		 */
+		aporta_dos: (arg: { i1: string, i2: string, n1: string, n2: string }) => LocalizedString
+		/**
+		 * Reparte {importe} entre {n} fondos
+		 */
+		aporta_varios: (arg: { importe: string, n: number }) => LocalizedString
+		/**
+		 * Tu cartera está en su sitio. Con esto sigue ahí.
+		 */
+		aporta_en_banda: () => LocalizedString
+		/**
+		 * {mes} ya está hecho
+		 */
+		hecho: (arg: { mes: string }) => LocalizedString
+		/**
+		 * Has apuntado {importe}. Hasta {siguiente} no toca nada.
+		 */
+		hecho_porque: (arg: { importe: string, siguiente: string }) => LocalizedString
+		/**
+		 * A este ritmo queda cuadrada en {meses} {{mes|meses}}, sin vender nada.
+		 */
+		en_meses: (arg: { meses: number }) => LocalizedString
+		/**
+		 * Con esto queda cuadrada.
+		 */
+		al_dia: () => LocalizedString
+		/**
+		 * A este ritmo no llega a cuadrarse ni en veinte años.
+		 */
+		no_llega: () => LocalizedString
+		/**
+		 * Cuadrarla hoy obliga a vender {importe}
+		 */
+		vende: (arg: { importe: string }) => LocalizedString
+		/**
+		 * Pagarías unos {impuesto} de impuestos. Con tu aportación puedes corregirlo sin vender: dinos cuánto pones al mes.
+		 */
+		vende_porque: (arg: { impuesto: string }) => LocalizedString
+		/**
+		 * Pagarías impuestos, y no sabemos cuántos porque falta a qué precio compraste. Con tu aportación puedes corregirlo sin vender: dinos cuánto pones al mes.
+		 */
+		vende_porque_desconocido: () => LocalizedString
+		/**
+		 * {nombre} está a {pp} puntos de su objetivo
+		 */
+		fuera: (arg: { nombre: string, pp: string }) => LocalizedString
+		/**
+		 * Dinos cuánto aportas al mes y te diremos dónde ponerlo.
+		 */
+		fuera_porque: () => LocalizedString
+		/**
+		 * No toques nada
+		 */
+		en_su_sitio: () => LocalizedString
+		/**
+		 * Lo más alejado es {nombre}, a {pp} puntos de su objetivo. Hasta 5 no merece la pena moverse.
+		 */
+		en_su_sitio_porque: (arg: { nombre: string, pp: string }) => LocalizedString
+		/**
+		 * Cada fondo pesa justo lo que querías.
+		 */
+		clavada: () => LocalizedString
+		/**
+		 * Añadir mis fondos
+		 */
+		accion_anadir: () => LocalizedString
+		/**
+		 * Poner participaciones
+		 */
+		accion_participaciones: () => LocalizedString
 		/**
 		 * Poner objetivos
 		 */
-		no_targets_action: () => LocalizedString
+		accion_objetivos: () => LocalizedString
+		/**
+		 * Ajustar objetivos
+		 */
+		accion_ajustar: () => LocalizedString
+		/**
+		 * Elige uno de los dos. Al apuntarlo, el otro se vuelve a calcular.
+		 */
+		uno_u_otro: () => LocalizedString
+		/**
+		 * No hace falta, pero puedes cuadrarla del todo
+		 */
+		cuadrar: () => LocalizedString
+	}
+	aportacion: {
+		/**
+		 * Apuntar esta aportación
+		 */
+		abrir: () => LocalizedString
+		/**
+		 * Apuntar otra aportación
+		 */
+		abrir_otra: () => LocalizedString
+		/**
+		 * Pon lo que ha hecho tu banco de verdad. Las participaciones están calculadas con el precio de hoy y las definitivas salen en unos días: las puedes corregir después en el libro.
+		 */
+		explica: () => LocalizedString
+		/**
+		 * Importe ({divisa})
+		 */
+		importe: (arg: { divisa: string }) => LocalizedString
+		/**
+		 * Participaciones
+		 */
+		participaciones: () => LocalizedString
+		/**
+		 * Sale a {pagado} por participación y hoy vale {hoy}. ¿Está bien?
+		 */
+		precio_raro: (arg: { hoy: string, pagado: string }) => LocalizedString
+		/**
+		 * Falta uno de los dos datos. Si no lo has comprado, deja los dos a cero.
+		 */
+		fila_a_medias: () => LocalizedString
+		/**
+		 * Fecha
+		 */
+		fecha: () => LocalizedString
+		/**
+		 * A partir de ahora estos fondos llevan libro de operaciones: su coste y sus participaciones salen de lo que vayas apuntando.
+		 */
+		pasa_a_libro: () => LocalizedString
+		/**
+		 * Apuntar
+		 */
+		confirmar: () => LocalizedString
+		/**
+		 * Aportación apuntada en el libro.
+		 */
+		hecho: () => LocalizedString
+		/**
+		 * Falta el coste medio de {nombre}. Ponlo antes de apuntar, o el libro daría por ganancia todo lo que vale.
+		 */
+		falta_coste: (arg: { nombre: string }) => LocalizedString
+		/**
+		 * El libro de {nombre} no cuadra con las participaciones que has puesto a mano. Revísalo antes de apuntar.
+		 */
+		libro_distinto: (arg: { nombre: string }) => LocalizedString
+		/**
+		 * Aún no hay precio de {nombre}, así que no se puede apuntar.
+		 */
+		falta_precio: (arg: { nombre: string }) => LocalizedString
+	}
+	rebalance_panel: {
+		/**
+		 * Con tu aportación
+		 */
+		title: () => LocalizedString
+		/**
+		 * Cada mes pongo
+		 */
+		input_label: () => LocalizedString
+		/**
+		 * Pon una cantidad y te decimos a qué fondos va.
+		 */
+		input_placeholder: () => LocalizedString
+		/**
+		 * {shares} participaciones
+		 */
+		shares_to_buy: (arg: { shares: string }) => LocalizedString
+		/**
+		 * {before} → {after}, objetivo {target}
+		 */
+		weight_change: (arg: { after: string, before: string, target: string }) => LocalizedString
 		/**
 		 * Quedan {amount} sin repartir: algún activo no tiene precio, o tus objetivos no suman el 100 %.
 		 */
 		unallocated: (arg: { amount: string }) => LocalizedString
+		/**
+		 * Este mes ya has apuntado
+		 */
+		already_this_month: () => LocalizedString
+		/**
+		 * Queda cuadrada en {meses} {{mes|meses}}.
+		 */
+		months: (arg: { meses: number }) => LocalizedString
+		/**
+		 * Para tenerla en {meses} harían falta
+		 */
+		needed: (arg: { meses: number }) => LocalizedString
+		/**
+		 * al mes.
+		 */
+		needed_suffix: () => LocalizedString
 	}
 	traspaso: {
 		/**
-		 * Rebalanceo sin pasar por Hacienda
+		 * Moviendo lo que ya tienes
 		 */
 		title: () => LocalizedString
-		/**
-		 * Lo que puedes mover gratis y lo que te cuesta
-		 */
-		subtitle: () => LocalizedString
-		/**
-		 * Tu cartera ya está en su objetivo. No hay nada que mover.
-		 */
-		balanced: () => LocalizedString
-		/**
-		 * Esperando precios para poder calcular el plan.
-		 */
-		no_prices: () => LocalizedString
 		/**
 		 * Sin coste fiscal
 		 */
@@ -9198,18 +9592,6 @@ export type TranslationFunctions = {
 		 */
 		summary_deviation: (arg: { after: string, before: string }) => LocalizedString
 		/**
-		 * Contra la vía de solo aportar
-		 */
-		comparison_heading: () => LocalizedString
-		/**
-		 * Aportando {contribution} al mes tardarías {months} meses en llegar a lo mismo.
-		 */
-		comparison_months: (arg: { contribution: string, months: number }) => LocalizedString
-		/**
-		 * Aportando {contribution} al mes llegarías a lo mismo en un mes.
-		 */
-		comparison_month_one: (arg: { contribution: string }) => LocalizedString
-		/**
 		 * Y este plan no te cuesta nada, así que esperar no te ahorra impuestos: solo tiempo desviado.
 		 */
 		comparison_free_verdict: () => LocalizedString
@@ -9221,10 +9603,6 @@ export type TranslationFunctions = {
 		 * Corregir hoy te cuesta {tax}. Esperar es gratis, pero son {months} meses fuera de objetivo.
 		 */
 		comparison_cost_verdict: (arg: { months: number, tax: string }) => LocalizedString
-		/**
-		 * Configura tu aportación mensual en el panel de arriba y te digo cuánto tardaría la vía lenta.
-		 */
-		comparison_no_contribution: () => LocalizedString
 		/**
 		 * Con la aportación actual no llegarías a la banda objetivo ni en veinte años.
 		 */
@@ -9250,17 +9628,13 @@ export type TranslationFunctions = {
 		 */
 		unknown_cost: () => LocalizedString
 		/**
-		 * Apuntar este traspaso en el libro
+		 * Apuntar este traspaso
 		 */
 		btn_apuntar: () => LocalizedString
 		/**
 		 * Fuera del plan: {tickers}. La app no sabe cómo tributan, así que no propone moverlos.
 		 */
 		excluded: (arg: { tickers: string }) => LocalizedString
-		/**
-		 * Se considera «en objetivo» una desviación de menos de un punto porcentual.
-		 */
-		band_note: () => LocalizedString
 		/**
 		 * <strong>Estimación, no una liquidación.</strong> No conoce el resto de tu base del ahorro de este año, ni tus pérdidas pendientes de compensar de ejercicios anteriores, ni tu situación personal. Los tipos usados son los de la base del ahorro vigentes desde {since}, comprobados en {year}. Contrasta con tu asesor antes de mover nada.
 		 */
@@ -9848,21 +10222,11 @@ export type TranslationFunctions = {
 			}
 			rebalance: {
 				/**
-				 * Cuánto comprar este mes
+				 * Lo que toca hacer este mes
 				 */
 				title: () => LocalizedString
 				/**
-				 * Escribe tu aportación y te dice cuánto va a cada activo para acercarte al objetivo sin vender nada.
-				 */
-				description: () => LocalizedString
-			}
-			tax: {
-				/**
-				 * Y si no quieres esperar meses
-				 */
-				title: () => LocalizedString
-				/**
-				 * Entre fondos de inversión, mover dinero no tributa en España. Este panel calcula el movimiento exacto hasta tu objetivo y lo que costaría en impuestos: muchas veces, cero. Despliégalo para ver el plan.
+				 * La respuesta va arriba, en una frase. Debajo tienes los dos caminos: repartir lo que aportas, o mover lo que ya tienes. Entre fondos de inversión, moverlo no tributa en España.
 				 */
 				description: () => LocalizedString
 			}

@@ -2,7 +2,7 @@
 	import type { Snippet } from 'svelte';
 
 	/**
-	 * La concha de los cinco paneles de la columna de herramientas.
+	 * La concha de los paneles de la columna de herramientas.
 	 *
 	 * ⚠️ **Existe porque su CSS estaba escrito cinco veces y las divergencias no eran
 	 * cosméticas: eran exactamente las reglas que hacen falta para que quepa una cifra.**
@@ -27,7 +27,7 @@
 		onAlternar: (abrir: boolean) => void;
 		/**
 		 * Objetivo del evento `tour-step` que abre este panel desde fuera (por ejemplo
-		 * `abrir-rebalance`). Es la vía que usan `OnboardingTour`, `e2e/tema.spec.ts` y
+		 * `abrir-crisis`). Es la vía que usan `OnboardingTour`, `e2e/tema.spec.ts` y
 		 * `scripts/contraste-vivo.mjs` — un mecanismo que la app ya tiene, no un
 		 * enganche de test — y la única forma de medir el contenido de un panel plegado,
 		 * porque su cabecera es un `<button>` cuyo estado no se fuerza desde fuera.

@@ -71,8 +71,7 @@ await abrir('abrir-projections');
 await shot('04-proyecciones', '#tour-projections');
 await abrir('abrir-crisis');
 await shot('05-crisis', '#tour-crisis');
-await abrir('abrir-rebalance');
-await shot('06-rebalanceo', '.sidebar');
+await shot('06-que-hago-ahora', '#tour-que-hago');
 
 await browser.close();
 console.log('capturas en', OUT);
