@@ -80,6 +80,7 @@
 		--bg-elevated: #0f0f14;
 		--bg-scrim: rgba(5, 5, 10, 0.75);
 		--bg-overlay: #0f0f14;
+		--velo: rgba(13, 13, 18, 0.72);
 
 		/*
 		 * ⚠️ **La placa: la única superficie que se aleja de la página en la MISMA
@@ -785,6 +786,25 @@
 	.cifra.libre {
 		background: var(--tint-ok);
 		color: var(--accent-green-ink);
+	}
+
+	/*
+	 * Lo que se queda a oscuras cuando se señala algo en los mapas. El mismo en los dos
+	 * temas: va debajo de los rótulos, que son blancos en los dos.
+	 */
+	.velo {
+		fill: var(--velo);
+		transition: height 0.18s ease-out;
+	}
+
+	.celda {
+		cursor: pointer;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.velo {
+			transition: none;
+		}
 	}
 
 	.supuesto {

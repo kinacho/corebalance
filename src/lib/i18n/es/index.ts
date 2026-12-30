@@ -1072,6 +1072,13 @@ const es = {
     collapse: 'Reducir',
   },
   // Mapa de desviación
+  senal: {
+    pista: 'Señala un activo o una región para encontrarlo en los otros dibujos.',
+    activo: '{nombre:string}: el {parte:string} está en {franja:string}.',
+    franja: '{franja:string}: el {parte:string} de lo que tienes ahí viene de {nombre:string}.',
+    sin_interior: '{nombre:string} no está en el mapa de regiones: solo cubre fondos y ETF indexados.',
+    quitar: 'Quitar',
+  },
   treemap: {
     title: 'Mapa de desviación',
     subtitle: 'El tamaño es el peso real; el color, la distancia a tu objetivo',

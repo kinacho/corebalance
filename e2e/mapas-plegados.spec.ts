@@ -45,6 +45,42 @@ test.describe('Mapas del detalle · escritorio', () => {
 		expect(caja!.width).toBeGreaterThan(0);
 		await expect(page.locator('svg.treemap').first()).toBeVisible();
 	});
+
+	/**
+	 * Lo que ningún unitario ve: que los tres dibujos escuchan lo mismo. Se mide el velo
+	 * de cada celda, que es lo que la persona ve, y no una clase.
+	 */
+	test('marcar un fondo en Composición lo busca en los dos mapas', async ({ page }) => {
+		await sembrarCartera(page, CON_OBJETIVOS);
+		await abrirDashboard(page);
+		await abrirMapas(page);
+
+		const velos = (mapa: string) =>
+			page.locator(`${mapa} .celda`).evaluateAll((celdas) =>
+				celdas.map((c) => {
+					const alto = (n: Element | null) => Number(n?.getAttribute('height') ?? 0);
+					return alto(c.querySelector('.velo')) / alto(c.querySelector(':scope > rect'));
+				})
+			);
+
+		expect(Math.max(...(await velos('svg.treemap')))).toBe(0);
+
+		const fila = page.locator('.composition .row').first();
+		await fila.focus();
+		await page.keyboard.press('Enter');
+		await expect(fila).toHaveAttribute('aria-pressed', 'true');
+
+		const desviacion = await velos('svg.treemap');
+		expect(desviacion.filter((v) => v === 0)).toHaveLength(1);
+		expect(desviacion.filter((v) => v === 1)).toHaveLength(desviacion.length - 1);
+
+		// En el de regiones pone una parte: ni todo ni nada.
+		const regiones = await velos('svg.map');
+		expect(regiones.some((v) => v > 0 && v < 1)).toBe(true);
+
+		await page.keyboard.press('Escape');
+		expect(Math.max(...(await velos('svg.treemap')))).toBe(0);
+	});
 });
 
 test.describe('Mapas del detalle · móvil', () => {

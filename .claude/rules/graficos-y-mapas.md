@@ -12,6 +12,9 @@ paths:
   - "src/lib/asset-colors.ts"
   - "src/lib/asset-label.ts"
   - "src/lib/asset-icon.ts"
+  - "src/lib/iconos.ts"
+  - "src/lib/senal.ts"
+  - "src/lib/actions/**"
   - "src/lib/montecarlo.ts"
   - "src/routes/layout.css"
   - "src/routes/dashboard/**"
@@ -146,6 +149,16 @@ Dar de alta dos fondos eran unas dieciséis acciones: añadirlos en un panel, te
 - ⚠️ **El ajuste llega al histórico al cerrar, uno por fondo**, no al salir de cada casilla como en la tarjeta: aquí se puede descartar, y un ajuste ya anotado no se iría con el resto.
 - ⚠️ **«Hay cambios» no compara el TER**: el sondeo de precios lo reescribe, y el botón de descartar aparecía solo.
 - **Con libro las casillas no se teclean**: salen de las operaciones. En su sitio está «Cuadrar con mi banco» (`.claude/rules/importadores-csv.md`).
+
+#### Señalar un fondo y verlo en los otros dibujos (30-dic-2026)
+
+Composición, el mapa de desviación y el de exposición enseñan la misma cartera por tres lados, y cruzarlos se hacía de memoria. Ahora lo que se señala en uno se ilumina en los otros: `src/lib/senal.ts` dice qué parte, `src/lib/stores/senal.svelte.ts` guarda qué está señalado y `src/lib/actions/senalable.ts` lo conecta a un elemento.
+
+- **Lo iluminado es una cantidad, no un adorno.** Señalando Estados Unidos, cada barra se enciende en la parte que va allí; señalando un fondo, cada región en la parte que pone él. Sale de `calculateLookThrough()` fondo a fondo, y `senal.test.ts` exige que sume lo que pinta el mapa.
+- **Pasar el ratón es de paso; un clic o un toque lo deja marcado**, que es lo que permite deslizar hasta el otro panel en un móvil. ⚠️ El toque también dispara `pointerenter`, así que el paso solo cuenta con `pointerType` de ratón.
+- ⚠️ **Se oscurece con un velo encima de la celda y debajo del rótulo**, no bajando la opacidad: los rótulos son blancos en los dos temas y sobre una celda desvaída, en claro, no se leían.
+- **`LecturaSenal.svelte` lo dice en una frase** y tiene el hueco siempre reservado. En un móvil es lo único que hay: `title` no sale al tocar.
+- Las celdas del SVG no reciben foco. Con teclado se señala desde las filas, que son botones.
 
 #### Las novedades al volver (30-dic-2026)
 

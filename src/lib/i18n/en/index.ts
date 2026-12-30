@@ -1051,6 +1051,13 @@ const en: Translation = {
     collapse: 'Shrink',
   },
   // Deviation map
+  senal: {
+    pista: 'Point at an asset or a region to find it in the other charts.',
+    activo: '{nombre}: {parte} is in {franja}.',
+    franja: '{franja}: {parte} of what you hold there comes from {nombre}.',
+    sin_interior: '{nombre} is not on the region map: it only covers index funds and ETFs.',
+    quitar: 'Clear',
+  },
   treemap: {
     title: 'Deviation map',
     subtitle: 'Size is real weight; colour is distance from your target',

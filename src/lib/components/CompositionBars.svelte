@@ -4,6 +4,10 @@
 	import { DEVIATION_OVER, DEVIATION_UNDER, DEVIATION_ON_TARGET } from '$lib/constants';
 	import { formatEUR } from '$lib/utils';
 	import { LL } from '$lib/i18n/i18n-svelte';
+	import { senales } from '$lib/stores/senal.svelte';
+	import { parteDeActivos } from '$lib/senal';
+	import { senalable } from '$lib/actions/senalable';
+	import LecturaSenal from './LecturaSenal.svelte';
 
 	/**
 	 * El panel que sustituye a los donuts «Estrategia actual» y «Detalle global».
@@ -43,6 +47,9 @@
 	);
 
 	const scaleMax = $derived(compositionScaleMax(blocks));
+	/** Qué parte de cada barra corresponde a lo señalado. `null`: nada señalado. */
+	const partes = $derived(parteDeActivos(senales.activa, portfolio.allPositions));
+
 	const hasTargets = $derived(blocks.some((b) => b.measured));
 
 	/** De tanto por uno del patrimonio a porcentaje del ancho de la pista. */
@@ -98,6 +105,10 @@
 					{@const barWidth = track(row.weightOfTotal)}
 					<div
 						class="row"
+						role="button"
+						tabindex="0"
+						aria-pressed={senales.marcada?.tipo === 'activo' && senales.marcada.clave === row.ticker}
+						use:senalable={{ tipo: 'activo', clave: row.ticker }}
 						title={portfolio.isPrivate
 							? row.name
 							: $LL.db.composition_row_title({
@@ -134,7 +145,17 @@
 								></span>
 							{/if}
 
-							<span class="bar" style="width: {Math.max(0.6, barWidth)}%; background: {row.color}"></span>
+							<span
+								class="bar"
+								class:apagada={partes !== null}
+								style="width: {Math.max(0.6, barWidth)}%; background: {row.color}"
+							></span>
+							{#if partes?.[row.ticker]}
+								<span
+									class="luz"
+									style="width: {Math.max(0.6, barWidth * partes[row.ticker])}%; background: {row.color}"
+								></span>
+							{/if}
 
 							{#if row.target !== null}
 								<span class="tick" style="left: {track(row.target * block.weightOfTotal)}%"></span>
@@ -153,6 +174,8 @@
 				<span><i class="sw tick-sw"></i>{$LL.db.composition_legend_target()}</span>
 			</div>
 		{/if}
+
+		<LecturaSenal />
 	{/if}
 </div>
 
@@ -204,10 +227,20 @@
 	 * barras.
 	 */
 	.row {
+		position: relative;
+		border-radius: var(--radio-s);
+		cursor: pointer;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) 5.2rem;
 		gap: 0.15rem 0.7rem;
 		align-items: center;
+	}
+
+	/* Se amplía la zona que se toca sin mover nada: el hueco entre filas ya estaba. */
+	.row::before {
+		content: '';
+		position: absolute;
+		inset: -0.28rem -0.4rem;
 	}
 
 	.row-name {
@@ -248,6 +281,18 @@
 		height: 11px;
 		border-radius: var(--radio-s);
 		/* Sin degradado ni halo: el relleno es el dato. */
+	}
+
+	.bar.apagada {
+		opacity: 0.22;
+	}
+
+	.luz {
+		position: absolute;
+		top: 0;
+		left: 0;
+		height: 11px;
+		border-radius: var(--radio-s);
 	}
 
 	.tick {

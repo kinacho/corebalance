@@ -6,6 +6,10 @@
 	import { etiquetasDeRegion, etiquetasDeSector } from '$lib/etiquetas-indice';
 	import { ASSET_COLORS, CHART_NEUTRAL, MAX_CHART_SLICES } from '$lib/constants';
 	import MapFrame from './MapFrame.svelte';
+	import LecturaSenal from './LecturaSenal.svelte';
+	import { senales } from '$lib/stores/senal.svelte';
+	import { valorPorFranja } from '$lib/senal';
+	import { senalable } from '$lib/actions/senalable';
 
 	/**
 	 * Lo que hay dentro de los fondos: exposición real por región y por sector, y
@@ -155,6 +159,27 @@
 	 * `[A-Za-z0-9_]` puede colisionar, y dos celdas con el mismo recorte hacen que
 	 * una escupa su rótulo fuera de su cuadro.
 	 */
+	/** Cuánto pone lo señalado en cada franja. `null`: nada señalado en este mapa. */
+	const puesto = $derived(valorPorFranja(senales.activa, portfolio.allPositions, mode));
+
+	/** La parte de una franja que se queda a oscuras, de 0 a 1. */
+	function aOscuras(slice: { key: string; value: number }): number {
+		if (!puesto || slice.value <= 0) return 0;
+		const claves =
+			slice.key === OTHER_KEY ? rawSlices.slice(sliceLimit).map((s) => s.key) : [slice.key];
+		const valor = claves.reduce((suma, clave) => suma + (puesto[clave] ?? 0), 0);
+		return Math.max(0, 1 - valor / slice.value);
+	}
+
+	/** Una región marcada no significa nada en el mapa de sectores. */
+	function cambiarModo(nuevo: typeof mode) {
+		if (nuevo !== mode && senales.marcada?.tipo === mode) senales.quitar();
+		mode = nuevo;
+	}
+
+	/** «Otros» junta varias regiones: no es algo que se pueda señalar. */
+	const senalDe = (key: string) => (key === OTHER_KEY ? null : { tipo: mode, clave: key });
+
 	function clipId(index: number): string {
 		return `lt-clip-${index}`;
 	}
@@ -190,7 +215,7 @@
 					class="mode-btn"
 					class:active={mode === 'regions'}
 					aria-selected={mode === 'regions'}
-					onclick={() => (mode = 'regions')}
+					onclick={() => cambiarModo('regions')}
 				>
 					{$LL.lookthrough.tab_regions()}
 				</button>
@@ -199,7 +224,7 @@
 					class="mode-btn"
 					class:active={mode === 'sectors'}
 					aria-selected={mode === 'sectors'}
-					onclick={() => (mode = 'sectors')}
+					onclick={() => cambiarModo('sectors')}
 				>
 					{$LL.lookthrough.tab_sectors()}
 				</button>
@@ -237,7 +262,7 @@
 				</defs>
 
 				{#each cells as cell, i (cell.slice.key)}
-					<g>
+					<g class="celda" use:senalable={senalDe(cell.slice.key)}>
 						<title>{cell.full}: {formatPercent(cell.slice.weight, 1)}</title>
 						<rect
 							x={cell.rect.x}
@@ -250,6 +275,15 @@
 							rx={unitsFor(3)}
 						/>
 						<g clip-path="url(#{clipId(i)})">
+							<rect
+								class="velo"
+								x={cell.rect.x}
+								y={cell.rect.y}
+								width={cell.rect.w}
+								height={cell.rect.h * aOscuras(cell.slice)}
+								stroke="var(--chart-surface)"
+								stroke-width={unitsFor(2)}
+							/>
 							{#if cell.showPct}
 								<text
 									class="cell-pct"
@@ -276,6 +310,8 @@
 			</svg>
 		{/if}
 
+		<LecturaSenal modo={mode} />
+
 		<!-- En el carril estrecho el mapa no lleva nombres, así que el ranking es
 		     donde el usuario lee de qué es cada rectángulo: va una fila más largo.
 		     Ampliado caben todas las franjas, que es media razón para ampliar. -->
@@ -284,13 +320,20 @@
 		     nombres exactos, así que agruparlos otra vez sería perder el dato. -->
 		<ol class="ranking">
 			{#each rawSlices.slice(0, expanded ? rawSlices.length : isNarrow ? 6 : 5) as slice, i (slice.key)}
-				<li class="rank-row">
-					<span class="rank-swatch" aria-hidden="true" style="background: {rankFill(i)}"></span>
-					<span class="rank-label">{labelFor(slice.key)}</span>
-					<span class="rank-bar" aria-hidden="true">
-						<i style="width: {(slice.weight * 100).toFixed(1)}%"></i>
-					</span>
-					<span class="rank-pct">{formatPercent(slice.weight, 1)}</span>
+				<li>
+					<button
+						type="button"
+						class="rank-row"
+						aria-pressed={senales.marcada?.tipo === mode && senales.marcada.clave === slice.key}
+						use:senalable={senalDe(slice.key)}
+					>
+						<span class="rank-swatch" aria-hidden="true" style="background: {rankFill(i)}"></span>
+						<span class="rank-label">{labelFor(slice.key)}</span>
+						<span class="rank-bar" aria-hidden="true">
+							<i style="width: {(slice.weight * 100).toFixed(1)}%"></i>
+						</span>
+						<span class="rank-pct">{formatPercent(slice.weight, 1)}</span>
+					</button>
 				</li>
 			{/each}
 		</ol>
@@ -399,6 +442,14 @@
 	}
 
 	.rank-row {
+		width: 100%;
+		padding: 0;
+		border: none;
+		background: none;
+		color: inherit;
+		font: inherit;
+		text-align: left;
+		cursor: pointer;
 		display: grid;
 		grid-template-columns: 9px minmax(80px, 1fr) 2fr auto;
 		align-items: center;
@@ -512,6 +563,11 @@
 			flex: 1;
 			padding: 0.55rem 0.5rem;
 			font-size: var(--texto-xs);
+		}
+
+		/* Cada fila ya mide lo que un dedo: el hueco sobraba. */
+		.ranking {
+			gap: 0;
 		}
 
 		.rank-row {

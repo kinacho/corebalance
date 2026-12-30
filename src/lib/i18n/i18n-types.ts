@@ -4077,6 +4077,35 @@ type RootTranslation = {
 		 */
 		collapse: string
 	}
+	senal: {
+		/**
+		 * S​e​ñ​a​l​a​ ​u​n​ ​a​c​t​i​v​o​ ​o​ ​u​n​a​ ​r​e​g​i​ó​n​ ​p​a​r​a​ ​e​n​c​o​n​t​r​a​r​l​o​ ​e​n​ ​l​o​s​ ​o​t​r​o​s​ ​d​i​b​u​j​o​s​.
+		 */
+		pista: string
+		/**
+		 * {​n​o​m​b​r​e​}​:​ ​e​l​ ​{​p​a​r​t​e​}​ ​e​s​t​á​ ​e​n​ ​{​f​r​a​n​j​a​}​.
+		 * @param {string} franja
+		 * @param {string} nombre
+		 * @param {string} parte
+		 */
+		activo: RequiredParams<'franja' | 'nombre' | 'parte'>
+		/**
+		 * {​f​r​a​n​j​a​}​:​ ​e​l​ ​{​p​a​r​t​e​}​ ​d​e​ ​l​o​ ​q​u​e​ ​t​i​e​n​e​s​ ​a​h​í​ ​v​i​e​n​e​ ​d​e​ ​{​n​o​m​b​r​e​}​.
+		 * @param {string} franja
+		 * @param {string} nombre
+		 * @param {string} parte
+		 */
+		franja: RequiredParams<'franja' | 'nombre' | 'parte'>
+		/**
+		 * {​n​o​m​b​r​e​}​ ​n​o​ ​e​s​t​á​ ​e​n​ ​e​l​ ​m​a​p​a​ ​d​e​ ​r​e​g​i​o​n​e​s​:​ ​s​o​l​o​ ​c​u​b​r​e​ ​f​o​n​d​o​s​ ​y​ ​E​T​F​ ​i​n​d​e​x​a​d​o​s​.
+		 * @param {string} nombre
+		 */
+		sin_interior: RequiredParams<'nombre'>
+		/**
+		 * Q​u​i​t​a​r
+		 */
+		quitar: string
+	}
 	treemap: {
 		/**
 		 * M​a​p​a​ ​d​e​ ​d​e​s​v​i​a​c​i​ó​n
@@ -9997,6 +10026,28 @@ export type TranslationFunctions = {
 		 * Reducir
 		 */
 		collapse: () => LocalizedString
+	}
+	senal: {
+		/**
+		 * Señala un activo o una región para encontrarlo en los otros dibujos.
+		 */
+		pista: () => LocalizedString
+		/**
+		 * {nombre}: el {parte} está en {franja}.
+		 */
+		activo: (arg: { franja: string, nombre: string, parte: string }) => LocalizedString
+		/**
+		 * {franja}: el {parte} de lo que tienes ahí viene de {nombre}.
+		 */
+		franja: (arg: { franja: string, nombre: string, parte: string }) => LocalizedString
+		/**
+		 * {nombre} no está en el mapa de regiones: solo cubre fondos y ETF indexados.
+		 */
+		sin_interior: (arg: { nombre: string }) => LocalizedString
+		/**
+		 * Quitar
+		 */
+		quitar: () => LocalizedString
 	}
 	treemap: {
 		/**

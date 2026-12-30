@@ -16,6 +16,10 @@
 	} from '$lib/constants';
 	import type { PortfolioPosition } from '$lib/types';
 	import MapFrame from './MapFrame.svelte';
+	import LecturaSenal from './LecturaSenal.svelte';
+	import { senales } from '$lib/stores/senal.svelte';
+	import { parteDeActivos } from '$lib/senal';
+	import { senalable } from '$lib/actions/senalable';
 	// El enlace a su lección lo dibuja `MapFrame`, para que caiga debajo del subtítulo.
 
 	/**
@@ -434,6 +438,9 @@
 		});
 	}
 
+	/** Qué parte de cada celda corresponde a lo señalado. `null`: nada señalado. */
+	const partes = $derived(parteDeActivos(senales.activa, portfolio.allPositions));
+
 	/**
 	 * El id de recorte se deriva del **índice**, no del ticker.
 	 *
@@ -550,7 +557,7 @@
 			{/each}
 
 			{#each cells as cell, i (cell.position.asset.ticker)}
-				<g>
+				<g class="celda" use:senalable={{ tipo: 'activo', clave: cell.position.asset.ticker }}>
 					<title>
 						{tooltipFor(cell)}
 					</title>
@@ -565,6 +572,15 @@
 						rx={unitsFor(3)}
 					/>
 					<g clip-path="url(#{clipId(i)})">
+						<rect
+							class="velo"
+							x={cell.rect.x}
+							y={cell.rect.y}
+							width={cell.rect.w}
+							height={partes ? cell.rect.h * (1 - (partes[cell.position.asset.ticker] ?? 0)) : 0}
+							stroke="var(--chart-surface)"
+							stroke-width={unitsFor(2)}
+						/>
 						{#if cell.showLabel}
 							<text
 								class="cell-label"
@@ -637,6 +653,8 @@
 			{/if}
 			<span class="legend-total privacy-blur">{formatEUR(totalValue)}</span>
 		</div>
+
+		<LecturaSenal />
 	{/if}
 </MapFrame>
 

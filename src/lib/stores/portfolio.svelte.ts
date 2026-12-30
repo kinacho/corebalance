@@ -528,7 +528,7 @@ export class PortfolioStore {
 	});
 
 	/** Lo que se tiene **y** lo que ya se vendió entero, que vale cero hoy y no lo valía antes. */
-	private allPositions: PortfolioPosition[] = $derived([
+	allPositions: PortfolioPosition[] = $derived([
 		...this.portfolioState.positions,
 		...this.satelliteState.positions,
 		...this.stockState.positions,

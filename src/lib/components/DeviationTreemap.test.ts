@@ -156,7 +156,7 @@ function readCells(container: HTMLElement) {
 
 	return [...svg!.querySelectorAll('g')]
 		.map((group) => {
-			const rect = group.querySelector(':scope > rect');
+			const rect = group.querySelector(':scope > rect:not(.velo)');
 			const clipped = group.querySelector(':scope > g[clip-path]');
 			if (!rect) return null;
 			return {
@@ -200,7 +200,7 @@ describe('DeviationTreemap.svelte', () => {
 
 		const svg = container.querySelector('svg.treemap')!;
 		for (const group of svg.querySelectorAll('g')) {
-			const rect = group.querySelector(':scope > rect');
+			const rect = group.querySelector(':scope > rect:not(.velo)');
 			if (!rect) continue;
 			const top = parseFloat(rect.getAttribute('y') ?? '0');
 			const height = parseFloat(rect.getAttribute('height') ?? '0');
@@ -295,7 +295,7 @@ describe('DeviationTreemap.svelte', () => {
 		expect(untargeted.length, 'el fixture debería tener celdas sin objetivo').toBeGreaterThan(0);
 
 		for (const group of untargeted) {
-			const fill = group.querySelector(':scope > rect')?.getAttribute('fill') ?? '';
+			const fill = group.querySelector(':scope > rect:not(.velo)')?.getAttribute('fill') ?? '';
 			expect(fill, 'una celda sin objetivo no va rayada').toMatch(/^url\(#/);
 
 			// El rayado necesita dos tonos distintos, o no es un rayado.
@@ -376,7 +376,7 @@ describe('DeviationTreemap.svelte · bloques de estrategia', () => {
 		const svg = container.querySelector('svg.treemap')!;
 		const cells = [...svg.querySelectorAll(':scope > g')]
 			.map((g) => {
-				const rect = g.querySelector(':scope > rect');
+				const rect = g.querySelector(':scope > rect:not(.velo)');
 				if (!rect) return null;
 				return {
 					fill: rect.getAttribute('fill') ?? '',

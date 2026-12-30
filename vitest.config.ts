@@ -56,6 +56,7 @@ export default defineConfig({
 				'src/lib/aportacion-libro.ts',
 				'src/lib/cuadrar.ts',
 				'src/lib/calendario.ts',
+				'src/lib/senal.ts',
 				// Sacado de `ManageAssets.svelte` el 7-ago-2026: decide los `targetWeight`,
 				// que son la entrada de `calculateRebalance()`.
 				'src/lib/weights.ts',
@@ -234,6 +235,7 @@ export default defineConfig({
 				'src/lib/history/comparacion.ts': { statements: 100, branches: 100, functions: 100 },
 				'src/lib/crisis.ts': { statements: 100, branches: 100, functions: 100 },
 				'src/lib/respuesta-del-mes.ts': { statements: 100, branches: 100, functions: 100 },
+				'src/lib/senal.ts': { statements: 100, branches: 95, functions: 100 },
 				'src/lib/calendario.ts': { statements: 100, branches: 100, functions: 100 },
 				'src/lib/cuadrar.ts': { statements: 100, branches: 100, functions: 100 },
 				'src/lib/aportacion-libro.ts': { statements: 100, branches: 100, functions: 100 },
