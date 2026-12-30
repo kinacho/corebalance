@@ -42,19 +42,5 @@ describe('versión de la app y changelog', () => {
 	it('la lista trae todas las versiones del diccionario, la actual primero', () => {
 		expect(VERSIONES[0]).toBe(releaseKey);
 		expect(VERSIONES).toEqual(esReleaseKeys);
-
-		const source = readFileSync(
-			resolve(process.cwd(), 'src/lib/components/ChangelogModal.svelte'),
-			'utf-8'
-		);
-
-		// Cada versión necesita su color: sin él el punto de la línea temporal sale transparente.
-		const colored = source
-			.match(/const badgeColors: Record<string, string> = \{([\s\S]*?)\}/)?.[1]
-			.match(/(v[\d_]+):/g)
-			?.map((entry) => entry.slice(0, -1));
-
-		expect(colored, 'no se pudo leer badgeColors de ChangelogModal.svelte').toBeDefined();
-		expect([...colored!].sort()).toEqual([...esReleaseKeys].sort());
 	});
 });

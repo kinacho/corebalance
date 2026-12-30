@@ -352,6 +352,7 @@ const es = {
     thanks_feedback: 'Gracias por tu feedback. Nos pondremos en contacto contigo pronto en {email:string}.',
     subtitle: 'Cuéntanos qué necesitas y te responderemos lo antes posible.',
     label_email: 'Tu Email',
+    placeholder_email: 'ejemplo@correo.com',
     label_subject: 'Asunto',
     placeholder_subject_bug: '¿Qué error has encontrado?',
     placeholder_subject_contact: '¿En qué podemos ayudarte?',
@@ -867,7 +868,7 @@ const es = {
     timing_period_note: 'Medido sobre los {days:number} días con datos reales, sin anualizar.',
     legal_disclaimer: '<strong>Aviso Legal:</strong> CoreBalance es una herramienta puramente informativa y educativa. No constituye asesoramiento financiero, de inversión ni fiscal. Los datos mostrados pueden sufrir retrasos o ser inexactos. El desarrollador no se hace responsable de posibles pérdidas financieras derivadas del uso de esta aplicación. Invierte siempre bajo tu propia responsabilidad.',
     footer_tagline: 'Tu centro de mandos para una gestión de activos inteligente y equilibrada.',
-    changelog_trigger: 'v1.26.0',
+    changelog_trigger: 'v1.26.1',
     tutorial_trigger: 'Tutorial',
     footer_made_with: 'Hecho por y para inversores indexados',
     reclassify_stocks: 'Acciones Individuales',
@@ -888,6 +889,10 @@ const es = {
     avg_cost_tooltip: 'Coste Medio',
     target_tooltip_value: 'Objetivo: {target:string}',
     target_tooltip_none: 'Sin objetivo',
+    cash_yield: 'Rendimiento',
+    perf_tooltip: 'Cambiar entre YTD, MTD y 1M',
+    shares_short: 'Part.',
+    cost_short: 'Coste',
     interest_tooltip: 'Interés Anual Remunerado',
     ter_tooltip: 'Total Expense Ratio',
     perf_filter_tooltip: 'Haz clic para cambiar entre YTD, MTD y 1M',
@@ -1280,6 +1285,17 @@ const es = {
     close_aria: 'Cerrar modal',
     btn_understand: 'Entendido',
     releases: {
+      v1_26_1: {
+        date: '30 de Diciembre, 2026',
+        badge: 'Toda la web, con el mismo aspecto',
+        changes: [
+          '**El blog, las herramientas, las comparativas y los textos legales estrenan diseño**, el mismo de la portada. Fuera el morado, los degradados y las cajas dentro de cajas.',
+          '**En la calculadora, lo mismo**: el libro, el importador, la gestión y los avisos usan los mismos botones y los mismos títulos.',
+          '**Los avisos de los artículos se leen bien.** Salía «[!TIP]» delante del texto.',
+          '**Las tablas caben en el móvil.** En la portada y en las comparativas, alguna columna quedaba fuera de la pantalla.',
+          '**Una pérdida sale en rojo** en el plan con impuestos. Salía en verde.'
+        ]
+      },
       v1_26_0: {
         date: '30 de Diciembre, 2026',
         badge: 'Qué hago este mes',
@@ -1736,6 +1752,8 @@ const es = {
   },
   // Header dropdown & settings
   header: {
+    toggle_privacy: 'Ocultar o mostrar los importes',
+    go_home: 'Ir al inicio',
     title_config: 'Configuración de la App',
     user_settings: 'Configuración',
     base_currency: 'Moneda Base',
