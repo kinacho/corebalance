@@ -4,6 +4,8 @@ import {
 	sugerirTraspasos,
 	aplicarDireccion,
 	resolverCostesHeredados,
+	enlazarTraspasos,
+	herenciaDe,
 	claveDeGrupo,
 	type ParejaSugerida
 } from './direccion';
@@ -436,5 +438,55 @@ describe('el coste medio que enseña la app es el del extracto', () => {
 		// Lo que se fija es el coste medio, que es la cifra que el usuario compara.
 		expect(destino.shares * destino.avgCost).toBeCloseTo(1289.63, 1);
 		expect(destino.avgCost).toBeCloseTo(13.41, 2);
+	});
+});
+
+describe('el coste viaja en cadena', () => {
+	const pata = (type: 'TRANSFER_OUT' | 'TRANSFER_IN', isin: string, date: Date, shares: number, price: number, transferId: string) =>
+		op({ type, isin, name: isin, date, shares, price, transferId, directionAssumed: false });
+
+	it('de A a B y de B a C llega a C lo que costó en A', () => {
+		const ops = [
+			op({ type: 'BUY', isin: 'A', date: ENERO_10, shares: 100, price: 10 }),
+			pata('TRANSFER_OUT', 'A', FEBRERO_10, 100, 15, 'ab'),
+			pata('TRANSFER_IN', 'B', FEBRERO_10, 50, 30, 'ab'),
+			pata('TRANSFER_OUT', 'B', MARZO_10, 50, 40, 'bc'),
+			pata('TRANSFER_IN', 'C', MARZO_13, 20, 100, 'bc')
+		];
+		const bc = resolverCostesHeredados(ops).get('bc');
+		expect(bc).toMatchObject({ coste: 1000, estado: 'completo', fechaLote: ENERO_10.getTime() });
+	});
+
+	it('un traspaso partido en dos destinos reparte el coste, no lo cuenta dos veces', () => {
+		const entradas = [pata('TRANSFER_IN', 'B', MARZO_13, 10, 75, 't'), pata('TRANSFER_IN', 'C', MARZO_13, 5, 50, 't')];
+		const ops = [
+			op({ type: 'BUY', isin: 'A', date: ENERO_10, shares: 100, price: 8 }),
+			pata('TRANSFER_OUT', 'A', MARZO_10, 100, 10, 't'),
+			...entradas
+		];
+		const costes = resolverCostesHeredados(ops);
+		expect(entradas.map((e) => herenciaDe(e, ops, costes)?.coste)).toEqual([600, 200]);
+	});
+});
+
+describe('enlazarTraspasos: cuando el fichero sí dice qué es cada pata', () => {
+	const pata = (type: 'TRANSFER_OUT' | 'TRANSFER_IN', isin: string, date: Date, importe: number) =>
+		op({ type, isin, name: isin, date, shares: 10, price: importe / 10, directionAssumed: false });
+	const ids = (ops: Transaction[]) => {
+		let n = 0;
+		return enlazarTraspasos(ops, () => `t${++n}`).map((o) => o.transferId ?? null);
+	};
+
+	it('une la salida con la entrada de importe parecido', () => {
+		expect(ids([pata('TRANSFER_OUT', 'A', MARZO_10, 500), pata('TRANSFER_IN', 'B', MARZO_13, 503)])).toEqual(['t1', 't1']);
+	});
+
+	it('también el mismo día, que aquí no hay nada que adivinar', () => {
+		expect(ids([pata('TRANSFER_IN', 'B', MARZO_10, 500), pata('TRANSFER_OUT', 'A', MARZO_10, 500)])).toEqual(['t1', 't1']);
+	});
+
+	it('no une importes que no se parecen ni una pata consigo misma', () => {
+		expect(ids([pata('TRANSFER_OUT', 'A', MARZO_10, 500), pata('TRANSFER_IN', 'B', MARZO_13, 900)])).toEqual([null, null]);
+		expect(ids([pata('TRANSFER_OUT', 'A', MARZO_10, 500), pata('TRANSFER_IN', 'A', MARZO_13, 500)])).toEqual([null, null]);
 	});
 });
