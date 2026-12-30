@@ -29,7 +29,7 @@ import { spawn } from 'node:child_process';
 // resuelve por izado de node_modules, pero es transitiva: cambia el aplanado y
 // el script deja de encontrarla.
 import { chromium } from '@playwright/test';
-import { FONDOS_DESVIADOS, sembrarCartera } from '../e2e/util/cartera.ts';
+import { FONDOS_DESVIADOS, abrirDemo, sembrarCartera } from '../e2e/util/cartera.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -444,6 +444,22 @@ async function pasadaHover(page, etiqueta, tema) {
 	return n;
 }
 
+/** Lo que no se pudo mirar cuenta como fallo: cero hallazgos por no haber mirado se lee como limpio. */
+function anotarSinMedir(tipo, que, motivo, error, tema) {
+	hallazgos.push({
+		tipo,
+		texto: que,
+		sel: motivo,
+		color: error.message.split('\n')[0].slice(0, 60),
+		fondo: '',
+		px: 0,
+		ratio: 0,
+		umbral: 0,
+		tema,
+		escena: que
+	});
+}
+
 const nav = await chromium.launch();
 // Directo a vite y no por `npx`: en Windows eso mete una consola en medio, `kill()` cerraba solo
 // la consola y el servidor se quedaba abierto bloqueando el siguiente `vite preview`.
@@ -483,18 +499,7 @@ try {
 			try {
 				await page.goto(ORIGIN + ruta, { waitUntil: 'networkidle', timeout: 30_000 });
 			} catch (e) {
-				hallazgos.push({
-					tipo: 'ruta',
-					texto: ruta,
-					sel: '(no carga)',
-					color: e.message.split('\n')[0].slice(0, 60),
-					fondo: '',
-					px: 0,
-					ratio: 0,
-					umbral: 0,
-					tema,
-					escena: ruta
-				});
+				anotarSinMedir('ruta', ruta, '(no carga)', e, tema);
 				console.error(`  ✖ no carga: ${ruta}`);
 				continue;
 			}
@@ -519,23 +524,21 @@ try {
 		const ctxTour = await nav.newContext({ viewport: VIEWPORT, locale: 'es-ES' });
 		await ctxTour.addInitScript((t) => {
 			localStorage.setItem('corebalance_theme', t);
-			sessionStorage.setItem('bypassLanding', 'true');
 		}, tema);
 		const pTour = await ctxTour.newPage();
 		try {
-		await pTour.goto(ORIGIN + '/dashboard', { waitUntil: 'domcontentloaded' });
-		await pTour.waitForTimeout(3500);
-		for (let paso = 1; paso <= 4; paso++) {
-			if (!(await pTour.locator('.driver-popover').count())) break;
-			const n = await medir(pTour, `tour · paso ${paso}`, tema);
-			if (!JSON_OUT && n) console.log(`${tema.padEnd(5)} tour · paso ${paso}${' '.repeat(38)}${n}`);
-			const sig = pTour.locator('.driver-popover-next-btn');
-			if (!(await sig.count())) break;
-			await sig.click({ timeout: 3000 }).catch(() => {});
-			await pTour.waitForTimeout(600);
-		}
+			// Solo sale solo en la demo.
+			await abrirDemo(pTour, { origen: ORIGIN });
+			await pTour.locator('.driver-popover').waitFor({ timeout: 8000 });
+			for (let paso = 1; paso <= 3; paso++) {
+				await pTour.waitForTimeout(700);
+				const n = await medir(pTour, `tour · paso ${paso}`, tema);
+				if (!JSON_OUT && n) console.log(`${tema.padEnd(5)} tour · paso ${paso}${' '.repeat(38)}${n}`);
+				if (paso < 3) await pTour.locator('.driver-popover-next-btn').click({ timeout: 3000 });
+			}
 		} catch (e) {
-			console.error(`  (el tour no se pudo recorrer en ${tema}: ${e.message.split('\n')[0]})`);
+			anotarSinMedir('tour', 'tutorial', '(no se pudo recorrer)', e, tema);
+			console.error(`  ✖ el tutorial no se pudo recorrer en ${tema}`);
 		}
 		await ctxTour.close();
 

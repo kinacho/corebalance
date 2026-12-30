@@ -21,7 +21,7 @@
 	/**
 	 * Abierto/cerrado lo decide el padre: la columna abre **una herramienta a la vez**, y
 	 * eso no puede decidirlo un panel que no sabe de sus hermanos. El listener de
-	 * `tour-step` —la vía por la que el tutorial, `e2e/tema.spec.ts` y
+	 * `tour-step` —la vía por la que `e2e/tema.spec.ts` y
 	 * `scripts/contraste-vivo.mjs` abren un panel plegado— vive ahora en la concha.
 	 */
 	const { abierto, onAlternar }: { abierto: boolean; onAlternar: (abrir: boolean) => void } =

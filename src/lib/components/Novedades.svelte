@@ -20,10 +20,18 @@
 	$effect(() => {
 		if (decidido || !portfolio.isInitialized) return;
 		decidido = true;
-		if (portfolio.isDemo) return;
 		try {
-			const yaUsabaLaApp = !!localStorage.getItem('corebalance_tour_seen') && portfolio.tieneActivos;
-			if (tocaContarNovedades(localStorage.getItem(CLAVE_VERSION_VISTA), yaUsabaLaApp)) abierto = true;
+			const vista = localStorage.getItem(CLAVE_VERSION_VISTA);
+			// Quien tiene una versión anotada ya estuvo aquí. La marca del tutorial solo vale para quien
+			// venía de antes de que se anotaran: con cartera propia el tutorial ya no sale solo.
+			const yaEstuvo = vista !== null || !!localStorage.getItem('corebalance_tour_seen');
+			if (portfolio.isDemo) {
+				// Quien estrena la app por aquí verá el tutorial, y sin anotarlo ahora pasaría por veterano.
+				if (!yaEstuvo) marcarVista();
+				return;
+			}
+			const yaUsabaLaApp = portfolio.tieneActivos && yaEstuvo;
+			if (tocaContarNovedades(vista, yaUsabaLaApp)) abierto = true;
 			else marcarVista();
 		} catch {
 			// Sin almacenamiento no se puede recordar que se vio, y saldría siempre.

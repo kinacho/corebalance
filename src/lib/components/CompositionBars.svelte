@@ -2,7 +2,7 @@
 	import { portfolio } from '$lib/stores/portfolio.svelte';
 	import { buildComposition, compositionScaleMax, TOLERANCE_BAND_PP } from '$lib/composition';
 	import { DEVIATION_OVER, DEVIATION_UNDER, DEVIATION_ON_TARGET } from '$lib/constants';
-	import { formatEUR } from '$lib/utils';
+	import { formatEUR, formatNumber, formatPercent } from '$lib/utils';
 	import { LL } from '$lib/i18n/i18n-svelte';
 	import { senales } from '$lib/stores/senal.svelte';
 	import { parteDeActivos } from '$lib/senal';
@@ -63,9 +63,6 @@
 				? $LL.db.reclassify_stocks()
 				: $LL.db.reclassify_satellite();
 
-	const pct = (v: number, d = 2) =>
-		v.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
-
 	/** Color de la cifra de desviación: estado, no identidad. */
 	/**
 	 * ⚠️ **Tinta, no la paleta del mapa.** Antes devolvía `DEVIATION_UNDER` /
@@ -98,7 +95,7 @@
 			<div class="block">
 				<div class="block-head">
 					<span class="block-name">{blockLabel(block.key)}</span>
-					<span class="block-weight">{pct(block.weightOfTotal * 100)} %</span>
+					<span class="block-weight">{formatPercent(block.weightOfTotal)}</span>
 				</div>
 
 				{#each block.rows as row (row.ticker)}
@@ -114,7 +111,7 @@
 							: $LL.db.composition_row_title({
 									name: row.name,
 									value: formatEUR(row.value),
-									weight: `${pct(row.weightOfTotal * 100)} %`
+									weight: formatPercent(row.weightOfTotal)
 								})}
 					>
 						<span class="row-name">{row.name}</span>
@@ -126,7 +123,7 @@
 								{:else}
 									<!-- Signo y flecha además del color: el estado nunca va solo en el tono. -->
 									{row.deviationPp > 0 ? '▲' : '▼'}
-									{row.deviationPp > 0 ? '+' : '−'}{pct(Math.abs(row.deviationPp), 1)} pp
+									{row.deviationPp > 0 ? '+' : '−'}{formatNumber(Math.abs(row.deviationPp), 1)} pp
 								{/if}
 							</span>
 						{:else}
@@ -162,7 +159,7 @@
 							{/if}
 						</div>
 
-						<span class="row-pct">{pct(row.weightOfTotal * 100)} %</span>
+						<span class="row-pct">{formatPercent(row.weightOfTotal)}</span>
 					</div>
 				{/each}
 			</div>
@@ -191,6 +188,8 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.55rem;
+		/* Donde lo deja el tutorial: debajo de la cabecera y de las pestañas del móvil. */
+		scroll-margin-top: calc(11.5rem + var(--alto-cinta, 0px));
 	}
 
 	.block-head {

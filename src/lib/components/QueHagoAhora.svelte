@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { hayCuentas } from '$lib/respuesta-del-mes';
 	import { portfolio } from '$lib/stores/portfolio.svelte';
 	import { ui } from '$lib/stores/ui.svelte';
 	import { formatCurrency, formatNumber } from '$lib/utils';
@@ -152,9 +153,7 @@
 	});
 
 	/** Sin estos datos no hay cuentas que enseñar debajo. */
-	const hayCaminos = $derived(
-		!['sin-activos', 'sin-participaciones', 'sin-precios', 'falta-precio', 'sin-objetivos'].includes(respuesta.tipo)
-	);
+	const hayCaminos = $derived(hayCuentas(respuesta));
 	/** Con unos objetivos que no suman 100, los traspasos corregirían desviaciones que no existen. */
 	const hayMovimientos = $derived(
 		portfolio.taxAwareRebalance.hasAnythingToDo && respuesta.tipo !== 'objetivos-no-suman'
@@ -232,6 +231,8 @@
 		padding: 1.5rem 1.25rem;
 		background: var(--papel);
 		color: var(--tinta);
+		/* Donde la deja el tutorial: debajo de la cabecera. */
+		scroll-margin-top: calc(6rem + var(--alto-cinta, 0px));
 	}
 
 	/* El fondo se repite para que `a11y:contrast` pueda medir el par: mira regla a regla. */

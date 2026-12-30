@@ -19,7 +19,7 @@
 	 * pase de decorativo a comportamiento.
 	 */
 	interface Props {
-		/** Id del elemento raíz. Lo usan el tutorial y los guards de contraste. */
+		/** Id del elemento raíz. Lo usan los guards de contraste y las pruebas. */
 		id: string;
 		titulo: string;
 		subtitulo: string;
@@ -27,7 +27,7 @@
 		onAlternar: (abrir: boolean) => void;
 		/**
 		 * Objetivo del evento `tour-step` que abre este panel desde fuera (por ejemplo
-		 * `abrir-crisis`). Es la vía que usan `OnboardingTour`, `e2e/tema.spec.ts` y
+		 * `abrir-crisis`). Es la vía que usan `e2e/tema.spec.ts` y
 		 * `scripts/contraste-vivo.mjs` — un mecanismo que la app ya tiene, no un
 		 * enganche de test — y la única forma de medir el contenido de un panel plegado,
 		 * porque su cabecera es un `<button>` cuyo estado no se fuerza desde fuera.
@@ -85,11 +85,8 @@
 
 <!--
 	`data-abierta` además de la clase, y las dos hacen falta. La clase la lee la guarda de
-	`scripts/contraste-vivo.mjs`; el atributo lo lee `prepararDestino()` del tutorial.
-	⚠️ **Con una herramienta abierta a la vez, la espera del tutorial se queda vacua**: hoy
-	espera a que el destino tenga `height > 0`, y una cabecera plegada siempre la tiene, así
-	que driver.js mediría los 64 px de la fila mientras el cuerpo se abre debajo — el mismo
-	defecto que ese código dice haber arreglado.
+	`scripts/contraste-vivo.mjs`; el atributo, `e2e/columna-herramientas.spec.ts`. ⚠️ Que el
+	panel tenga alto no dice que esté abierto: una cabecera plegada siempre lo tiene.
 -->
 <div {id} class="panel" class:open={abierto} data-abierta={abierto}>
 	<button
@@ -129,7 +126,7 @@
 		overflow: hidden;
 		transition: border-color 0.3s ease;
 		/*
-		 * Para cuando algo lo abre desde fuera (el tutorial, los guards): que su
+		 * Para cuando algo lo abre desde fuera (los guards): que su
 		 * cabecera no acabe debajo del header pegajoso, que mide ~81 px y 65 al hacer
 		 * scroll. ⚠️ El `top: 6rem` de `.sidebar` **no** es el número equivocado —96
 		 * despeja los dos—; lo que le faltaba era esto, no otro `top`.

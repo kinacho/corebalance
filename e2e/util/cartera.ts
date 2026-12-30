@@ -232,6 +232,31 @@ export const CON_LIBRO: Semilla = (() => {
 	return copia;
 })();
 
+/**
+ * Entra en la cartera de ejemplo como lo hace cualquiera: por el botón de la portada.
+ *
+ * Con los precios interceptados. Si no, qué respuesta sale —y con ella qué señala el tutorial—
+ * dependería de la red. `conPrecios: false` es quien entra sin conexión.
+ */
+export async function abrirDemo(page: Page, { conPrecios = true, origen = '' } = {}) {
+	const prices = conPrecios
+		? {
+				'0P0001XF40.F': precio('iShares Developed World Index Fund', 12.94),
+				'0P0001XF3Z.F': precio('iShares Emerging Markets Index Fund', 15.2),
+				'AGGH.MI': precio('iShares Core Global Aggregate Bond', 5.1),
+				AAPL: precio('Apple Inc', 247),
+				AMZN: precio('Amazon.com Inc', 210),
+				MSFT: precio('Microsoft Corp', 442)
+			}
+		: {};
+	await page.route('**/api/prices**', (route) =>
+		route.fulfill({ json: { prices, timestamp: '2026-08-06T00:00:00.000Z', errors: [] } })
+	);
+	await page.goto(`${origen}/`);
+	await page.locator('.hero .btn-demo').click();
+	await page.locator('.demo-ribbon').waitFor();
+}
+
 /** Deja la cartera puesta y los precios interceptados. Llamar **antes** de navegar. */
 export async function sembrarCartera(page: Page, semilla: Semilla) {
 	await page.route('**/api/prices**', (route) =>

@@ -1,227 +1,132 @@
 <script lang="ts">
-  import { onMount } from "svelte";
-  import { driver } from "driver.js";
+  import { onDestroy } from "svelte";
+  import { driver, type Driver, type DriveStep } from "driver.js";
   import "driver.js/dist/driver.css";
   import { get } from 'svelte/store';
   import { LL } from '$lib/i18n/i18n-svelte';
-  import type { TranslationFunctions } from '$lib/i18n/i18n-types';
+  import { hayCuentas } from '$lib/respuesta-del-mes';
   import { portfolio } from '$lib/stores/portfolio.svelte';
 
   /**
-   * El tutorial son **dos recorridos distintos**, y cuál se lanza lo decide si
-   * hay cartera o no.
+   * Tres pasos alrededor de la respuesta del mes: cuál es, de dónde sale y cómo tener la tuya.
    *
-   * Antes había uno solo, de once pasos, y se lanzaba igual en los dos casos. El
-   * problema es que el camino del usuario nuevo de verdad —«Abrir la calculadora» en
-   * la landing— entra al dashboard **vacío**, así que el tutorial le explicaba
-   * «monitoriza tu patrimonio con datos en tiempo real» sobre ceros, la
-   * calculadora de aportación sobre un panel en blanco y el simulador de crisis
-   * sobre nada. Encima dejaba «importar CSV» —lo único que necesita— en el paso
-   * 11 de 11, cuando ya no queda atención.
-   *
-   * Ahora:
-   *  - **cartera vacía** → tres pasos cuyo único objetivo es meter los datos;
-   *  - **demo o con posiciones** → seis pasos por lo que de verdad hay que saber,
-   *    incluido el panel fiscal, que es lo que nadie espera que exista.
-   *
-   * De rebote, relanzar el tutorial desde el pie de página después de añadir
-   * activos da el recorrido completo, que es justo lo que uno querría.
+   * ⚠️ **Solo sale solo en la cartera de ejemplo.** Con la cartera vacía tapaba «Empieza por tus
+   * fondos», que ya lo dice y lleva su botón; ahí ni se ofrece. Con la propia interrumpía a quien
+   * entraba a mirar su dinero, y se pide en el pie de página.
    */
-  function emitTourStep(target: string) {
-    if (typeof window !== 'undefined') {
-      window.dispatchEvent(new CustomEvent('tour-step', { detail: { target } }));
-    }
-  }
+  const VISTO = 'corebalance_tour_seen';
+  type Paso = DriveStep & {
+    element: string;
+    /** La pestaña que hay que tener abierta. */
+    prepara?: string;
+    /** Lo señalado está siempre a la vista, así que la página puede volver arriba, que es donde seguir. */
+    arriba?: boolean;
+  };
+
+  let abierto: Driver | null = null;
+
+  const cerrar = () => abierto?.destroy();
 
   /**
-   * ⚠️ **Preparar el destino ANTES de que driver.js lo mida, no a la vez.**
+   * ⚠️ **Preparar el destino ANTES de que driver.js lo mida.** `onHighlightStarted` corre mientras se
+   * calcula el recuadro, con Svelte aún sin aplicar el cambio de pestaña: el globo señalaba a una caja
+   * de 0×0. Si algo no llega, el paso sigue adelante en vez de dejar el tutorial colgado.
    *
-   * El defecto que esto arregla es el que se veía como «el tutorial no viaja a donde
-   * debe». Los pasos avisaban al panel con `onHighlightStarted`, que se ejecuta
-   * **mientras** driver.js calcula el recuadro: Svelte todavía no ha aplicado el
-   * cambio de estado, así que se medía el elemento anterior —o uno con caja cero, o
-   * uno que aún no existía— y el globo acababa señalando a nada. Medido paso a paso
-   * en el navegador, fallaban cuatro paradas de las seis:
-   *
-   * - `#tour-maps` en escritorio: **0×0**, porque los mapas nacen plegados y plegado
-   *   es `display: none`.
-   * - `#tour-maps` en móvil: existía, pero en **y=1093**, fuera de la pantalla.
-   * - `#tour-import-csv`: driver.js no lo encontraba y caía a su elemento de relleno,
-   *   porque el panel de gestión se abre en el mismo tick.
-   * - `#tour-manage-btn` en demo: **no existe** —`Header.svelte` lo esconde con
-   *   `{#if !portfolio.isDemo}`—, así que el último paso del recorrido de demo
-   *   señalaba al vacío.
-   *
-   * Ahora se avisa al panel, se **espera a que el elemento tenga caja de verdad**, y
-   * solo entonces se avanza. El sondeo es por fotograma y acotado: si algo no llega,
-   * el paso sigue adelante en vez de dejar el tutorial colgado.
+   * Y colocarlo: driver.js da por visible lo que tapa la cabecera y no lo mueve. Cuánto hueco hay que
+   * dejarle lo dice el `scroll-margin-top` de cada destino.
    */
-  async function prepararDestino(paso: { element?: string; prepara?: string[] } | undefined) {
+  async function prepararDestino(paso: Paso | undefined) {
     if (!paso) return;
-    for (const target of paso.prepara ?? []) emitTourStep(target);
-    if (!paso.element) return;
+    if (paso.prepara) window.dispatchEvent(new CustomEvent('tour-step', { detail: { target: paso.prepara } }));
 
     const limite = performance.now() + 900;
     while (performance.now() < limite) {
       const el = document.querySelector(paso.element);
-      /**
-       * ⚠️ **«Tiene caja» dejó de bastar el día que la columna abre una herramienta a
-       * la vez.** Una cabecera plegada siempre tiene alto (~80 px), así que esta espera
-       * se cumplía al instante y driver.js medía la cabecera mientras el cuerpo se
-       * abría debajo — exactamente el defecto que esta función existe para arreglar,
-       * entrando por la puerta de atrás. `data-abierta` lo pone `PanelHerramienta`, y
-       * los destinos que no son un panel plegable no lo llevan: para ellos la
-       * condición se salta, no falla.
-       */
       if (el && el.getBoundingClientRect().height > 0) {
-        const plegable = el instanceof HTMLElement && 'abierta' in el.dataset;
-        if (!plegable || el.dataset.abierta === 'true') return;
+        if (paso.arriba) window.scrollTo({ top: 0, behavior: 'instant' });
+        else el.scrollIntoView({ block: 'start', behavior: 'instant' });
+        return;
       }
-      await new Promise((r) => requestAnimationFrame(() => r(null)));
+      await new Promise((r) => requestAnimationFrame(r));
     }
   }
 
-  /** Pasos para una cartera vacía: el trabajo es tener datos dentro. */
-  function startupSteps(t: TranslationFunctions) {
-    return [
-      {
-        // Sin `element` a propósito: driver.js lo muestra centrado como modal.
-        // Antes esto apuntaba a `#tour-welcome`, un id que no existe en el
-        // proyecto, así que acababa centrado igual pero por accidente.
-        popover: {
-          title: t.tour.steps.start_welcome.title(),
-          description: t.tour.steps.start_welcome.description()
-        }
-      },
-      {
-        element: '#tour-manage-btn',
-        popover: {
-          title: t.tour.steps.start_manage.title(),
-          description: t.tour.steps.start_manage.description(),
-          side: "bottom" as const,
-          align: 'end' as const
-        }
-      },
-      {
-        element: '#tour-import-csv',
-        prepara: ['manage'],
-        popover: {
-          title: t.tour.steps.start_import.title(),
-          description: t.tour.steps.start_import.description(),
-          side: "top" as const,
-          align: 'center' as const
-        }
-      }
-    ];
+  /** Sin el pase, el panel devuelve a la portada a quien sale de la demo sin cartera propia. */
+  function empezarLaMia() {
+    cerrar();
+    sessionStorage.setItem('bypassLanding', 'true');
+    portfolio.exitDemo();
   }
 
-  /** Recorrido completo: solo tiene sentido cuando los paneles tienen cifras. */
-  function fullSteps(t: TranslationFunctions) {
+  function pasosDelTutorial(): Paso[] {
+    const t = get(LL).tour;
+    const texto = (paso: { title: () => string; description: () => string }) => ({
+      title: paso.title(),
+      description: paso.description()
+    });
+    /** Lo que se señala al final es un botón de verdad: pulsarlo cierra el tutorial y hace lo suyo. */
+    const alPulsarlo = (el?: Element) => el?.addEventListener('click', cerrar, { once: true });
+
     return [
+      { element: '#tour-que-hago .respuesta', popover: { ...texto(t.steps.answer), side: 'bottom' } },
       {
-        element: '#tour-global-summary',
-        prepara: ['assets'],
-        popover: {
-          title: t.tour.steps.summary.title(),
-          description: t.tour.steps.summary.description(),
-          side: "bottom" as const,
-          align: 'center' as const
-        }
+        // Solo el primer bloque: el panel entero no cabe en un móvil junto a su explicación.
+        element: '.composition .block',
+        prepara: 'charts',
+        popover: { ...texto(t.steps.why), side: 'bottom' }
       },
-      {
-        element: '#tour-portfolio-categories',
-        prepara: ['assets'],
-        popover: {
-          title: t.tour.steps.categories.title(),
-          description: t.tour.steps.categories.description(),
-          side: "top" as const,
-          align: 'center' as const
-        }
-      },
-      {
-        element: '#tour-que-hago',
-        popover: {
-          title: t.tour.steps.rebalance.title(),
-          description: t.tour.steps.rebalance.description(),
-          side: "bottom" as const,
-          align: 'center' as const
-        }
-      },
-      {
-        element: '#tour-maps',
-        // ⚠️ `abrir-mapas` es imprescindible en escritorio: los mapas nacen plegados y
-        // plegado es `display: none`, así que sin esto el paso medía una caja de 0×0.
-        prepara: ['charts', 'abrir-mapas'],
-        popover: {
-          title: t.tour.steps.maps.title(),
-          description: t.tour.steps.maps.description(),
-          side: "top" as const,
-          align: 'center' as const
-        }
-      },
-      /**
-       * ⚠️ **El último paso depende de si esto es una demo, porque el botón que
-       * señalaba no existe ahí.** `Header.svelte` esconde `#tour-manage-btn` con
-       * `{#if !portfolio.isDemo}`, así que el recorrido de la cartera de ejemplo
-       * —que es el que ve cualquiera que entre por «Probar demo»— acababa señalando
-       * al vacío. Y no es cuestión de buscarle otro ancla: a quien está en la demo no
-       * le sirve «cuando quieras cambiar algo», porque no puede cambiar nada hasta
-       * salir. Se le enseña la salida, que es su siguiente paso de verdad.
-       */
+      // En la demo no hay botón de gestionar: `Header.svelte` lo esconde.
       portfolio.isDemo
         ? {
             element: '#tour-demo-exit',
+            prepara: 'assets',
+            arriba: true,
+            onHighlighted: alPulsarlo,
             popover: {
-              title: t.tour.steps.demo_exit.title(),
-              description: t.tour.steps.demo_exit.description(),
-              side: "bottom" as const,
-              align: 'center' as const
+              ...texto(t.steps.yours),
+              side: 'bottom',
+              // Los dos botones se llevan el ancho entero.
+              showProgress: false,
+              prevBtnText: t.btn_keep_looking(),
+              doneBtnText: t.btn_start_mine(),
+              onPrevClick: cerrar,
+              onNextClick: empezarLaMia
             }
           }
         : {
             element: '#tour-manage-btn',
-            popover: {
-              title: t.tour.steps.manage.title(),
-              description: t.tour.steps.manage.description(),
-              side: "bottom" as const,
-              align: 'end' as const
-            }
+            prepara: 'assets',
+            arriba: true,
+            onHighlighted: alPulsarlo,
+            popover: { ...texto(t.steps.manage), side: 'bottom', align: 'end', onNextClick: cerrar }
           }
     ];
   }
 
   export async function startTour() {
-    const t = get(LL);
-    const hasPortfolio = portfolio.hasAnyHoldings;
-    const pasos = hasPortfolio ? fullSteps(t) : startupSteps(t);
-
-    const driverObj = driver({
+    if (abierto) return;
+    const t = get(LL).tour;
+    const pasos = pasosDelTutorial();
+    const recorrido = driver({
       showProgress: true,
       progressText: '{{current}} / {{total}}',
-      nextBtnText: t.tour.btn_next(),
-      prevBtnText: t.tour.btn_prev(),
-      doneBtnText: hasPortfolio ? t.tour.btn_done() : t.tour.btn_done_startup(),
+      nextBtnText: t.btn_next(),
+      prevBtnText: t.btn_prev(),
+      doneBtnText: t.btn_done(),
       popoverClass: 'corebalance-tour-theme',
-      /**
-       * Se intercepta el avance para preparar el destino **antes** de moverse.
-       * `onHighlightStarted` no vale para esto: corre cuando driver.js ya está
-       * midiendo. Ver el docblock de `prepararDestino`.
-       */
       onNextClick: async () => {
-        await prepararDestino(pasos[(driverObj.getActiveIndex() ?? 0) + 1]);
-        driverObj.moveNext();
+        await prepararDestino(pasos[(recorrido.getActiveIndex() ?? 0) + 1]);
+        recorrido.moveNext();
       },
       onPrevClick: async () => {
-        await prepararDestino(pasos[(driverObj.getActiveIndex() ?? 0) - 1]);
-        driverObj.movePrevious();
+        await prepararDestino(pasos[(recorrido.getActiveIndex() ?? 0) - 1]);
+        recorrido.movePrevious();
       },
       onDestroyed: () => {
-        emitTourStep('close-all');
-        // El flag se quema **al cerrar**, no al abrir. Antes se escribía justo
-        // después de `drive()`, así que una recarga a mitad de recorrido —o un
-        // cierre accidental en el primer paso— lo dejaba visto para siempre.
+        abierto = null;
+        // Se da por visto al cerrarlo y no al abrirlo: una recarga a mitad no cuenta.
         try {
-          localStorage.setItem('corebalance_tour_seen', 'true');
+          localStorage.setItem(VISTO, 'true');
         } catch {
           // Modo privado del navegador; no vale la pena romper por esto.
         }
@@ -229,29 +134,23 @@
       steps: pasos
     });
 
-    // El primer paso también necesita su preparación: en el recorrido completo abre
-    // la pestaña de activos, y sin eso en móvil la primera parada mide lo que hubiera.
+    abierto = recorrido;
     await prepararDestino(pasos[0]);
-    driverObj.drive();
+    if (abierto === recorrido) recorrido.drive();
   }
 
-  onMount(() => {
-    // Solo iniciar automáticamente la primera vez
-    if (localStorage.getItem('corebalance_tour_seen')) return;
+  /** Sin precios todavía no hay respuesta, y el primer paso explicaría una pantalla a medio cargar. */
+  const listo = $derived(portfolio.isDemo && hayCuentas(portfolio.respuestaDelMes));
 
-    // El retraso deja que la app acabe de cargar, pero abre una ventana peligrosa: un
-    // visitante que entra directo a /dashboard sin cartera es devuelto a la landing en
-    // ese intervalo, y driver.js monta su overlay en `document.body`, fuera del árbol
-    // de Svelte. Sin la guarda de abajo el tutorial se abría sobre la landing.
-    const timer = setTimeout(() => {
-      if (!window.location.pathname.startsWith('/dashboard')) return;
-      // El flag lo escribe `onDestroyed`, no esta línea: así una recarga a mitad
-      // de recorrido no cuenta como visto.
-      startTour();
-    }, 1000);
-
-    return () => clearTimeout(timer);
+  $effect(() => {
+    if (!listo || localStorage.getItem(VISTO)) return;
+    // Un segundo para que se vea la pantalla antes de oscurecerla.
+    const espera = setTimeout(startTour, 1000);
+    return () => clearTimeout(espera);
   });
+
+  // driver.js se monta en `document.body`: si el panel se va, él se queda.
+  onDestroy(cerrar);
 </script>
 
 <style>
@@ -299,7 +198,12 @@
   }
 
   :global(.corebalance-tour-theme .driver-popover-navigation-btns) {
+    flex-wrap: wrap !important;
     gap: 0.5rem !important;
+  }
+
+  :global(.corebalance-tour-theme .driver-popover-footer button) {
+    margin: 0 !important;
   }
 
   :global(.corebalance-tour-theme .driver-popover-progress-text) {
