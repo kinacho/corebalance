@@ -197,6 +197,7 @@
 
     const driverObj = driver({
       showProgress: true,
+      progressText: '{{current}} / {{total}}',
       nextBtnText: t.tour.btn_next(),
       prevBtnText: t.tour.btn_prev(),
       doneBtnText: hasPortfolio ? t.tour.btn_done() : t.tour.btn_done_startup(),
@@ -234,7 +235,6 @@
     driverObj.drive();
   }
 
-
   onMount(() => {
     // Solo iniciar automáticamente la primera vez
     if (localStorage.getItem('corebalance_tour_seen')) return;
@@ -255,97 +255,113 @@
 </script>
 
 <style>
-  /* Personalización Premium para Driver.js */
+  /* driver.js trae su hoja sin capas, así que hay que ganarle con `!important`. */
   :global(.corebalance-tour-theme) {
+    max-width: 340px !important;
+    padding: 1.25rem !important;
     background: var(--bg-overlay) !important;
-    border: 1px solid var(--border-subtle) !important;
+    border: 1px solid var(--border-strong) !important;
     border-radius: var(--radio-l) !important;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255,255,255,0.05) inset !important;
+    box-shadow: var(--card-shadow) !important;
     color: var(--text-primary) !important;
     font-family: inherit !important;
-    padding: 20px !important;
-    max-width: 320px !important;
   }
 
   :global(.corebalance-tour-theme .driver-popover-title) {
-    font-size: var(--texto-l) !important;
-    font-weight: 800 !important;
+    margin-bottom: 0.4rem !important;
+    padding-right: 1.5rem !important;
+    font-family: var(--fuente-titular) !important;
+    font-size: var(--titulo-s) !important;
+    font-stretch: 75% !important;
+    font-weight: 700 !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.02em !important;
     color: var(--text-primary) !important;
-    margin-bottom: 8px !important;
   }
 
   :global(.corebalance-tour-theme .driver-popover-description) {
+    font-family: inherit !important;
     font-size: var(--texto-m) !important;
-    color: var(--text-muted) !important;
     line-height: 1.5 !important;
+    color: var(--text-secondary) !important;
+  }
+
+  :global(.corebalance-tour-theme .driver-popover-close-btn) {
+    color: var(--text-muted) !important;
+  }
+
+  :global(.corebalance-tour-theme .driver-popover-close-btn:hover) {
+    color: var(--text-primary) !important;
   }
 
   :global(.corebalance-tour-theme .driver-popover-footer) {
-    margin-top: 16px !important;
+    margin-top: 1.1rem !important;
+  }
+
+  :global(.corebalance-tour-theme .driver-popover-navigation-btns) {
+    gap: 0.5rem !important;
   }
 
   :global(.corebalance-tour-theme .driver-popover-progress-text) {
-    color: var(--text-faint) !important;
+    color: var(--text-muted) !important;
+    font-family: inherit !important;
     font-size: var(--texto-s) !important;
     font-weight: 600 !important;
   }
 
-  :global(.corebalance-tour-theme .driver-popover-prev-btn),
-  :global(.corebalance-tour-theme .driver-popover-next-btn) {
-    background: rgba(255, 255, 255, 0.1) !important;
-    border: none !important;
+  :global(.corebalance-tour-theme .driver-popover-prev-btn) {
+    border: 1px solid var(--border-strong) !important;
+    background: none !important;
     color: var(--text-primary) !important;
-    border-radius: var(--radio-m) !important;
-    padding: 8px 12px !important;
+    min-height: 2.5rem !important;
+    padding: 0 1.1rem !important;
+    border-radius: var(--radio-full) !important;
+    font-family: inherit !important;
     font-size: var(--texto-m) !important;
-    font-weight: 600 !important;
+    font-weight: 700 !important;
     text-shadow: none !important;
     cursor: pointer !important;
-    transition: all 0.2s !important;
-  }
-
-  /*
-   * ⚠️ **`--text-on-accent`, no `--text-primary`, y este botón es el ejemplo de por
-   * qué la distinción existe.**
-   *
-   * El color lo pone la regla de arriba (compartida con «Anterior») y el fondo lo
-   * pone ésta, así que las dos declaraciones viven en **bloques distintos** — que
-   * es justo lo que hizo que el barrido automático no lo viera: mira el fondo de la
-   * misma regla. En tema claro `--text-primary` es `#111118`, así que salía **texto
-   * negro sobre azul**.
-   */
-  :global(.corebalance-tour-theme .driver-popover-next-btn) {
-    background: var(--accent-blue) !important;
-    color: var(--text-on-accent) !important;
-  }
-
-  :global(.corebalance-tour-theme .driver-popover-next-btn:hover) {
-    background: var(--accent-blue) !important;
   }
 
   :global(.corebalance-tour-theme .driver-popover-prev-btn:hover) {
-    background: rgba(255, 255, 255, 0.15) !important;
-  }
-  
-  /* La flecha es la esquina del propio panel, así que lleva su mismo fondo. */
-  :global(.corebalance-tour-theme .driver-popover-arrow) {
-    border-color: var(--bg-overlay) !important;
+    background: var(--bg-card-hover) !important;
   }
 
-  /* Responsive Mobile Tweak */
+  /* La tinta va aquí, junto a su fondo: `--text-primary` sobre el azul no se lee en claro. */
+  :global(.corebalance-tour-theme .driver-popover-next-btn) {
+    border: 0 !important;
+    background: var(--accent-blue) !important;
+    color: var(--text-on-accent) !important;
+    min-height: 2.5rem !important;
+    padding: 0 1.1rem !important;
+    border-radius: var(--radio-full) !important;
+    font-family: inherit !important;
+    font-size: var(--texto-m) !important;
+    font-weight: 700 !important;
+    text-shadow: none !important;
+    cursor: pointer !important;
+  }
+
+  /* La flecha es un triángulo hecho con bordes: solo se pinta el del lado en el que cae. */
+  :global(.corebalance-tour-theme .driver-popover-arrow-side-top) {
+    border-top-color: var(--border-strong) !important;
+  }
+
+  :global(.corebalance-tour-theme .driver-popover-arrow-side-right) {
+    border-right-color: var(--border-strong) !important;
+  }
+
+  :global(.corebalance-tour-theme .driver-popover-arrow-side-bottom) {
+    border-bottom-color: var(--border-strong) !important;
+  }
+
+  :global(.corebalance-tour-theme .driver-popover-arrow-side-left) {
+    border-left-color: var(--border-strong) !important;
+  }
+
   @media (max-width: 600px) {
     :global(.corebalance-tour-theme) {
       max-width: 90vw !important;
-      padding: 16px !important;
-    }
-    
-    :global(.corebalance-tour-theme .driver-popover-title) {
-      font-size: var(--texto-base) !important;
-    }
-    
-    :global(.corebalance-tour-theme .driver-popover-description) {
-      font-size: var(--texto-m) !important;
     }
   }
 </style>
-

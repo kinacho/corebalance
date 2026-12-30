@@ -25,77 +25,104 @@
 </script>
 
 {#if show}
-	<div
-		class="update-popup fixed bottom-4 left-4 md:left-8 z-50 w-[300px] md:w-80 panel-tema backdrop-blur-xl rounded-2xl p-5 shadow-2xl flex flex-col gap-4"
-		transition:fly={{ y: 20, duration: 400 }}
-		role="status"
-	>
-		<button
-			class="absolute top-3 right-3 cierre-tema"
-			onclick={() => (dismissed = true)}
-			aria-label={$LL.common.close()}>✕</button
-		>
-
-		<div class="flex items-center gap-3">
-			<div>
-				<h3 class="font-bold text-sm titulo-tema">{$LL.db.pwa_update_title()}</h3>
-				<p class="text-xs mt-1 apoyo-tema">{$LL.db.pwa_update_desc()}</p>
-			</div>
+	<div class="update-popup" transition:fly={{ y: 20, duration: 400 }} role="status">
+		<div class="cabeza">
+			<h3>{$LL.db.pwa_update_title()}</h3>
+			<button class="cerrar" onclick={() => (dismissed = true)} aria-label={$LL.common.close()}>
+				<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+			</button>
 		</div>
-
-		<div class="flex gap-2">
-			<button
-				class="flex-1 accion-tema font-bold text-sm py-2 rounded-lg transition"
-				onclick={reload}
-			>
-				{$LL.db.pwa_update_btn()}
-			</button>
-			<button
-				class="flex-1 secundario-tema text-sm font-medium py-2 rounded-lg transition"
-				onclick={() => (dismissed = true)}
-			>
-				{$LL.db.pwa_update_later()}
-			</button>
+		<p>{$LL.db.pwa_update_desc()}</p>
+		<div class="botones">
+			<button class="principal" onclick={reload}>{$LL.db.pwa_update_btn()}</button>
+			<button class="secundario" onclick={() => (dismissed = true)}>{$LL.db.pwa_update_later()}</button>
 		</div>
 	</div>
 {/if}
 
 <style>
-	/*
-	 * ⚠️ Los colores salen de tokens y no de utilidades de Tailwind, que es lo que
-	 * hace que este aviso exista en tema claro. Antes era `bg-slate-900/95` con
-	 * `text-white`: un panel negro sobre página clara, con un botón `bg-white/5`
-	 * que sobre blanco no era nada. Las utilidades de forma y espaciado se quedan.
-	 */
-	.panel-tema {
+	.update-popup {
+		position: fixed;
+		bottom: 1rem;
+		left: 1rem;
+		z-index: 50;
+		width: min(20rem, calc(100vw - 2rem));
+		padding: 1.25rem;
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radio-l);
 		background: var(--bg-overlay);
-		border: 1px solid var(--border-subtle);
 		box-shadow: var(--card-shadow);
 	}
-	.titulo-tema {
+
+	.cabeza {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 0.75rem;
+	}
+
+	h3 {
+		margin: 0;
+		font-size: var(--texto-base);
+		font-weight: 700;
+		line-height: 1.35;
 		color: var(--text-primary);
 	}
-	.apoyo-tema {
+
+	p {
+		margin: 0.35rem 0 1.1rem;
+		font-size: var(--texto-m);
+		line-height: 1.5;
 		color: var(--text-muted);
 	}
-	.cierre-tema {
+
+	.cerrar {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 32px;
+		height: 32px;
+		margin: -0.35rem -0.35rem 0 0;
+		border: none;
+		border-radius: var(--radio-m);
+		background: none;
 		color: var(--text-muted);
+		cursor: pointer;
 	}
-	.cierre-tema:hover {
-		color: var(--text-primary);
-	}
-	.accion-tema {
-		background: var(--accent-blue);
-		color: var(--text-on-accent);
-	}
-	.accion-tema:hover {
-		filter: brightness(1.12);
-	}
-	.secundario-tema {
+
+	.cerrar:hover {
 		background: var(--bg-card-hover);
 		color: var(--text-primary);
 	}
-	.secundario-tema:hover {
+
+	.botones {
+		display: flex;
+		gap: 0.5rem;
+	}
+
+	.botones button {
+		flex: 1;
+		padding: 0.6rem 1rem;
+		border: 1px solid var(--accent-blue);
+		border-radius: var(--radio-full);
+		font-size: var(--texto-m);
+		font-weight: 700;
+		cursor: pointer;
+	}
+
+	.principal {
+		background: var(--accent-blue);
+		color: var(--text-on-accent);
+	}
+
+	.botones .secundario {
 		border-color: var(--border-strong);
+		background: none;
+		color: var(--text-primary);
+	}
+
+	.secundario:hover {
+		background: var(--bg-card-hover);
 	}
 </style>

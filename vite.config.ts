@@ -269,8 +269,8 @@ export default defineConfig({
 				display: 'standalone',
 				orientation: 'portrait',
 				categories: ['finance'],
-				theme_color: '#0a0a16',
-				background_color: '#0a0a16',
+				theme_color: '#05050a',
+				background_color: '#05050a',
 				icons: [
 					{
 						src: 'pwa-192x192.png',

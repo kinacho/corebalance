@@ -210,12 +210,14 @@
 							>
 						</div>
 						<div class="capital-selector-pills">
+							<div class="selector">
 							<button class="pill-btn" class:active={!useCustomBase} onclick={() => (useCustomBase = false)}>
 								{$LL.projections.real_portfolio()}
 							</button>
 							<button class="pill-btn" class:active={useCustomBase} onclick={() => (useCustomBase = true)}>
 								{$LL.projections.custom_capital()}
 							</button>
+							</div>
 
 							{#if useCustomBase}
 								<div class="custom-capital-input-wrapper">
@@ -454,10 +456,6 @@
 	.controls-grid {
 		display: grid;
 		gap: 1.5rem;
-		padding: 1.25rem;
-		background: var(--bg-card-hover);
-		border-radius: var(--radio-l);
-		border: 1px solid var(--border-subtle);
 	}
 
 	.control-item {
@@ -483,7 +481,7 @@
 	.control-value {
 		font-size: var(--texto-m);
 		font-weight: 700;
-		color: var(--accent-blue-ink);
+		color: var(--text-primary);
 	}
 
 	input[type='range'] {
@@ -504,18 +502,14 @@
 		background: var(--accent-blue);
 		border-radius: 50%;
 		cursor: pointer;
-		border: 2px solid #05050a;
 	}
 
 	.results-card {
-		padding: 1.25rem;
-		background: var(--bg-card);
-		border-radius: var(--radio-l);
-		border: 1px solid var(--border-subtle);
+		padding-top: 1.25rem;
+		border-top: 2px solid var(--text-primary);
 	}
 
 	.main-metric {
-		text-align: center;
 		padding-bottom: 1.25rem;
 		border-bottom: 1px solid var(--border-subtle);
 		margin-bottom: 1rem;
@@ -675,8 +669,6 @@
 	.legal-footer {
 		font-size: var(--texto-xs);
 		color: var(--text-faint);
-		text-align: center;
-		font-style: italic;
 		line-height: 1.4;
 	}
 
@@ -694,38 +686,41 @@
 		flex-wrap: wrap;
 	}
 
-	.pill-btn {
-		background: var(--bg-card);
+	.selector {
+		display: flex;
+		padding: 3px;
 		border: 1px solid var(--border-subtle);
-		color: var(--text-secondary);
-		border-radius: var(--radio-full);
-		padding: 0.4rem 0.8rem;
+		border-radius: var(--radio-m);
+		background: var(--bg-card);
+	}
+
+	.pill-btn {
+		padding: 0.4rem 0.7rem;
+		border: none;
+		border-radius: var(--radio-s);
+		background: none;
+		color: var(--text-muted);
 		font-size: var(--texto-xs);
 		font-weight: 700;
 		cursor: pointer;
-		transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 	}
 
 	.pill-btn:hover {
-		background: var(--bg-card-hover);
 		color: var(--text-primary);
 	}
 
 	.pill-btn.active {
-		background: rgba(37, 99, 235, 0.18);
-		border-color: rgba(37, 99, 235, 0.45);
-		color: var(--accent-blue-ink);
+		background: var(--text-primary);
+		color: var(--bg-primary);
 	}
 
 	.custom-capital-input-wrapper {
 		display: flex;
 		align-items: center;
-		background: var(--bg-card-hover);
-		border: 1px solid var(--border-subtle);
+		background: var(--bg-card);
+		border: 1px solid var(--border-strong);
 		border-radius: var(--radio-m);
-		padding: 0.25rem 0.5rem 0.25rem 0.75rem;
-		margin-left: 0.5rem;
-		height: 28px;
+		padding: 0.4rem 0.75rem;
 	}
 
 	.custom-capital-input {
@@ -746,6 +741,10 @@
 		-webkit-appearance: none;
 		appearance: none;
 		margin: 0;
+	}
+
+	.custom-capital-input-wrapper:focus-within {
+		border-color: var(--accent-blue-ink);
 	}
 
 	.currency-symbol {

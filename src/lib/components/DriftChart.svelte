@@ -595,7 +595,7 @@
 		flex-direction: column;
 		gap: 0.15rem;
 		padding: 0.65rem 0.8rem;
-		border: 1px solid var(--border-subtle);
+		border: 1px solid var(--border-strong);
 		border-radius: var(--radio-m);
 		background: none;
 		color: var(--text-muted);
@@ -611,11 +611,12 @@
 	}
 
 	.via:hover {
-		border-color: var(--border-strong);
+		background: var(--bg-card-hover);
 	}
 
 	.via.elegida {
 		border-color: var(--text-primary);
+		background: var(--bg-card-hover);
 	}
 
 	.via:focus-visible {

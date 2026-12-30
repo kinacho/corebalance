@@ -118,7 +118,7 @@
 				return trozos(r.enBanda ? t.aporta_en_banda() : enMeses(r.meses), []);
 			case 'hecho':
 				return trozos(
-					`${t.hecho_porque({ importe: HUECO, siguiente: mes(1).toLowerCase() })}${r.enBanda ? '' : ` ${enMeses(r.meses)}`}`,
+					`${t.hecho_porque({ importe: HUECO, siguiente: $locale === 'es' ? mes(1).toLowerCase() : mes(1) })}${r.enBanda ? '' : ` ${enMeses(r.meses)}`}`,
 					[enEuros(r.aportado)]
 				);
 			case 'vende':
@@ -250,10 +250,12 @@
 	.titular {
 		margin: 0;
 		max-width: 30ch;
-		font-size: clamp(1.6rem, 6.4vw, 2.5rem);
-		font-weight: 800;
-		line-height: 1.12;
-		letter-spacing: -0.025em;
+		font-family: var(--fuente-titular);
+		font-size: clamp(2rem, 8.2vw, 3.2rem);
+		font-stretch: 75%;
+		font-weight: 700;
+		line-height: 1.02;
+		letter-spacing: -0.02em;
 		text-wrap: balance;
 	}
 
@@ -271,9 +273,9 @@
 
 	.accion {
 		margin-top: 1.25rem;
-		padding: 0.75rem 1.1rem;
+		padding: 0.75rem 1.25rem;
 		border: 0;
-		border-radius: var(--radio-m);
+		border-radius: var(--radio-full);
 		background: var(--tinta);
 		color: var(--papel);
 		font: inherit;
@@ -301,8 +303,12 @@
 
 	.que-hago :global(.camino-titulo) {
 		margin: 0;
-		font-size: var(--texto-l);
+		font-family: var(--fuente-titular);
+		font-size: var(--titulo-s);
+		font-stretch: 75%;
 		font-weight: 700;
+		line-height: 1.1;
+		letter-spacing: -0.02em;
 		color: var(--text-primary);
 	}
 

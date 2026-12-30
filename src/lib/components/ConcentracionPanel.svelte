@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { portfolio } from '$lib/stores/portfolio.svelte';
 	import { formatEUR, formatPercent } from '$lib/utils';
-	import { LL } from '$lib/i18n/i18n-svelte';
+	import { LL, locale } from '$lib/i18n/i18n-svelte';
+	import { textoDeIndice } from '$lib/etiquetas-indice';
 	import LeccionDelPanel from './LeccionDelPanel.svelte';
 	import PanelHerramienta from './PanelHerramienta.svelte';
 
@@ -86,7 +87,7 @@
 						<h3 class="section-heading">{$LL.concentracion.ranking_heading()}</h3>
 						<ol class="filas">
 							{#each visibles as empresa (empresa.clave)}
-								<li class="fila" class:solapada={empresa.solapada}>
+								<li class="fila">
 									<div class="fila-cabeza">
 										<span class="emp-nombre">{empresa.nombre}</span>
 										<span class="emp-pct privacy-blur">
@@ -154,7 +155,7 @@
 												pct: formatPercent(par.pesoSobrePatrimonio, 1)
 											})}
 									<span class="par-nota">
-										{par.note === 'same-index' ? $LL.concentracion.fund_same_index() : par.note}
+										{par.note === 'same-index' ? $LL.concentracion.fund_same_index() : textoDeIndice(par.note, $locale)}
 									</span>
 								</p>
 							{/each}
@@ -238,20 +239,11 @@
 		padding: 0;
 		display: flex;
 		flex-direction: column;
-		gap: 0.7rem;
 	}
 
 	.fila {
-		padding: 0.7rem 0.8rem;
-		background: var(--bg-card-hover);
-		border: 1px solid transparent;
-		border-radius: var(--radio-m);
-	}
-
-	/* La fila solapada se marca con borde, no con otro color de texto: el color de
-	   texto ya lo usa la escala de jerarquía. */
-	.fila.solapada {
-		border-color: var(--tint-warn-line);
+		padding: 0.7rem 0;
+		border-top: 1px solid var(--border-subtle);
 	}
 
 	.fila-cabeza {
@@ -289,7 +281,7 @@
 		flex: 1;
 		min-width: 0;
 		height: 6px;
-		background: var(--bg-elevated);
+		background: var(--bg-card-hover);
 		border-radius: var(--radio-full);
 		overflow: hidden;
 	}
@@ -339,10 +331,9 @@
 		font-size: var(--texto-s);
 		line-height: 1.5;
 		color: var(--text-secondary);
-		margin: 0 0 0.6rem 0;
-		padding: 0.7rem 0.8rem;
-		background: var(--bg-card-hover);
-		border-radius: var(--radio-m);
+		margin: 0;
+		padding: 0.7rem 0;
+		border-top: 1px solid var(--border-subtle);
 	}
 
 	.par-nota {
@@ -358,15 +349,15 @@
 		padding: 0.4rem 0.8rem;
 		font-size: var(--texto-s);
 		font-weight: 600;
-		color: var(--accent-blue-ink);
-		background: var(--bg-card-hover);
-		border: 1px solid var(--border-subtle);
+		color: var(--text-primary);
+		background: none;
+		border: 1px solid var(--border-strong);
 		border-radius: var(--radio-full);
 		cursor: pointer;
 	}
 
 	.mas:hover {
-		border-color: var(--border-strong);
+		background: var(--bg-card-hover);
 	}
 
 	.nota {

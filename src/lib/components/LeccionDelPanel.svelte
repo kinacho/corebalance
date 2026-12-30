@@ -76,7 +76,7 @@
 		gap: 0.4rem;
 		margin-bottom: 0.85rem;
 		color: var(--text-muted);
-		font-size: var(--text-micro);
+		font-size: var(--texto-xs);
 		text-decoration: none;
 		line-height: 1.3;
 		/* Área táctil: el texto es pequeño a propósito, el objetivo no puede serlo. */
@@ -87,11 +87,6 @@
 
 	.etiqueta {
 		flex: none;
-		padding: 0.1rem 0.35rem;
-		border-radius: var(--radio-s);
-		background: var(--bg-card-hover);
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
 		font-weight: 700;
 	}
 
@@ -110,7 +105,7 @@
 
 	.flecha {
 		flex: none;
-		/* A 0,75em con `--text-micro` la flecha medía 9 px y no se leía como flecha. */
+		/* A 0,75em la flecha medía 9 px y no se leía como flecha. */
 		width: 1em;
 		height: 1em;
 		opacity: 0.8;

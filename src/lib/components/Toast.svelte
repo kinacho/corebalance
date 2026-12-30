@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Icono from './Icono.svelte';
 	import { ui } from '$lib/stores/ui.svelte';
+	import { LL } from '$lib/i18n/i18n-svelte';
 	import { fly, fade } from 'svelte/transition';
 </script>
 
@@ -18,7 +19,9 @@
 				<span class="icon"><Icono nombre="aviso" /></span>
 			{/if}
 			<span class="message">{toast.message}</span>
-			<button class="close-btn" onclick={() => ui.removeToast(toast.id)}>✕</button>
+			<button class="close-btn" onclick={() => ui.removeToast(toast.id)} aria-label={$LL.common.close()}>
+				<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+			</button>
 		</div>
 	{/each}
 </div>
@@ -31,7 +34,10 @@
 		transform: translateX(-50%);
 		display: flex;
 		flex-direction: column;
+		align-items: center;
 		gap: 0.5rem;
+		width: max-content;
+		max-width: 90vw;
 		z-index: 9999;
 		pointer-events: none;
 	}
@@ -41,30 +47,30 @@
 		display: flex;
 		align-items: center;
 		gap: 0.75rem;
-		padding: 0.75rem 1rem;
+		min-width: 250px;
+		max-width: 32rem;
+		padding: 0.6rem 0.6rem 0.6rem 1rem;
+		border: 1px solid var(--border-strong);
 		border-radius: var(--radio-m);
 		background: var(--bg-overlay);
-		border: 1px solid var(--border-subtle);
-		color: var(--text-primary);
+		box-shadow: var(--card-shadow);
 		font-size: var(--texto-m);
 		font-weight: 600;
-		box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-		min-width: 250px;
-		max-width: 90vw;
-	}
-
-	.toast.success {
-		border-color: rgba(16, 185, 129, 0.3);
-		background: linear-gradient(rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0.15)), var(--bg-overlay);
-	}
-
-	.toast.error {
-		border-color: rgba(239, 68, 68, 0.3);
-		background: linear-gradient(rgba(239, 68, 68, 0.15), rgba(239, 68, 68, 0.15)), var(--bg-overlay);
+		line-height: 1.4;
+		color: var(--text-primary);
 	}
 
 	.icon {
-		font-size: var(--texto-base);
+		display: flex;
+		font-size: var(--texto-l);
+	}
+
+	.success .icon {
+		color: var(--state-positive);
+	}
+
+	.error .icon {
+		color: var(--state-negative);
 	}
 
 	.message {
@@ -72,13 +78,17 @@
 	}
 
 	.close-btn {
-		background: none;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 32px;
+		height: 32px;
 		border: none;
-		color: var(--text-faint);
+		border-radius: var(--radio-m);
+		background: none;
+		color: var(--text-muted);
 		cursor: pointer;
-		font-size: var(--texto-s);
-		padding: 0.2rem;
-		border-radius: var(--radio-s);
 	}
 
 	.close-btn:hover {

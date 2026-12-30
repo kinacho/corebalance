@@ -95,11 +95,8 @@
 			transition:scale={{ duration: 300, start: 0.95 }}
 			onclick={(e) => e.stopPropagation()}
 		>
-			<button class="btn-close" onclick={() => ui.showSupportModal = false} aria-label={$LL.common.close()}>
-				<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none">
-					<line x1="18" y1="6" x2="6" y2="18"></line>
-					<line x1="6" y1="6" x2="18" y2="18"></line>
-				</svg>
+			<button class="close-btn" onclick={() => ui.showSupportModal = false} aria-label={$LL.common.close()}>
+				<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
 			</button>
 
 			{#if isSuccess}
@@ -109,10 +106,8 @@
 				</div>
 			{:else}
 				<div class="modal-header">
-					<div class="header-text">
-						<h2>{title}</h2>
-						<p>{$LL.support.subtitle()}</p>
-					</div>
+					<h2>{title}</h2>
+					<p>{$LL.support.subtitle()}</p>
 				</div>
 
 				<form class="support-form" onsubmit={handleSubmit}>
@@ -122,7 +117,7 @@
 							type="email" 
 							id="email" 
 							bind:value={email} 
-							placeholder="ejemplo@correo.com"
+							placeholder={$LL.support.placeholder_email()}
 							required
 							disabled={isSending}
 						/>
@@ -175,124 +170,116 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		padding: 1.5rem;
+		padding: 1rem;
 	}
 
 	.modal-container {
 		width: 100%;
 		max-width: 500px;
+		max-height: calc(100dvh - 2rem);
+		overflow-y: auto;
 		background: var(--bg-overlay);
-		border: 1px solid var(--border-subtle);
+		border: 1px solid var(--border-strong);
 		border-radius: var(--radio-l);
 		position: relative;
-		padding: 2.5rem;
-		box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+		padding: 1.5rem;
+		box-shadow: var(--card-shadow);
 	}
 
-	.btn-close {
+	.close-btn {
 		position: absolute;
-		top: 1.5rem;
-		right: 1.5rem;
-		background: var(--bg-card-hover);
+		top: 1.25rem;
+		right: 1.25rem;
+		display: grid;
+		place-items: center;
+		flex-shrink: 0;
+		width: 2.5rem;
+		height: 2.5rem;
+		padding: 0;
 		border: 1px solid var(--border-subtle);
-		color: var(--text-muted);
-		width: 36px;
-		height: 36px;
 		border-radius: var(--radio-m);
-		display: flex;
-		align-items: center;
-		justify-content: center;
+		background: none;
+		color: var(--text-secondary);
 		cursor: pointer;
-		transition: all 0.2s;
 	}
 
-	.btn-close:hover {
-		background: rgba(239, 68, 68, 0.1);
-		color: var(--state-negative);
-		border-color: rgba(239, 68, 68, 0.2);
+	.close-btn:hover {
+		background: var(--bg-card-hover);
+		color: var(--text-primary);
 	}
 
 	.modal-header {
-		display: flex;
-		gap: 1.25rem;
-		margin-bottom: 2rem;
-		align-items: center;
+		margin-bottom: 1.5rem;
+		padding-right: 3.25rem;
 	}
 
-
-	.header-text h2 {
+	h2,
+	h3 {
 		margin: 0;
+		font-family: var(--fuente-titular);
 		font-size: var(--titulo-s);
-		font-weight: 800;
+		font-stretch: 75%;
+		font-weight: 700;
+		line-height: 1.1;
 		letter-spacing: -0.02em;
+		color: var(--text-primary);
 	}
 
-	.header-text p {
-		margin: 0.25rem 0 0;
+	.modal-header p {
+		margin: 0.4rem 0 0;
 		font-size: var(--texto-m);
 		color: var(--text-muted);
-		line-height: 1.4;
+		line-height: 1.5;
 	}
 
 	.support-form {
 		display: flex;
 		flex-direction: column;
-		gap: 1.25rem;
+		gap: 1.1rem;
 	}
 
 	.form-group {
 		display: flex;
 		flex-direction: column;
-		gap: 0.5rem;
+		gap: 0.4rem;
 	}
 
 	.form-group label {
-		font-size: var(--texto-m);
-		font-weight: 700;
-		color: var(--text-faint);
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
-		margin-left: 0.25rem;
+		font-size: var(--texto-s);
+		font-weight: 600;
+		color: var(--text-secondary);
 	}
 
 	input, textarea {
 		background: var(--bg-card);
-		border: 1px solid var(--border-subtle);
+		border: 1px solid var(--border-strong);
 		border-radius: var(--radio-m);
-		padding: 0.85rem 1rem;
+		padding: 0.7rem 0.85rem;
 		color: var(--text-primary);
 		font-family: inherit;
 		font-size: var(--texto-base);
-		transition: all 0.2s;
 	}
 
-	input:focus, textarea:focus {
-		outline: none;
-		border-color: var(--accent-blue);
-		background: rgba(59, 130, 246, 0.05);
-		box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+	textarea {
+		resize: vertical;
 	}
 
 	.btn-submit {
-		margin-top: 0.5rem;
-		background: var(--accent-blue);
-		color: var(--text-on-accent);
-		border: none;
-		border-radius: var(--radio-l);
-		padding: 1rem;
-		font-size: var(--texto-base);
-		font-weight: 800;
-		cursor: pointer;
-		transition: all 0.2s;
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		gap: 0.75rem;
-	}
-
-	.btn-submit:hover:not(:disabled) {
+		align-self: flex-start;
+		min-height: 2.75rem;
+		padding: 0 1.4rem;
+		border: 0;
+		border-radius: var(--radio-full);
 		background: var(--accent-blue);
-		box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+		color: var(--text-on-accent);
+		font: inherit;
+		font-size: var(--texto-m);
+		font-weight: 700;
+		cursor: pointer;
 	}
 
 	.btn-submit:disabled {
@@ -301,18 +288,11 @@
 	}
 
 	.success-view {
-		text-align: center;
-		padding: 2rem 0;
-	}
-
-
-	.success-view h3 {
-		font-size: var(--titulo-s);
-		font-weight: 800;
-		margin-bottom: 0.75rem;
+		padding: 0.25rem 3.25rem 0.5rem 0;
 	}
 
 	.success-view p {
+		margin: 0.6rem 0 0;
 		color: var(--text-secondary);
 		line-height: 1.6;
 	}
@@ -320,20 +300,13 @@
 	.spinner {
 		width: 18px;
 		height: 18px;
-		border: 3px solid rgba(255, 255, 255, 0.3);
-		border-top-color: #fff;
+		border: 2px solid currentColor;
+		border-top-color: transparent;
 		border-radius: 50%;
 		animation: spin 0.8s linear infinite;
 	}
 
 	@keyframes spin {
 		to { transform: rotate(360deg); }
-	}
-
-	@media (max-width: 480px) {
-		.modal-container {
-			padding: 1.75rem;
-		}
-		
 	}
 </style>

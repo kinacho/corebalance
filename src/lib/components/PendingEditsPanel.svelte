@@ -44,8 +44,8 @@
 	.pending-panel {
 		border-radius: var(--radio-l);
 		padding: 0.9rem 1rem;
-		background: rgba(245, 158, 11, 0.08);
-		border: 1px solid rgba(245, 158, 11, 0.25);
+		background: var(--tint-warn);
+		border: 1px solid var(--tint-warn-line);
 	}
 
 	.panel-head {
@@ -77,19 +77,18 @@
 
 	.toggle {
 		flex-shrink: 0;
-		padding: 0.4rem 0.8rem;
-		border-radius: var(--radio-m);
-		font-size: var(--texto-xs);
-		font-weight: 700;
-		cursor: pointer;
-		background: var(--bg-card-hover);
-		border: 1px solid rgba(255, 255, 255, 0.14);
+		padding: 0.45rem 1rem;
+		background: none;
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radio-full);
 		color: var(--text-primary);
-		transition: all 0.15s ease;
+		font-size: var(--texto-s);
+		font-weight: 600;
+		cursor: pointer;
 	}
 
 	.toggle:hover {
-		background: rgba(255, 255, 255, 0.16);
+		background: var(--bg-card-hover);
 	}
 
 	.panel-list {

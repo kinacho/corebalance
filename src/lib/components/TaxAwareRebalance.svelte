@@ -103,7 +103,6 @@
 		{#if freeMoves.length > 0}
 			<div class="moves">
 				<h4 class="section-heading">
-					<span class="dot free"></span>
 					{$LL.traspaso.free_heading()}
 					<span class="heading-amount privacy-blur">{enEuros(plan.taxFreeAmount)}</span>
 				</h4>
@@ -116,7 +115,6 @@
 		{#if taxableMoves.length > 0}
 			<div class="moves">
 				<h4 class="section-heading">
-					<span class="dot taxed"></span>
 					{$LL.traspaso.taxable_heading()}
 					<span class="heading-amount privacy-blur">{enEuros(plan.taxableAmount)}</span>
 				</h4>
@@ -159,7 +157,7 @@
 		</div>
 
 		{#if plan.contributionUsed > 0 && plan.monthsToConvergeByContribution}
-			<p class="verdict" class:free={esGratis}>
+			<p class="verdict">
 				{#if plan.taxIsIncomplete}
 					{$LL.traspaso.comparison_unknown_verdict()}
 				{:else if esGratis}
@@ -271,36 +269,14 @@
 		color: var(--text-primary);
 	}
 
-	.dot {
-		width: 8px;
-		height: 8px;
-		border-radius: 50%;
-		flex-shrink: 0;
-	}
-
-	.dot.free {
-		background: var(--accent-green);
-	}
-
-	.dot.taxed {
-		background: var(--accent-orange);
-	}
-
 	.moves {
 		display: flex;
 		flex-direction: column;
 	}
 
 	.move {
-		padding: 0.85rem;
-		background: var(--bg-card-hover);
-		border: 1px solid rgba(16, 185, 129, 0.2);
-		border-radius: var(--radio-m);
-		margin-bottom: 0.5rem;
-	}
-
-	.move.taxed {
-		border-color: rgba(245, 158, 11, 0.25);
+		padding: 0.85rem 0;
+		border-top: 1px solid var(--border-subtle);
 	}
 
 	.move-flow {
@@ -364,8 +340,6 @@
 		align-items: center;
 		justify-content: space-between;
 		margin-top: 0.6rem;
-		padding-top: 0.6rem;
-		border-top: 1px solid var(--border-subtle);
 	}
 
 	.move-amount {
@@ -381,7 +355,7 @@
 		letter-spacing: 0.04em;
 		color: var(--text-muted);
 		cursor: help;
-		border-bottom: 1px dotted rgba(255, 255, 255, 0.2);
+		border-bottom: 1px dotted var(--border-strong);
 	}
 
 	.move-tax {
@@ -391,23 +365,21 @@
 		flex-wrap: wrap;
 	}
 
-	/* `align-self` porque en una columna flex el hijo se estira, y sin él el botón
-	   mide todo el ancho de la tarjeta — la lección de `LeccionDelPanel`. */
 	.apuntar-btn {
-		align-self: flex-start;
-		margin-top: 0.6rem;
-		background: var(--bg-card-hover);
-		border: 1px solid var(--border-subtle);
+		margin-top: 0.75rem;
+		padding: 0.65rem 1.1rem;
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radio-full);
+		background: none;
 		color: var(--text-primary);
-		border-radius: var(--radio-m);
-		padding: 0.4rem 0.7rem;
-		font-size: var(--texto-s);
-		font-weight: 600;
+		font: inherit;
+		font-size: var(--texto-m);
+		font-weight: 700;
 		cursor: pointer;
 	}
 
 	.apuntar-btn:hover {
-		border-color: var(--border-strong);
+		background: var(--bg-card-hover);
 	}
 
 	.tax-item {
@@ -423,19 +395,19 @@
 	}
 
 	.tax-item strong.negative {
-		color: var(--accent-green-ink);
+		color: var(--state-negative);
 	}
 
 	.warning {
 		padding: 0.85rem;
-		background: rgba(244, 63, 94, 0.08);
-		border: 1px solid rgba(244, 63, 94, 0.25);
+		background: var(--tint-warn);
+		border: 1px solid var(--tint-warn-line);
 		border-radius: var(--radio-m);
 	}
 
 	.warning strong {
 		font-size: var(--texto-s);
-		color: var(--state-negative);
+		color: var(--accent-orange-ink);
 		display: block;
 		margin-bottom: 0.35rem;
 	}
@@ -483,14 +455,9 @@
 
 	.verdict {
 		font-size: var(--texto-s);
-		font-weight: 600;
-		color: var(--accent-orange-ink);
-		margin: 0.5rem 0 0 0;
+		color: var(--text-primary);
+		margin: 0;
 		line-height: 1.55;
-	}
-
-	.verdict.free {
-		color: var(--accent-green-ink);
 	}
 
 	.footnote {

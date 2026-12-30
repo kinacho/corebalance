@@ -122,7 +122,7 @@
 
 	<div class="cell-inputs">
 		<div class="input-mini">
-			<label for="c-holdings-{position.asset.ticker}">Part.</label>
+			<label for="c-holdings-{position.asset.ticker}">{$LL.db.shares_short()}</label>
 			<input
 				id="c-holdings-{position.asset.ticker}"
 				type="number"
@@ -136,7 +136,7 @@
 			/>
 		</div>
 		<div class="input-mini">
-			<label for="c-avgcost-{position.asset.ticker}">Coste</label>
+			<label for="c-avgcost-{position.asset.ticker}">{$LL.db.cost_short()}</label>
 			<div class="input-with-symbol">
 				<input
 					id="c-avgcost-{position.asset.ticker}"
@@ -250,21 +250,11 @@
 
 	.compact-row {
 		display: grid;
-		grid-template-columns: 2fr 1.8fr 1.2fr 1.8fr 1fr;
-		gap: 0.75rem;
-		padding: 0.75rem 1rem;
-		background: var(--bg-card);
+		grid-template-columns: 2fr 1.8fr 1.3fr 1.9fr 0.8fr;
+		gap: 1rem;
+		padding: 0.85rem 0;
 		border-bottom: 1px solid var(--border-subtle);
 		align-items: center;
-		transition: background 0.2s;
-	}
-
-	.compact-row:hover {
-		background: var(--bg-card-hover);
-	}
-
-	.compact-row:last-child {
-		border-bottom: none;
 	}
 
 	.cell-identity {
@@ -292,11 +282,6 @@
 		line-height: 1;
 	}
 
-	.asset-icon:hover {
-		background: var(--bg-card-hover);
-		border-color: color-mix(in srgb, var(--text-primary) 20%, transparent);
-	}
-
 	.ledger-indicator {
 		position: absolute;
 		top: -6px;
@@ -305,15 +290,8 @@
 		padding: 1px;
 		border-radius: var(--radio-s);
 		background: var(--bg-overlay);
-		color: var(--accent-violet-ink);
+		color: var(--text-secondary);
 		font-size: var(--texto-xs);
-	}
-
-	.ledger-active .input-mini input {
-		opacity: 0.5;
-		background: rgba(167, 139, 250, 0.05);
-		color: var(--accent-violet-ink);
-		border-color: rgba(167, 139, 250, 0.1);
 	}
 
 	.asset-icon :global(.market-dot) {
@@ -321,7 +299,7 @@
 		bottom: -2px;
 		right: -2px;
 		margin: 0;
-		border: 1.5px solid #0f0f19; /* Fondo de la fila aproximado */
+		border: 2px solid var(--bg-primary);
 		width: 10px;
 		height: 10px;
 	}
@@ -359,20 +337,26 @@
 	}
 
 	.input-mini label {
-		font-size: var(--text-micro);
-		color: var(--text-faint);
-		text-transform: uppercase;
+		font-size: var(--texto-xs);
+		color: var(--text-muted);
 	}
 
 	.input-mini input {
 		width: 100%;
-		background: var(--bg-card-hover);
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-s);
-		padding: 0.3rem 0.4rem;
+		background: var(--bg-card);
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radio-m);
+		padding: 0.35rem 0.5rem;
 		color: var(--text-primary);
 		font-size: var(--texto-s);
 		outline: none;
+	}
+
+	/* Lo que manda el libro se lee, no se escribe: pierde la caja. */
+	.ledger-active .input-mini input {
+		padding-inline: 0;
+		background: none;
+		border-color: transparent;
 	}
 
 	.input-mini input:focus {
@@ -392,16 +376,12 @@
 	}
 
 	.m-label {
-		color: var(--text-faint);
+		color: var(--text-muted);
 		margin-right: 0.5rem;
 	}
 
 	.m-value {
 		font-weight: 600;
-	}
-
-	.m-value.highlight {
-		color: var(--text-primary);
 	}
 
 	.cell-performance {
@@ -434,10 +414,13 @@
 	}
 
 	.perf-label {
-		font-size: var(--text-micro);
-		text-transform: uppercase;
-		opacity: 0.5;
+		display: flex;
+		align-items: center;
+		gap: 0.25rem;
 		margin-right: 0.5rem;
+		font-size: var(--texto-xs);
+		font-weight: 500;
+		color: var(--text-muted);
 	}
 
 	.perf-values {
@@ -451,35 +434,19 @@
 	.perf-row:not(.positive):not(.negative) { color: var(--text-muted); }
 
 	.clickable-perf {
-		background: transparent;
-		border: none;
-		cursor: pointer;
+		background: none;
+		border: 0;
 		padding: 0;
-		width: 100%;
-		display: flex;
-		flex-direction: column;
-		align-items: flex-end;
-		text-align: right;
-		transition: opacity 0.2s;
-		color: inherit;
+		cursor: pointer;
 		font-family: inherit;
 	}
 
-	.clickable-perf:hover .perf-icon {
-		transform: rotate(180deg);
+	.clickable-perf:hover .perf-label {
 		color: var(--text-primary);
-	}
-
-	.perf-icon {
-		margin-left: 0.25rem;
-		opacity: 0.4;
-		transition: all 0.4s ease;
-		vertical-align: middle;
 	}
 
 	.perf-pct {
 		font-size: var(--texto-xs);
-		opacity: 0.8;
 	}
 
 	.cell-weight {
@@ -496,7 +463,7 @@
 
 	.w-target {
 		font-size: var(--texto-xs);
-		color: var(--text-faint);
+		color: var(--text-muted);
 	}
 
 	@media (max-width: 1024px) {

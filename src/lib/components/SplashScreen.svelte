@@ -105,24 +105,12 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		animation: float 4s ease-in-out infinite;
-	}
-
-	@keyframes float {
-		0%, 100% { transform: translateY(0); }
-		50% { transform: translateY(-10px); }
-	}
-
-	@keyframes pulse-glow {
-		0%, 100% { transform: scale(1); opacity: 0.3; }
-		50% { transform: scale(1.3); opacity: 0.6; }
 	}
 
 	.logo-container :global(.logo-img) {
 		width: 80px;
 		height: 80px;
 		object-fit: contain;
-		filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.3));
 	}
 
 	.text-container {
@@ -131,20 +119,17 @@
 
 	.splash-title {
 		font-size: var(--titulo-l);
-		font-weight: 900;
-		color: var(--text-primary);
+		font-weight: 800;
 		margin: 0;
 		letter-spacing: -0.04em;
 		color: var(--text-primary);
 	}
 
 	.splash-subtitle {
-		font-size: var(--texto-m);
+		font-size: var(--texto-base);
 		font-weight: 500;
-		color: var(--text-faint);
+		color: var(--text-muted);
 		margin: 0.5rem 0 0 0;
-		text-transform: uppercase;
-		letter-spacing: 0.15em;
 	}
 
 	.loading-container {
@@ -158,39 +143,30 @@
 	.loading-track {
 		width: 100%;
 		height: 4px;
-		background: var(--bg-card-hover);
-		border-radius: var(--radio-m);
+		background: var(--track);
+		border-radius: var(--radio-full);
 		overflow: hidden;
-		border: 1px solid var(--border-subtle);
 	}
 
 	.loading-bar {
 		height: 100%;
 		background: var(--accent-blue);
-		border-radius: var(--radio-m);
 		transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-		box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
 	}
 
 	.loading-text {
-		font-size: var(--texto-xs);
-		font-weight: 700;
-		color: var(--text-faint);
-		text-transform: uppercase;
-		letter-spacing: 0.1em;
+		font-size: var(--texto-m);
+		color: var(--text-muted);
 	}
 
 	.splash-footer {
 		position: absolute;
 		bottom: 3rem;
 		text-align: center;
-		opacity: 0.3;
 	}
 
 	.splash-footer p {
 		font-size: var(--texto-xs);
-		font-weight: 600;
-		color: var(--text-primary);
-		letter-spacing: 0.05em;
+		color: var(--text-faint);
 	}
 </style>

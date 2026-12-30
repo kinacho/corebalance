@@ -10,7 +10,7 @@
 	 */
 	import { formatCurrency, formatEUR } from '$lib/utils';
 	import { construirFicha, type FichaActivo } from '$lib/ficha-activo';
-	import { etiquetasDeRegion, etiquetasDeSector } from '$lib/etiquetas-indice';
+	import { etiquetasDeRegion, etiquetasDeSector, textoDeIndice } from '$lib/etiquetas-indice';
 	import { SAVINGS_TAX_SINCE, SAVINGS_TAX_YEAR } from '$lib/fiscal';
 	import type { Asset } from '$lib/types';
 	import { onMount } from 'svelte';
@@ -80,7 +80,7 @@
 	<!-- Qué es -->
 	<section class="bloque">
 		<div class="tipo-fila">
-			<span class="tipo-chip">{nombreTipo}</span>
+			<span class="tipo">{nombreTipo}</span>
 			{#if ficha.tipo === 'fund' || ficha.tipo === 'etf' || ficha.tipo === 'equity'}
 				<span class="traspaso" class:si={ficha.traspasable}>
 					{ficha.traspasable ? $LL.ficha.traspasable_si() : $LL.ficha.traspasable_no()}
@@ -95,7 +95,7 @@
 				<span class="dato-clave">{$LL.ficha.coste_title()}</span>
 				<span class="dato-valor">{$LL.dashboard.percent(ficha.ter)}</span>
 				{#if ficha.terAnualEnEuros !== null}
-					<span class="dato-nota privacy-blur">
+					<span class="en-euros privacy-blur">
 						{formatEUR(ficha.terAnualEnEuros)} · {$LL.ficha.coste_anual()}
 					</span>
 				{/if}
@@ -107,8 +107,8 @@
 	{#if ficha.indice}
 		<section class="bloque">
 			<h4>{$LL.ficha.indice_title()}</h4>
-			<p class="indice-nombre">{ficha.indice.nombre}</p>
-			<p class="indice-cobertura">{ficha.indice.cobertura}</p>
+			<p class="indice-nombre">{textoDeIndice(ficha.indice.nombre, $locale)}</p>
+			<p class="indice-cobertura">{textoDeIndice(ficha.indice.cobertura, $locale)}</p>
 
 			{#if ficha.indice.fiabilidadRegiones === 'estimate'}
 				<p class="aviso">{$LL.ficha.indice_estimado()}</p>
@@ -344,50 +344,48 @@
 </div>
 
 <style>
-	.ficha {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-	}
 
 	.bloque {
-		background: var(--bg-card);
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-m);
-		padding: 0.9rem 1rem;
+		padding: 1.1rem 0;
+	}
+
+	.bloque:first-child {
+		padding-top: 0;
+	}
+
+	.bloque:last-child {
+		padding-bottom: 0;
+	}
+
+	.bloque + .bloque {
+		border-top: 2px solid var(--text-primary);
 	}
 
 	h4 {
-		margin: 0 0 0.5rem;
-		font-size: var(--texto-m);
+		margin: 0 0 0.6rem;
+		font-size: var(--texto-base);
 		font-weight: 700;
 		color: var(--text-primary);
 	}
 
 	h5 {
-		margin: 0.8rem 0 0.35rem;
-		font-size: var(--text-micro);
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
-		color: var(--text-faint);
+		margin: 1.1rem 0 0.2rem;
+		font-size: var(--texto-s);
+		font-weight: 600;
+		color: var(--text-muted);
 	}
 
 	.tipo-fila {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.5rem;
+		align-items: baseline;
+		gap: 0.2rem 0.75rem;
 	}
 
-	.tipo-chip {
-		padding: 0.2rem 0.5rem;
-		border-radius: var(--radio-m);
-		background: var(--bg-card-hover);
-		border: 1px solid var(--border-subtle);
-		font-size: var(--text-micro);
+	.tipo {
+		font-size: var(--texto-base);
 		font-weight: 700;
-		color: var(--text-secondary);
+		color: var(--text-primary);
 	}
 
 	/*
@@ -401,8 +399,8 @@
 	}
 
 	.traspaso.si {
-		color: var(--accent-green-ink);
 		font-weight: 600;
+		color: var(--text-secondary);
 	}
 
 	.coste {
@@ -410,13 +408,13 @@
 		display: flex;
 		align-items: baseline;
 		flex-wrap: wrap;
-		gap: 0.4rem;
+		gap: 0.2rem 0.5rem;
 	}
 
 	.indice-nombre {
 		margin: 0;
 		font-size: var(--texto-m);
-		font-weight: 700;
+		font-weight: 600;
 		color: var(--text-primary);
 	}
 
@@ -431,9 +429,6 @@
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		display: flex;
-		flex-direction: column;
-		gap: 0.3rem;
 	}
 
 	.pesos li,
@@ -442,13 +437,17 @@
 		grid-template-columns: minmax(0, 1fr) auto;
 		gap: 0.5rem;
 		align-items: baseline;
+		padding: 0.4rem 0;
+	}
+
+	li + li {
+		border-top: 1px solid var(--border-subtle);
 	}
 
 	/* Una fila con su explicación debajo, ocupando las dos columnas. */
 	.lista li.con-detalle {
 		grid-template-areas: 'nombre valor' 'detalle detalle';
 		row-gap: 0.1rem;
-		margin-bottom: 0.25rem;
 	}
 
 	.lista li.con-detalle .peso-nombre {
@@ -461,7 +460,7 @@
 
 	.detalle {
 		grid-area: detalle;
-		font-size: var(--text-micro);
+		font-size: var(--texto-xs);
 		color: var(--text-muted);
 	}
 
@@ -484,30 +483,25 @@
 	.cifras {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-		gap: 0.6rem;
-	}
-
-	.cifra-caja {
-		background: var(--bg-card-hover);
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-m);
-		padding: 0.55rem 0.6rem;
-		text-align: center;
+		gap: 0.9rem;
 	}
 
 	.dato-clave {
-		display: block;
-		font-size: var(--text-micro);
-		color: var(--text-faint);
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
-		margin-bottom: 0.15rem;
+		font-size: var(--texto-s);
+		color: var(--text-muted);
 	}
 
 	.dato-valor {
 		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--text-primary);
+	}
+
+	.cifra-caja .dato-valor {
+		display: block;
+		margin-top: 0.1rem;
+		font-size: var(--texto-l);
+		font-variant-numeric: tabular-nums;
 	}
 
 	.dato-valor.positivo {
@@ -521,14 +515,21 @@
 	.dato-nota {
 		margin: 0.5rem 0 0;
 		font-size: var(--texto-s);
+		line-height: 1.5;
+		color: var(--text-muted);
+	}
+
+	.en-euros {
+		font-size: var(--texto-s);
 		color: var(--text-muted);
 	}
 
 	/* La procedencia del dato, que es lo que permite recomprobarlo. */
 	.procedencia {
 		margin: 0.5rem 0 0;
-		font-size: var(--text-micro);
-		color: var(--text-faint);
+		font-size: var(--texto-xs);
+		line-height: 1.5;
+		color: var(--text-muted);
 	}
 
 	.aviso {

@@ -80,9 +80,10 @@
 		padding: 0.25rem 0.6rem;
 		border: 1px solid var(--border-strong);
 		border-radius: var(--radio-m);
+		background: var(--bg-card);
 		font-size: var(--texto-m);
 		font-weight: 700;
-		color: var(--accent-blue-ink);
+		color: var(--text-primary);
 	}
 
 	.campo:focus-within {

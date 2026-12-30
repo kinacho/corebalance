@@ -66,7 +66,7 @@ class ThemeStore {
 		// sola meta `theme-color` viva y sin `media`, así que aquí basta con
 		// reescribir su contenido; si no existiera, tampoco pasa nada.
 		const meta = document.querySelector('meta[name="theme-color"]');
-		if (meta) meta.setAttribute('content', this.resuelto === 'light' ? '#f4f4f9' : '#0a0a16');
+		if (meta) meta.setAttribute('content', this.resuelto === 'light' ? '#f4f4f9' : '#05050a');
 		// Lo que va por CSS ya ha cambiado con el atributo. Esto es para lo que no:
 		// los lienzos de Chart.js, que recibieron cadenas de color al construirse.
 		// Va por evento y no por import para no arrastrar Chart.js a las páginas

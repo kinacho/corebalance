@@ -58,24 +58,14 @@
 		await switchLocale(newLocale);
 	}
 
-	/**
-	 * ⚠️ **Los colores salen de los tokens, no de utilidades de Tailwind, y eso es
-	 * lo que hace que este componente exista en tema claro.**
-	 *
-	 * Iba con `text-slate-400`, `bg-slate-900/40` y `border-white/10`: valores
-	 * fijos elegidos para fondo oscuro. En claro el conmutador se quedaba como una
-	 * pastilla oscura pegada en medio de una barra clara, y su texto gris sobre
-	 * ella. Las utilidades de espaciado y forma sí se quedan — ésas no dependen
-	 * del tema.
-	 */
 	const cls = (code: Locales) =>
-		`px-2.5 py-1 text-xs font-semibold rounded-lg transition-all duration-300 flex items-center gap-1.5 cursor-pointer select-none no-underline lang-opcion ${
+		`flex items-center justify-center select-none no-underline lang-opcion ${
 			activeLocale === code ? 'es-activa' : ''
 		}`;
 </script>
 
 <div
-	class="inline-flex items-center backdrop-blur-md rounded-xl p-1 shadow-inner gap-1 lang-caja"
+	class="inline-flex items-center gap-0.5 lang-caja"
 >
 	{#each LOCALES as { code, label }}
 		{#if isRouted}
@@ -103,23 +93,27 @@
 
 <style>
 	.lang-caja {
-		background: var(--bg-card);
-		border: 1px solid var(--border-subtle);
+		padding: 3px;
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radio-full);
 	}
 
 	:global(.lang-opcion) {
+		padding: 0.25rem 0.65rem;
+		border-radius: var(--radio-full);
+		font-size: var(--texto-s);
+		font-weight: 700;
 		color: var(--text-muted);
-		background: transparent;
+		background: none;
+		cursor: pointer;
 	}
 
 	:global(.lang-opcion:hover) {
 		color: var(--text-primary);
 	}
 
-	/* La opción activa lleva fondo de acento, así que su texto es el de encima de
-	   un acento y no el del tema. Ver `--text-on-accent` en `layout.css`. */
 	:global(.lang-opcion.es-activa) {
-		background: var(--accent-blue);
-		color: var(--text-on-accent);
+		background: var(--text-primary);
+		color: var(--bg-primary);
 	}
 </style>

@@ -231,50 +231,164 @@
 </div>
 
 <style>
-	.mapper-container { display: flex; flex-direction: column; gap: 1.25rem; }
-	.mapper-hint { font-size: var(--texto-s); color: var(--text-muted); line-height: 1.4; margin: 0; }
-	
-	.score-indicator {
+	.mapper-container {
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+	}
+
+	.mapper-hint {
+		margin: 0;
 		font-size: var(--texto-s);
-		padding: 0.5rem 0.75rem;
-		border-radius: var(--radio-m);
-		margin-top: 0.5rem;
-		background: rgba(251, 191, 36, 0.08);
-		border: 1px solid rgba(251, 191, 36, 0.2);
+		line-height: 1.5;
+		color: var(--text-secondary);
+	}
+
+	.score-indicator {
+		margin-top: 0.75rem;
+		padding: 0.6rem 0.9rem;
+		border-top: 2px solid var(--accent-orange-ink);
+		background: var(--tint-warn);
+		font-size: var(--texto-s);
 		color: var(--accent-orange-ink);
 	}
+
 	.score-indicator.high {
-		background: rgba(16, 185, 129, 0.08);
-		border: 1px solid rgba(16, 185, 129, 0.2);
-		color: var(--state-positive);
+		border-color: var(--accent-green-ink);
+		background: var(--tint-ok);
+		color: var(--accent-green-ink);
 	}
+
 	.score-indicator.low {
-		background: rgba(239, 68, 68, 0.08);
-		border: 1px solid rgba(239, 68, 68, 0.2);
+		border-color: var(--state-negative);
+		background: var(--state-negative-soft);
 		color: var(--state-negative);
 	}
 
 	/* Dos columnas si caben y una si no: un `select` mide lo que su opción más larga, y a 390 px
 	   la segunda columna —ticker, nombre, divisa y tipo— quedaba fuera de la pantalla. */
-	.mapping-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0.75rem; }
-	.mapping-field { min-width: 0; display: flex; flex-direction: column; gap: 0.35rem; padding: 0.75rem; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radio-m); transition: all 0.2s; }
-	.mapping-field.active { border-color: rgba(59, 130, 246, 0.3); background: rgba(59, 130, 246, 0.05); }
-	.mapping-field.required label::after { content: ' *'; color: var(--state-negative); }
-	
-	label { font-size: var(--texto-xs); font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.02em; }
-	select { width: 100%; min-width: 0; background: var(--bg-card-hover); border: 1px solid var(--border-subtle); border-radius: var(--radio-m); color: var(--text-primary); padding: 0.45rem; font-size: var(--texto-s); outline: none; cursor: pointer; }
-	select:focus { border-color: var(--accent-blue); }
+	.mapping-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+		gap: 1rem;
+	}
 
-	.preview-table-container { background: var(--bg-card-hover); border-radius: var(--radio-m); border: 1px solid var(--border-subtle); padding: 0.75rem; }
-	.preview-scroll { overflow-x: auto; }
-	.preview-title { font-size: var(--texto-xs); font-weight: 700; color: var(--text-muted); margin: 0 0 0.5rem; text-transform: uppercase; }
-	.preview-table { width: 100%; border-collapse: collapse; font-size: var(--texto-xs); color: var(--text-secondary); }
-	.preview-table th { text-align: left; padding: 0.4rem; color: var(--text-faint); border-bottom: 1px solid var(--border-subtle); }
-	.preview-table td { padding: 0.4rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; border-bottom: 1px solid var(--border-subtle); }
+	.mapping-field {
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+	}
 
-	.mapper-actions { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
-	.btn-primary { flex: 1; padding: 0.85rem; background: var(--accent-blue); border: none; border-radius: var(--radio-m); color: var(--text-on-accent); font-weight: 700; cursor: pointer; transition: all 0.2s; }
-	.btn-primary:hover:not(:disabled) { background: var(--accent-blue);}
-	.btn-primary:disabled { opacity: 0.4; cursor:not-allowed; }
-	.btn-secondary { padding: 0.85rem 1.5rem; background: var(--bg-card-hover); border: 1px solid var(--border-subtle); border-radius: var(--radio-m); color: var(--text-primary); font-weight: 600; cursor: pointer; }
+	.mapping-field.required label::after {
+		content: ' *';
+		color: var(--state-negative);
+	}
+
+	label {
+		font-size: var(--texto-s);
+		font-weight: 600;
+		color: var(--text-secondary);
+	}
+
+	select {
+		width: 100%;
+		min-width: 0;
+		min-height: 2.5rem;
+		padding: 0 0.6rem;
+		background: var(--bg-card);
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radio-m);
+		color: var(--text-muted);
+		font-size: var(--texto-s);
+		cursor: pointer;
+	}
+
+	.active select {
+		color: var(--text-primary);
+		font-weight: 600;
+	}
+
+	option {
+		background: var(--bg-overlay);
+	}
+
+	.preview-table-container {
+		padding-top: 1rem;
+		border-top: 2px solid var(--text-primary);
+	}
+
+	.preview-title {
+		margin: 0 0 0.5rem;
+		font-size: var(--texto-m);
+		font-weight: 700;
+		color: var(--text-primary);
+	}
+
+	.preview-scroll {
+		overflow-x: auto;
+	}
+
+	.preview-table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: var(--texto-xs);
+		color: var(--text-secondary);
+	}
+
+	.preview-table th,
+	.preview-table td {
+		padding: 0.45rem 0.8rem 0.45rem 0;
+		border-bottom: 1px solid var(--border-subtle);
+		text-align: left;
+	}
+
+	.preview-table th {
+		color: var(--text-muted);
+	}
+
+	.preview-table td {
+		max-width: 150px;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.mapper-actions {
+		display: flex;
+		gap: 0.75rem;
+	}
+
+	.btn-primary,
+	.btn-secondary {
+		min-height: 2.75rem;
+		padding: 0 1.4rem;
+		border: 1px solid transparent;
+		border-radius: var(--radio-full);
+		font: inherit;
+		font-size: var(--texto-m);
+		font-weight: 700;
+		cursor: pointer;
+	}
+
+	.btn-primary {
+		flex: 1;
+		background: var(--accent-blue);
+		color: var(--text-on-accent);
+	}
+
+	.btn-primary:disabled {
+		opacity: 0.4;
+		cursor: not-allowed;
+	}
+
+	.btn-secondary {
+		border-color: var(--border-strong);
+		background: none;
+		color: var(--text-primary);
+	}
+
+	.btn-secondary:hover {
+		background: var(--bg-card-hover);
+	}
 </style>
