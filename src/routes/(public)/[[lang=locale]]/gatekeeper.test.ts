@@ -149,7 +149,7 @@ describe('Gatekeeper and Demo Flow Navigation Tests', () => {
       expect(goto).toHaveBeenCalledWith('/dashboard');
     });
 
-    it('sets sessionStorage bypassLanding and redirects when handleBypass is called (e.g. via "Empezar gratis" action)', async () => {
+    it('sets sessionStorage bypassLanding and redirects when handleBypass is called (e.g. via "Abrir la calculadora" action)', async () => {
       portfolio.isInitialized = true;
       portfolio.isDemo = true; // should call exitDemo if demo is running
       

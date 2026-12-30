@@ -32,9 +32,13 @@ type RootTranslation = {
 		 */
 		hero_subtitle: string
 		/**
-		 * E​m​p​e​z​a​r​ ​g​r​a​t​i​s
+		 * A​b​r​i​r​ ​l​a​ ​c​a​l​c​u​l​a​d​o​r​a
 		 */
 		cta_primary: string
+		/**
+		 * G​r​a​t​i​s​,​ ​s​i​n​ ​r​e​g​i​s​t​r​o​ ​y​ ​d​e​ ​c​ó​d​i​g​o​ ​a​b​i​e​r​t​o​.
+		 */
+		cta_note: string
 		/**
 		 * P​r​o​b​a​r​ ​D​e​m​o​ ​I​n​t​e​r​a​c​t​i​v​a
 		 */
@@ -102,7 +106,7 @@ type RootTranslation = {
 		 */
 		demo: string
 		/**
-		 * E​m​p​e​z​a​r​ ​g​r​a​t​i​s
+		 * A​b​r​i​r​ ​l​a​ ​c​a​l​c​u​l​a​d​o​r​a
 		 */
 		start_free: string
 		/**
@@ -166,7 +170,7 @@ type RootTranslation = {
 		 */
 		aria_demo: string
 		/**
-		 * E​m​p​e​z​a​r​ ​a​ ​r​e​b​a​l​a​n​c​e​a​r​ ​t​u​ ​c​a​r​t​e​r​a​ ​g​r​a​t​i​s
+		 * A​b​r​i​r​ ​l​a​ ​c​a​l​c​u​l​a​d​o​r​a​ ​d​e​ ​r​e​b​a​l​a​n​c​e​o​,​ ​g​r​a​t​i​s​ ​y​ ​s​i​n​ ​r​e​g​i​s​t​r​o
 		 */
 		aria_start_free: string
 		/**
@@ -701,7 +705,7 @@ type RootTranslation = {
 		 */
 		subtitle: string
 		/**
-		 * N​o​ ​r​e​q​u​i​e​r​e​ ​t​a​r​j​e​t​a​ ​d​e​ ​c​r​é​d​i​t​o​ ​·​ ​1​0​0​%​ ​P​r​i​v​a​d​o
+		 * G​r​a​t​i​s​,​ ​s​i​n​ ​r​e​g​i​s​t​r​o​ ​y​ ​d​e​ ​c​ó​d​i​g​o​ ​a​b​i​e​r​t​o​.
 		 */
 		no_credit: string
 	}
@@ -808,6 +812,19 @@ type RootTranslation = {
 		 * @param {string} name
 		 */
 		price_mismatch: RequiredParams<'diff' | 'name'>
+		/**
+		 * N​o​s​ ​f​a​l​t​a​ ​e​l​ ​c​o​s​t​e​ ​m​e​d​i​o​ ​d​e​ ​{​c​o​u​n​t​}​ ​a​c​t​i​v​o​{​{​s​}​}​:​ ​s​u​ ​g​a​n​a​n​c​i​a​ ​n​o​ ​c​u​e​n​t​a​ ​e​n​ ​l​a​ ​r​e​n​t​a​b​i​l​i​d​a​d​.
+		 * @param {number} count
+		 */
+		uncosted_label: RequiredParams<'count'>
+		/**
+		 * F​a​l​t​a​ ​e​l​ ​c​o​s​t​e​ ​m​e​d​i​o
+		 */
+		cost_missing: string
+		/**
+		 * N​o​ ​s​a​b​e​m​o​s​ ​l​o​s​ ​g​a​s​t​o​s​ ​d​e​ ​a​l​g​u​n​o​ ​d​e​ ​t​u​s​ ​f​o​n​d​o​s​.​ ​P​u​e​d​e​s​ ​a​ñ​a​d​i​r​l​o​s​ ​e​n​ ​G​e​s​t​i​o​n​a​r​ ​c​a​r​t​e​r​a​.
+		 */
+		ter_unknown: string
 		/**
 		 * S​i​n​ ​c​o​t​i​z​a​c​i​ó​n​ ​(​{​c​o​u​n​t​}​)​ ​y​ ​f​u​e​r​a​ ​d​e​ ​e​s​t​a​s​ ​c​i​f​r​a​s​ ​—​ ​a​p​o​r​t​a​d​o
 		 * @param {number} count
@@ -2365,6 +2382,10 @@ type RootTranslation = {
 		 */
 		badge_added: string
 		/**
+		 * E​n​ ​p​o​s​i​c​i​o​n​e​s​ ​c​e​r​r​a​d​a​s
+		 */
+		badge_closed: string
+		/**
 		 * A​ñ​a​d​i​r
 		 */
 		badge_add: string
@@ -2543,12 +2564,12 @@ type RootTranslation = {
 		 */
 		done_hint: string
 		/**
-		 * I​m​p​o​r​t​a​r​ ​{​c​o​u​n​t​}​ ​a​c​t​i​v​o​s
+		 * I​m​p​o​r​t​a​r​ ​{​c​o​u​n​t​}​ ​a​c​t​i​v​o​{​{​s​}​}
 		 * @param {number} count
 		 */
 		btn_import_assets: RequiredParams<'count'>
 		/**
-		 * I​m​p​o​r​t​a​r​ ​l​a​ ​h​i​s​t​o​r​i​a​ ​d​e​ ​{​c​o​u​n​t​}​ ​v​e​n​d​i​d​o​s
+		 * I​m​p​o​r​t​a​r​ ​l​a​ ​h​i​s​t​o​r​i​a​ ​d​e​ ​{​c​o​u​n​t​}​ ​v​e​n​d​i​d​o​{​{​s​}​}
 		 * @param {number} count
 		 */
 		btn_import_closed: RequiredParams<'count'>
@@ -2569,12 +2590,12 @@ type RootTranslation = {
 		 */
 		row_change: RequiredParams<'after' | 'now'>
 		/**
-		 * s​e​ ​q​u​i​t​a​n​ ​{​c​o​u​n​t​}​ ​o​p​e​r​a​c​i​o​n​e​s​ ​r​e​p​e​t​i​d​a​s
+		 * s​e​ ​q​u​i​t​a​n​ ​{​c​o​u​n​t​}​ ​o​p​e​r​a​c​i​{​{​ó​n​|​o​n​e​s​}​}​ ​r​e​p​e​t​i​d​a​{​{​s​}​}
 		 * @param {number} count
 		 */
 		row_duplicates: RequiredParams<'count'>
 		/**
-		 * s​e​ ​c​o​n​s​e​r​v​a​n​ ​{​c​o​u​n​t​}​ ​o​p​e​r​a​c​i​o​n​e​s​ ​t​u​y​a​s​ ​q​u​e​ ​e​l​ ​a​r​c​h​i​v​o​ ​n​o​ ​t​r​a​e
+		 * s​e​ ​c​o​n​s​e​r​v​a​n​ ​{​c​o​u​n​t​}​ ​o​p​e​r​a​c​i​{​{​ó​n​ ​t​u​y​a​|​o​n​e​s​ ​t​u​y​a​s​}​}​ ​q​u​e​ ​e​l​ ​a​r​c​h​i​v​o​ ​n​o​ ​t​r​a​e
 		 * @param {number} count
 		 */
 		row_kept: RequiredParams<'count'>
@@ -2599,17 +2620,17 @@ type RootTranslation = {
 		 */
 		closed_why: string
 		/**
-		 * H​i​s​t​o​r​i​a​ ​d​e​ ​{​c​o​u​n​t​}​ ​a​c​t​i​v​o​s​ ​q​u​e​ ​y​a​ ​n​o​ ​t​i​e​n​e​s​,​ ​p​a​r​a​ ​q​u​e​ ​e​l​ ​g​r​á​f​i​c​o​ ​c​u​e​n​t​e​ ​a​q​u​e​l​l​o​s​ ​m​e​s​e​s​.
+		 * H​i​s​t​o​r​i​a​ ​d​e​ ​{​c​o​u​n​t​}​ ​a​c​t​i​v​o​{​{​s​}​}​ ​q​u​e​ ​y​a​ ​n​o​ ​t​i​e​n​e​s​,​ ​p​a​r​a​ ​q​u​e​ ​e​l​ ​g​r​á​f​i​c​o​ ​c​u​e​n​t​e​ ​a​q​u​e​l​l​o​s​ ​m​e​s​e​s​.
 		 * @param {number} count
 		 */
 		done_closed: RequiredParams<'count'>
 		/**
-		 * L​o​ ​h​e​m​o​s​ ​j​u​n​t​a​d​o​ ​c​o​n​ ​l​o​ ​q​u​e​ ​y​a​ ​t​e​n​í​a​s​:​ ​{​c​o​u​n​t​}​ ​o​p​e​r​a​c​i​o​n​e​s​ ​n​u​e​v​a​s​,​ ​y​ ​n​i​n​g​u​n​a​ ​c​o​n​t​a​d​a​ ​d​o​s​ ​v​e​c​e​s​.
+		 * L​o​ ​h​e​m​o​s​ ​j​u​n​t​a​d​o​ ​c​o​n​ ​l​o​ ​q​u​e​ ​y​a​ ​t​e​n​í​a​s​:​ ​{​c​o​u​n​t​}​ ​o​p​e​r​a​c​i​{​{​ó​n​ ​n​u​e​v​a​|​o​n​e​s​ ​n​u​e​v​a​s​}​}​,​ ​y​ ​n​i​n​g​u​n​a​ ​c​o​n​t​a​d​a​ ​d​o​s​ ​v​e​c​e​s​.
 		 * @param {number} count
 		 */
 		done_merge: RequiredParams<'count'>
 		/**
-		 * H​e​m​o​s​ ​q​u​i​t​a​d​o​ ​{​c​o​u​n​t​}​ ​o​p​e​r​a​c​i​o​n​e​s​ ​q​u​e​ ​e​s​t​a​b​a​n​ ​r​e​p​e​t​i​d​a​s​ ​e​n​ ​t​u​ ​l​i​b​r​o​.
+		 * H​e​m​o​s​ ​q​u​i​t​a​d​o​ ​{​c​o​u​n​t​}​ ​o​p​e​r​a​c​i​{​{​ó​n​ ​q​u​e​ ​e​s​t​a​b​a​ ​r​e​p​e​t​i​d​a​|​o​n​e​s​ ​q​u​e​ ​e​s​t​a​b​a​n​ ​r​e​p​e​t​i​d​a​s​}​}​ ​e​n​ ​t​u​ ​l​i​b​r​o​.
 		 * @param {number} count
 		 */
 		done_duplicates: RequiredParams<'count'>
@@ -3487,9 +3508,22 @@ type RootTranslation = {
 		 */
 		legend_target: string
 		/**
-		 * N​u​e​v​o​ ​C​a​p​i​t​a​l​ ​T​o​t​a​l
+		 * C​a​r​t​e​r​a​ ​p​r​i​n​c​i​p​a​l​ ​t​r​a​s​ ​a​p​o​r​t​a​r
 		 */
 		new_capital: string
+		/**
+		 * P​o​n​l​e​ ​u​n​ ​p​e​s​o​ ​o​b​j​e​t​i​v​o​ ​a​ ​c​a​d​a​ ​a​c​t​i​v​o​ ​y​ ​t​e​ ​d​i​r​e​m​o​s​ ​c​u​á​n​t​o​ ​c​o​m​p​r​a​r​ ​d​e​ ​c​a​d​a​ ​u​n​o​.
+		 */
+		no_targets: string
+		/**
+		 * P​o​n​e​r​ ​o​b​j​e​t​i​v​o​s
+		 */
+		no_targets_action: string
+		/**
+		 * Q​u​e​d​a​n​ ​{​a​m​o​u​n​t​}​ ​s​i​n​ ​r​e​p​a​r​t​i​r​:​ ​a​l​g​ú​n​ ​a​c​t​i​v​o​ ​n​o​ ​t​i​e​n​e​ ​p​r​e​c​i​o​,​ ​o​ ​t​u​s​ ​o​b​j​e​t​i​v​o​s​ ​n​o​ ​s​u​m​a​n​ ​e​l​ ​1​0​0​ ​%​.
+		 * @param {string} amount
+		 */
+		unallocated: RequiredParams<'amount'>
 	}
 	traspaso: {
 		/**
@@ -5725,9 +5759,13 @@ export type TranslationFunctions = {
 		 */
 		hero_subtitle: () => LocalizedString
 		/**
-		 * Empezar gratis
+		 * Abrir la calculadora
 		 */
 		cta_primary: () => LocalizedString
+		/**
+		 * Gratis, sin registro y de código abierto.
+		 */
+		cta_note: () => LocalizedString
 		/**
 		 * Probar Demo Interactiva
 		 */
@@ -5795,7 +5833,7 @@ export type TranslationFunctions = {
 		 */
 		demo: () => LocalizedString
 		/**
-		 * Empezar gratis
+		 * Abrir la calculadora
 		 */
 		start_free: () => LocalizedString
 		/**
@@ -5859,7 +5897,7 @@ export type TranslationFunctions = {
 		 */
 		aria_demo: () => LocalizedString
 		/**
-		 * Empezar a rebalancear tu cartera gratis
+		 * Abrir la calculadora de rebalanceo, gratis y sin registro
 		 */
 		aria_start_free: () => LocalizedString
 		/**
@@ -6389,7 +6427,7 @@ export type TranslationFunctions = {
 		 */
 		subtitle: () => LocalizedString
 		/**
-		 * No requiere tarjeta de crédito · 100% Privado
+		 * Gratis, sin registro y de código abierto.
 		 */
 		no_credit: () => LocalizedString
 	}
@@ -6494,6 +6532,18 @@ export type TranslationFunctions = {
 		 * El precio que tenemos de {name} se separa un {diff} del de tus operaciones. Comprueba que el ISIN sea el de la clase que compraste.
 		 */
 		price_mismatch: (arg: { diff: string, name: string }) => LocalizedString
+		/**
+		 * Nos falta el coste medio de {count} activo{{s}}: su ganancia no cuenta en la rentabilidad.
+		 */
+		uncosted_label: (arg: { count: number }) => LocalizedString
+		/**
+		 * Falta el coste medio
+		 */
+		cost_missing: () => LocalizedString
+		/**
+		 * No sabemos los gastos de alguno de tus fondos. Puedes añadirlos en Gestionar cartera.
+		 */
+		ter_unknown: () => LocalizedString
 		/**
 		 * Sin cotización ({count}) y fuera de estas cifras — aportado
 		 */
@@ -7993,6 +8043,10 @@ export type TranslationFunctions = {
 		 */
 		badge_added: () => LocalizedString
 		/**
+		 * En posiciones cerradas
+		 */
+		badge_closed: () => LocalizedString
+		/**
 		 * Añadir
 		 */
 		badge_add: () => LocalizedString
@@ -8159,11 +8213,11 @@ export type TranslationFunctions = {
 		 */
 		done_hint: () => LocalizedString
 		/**
-		 * Importar {count} activos
+		 * Importar {count} activo{{s}}
 		 */
 		btn_import_assets: (arg: { count: number }) => LocalizedString
 		/**
-		 * Importar la historia de {count} vendidos
+		 * Importar la historia de {count} vendido{{s}}
 		 */
 		btn_import_closed: (arg: { count: number }) => LocalizedString
 		/**
@@ -8179,11 +8233,11 @@ export type TranslationFunctions = {
 		 */
 		row_change: (arg: { after: string, now: string }) => LocalizedString
 		/**
-		 * se quitan {count} operaciones repetidas
+		 * se quitan {count} operaci{{ón|ones}} repetida{{s}}
 		 */
 		row_duplicates: (arg: { count: number }) => LocalizedString
 		/**
-		 * se conservan {count} operaciones tuyas que el archivo no trae
+		 * se conservan {count} operaci{{ón tuya|ones tuyas}} que el archivo no trae
 		 */
 		row_kept: (arg: { count: number }) => LocalizedString
 		/**
@@ -8203,15 +8257,15 @@ export type TranslationFunctions = {
 		 */
 		closed_why: () => LocalizedString
 		/**
-		 * Historia de {count} activos que ya no tienes, para que el gráfico cuente aquellos meses.
+		 * Historia de {count} activo{{s}} que ya no tienes, para que el gráfico cuente aquellos meses.
 		 */
 		done_closed: (arg: { count: number }) => LocalizedString
 		/**
-		 * Lo hemos juntado con lo que ya tenías: {count} operaciones nuevas, y ninguna contada dos veces.
+		 * Lo hemos juntado con lo que ya tenías: {count} operaci{{ón nueva|ones nuevas}}, y ninguna contada dos veces.
 		 */
 		done_merge: (arg: { count: number }) => LocalizedString
 		/**
-		 * Hemos quitado {count} operaciones que estaban repetidas en tu libro.
+		 * Hemos quitado {count} operaci{{ón que estaba repetida|ones que estaban repetidas}} en tu libro.
 		 */
 		done_duplicates: (arg: { count: number }) => LocalizedString
 		/**
@@ -9039,9 +9093,21 @@ export type TranslationFunctions = {
 		 */
 		legend_target: () => LocalizedString
 		/**
-		 * Nuevo Capital Total
+		 * Cartera principal tras aportar
 		 */
 		new_capital: () => LocalizedString
+		/**
+		 * Ponle un peso objetivo a cada activo y te diremos cuánto comprar de cada uno.
+		 */
+		no_targets: () => LocalizedString
+		/**
+		 * Poner objetivos
+		 */
+		no_targets_action: () => LocalizedString
+		/**
+		 * Quedan {amount} sin repartir: algún activo no tiene precio, o tus objetivos no suman el 100 %.
+		 */
+		unallocated: (arg: { amount: string }) => LocalizedString
 	}
 	traspaso: {
 		/**

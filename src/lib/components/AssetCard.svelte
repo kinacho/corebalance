@@ -333,12 +333,16 @@
 				<div class="metric pnl-metric" class:positive={position.profit > 0} class:negative={position.profit < 0}>
 					<span class="metric-label">{$LL.dashboard.total()}</span>
 					<div class="metric-content">
-						<span class="metric-value privacy-blur">
-							{position.profit > 0 ? '+' : ''}{$LL.dashboard.currency(position.profit)}
-						</span>
-						<span class="profit-tag">
-							{position.profit > 0 ? '+' : ''}{$LL.dashboard.percent(position.profitPercent)}
-						</span>
+						{#if position.costMissing}
+							<span class="cost-period">{$LL.dashboard.cost_missing()}</span>
+						{:else}
+							<span class="metric-value privacy-blur">
+								{position.profit > 0 ? '+' : ''}{$LL.dashboard.currency(position.profit)}
+							</span>
+							<span class="profit-tag">
+								{position.profit > 0 ? '+' : ''}{$LL.dashboard.percent(position.profitPercent)}
+							</span>
+						{/if}
 					</div>
 				</div>
 			{/if}

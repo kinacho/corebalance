@@ -211,7 +211,11 @@
 						</div>
 						<div class="result-action">
 							{#if alreadyAdded}
-								<span class="already-badge">✓ {$LL.search.badge_added()}</span>
+								<span class="already-badge"
+									>{portfolio.activosCerrados.some((a) => a.ticker === result.ticker)
+										? $LL.search.badge_closed()
+										: `✓ ${$LL.search.badge_added()}`}</span
+								>
 							{:else}
 								<span class="add-badge">+ {$LL.search.badge_add()}</span>
 							{/if}

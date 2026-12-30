@@ -12,7 +12,7 @@
    * hay cartera o no.
    *
    * Antes había uno solo, de once pasos, y se lanzaba igual en los dos casos. El
-   * problema es que el camino del usuario nuevo de verdad —«Empezar gratis» en
+   * problema es que el camino del usuario nuevo de verdad —«Abrir la calculadora» en
    * la landing— entra al dashboard **vacío**, así que el tutorial le explicaba
    * «monitoriza tu patrimonio con datos en tiempo real» sobre ceros, la
    * calculadora de aportación sobre un panel en blanco y el simulador de crisis

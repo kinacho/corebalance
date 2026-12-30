@@ -124,6 +124,11 @@ export interface PortfolioPosition {
 	 * posición fuera de los agregados en vez de contaminarlos.
 	 */
 	priceMissing?: boolean;
+	/**
+	 * Tienes participaciones y nadie ha dicho cuánto costaron. No es que costaran cero: restar
+	 * ese cero convertía el valor entero en ganancia. Solo sin libro, que con él un cero es un dato.
+	 */
+	costMissing?: boolean;
 }
 
 /** Estado completo de la cartera */
@@ -138,6 +143,8 @@ export interface PortfolioState {
 	dailyChangeValue: number;
 	dailyChangePercent: number;
 	sparkline?: number[];
+	/** Cuántas posiciones no entran en la rentabilidad porque no se sabe lo que costaron. */
+	uncosted?: number;
 	/**
 	 * Lo que ha quedado **fuera** de las cifras de arriba por no tener cotización, y
 	 * el coste que representa. Ausente cuando no hay nada fuera.

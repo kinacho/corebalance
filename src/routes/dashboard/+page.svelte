@@ -54,8 +54,9 @@ import { formatCompactCurrency } from "$lib/chart-format";
     if (portfolio.isInitialized) {
       const bypassLanding = browser ? sessionStorage.getItem('bypassLanding') === 'true' : false;
       
-      // Espejo simétrico de la landing: permitimos estancia si es demo, usuario registrado o tiene activos
-      const hasSession = portfolio.isDemo || portfolio.user || portfolio.hasAnyHoldings;
+      // ⚠️ `tieneActivos` y no `hasAnyHoldings`: a quien había añadido sus fondos y aún no les
+      // había puesto participaciones, recargar lo echaba a la portada.
+      const hasSession = portfolio.isDemo || portfolio.user || portfolio.tieneActivos;
       
       if (!hasSession && !bypassLanding) {
         goto('/');

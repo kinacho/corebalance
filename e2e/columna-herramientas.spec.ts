@@ -121,6 +121,31 @@ test.describe('columna de herramientas en móvil', () => {
 		}
 	});
 
+	test('⚠️ tampoco entre dos vecinas, donde el navegador no lo compensa', async ({ page }) => {
+		// Medido antes de seguir la cabecera desde la app: de 430 a −273.
+		for (const [abierta, tocada] of [
+			['rebalance', 'tax'],
+			['projections', 'crisis']
+		]) {
+			await page.evaluate(
+				(t) => window.dispatchEvent(new CustomEvent('tour-step', { detail: { target: `abrir-${t}` } })),
+				abierta
+			);
+			await expect(page.locator(`#tour-${abierta}`)).toHaveAttribute('data-abierta', 'true');
+			await page.waitForTimeout(500);
+			const salto = await page.evaluate(async (id) => {
+				const cab = document.querySelector(`#tour-${id} .panel-header`) as HTMLElement;
+				window.scrollBy({ top: cab.getBoundingClientRect().top - 430, behavior: 'instant' });
+				await new Promise((r) => setTimeout(r, 100));
+				const antes = cab.getBoundingClientRect().top;
+				cab.click();
+				await new Promise((r) => setTimeout(r, 800));
+				return cab.getBoundingClientRect().top - antes;
+			}, tocada);
+			expect(Math.abs(salto), `${abierta} → ${tocada}`).toBeLessThan(12);
+		}
+	});
+
 	test('al abrir una herramienta, la cabecera pulsada no se va de la pantalla', async ({
 		page
 	}) => {

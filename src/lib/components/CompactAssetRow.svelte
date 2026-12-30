@@ -205,8 +205,12 @@
 		<div class="perf-row total" class:positive={position.profit > 0} class:negative={position.profit < 0}>
 			<span class="perf-label">Total</span>
 			<div class="perf-values">
-				<span class="perf-val privacy-blur">{position.profit > 0 ? '+' : ''}{formatCurrency(position.profit, 'EUR')}</span>
-				<span class="perf-pct">({position.profit > 0 ? '+' : ''}{formatPercent(position.profitPercent)})</span>
+				{#if position.costMissing}
+					<span class="perf-pct">{$LL.dashboard.cost_missing()}</span>
+				{:else}
+					<span class="perf-val privacy-blur">{position.profit > 0 ? '+' : ''}{formatCurrency(position.profit, 'EUR')}</span>
+					<span class="perf-pct">({position.profit > 0 ? '+' : ''}{formatPercent(position.profitPercent)})</span>
+				{/if}
 			</div>
 		</div>
 		<!--

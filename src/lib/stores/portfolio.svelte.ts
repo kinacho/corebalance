@@ -457,6 +457,11 @@ export class PortfolioStore {
 		};
 	});
 
+	/** Posiciones que no entran en la rentabilidad porque no se sabe lo que costaron. */
+	globalUncosted = $derived(
+		(this.portfolioState.uncosted ?? 0) + (this.satelliteState.uncosted ?? 0) + (this.stockState.uncosted ?? 0)
+	);
+
 	sparklineVersion = $state(0); // Incrementa solo cuando cambian los sparklines de la API
 
 
@@ -675,7 +680,8 @@ export class PortfolioStore {
 			paddedBefore[pos.asset.ticker] = serie.paddedBefore;
 			diasConProxy = Math.max(diasConProxy, serie.estimadoConProxy);
 			conOperaciones ||= serie.conOperaciones;
-			coste[pos.asset.ticker] = pos.totalCost;
+			// Sin coste conocido, la ganancia de hoy es cero y no el valor entero, como en la cabecera.
+			coste[pos.asset.ticker] = pos.costMissing ? pos.totalValue : pos.totalCost;
 		}
 
 		/*
@@ -779,6 +785,8 @@ export class PortfolioStore {
 	});
 
 	rebalanceResult: RebalanceResult | null = $derived(this.contribution > 0 && Object.keys(this.prices).length > 0 ? calculateRebalance(this.coreActivos, this.effectiveHoldings, this.pricesWithFx, this.contribution) : null);
+	/** Hay algo que perder: activos añadidos, aunque aún no tengan participaciones. */
+	tieneActivos = $derived(this.coreAssets.length + this.satelliteAssets.length + this.stockAssets.length > 0);
 	hasAnyHoldings = $derived(Object.values(this.effectiveHoldings).some((h) => h.shares > 0));
 
 	/**

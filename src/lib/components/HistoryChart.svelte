@@ -271,7 +271,8 @@
 	const aportadoAparte = $derived.by(() => {
 		const hoy = view.invested.at(-1);
 		const aLaVista = viewMode === 'gain' || isSplitMode || (viewMode === 'value' && !hiddenDatasets.includes('Invertido'));
-		return aLaVista && hoy !== undefined && Math.abs(hoy - portfolio.globalInvested) > 1;
+		// Sin el coste de algún activo las dos cifras se separan por otra razón, y la cabecera ya la dice.
+		return aLaVista && !portfolio.globalUncosted && hoy !== undefined && Math.abs(hoy - portfolio.globalInvested) > 1;
 	});
 
 	/**

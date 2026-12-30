@@ -16,7 +16,7 @@ export const prerender = true;
  * aquí. Cambiar sólo metadatos o estilos no cuenta como modificación.
  */
 const STATIC_PAGES: Record<string, { lastmod: string; priority: string; changefreq: string }> = {
-	'/': { lastmod: '2026-08-01', priority: '1.0', changefreq: 'weekly' },
+	'/': { lastmod: '2026-12-30', priority: '1.0', changefreq: 'weekly' },
 	// Los dos hubs van a 0.8, por encima de sus hijas (0.7): son el destino del
 	// enlace de la navbar, que se repite en todas las páginas del sitio.
 	// 10-ago-2026: el índice pasó de 2.026 a 4.700 caracteres de contenido propio (el
