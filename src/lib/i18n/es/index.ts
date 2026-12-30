@@ -1234,6 +1234,7 @@ const es = {
           '📥 **Volver a importar ya no dobla la cartera.** Se añaden solo las operaciones nuevas, y antes de guardar ves lo que tienes y lo que quedará.',
           '🔍 **Te avisamos si algo no cuadra**: un fondo cuyo precio no coincide con el de tus operaciones, o un activo sin coste medio, que antes salía ganando todo su valor.',
           '🧾 **«Aportado» es el dinero que has puesto menos el que has sacado.** Antes, vender con ganancia lo inflaba.',
+          '🧷 **La cabecera ya no tiembla.** Si dejabas la página bajada solo un poco, encogía y crecía sin parar.',
           '🧯 **En el Simulador de Crisis puedes teclear la aportación.** Con cantidades pequeñas salía «-1 meses» y «Nunca» en carteras que sí se recuperaban.',
           '📱 **En el móvil, la herramienta que tocas ya no se va de la pantalla** al cerrarse la de encima.'
         ]

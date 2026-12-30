@@ -1,8 +1,15 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { formatCurrency, formatNumber, formatPercent, formatShares, formatDate, formatDateTime, isMarketOpen } from './utils';
+import { formatCurrency, formatNumber, formatPercent, formatShares, formatDate, formatDateTime, isMarketOpen, simboloDivisa } from './utils';
 import { setLocale } from './i18n/i18n-svelte';
 
 describe('utils.ts', () => {
+	it('el símbolo de cada divisa, y el propio código si no es una divisa', () => {
+		expect(['EUR', 'USD', 'GBP'].map(simboloDivisa)).toEqual(['€', '$', '£']);
+		// `Intl` lanza con estos, y se pinta en cada tarjeta de la cartera.
+		expect(simboloDivisa('USDT')).toBe('USDT');
+		expect(simboloDivisa('')).toBe('');
+	});
+
 
 	describe('formatCurrency', () => {
 		it('formats EUR correctly', () => {

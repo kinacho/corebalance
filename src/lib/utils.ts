@@ -42,11 +42,16 @@ export function formatEUR(value: number): string {
 
 /** «€», «$», «£»… el símbolo con el que se escribe una divisa. */
 export function simboloDivisa(divisa: string): string {
-	return (
-		new Intl.NumberFormat('es-ES', { style: 'currency', currency: divisa, currencyDisplay: 'narrowSymbol' })
-			.formatToParts(0)
-			.find((p) => p.type === 'currency')?.value ?? divisa
-	);
+	try {
+		return (
+			new Intl.NumberFormat('es-ES', { style: 'currency', currency: divisa, currencyDisplay: 'narrowSymbol' })
+				.formatToParts(0)
+				.find((p) => p.type === 'currency')?.value ?? divisa
+		);
+	} catch {
+		// `Intl` lanza con un código que no tenga tres letras, y esto se pinta en cada tarjeta.
+		return divisa;
+	}
 }
 
 /** La forma de escribir números del idioma activo. */

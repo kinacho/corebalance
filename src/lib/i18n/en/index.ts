@@ -1196,6 +1196,7 @@ const en: Translation = {
           '📥 **Importing again no longer doubles your portfolio.** Only new operations are added, and before saving you see what you have and what you will end up with.',
           '🔍 **We tell you when something does not add up**: a fund whose price does not match your trades, or an asset with no average cost, which used to show its whole value as profit.',
           '🧾 **“Contributed” is the money you put in minus the money you took out.** Selling at a profit used to inflate it.',
+          '🧷 **The header no longer jitters.** If you left the page scrolled just slightly, it shrank and grew non-stop.',
           '🧯 **You can now type the contribution in the Crisis Simulator.** Small amounts showed “-1 months” and “Never” for portfolios that did recover.',
           '📱 **On mobile, the tool you tap no longer leaves the screen** when the one above it closes.'
         ]

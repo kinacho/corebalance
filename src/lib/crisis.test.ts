@@ -57,6 +57,7 @@ describe('mesesHastaRecuperar', () => {
 it('el gráfico cambia de escala a saltos, y lo que no vuelve se ve en treinta años', () => {
 	expect(horizonteDelGrafico([42, 91])).toBe(120);
 	expect(horizonteDelGrafico([12, 60])).toBe(60);
+	expect(horizonteDelGrafico([5, 9])).toBe(12);
 	expect(horizonteDelGrafico([42, null])).toBe(360);
 	expect(horizonteDelGrafico([784, 91])).toBe(360);
 });

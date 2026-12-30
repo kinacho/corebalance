@@ -96,8 +96,9 @@
 	const projectionData = $derived.by(() => {
 		const meses = Array.from({ length: horizonteDelGrafico([mesesSin, mesesCon]) + 1 }, (_, i) => i);
 		return {
-			pointsWithoutDca: meses.map((x) => ({ x, y: valorTrasCaida(sinAportar, x) })),
-			pointsWithDca: meses.map((x) => ({ x, y: valorTrasCaida(supuesto, x) }))
+			// Cada línea acaba donde recupera: es lo que se pregunta, y prolongada aplastaba la otra.
+			pointsWithoutDca: meses.map((x) => ({ x, y: x > (mesesSin ?? Infinity) ? null : valorTrasCaida(sinAportar, x) })),
+			pointsWithDca: meses.map((x) => ({ x, y: x > (mesesCon ?? Infinity) ? null : valorTrasCaida(supuesto, x) }))
 		};
 	});
 
@@ -114,6 +115,9 @@
 		const loc = $locale === 'es' ? 'es-ES' : 'en-US';
 		return d.toLocaleDateString(loc, { month: 'short', year: 'numeric' });
 	}
+
+	/** Un punto donde la línea vuelve al capital de partida, y ninguno más. */
+	const soloAlFinal = (meses: number | null) => (ctx: { dataIndex: number }) => (ctx.dataIndex === meses ? 4 : 0);
 
 	// --- Chart Logic ---
 	let chartCanvas: HTMLCanvasElement;
@@ -154,7 +158,8 @@
 					borderColor: CATEGORY_COLORS.core,
 					backgroundColor: 'rgba(37, 99, 235, 0.14)',
 					borderWidth: 2,
-					pointRadius: 0,
+					pointRadius: soloAlFinal(mesesCon),
+					pointBackgroundColor: CATEGORY_COLORS.core,
 					fill: true,
 					tension: 0
 				},
@@ -163,7 +168,8 @@
 					data: pointsWithoutDca.map(p => p.y),
 					borderColor: () => chartAxisInk(),
 					borderWidth: 2,
-					pointRadius: 0,
+					pointRadius: soloAlFinal(mesesSin),
+					pointBackgroundColor: () => chartAxisInk(),
 					fill: false,
 					tension: 0
 				}
@@ -172,7 +178,7 @@
 
 		if (chart) {
 			chart.data = data;
-			if (chart.options.scales?.y) chart.options.scales.y.max = supuesto.capital * 1.2 || undefined;
+			if (chart.options.scales?.y) (chart.options.scales.y as { suggestedMax?: number }).suggestedMax = supuesto.capital * 1.1;
 			chart.update('none');
 		} else {
 			applyChartDefaults();
@@ -201,8 +207,7 @@
 						y: {
 							...valueAxis,
 							min: 0,
-							// Fijo: si la escala sigue a las curvas, mover un mando no se ve.
-							max: supuesto.capital * 1.2 || undefined,
+							suggestedMax: supuesto.capital * 1.1,
 							ticks: {
 								...valueAxis.ticks,
 								callback: (val, _i, ticks) =>

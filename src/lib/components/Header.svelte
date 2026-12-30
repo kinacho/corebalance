@@ -78,7 +78,9 @@
 
 	onMount(() => {
 		const handleScroll = () => {
-			scrolled = window.scrollY > 20;
+			// Dos umbrales: al encoger 16 px la página sube 16 px, y con uno solo volvía a cruzarlo
+			// y la cabecera temblaba sin parar si la dejabas justo ahí.
+			scrolled = window.scrollY > (scrolled ? 10 : 40);
 		};
 		const handleClick = () => {
 			showUserMenu = false;

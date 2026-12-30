@@ -45,8 +45,8 @@ export function mesesHastaRecuperar(s: Supuesto): number | null {
 	return Math.ceil(exacto - 1e-9);
 }
 
-/** Años que enseña el gráfico: a saltos, para que mover un mando no reescale el dibujo cada vez. */
+/** Meses que enseña el gráfico: a saltos, para que mover un mando no reescale el dibujo cada vez. */
 export function horizonteDelGrafico(meses: (number | null)[]): number {
 	const mayor = Math.max(0, ...meses.map((m) => m ?? Infinity));
-	return [60, 120, 240].find((h) => h >= mayor) ?? 360;
+	return [12, 24, 60, 120, 240].find((h) => h >= mayor) ?? 360;
 }
