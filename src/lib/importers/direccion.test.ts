@@ -490,3 +490,30 @@ describe('enlazarTraspasos: cuando el fichero sí dice qué es cada pata', () =>
 		expect(ids([pata('TRANSFER_OUT', 'A', MARZO_10, 500), pata('TRANSFER_IN', 'A', MARZO_13, 500)])).toEqual([null, null]);
 	});
 });
+
+describe('dos traspasos partidos en meses distintos', () => {
+	it('⚠️ no se juntan en uno: cada uno lleva su coste', () => {
+		const partido = (mes: number): Transaction[] => [
+			op({ type: 'TRANSFER_OUT', date: new Date(Date.UTC(2026, mes, 10)), shares: 100, price: 10 }),
+			op({ type: 'TRANSFER_IN', date: new Date(Date.UTC(2026, mes, 13)), shares: 60, price: 10, isin: 'IE00FONDOB' }),
+			op({ type: 'TRANSFER_IN', date: new Date(Date.UTC(2026, mes, 13)), shares: 40, price: 10, isin: 'IE00FONDOC' })
+		];
+		const ids = enlazarTraspasos([...partido(2), ...partido(5)]).map((o) => o.transferId);
+		expect(new Set(ids.slice(0, 3)).size).toBe(1);
+		expect(new Set(ids.slice(3)).size).toBe(1);
+		expect(ids[0]).toBeTruthy();
+		expect(ids[0]).not.toBe(ids[3]);
+	});
+});
+
+it('dos traspasos confirmados a mano no comparten identificador', () => {
+	const ops = [0, 1, 2, 3].map((i) => op({ shares: 1, price: 1, isin: `IE00FONDO${i}` }));
+	const ids = aplicarDireccion(ops, {
+		traspasos: [
+			{ salida: 0, entrada: 1, dias: 0, diferencia: 0 },
+			{ salida: 2, entrada: 3, dias: 0, diferencia: 0 }
+		]
+	}).map((o) => o.transferId);
+	expect(ids[0]).toBe(ids[1]);
+	expect(ids[0]).not.toBe(ids[2]);
+});

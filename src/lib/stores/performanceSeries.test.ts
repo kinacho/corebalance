@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { PortfolioStore } from './portfolio.svelte';
 import type { Asset } from '$lib/types';
-import { startOfUTCDay, DAY_MS } from '$lib/history';
+import { hoyDeCalendario, DAY_MS } from '$lib/history/dias';
 
 vi.mock('$lib/db', () => ({
 	storageProvider: { isLocal: true, onAuthStateChanged: vi.fn(), saveHoldingEdits: vi.fn() }
@@ -58,7 +58,7 @@ describe('PortfolioStore - performanceSeries', () => {
 
 	it('una venta registrada baja el patrimonio pero deja la rentabilidad plana', () => {
 		// El caso que motivó todo: 500 → 200 participaciones, precio plano.
-		const yesterday = startOfUTCDay(new Date()) - DAY_MS;
+		const yesterday = hoyDeCalendario() - DAY_MS;
 		store.holdingEdits = [
 			{
 				id: 'e1',
@@ -85,7 +85,7 @@ describe('PortfolioStore - performanceSeries', () => {
 	});
 
 	it('una corrección reescribe la ventana sin generar flujo ni pérdida', () => {
-		const yesterday = startOfUTCDay(new Date()) - DAY_MS;
+		const yesterday = hoyDeCalendario() - DAY_MS;
 		store.holdingEdits = [
 			{
 				id: 'e1',
@@ -107,7 +107,7 @@ describe('PortfolioStore - performanceSeries', () => {
 	});
 
 	it('un cambio sin clasificar se comporta como corrección, no como venta', () => {
-		const yesterday = startOfUTCDay(new Date()) - DAY_MS;
+		const yesterday = hoyDeCalendario() - DAY_MS;
 		store.holdingEdits = [
 			{
 				id: 'e1',
@@ -128,7 +128,7 @@ describe('PortfolioStore - performanceSeries', () => {
 
 	it('el modo ledger produce la misma estructura sin log de ediciones', () => {
 		store.holdings = { VWCE: { shares: 0, avgCost: 0, useLedger: true } };
-		const yesterday = startOfUTCDay(new Date()) - DAY_MS;
+		const yesterday = hoyDeCalendario() - DAY_MS;
 		store.transactions = [
 			{ id: 't1', ticker: 'VWCE', type: 'buy', shares: 100, price: 80, date: yesterday, currency: 'EUR', fees: 0, fxRate: 1 }
 		];
@@ -276,7 +276,7 @@ describe('PortfolioStore - commitHoldingEdit', () => {
 		});
 
 		it('con una operación antigua alcanza hasta ella', () => {
-			const haceCienDias = startOfUTCDay(new Date()) - 100 * DAY_MS;
+			const haceCienDias = hoyDeCalendario() - 100 * DAY_MS;
 			store.transactions = [
 				{ id: 't1', ticker: 'VWCE', type: 'buy', date: haceCienDias, shares: 500, price: 70, currency: 'EUR', fees: 0, fxRate: 1 }
 			];
@@ -285,7 +285,7 @@ describe('PortfolioStore - commitHoldingEdit', () => {
 		});
 
 		it('el log de ediciones cuenta igual que el libro', () => {
-			const haceCincuenta = startOfUTCDay(new Date()) - 50 * DAY_MS;
+			const haceCincuenta = hoyDeCalendario() - 50 * DAY_MS;
 			store.transactions = [];
 			store.holdingEdits = [
 				{ id: 'e1', ticker: 'VWCE', sharesBefore: 0, sharesAfter: 500, date: haceCincuenta, reason: 'purchase' } as never
@@ -308,7 +308,7 @@ describe('PortfolioStore - commitHoldingEdit', () => {
 		 * a dibujar.
 		 */
 		it('una operación de hace diez años se queda en el techo', () => {
-			const haceDiezAnios = startOfUTCDay(new Date()) - 3650 * DAY_MS;
+			const haceDiezAnios = hoyDeCalendario() - 3650 * DAY_MS;
 			store.transactions = [
 				{ id: 't1', ticker: 'VWCE', type: 'buy', date: haceDiezAnios, shares: 1, price: 70, currency: 'EUR', fees: 0, fxRate: 1 }
 			];
@@ -330,7 +330,7 @@ describe('PortfolioStore - commitHoldingEdit', () => {
 		 * encogía solo, sin ningún error de por medio y con el usuario mirando.
 		 */
 		it('el sondeo corto no pisa el histórico largo ya recibido', async () => {
-			const haceNoventa = startOfUTCDay(new Date()) - 90 * DAY_MS;
+			const haceNoventa = hoyDeCalendario() - 90 * DAY_MS;
 			store.transactions = [
 				{ id: 't1', ticker: 'VWCE', type: 'buy', date: haceNoventa, shares: 500, price: 70, currency: 'EUR', fees: 0, fxRate: 1 }
 			];
@@ -430,7 +430,7 @@ describe('PortfolioStore - commitHoldingEdit', () => {
 		});
 
 		it('la serie de puntos crece con la ventana', () => {
-			const haceNoventa = startOfUTCDay(new Date()) - 90 * DAY_MS;
+			const haceNoventa = hoyDeCalendario() - 90 * DAY_MS;
 			store.transactions = [
 				{ id: 't1', ticker: 'VWCE', type: 'buy', date: haceNoventa, shares: 500, price: 70, currency: 'EUR', fees: 0, fxRate: 1 }
 			];
@@ -457,7 +457,7 @@ describe('PortfolioStore - commitHoldingEdit', () => {
 			VWCE: { name: 'V', price: 98, currency: 'EUR', change: 0, sparkline: rising }
 		};
 		const edit = store.commitHoldingEdit('VWCE', 500, 400)!;
-		const tenDaysAgo = startOfUTCDay(new Date()) - 10 * DAY_MS;
+		const tenDaysAgo = hoyDeCalendario() - 10 * DAY_MS;
 
 		store.classifyEdit(edit.id, 'sale', { date: tenDaysAgo });
 
