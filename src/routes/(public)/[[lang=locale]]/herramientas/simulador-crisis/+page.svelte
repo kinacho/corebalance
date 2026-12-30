@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { mesesHastaRecuperar } from '$lib/crisis';
   import LandingNavBar from '$lib/components/landing/LandingNavBar.svelte';
   import LandingFooter from '$lib/components/landing/LandingFooter.svelte';
   import RelatedReading from '$lib/components/blog/RelatedReading.svelte';
@@ -48,9 +49,10 @@
     rowNoDca: 'Without contributions:',
     rowWithDca: (dca: string) => `Contributing ${dca} €/month:`,
     rowSaved: 'Time saved by contributing:',
-    months: (m: number) => `${m} months`,
+    months: (m: number) => `${m} ${m === 1 ? 'month' : 'months'}`,
     approxYears: (y: string) => `≈ ${y} yrs`,
-    never: 'Over 50 years',
+    never: 'Never',
+    overCentury: 'Over 100 years',
     eduTitle: 'Why simulate a crash before living through one',
     eduP1: 'The point of this simulator is not to predict the next crisis or to time the market — nobody can do that reliably. It is behavioral preparation: investors who have already seen, in cold numbers, what a −50% does to their portfolio are far less likely to panic-sell when it happens for real. Deciding today, calmly, what you will do when your portfolio is deep in the red is one of the cheapest insurances a passive investor can buy.',
     eduP2: 'If the number you see after the drop makes you feel sick, that is useful information: your asset allocation may be more aggressive than your real risk tolerance, and it is much better to fix that now than in the middle of a crash.',
@@ -101,9 +103,10 @@
     rowNoDca: 'Sin aportaciones:',
     rowWithDca: (dca: string) => `Aportando ${dca} €/mes:`,
     rowSaved: 'Tiempo ahorrado por aportar:',
-    months: (m: number) => `${m} meses`,
+    months: (m: number) => `${m} ${m === 1 ? 'mes' : 'meses'}`,
     approxYears: (y: string) => `≈ ${y} años`,
-    never: 'Más de 50 años',
+    never: 'Nunca',
+    overCentury: 'Más de 100 años',
     eduTitle: 'Por qué simular una crisis antes de vivirla',
     eduP1: 'El objetivo de este simulador no es predecir la próxima crisis ni hacer market timing — nadie puede hacerlo de forma fiable. Es preparación conductual: el inversor que ya ha visto, en números fríos, lo que un −50% le hace a su cartera tiene muchas menos papeletas de vender presa del pánico cuando ocurra de verdad. Decidir hoy, con calma, qué harás cuando tu cartera esté en rojo profundo es uno de los seguros más baratos que puede comprar un inversor pasivo.',
     eduP2: 'Si la cifra que ves tras la caída te revuelve el estómago, esa es información útil: tu asignación de activos puede ser más agresiva que tu tolerancia real al riesgo, y es mucho mejor corregirlo ahora que en mitad de un crash.',
@@ -148,30 +151,19 @@
   let monthlyDca = $state(300);
   let annualReturn = $state(7);
 
-  // Capitalización mensual: (1 + r)^(1/12) por mes.
-  const monthlyFactor = $derived(Math.pow(1 + (annualReturn || 0) / 100, 1 / 12));
   const capitalAfterDrop = $derived((initialCapital || 0) * (1 - dropPercent / 100));
   const lossAmount = $derived((initialCapital || 0) - capitalAfterDrop);
 
-  const MAX_MONTHS = 600; // 50 años: tope para no iterar infinito si nunca se recupera
-
-  // Meses hasta volver al capital inicial. -1 = no se recupera en 50 años.
-  function monthsToRecover(dca: number): number {
-    const target = initialCapital || 0;
-    if (target <= 0 || dropPercent <= 0) return 0;
-    let value = capitalAfterDrop;
-    let months = 0;
-    while (value < target && months < MAX_MONTHS) {
-      value = value * monthlyFactor + dca;
-      months++;
-    }
-    return value >= target ? months : -1;
-  }
-
   const stats = $derived.by(() => {
-    const monthsNoDca = monthsToRecover(0);
-    const monthsWithDca = monthsToRecover(monthlyDca || 0);
-    const timeSaved = monthsNoDca > 0 && monthsWithDca >= 0 ? monthsNoDca - monthsWithDca : 0;
+    const supuesto = {
+      capital: Math.max(0, initialCapital || 0),
+      caida: dropPercent,
+      aportacion: Math.max(0, monthlyDca || 0),
+      rentabilidad: annualReturn || 0,
+    };
+    const monthsNoDca = mesesHastaRecuperar({ ...supuesto, aportacion: 0 });
+    const monthsWithDca = mesesHastaRecuperar(supuesto);
+    const timeSaved = monthsNoDca === null || monthsWithDca === null ? null : monthsNoDca - monthsWithDca;
     return { monthsNoDca, monthsWithDca, timeSaved };
   });
 
@@ -181,8 +173,9 @@
     return Math.round(n).toLocaleString(numLocale);
   }
 
-  function fmtRecovery(months: number): string {
-    if (months < 0) return t.never;
+  function fmtRecovery(months: number | null): string {
+    if (months === null) return t.never;
+    if (months > 1200) return t.overCentury;
     // Por debajo de año y medio el paréntesis no ayuda, y salía «≈ 1 años».
     if (months < 18) return t.months(months);
     const years = Number((months / 12).toFixed(1)).toLocaleString(numLocale);
@@ -296,7 +289,7 @@
             </div>
             <div class="breakdown-row">
               <span>{t.rowSaved}</span>
-              <span class="value-recovery">{t.months(stats.timeSaved)}</span>
+              <span class="value-recovery">{stats.timeSaved === null ? '—' : t.months(stats.timeSaved)}</span>
             </div>
           </div>
           <p class="recovery-note">{t.recoveryNote(fmt(initialCapital || 0))}</p>

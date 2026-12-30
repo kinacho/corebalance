@@ -10,6 +10,7 @@ import {
 	analyzeColumns, suggestMappingFromAnalysis, normalizeCurrency, parseNumeroAmericano
 } from './csv-utils';
 import { reduceTransactionsToPositions } from './aggregator';
+import { enlazarTraspasos } from './direccion';
 
 // ─── Detección de Bróker ────────────────────────────────────────────────
 
@@ -151,6 +152,22 @@ function clasificarTipoOperacion(texto: string, compra: string[], venta: string[
 
 	if (largoCompra === 0 && largoVenta === 0) return null;
 	return largoVenta > largoCompra ? 'SELL' : 'BUY';
+}
+
+/**
+ * Un traspaso entre fondos, si el texto lo nombra: «Traspaso salida», «REEMB.POR TRASPASO I»,
+ * «ALTA IIC SWITCH». `null` si no es un traspaso o no dice hacia dónde va.
+ *
+ * ⚠️ Se pregunta **antes** que la compra o la venta sueltas: una salida de traspaso leída como
+ * venta le realiza al usuario una plusvalía que el art. 94 difiere.
+ */
+function clasificarTraspaso(texto: string): TransactionType | null {
+	const t = normalizeText(texto);
+	if (!/traspas|switch/.test(t)) return null;
+	const entra = /susc|alta|entrada|\bin\b/.test(t);
+	const sale = /reemb|baja|salida|\bout\b/.test(t);
+	if (entra === sale) return null;
+	return entra ? 'TRANSFER_IN' : 'TRANSFER_OUT';
 }
 
 /** Devuelve el string si parece un código de divisa de 3 letras, null en caso contrario */
@@ -603,7 +620,15 @@ const trading212Detector: BrokerDetector = {
 		const markers = ['action', 'no of shares', 'price share', 'isin', 'ticker',
 			'currency price share', 'exchange rate', 'stamp duty', 'currency conversion fee'];
 		const matches = markers.filter(m => joined.includes(m)).length;
-		
+
+		/*
+		 * ⚠️ Con tres marcas de esa lista bastaba, y casi todas son genéricas: Freetrade trae ISIN,
+		 * ticker, tipo de cambio e impuesto de timbre, y entraba como Trading 212 para no sacar ni
+		 * una fila. «Action» y «No. of shares» son las columnas que lee el parser de abajo: sin ellas
+		 * no hay nada que leer.
+		 */
+		if (!normalized.includes('action') || !joined.includes('no of shares')) return 0;
+
 		if (matches >= 4) return 0.95;
 		if (matches >= 3) return 0.8;
 		return 0;
@@ -1077,6 +1102,91 @@ const myinvestorDetector: BrokerDetector = {
 	}
 };
 
+// ─── Inversis ───────────────────────────────────────────────────────────
+
+/**
+ * El «salida.xls» de Inversis, que es de donde sale el histórico completo de MyInvestor y el de
+ * los bancos que usan su plataforma.
+ *
+ * ⚠️ **Tiene tres columnas que se llaman «Operación»** —la fecha, el número y el tipo—, así que
+ * aquí no vale buscar por nombre: la fecha es la primera cabecera que empieza por «Fecha» y el
+ * tipo, la última «Operación» a secas. Por el importador genérico las ventas entraban como compras.
+ *
+ * Vale también si alguien lo abrió en Excel y lo guardó como CSV: ahí la segunda fila de cabecera
+ * llega como una fila más, sin ISIN, y se salta.
+ */
+const inversisDetector: BrokerDetector = {
+	id: 'inversis',
+	name: 'Inversis',
+	icon: '🟠',
+	detect(headers) {
+		const h = headers.map(normalizeHeader);
+		const suyas = ['mercado', 'operacion', 'isin', 'valor', 'divisa', 'precio neto', 'importe neto'];
+		return suyas.every((s) => h.includes(s)) && h.some((x) => x.startsWith('titulos')) ? 0.97 : 0;
+	},
+	parse(headers, rows) {
+		const transactions: Transaction[] = [];
+		const { skipRow, skippedDetails } = createSkipRow();
+		const h = headers.map(normalizeHeader);
+		const col = {
+			fecha: h.findIndex((x) => x.startsWith('fecha')),
+			tipo: h.lastIndexOf('operacion'),
+			isin: h.indexOf('isin'),
+			nombre: h.indexOf('valor'),
+			titulos: h.findIndex((x) => x.startsWith('titulos')),
+			divisa: h.indexOf('divisa'),
+			precio: h.indexOf('precio neto'),
+			importe: h.indexOf('importe neto')
+		};
+		// Punto decimal de fábrica; coma si ha pasado por un Excel en español.
+		const numero = (v = '') => Math.abs(v.includes(',') ? parseNumber(v) : parseNumeroAmericano(v));
+
+		for (const [rowIdx, row] of rows.entries()) {
+			const isin = (row[col.isin] ?? '').trim().toUpperCase();
+			if (!isValidISIN(isin)) {
+				skipRow(rowIdx, row, `Sin ISIN válido (valor: "${isin || 'vacío'}")`);
+				continue;
+			}
+			const texto = normalizeText(row[col.tipo] ?? '');
+			const type: TransactionType | null =
+				clasificarTraspaso(texto) ??
+				(/^(susc|compra)/.test(texto) ? 'BUY' : /^(reemb|venta)/.test(texto) ? 'SELL' : null);
+			if (!type) {
+				skipRow(rowIdx, row, `Tipo de operación no reconocido: "${texto || 'vacio'}"`);
+				continue;
+			}
+			const date = parseBrokerDate(row[col.fecha] ?? '');
+			if (!date) {
+				skipRow(rowIdx, row, motivoFechaInvalida(row[col.fecha] ?? ''));
+				continue;
+			}
+			const shares = numero(row[col.titulos]);
+			if (shares === 0) {
+				skipRow(rowIdx, row, 'Cantidad de participaciones = 0');
+				continue;
+			}
+			// El importe neto lleva dentro las comisiones, que es lo que de verdad costó.
+			const price = numero(row[col.importe]) / shares || numero(row[col.precio]);
+			if (!(price > 0)) {
+				skipRow(rowIdx, row, 'Sin importe ni precio: no se puede calcular el coste');
+				continue;
+			}
+			transactions.push({
+				date,
+				type,
+				isin,
+				name: (row[col.nombre] ?? '').trim() || isin,
+				shares,
+				price,
+				currency: normalizeCurrency(row[col.divisa] ?? '') || 'EUR'
+			});
+		}
+
+		const { positions, warnings } = reduceTransactionsToPositions(transactions);
+		return { positions, warnings, skipped: skippedDetails.length, skippedDetails, totalTransactions: transactions.length, transactions };
+	}
+};
+
 /**
  * Agrega posiciones duplicadas por Ticker o ISIN, calculando el coste medio ponderado.
  */
@@ -1133,14 +1243,29 @@ export function parseGenericCSVWithMapping(
 
 	if (isTransactional) {
 		const transactions: Transaction[] = [];
+		const colEstado = headers.findIndex((h) =>
+			/^(estado|status|state|order status|estado de la orden)$/.test(normalizeHeader(h))
+		);
 
 		for (const [rowIdx, row] of rows.entries()) {
 			try {
+				/*
+				 * Una orden rechazada o pendiente no movió nada. Llegaba aquí de rebote: un export de
+				 * MyInvestor con todas las órdenes rechazadas no daba posiciones en su parser, la red
+				 * de seguridad lo pasaba a este y entraban como compradas.
+				 */
+				const estado = colEstado === -1 ? '' : normalizeText(row[colEstado] ?? '');
+				if (/rechaz|cancel|anulad|pendiente|fallid|expirad|reject|pending|expired|failed/.test(estado)) {
+					skipRow(rowIdx, row, `Orden sin ejecutar (estado: "${estado}")`);
+					continue;
+				}
+
 				let sharesRaw = parseNumber(row[mapping.shares]);
 				let unitPrice = 0;
 				let type: TransactionType = 'BUY';
 				let typeDetected = false;
 				let parsedFromDesc = false;
+				let traspaso: TransactionType | null = null;
 
 				// 1. Intentar parsear si hay formato descriptivo "Buy 3 @ 134.85 USD" en alguna celda (ej. Saxo, DEGIRO)
 				for (const cell of row) {
@@ -1204,7 +1329,9 @@ export function parseGenericCSVWithMapping(
 				// Detección de tipo BUY/SELL si no se parseó de la descripción
 				if (!typeDetected) {
 					if (mapping.type !== undefined && mapping.type !== -1 && mapping.type < row.length) {
-						const typeRaw = row[mapping.type]?.trim().toLowerCase() || '';
+						// Sin acentos, como las palabras de abajo: «Suscripción» no casaba con ninguna.
+						const typeRaw = normalizeText(row[mapping.type] ?? '');
+						traspaso = clasificarTraspaso(typeRaw);
 
 						const buyKeywords = ['buy', 'compra', 'suscripcion', 'aportacion', 'adquirir', 'deposit', 'receive', 'incoming', 'koop', 'staking', 'stake reward', 'lockup reward', 'converted'];
 						const sellKeywords = ['sell', 'venta', 'reembolso', 'salida', 'out', 'withdrawal', 'send', 'outgoing', 'verkoop'];
@@ -1221,7 +1348,7 @@ export function parseGenericCSVWithMapping(
 							continue;
 						}
 
-						const clasificado = clasificarTipoOperacion(typeRaw, buyKeywords, sellKeywords);
+						const clasificado = traspaso ?? clasificarTipoOperacion(typeRaw, buyKeywords, sellKeywords);
 						if (clasificado) {
 							type = clasificado;
 							typeDetected = true;
@@ -1283,11 +1410,21 @@ export function parseGenericCSVWithMapping(
 					name: name !== 'Activo desconocido' ? name : (inferredTicker || isin || 'Activo'),
 					shares: finalShares,
 					price: unitPrice,
-					currency
+					currency,
+					...(typeDetected ? {} : { directionAssumed: true })
 				});
 			} catch {
 				skipRow(rowIdx, row, 'Error inesperado al parsear la transacción');
 			}
+		}
+
+		/*
+		 * Una cantidad en negativo dice que el fichero sí distingue: las positivas son compras. Sin
+		 * ninguna, y sin tipo que se entienda, una venta y una compra son la misma fila, y se queda
+		 * marcada para que el paso de dirección lo pregunte en vez de darla por comprada.
+		 */
+		if (rows.some((row) => parseNumber(row[mapping.shares]) < 0)) {
+			for (const op of transactions) delete op.directionAssumed;
 		}
 
 		const { positions, warnings: avisosAgregador } = reduceTransactionsToPositions(transactions);
@@ -1368,6 +1505,7 @@ const ALL_DETECTORS: BrokerDetector[] = [
 	degiroDetector,
 	trading212Detector,
 	ibDetector,
+	inversisDetector,
 	myinvestorDetector,
 	genericDetector,
 ];
@@ -1409,6 +1547,18 @@ function seleccionarBloque(fileContent: string) {
 }
 
 /**
+ * Lo que se hace con las operaciones venga el fichero de donde venga: enlazar los traspasos que
+ * declara y apartar las posiciones que acabaron a cero.
+ *
+ * Aquí y no en cada detector, que es como acabaría hecho en cinco y olvidado en el sexto.
+ */
+function rematar(resultado: ImportResult): ImportResult {
+	if (!resultado.transactions?.length) return resultado;
+	const transactions = enlazarTraspasos(resultado.transactions);
+	return { ...resultado, transactions, cerradas: reduceTransactionsToPositions(transactions).cerradas };
+}
+
+/**
  * Parsea un CSV utilizando un mapeo manual de columnas definido por el usuario.
  */
 export function importWithMapping(fileContent: string, mapping: MappingConfig): ImportResult {
@@ -1427,7 +1577,7 @@ export function importWithMapping(fileContent: string, mapping: MappingConfig): 
 	const { positions, warnings, skipped, skippedDetails, transactions } =
 		parseGenericCSVWithMapping(bestBlock.headers, bestBlock.rows, mapping);
 
-	return {
+	return rematar({
 		broker: { id: 'generic', name: 'Mapeo Manual', icon: '⚙️', confidence: 1 },
 		positions,
 		warnings,
@@ -1438,7 +1588,7 @@ export function importWithMapping(fileContent: string, mapping: MappingConfig): 
 		rawRows: bestBlock.rows.slice(0, 10),
 		delimiter,
 		blocks
-	};
+	});
 }
 
 
@@ -1474,7 +1624,7 @@ export function importFromCSV(fileContent: string): ImportResult {
 	if (bestDetector.id !== 'generic' && result.positions.length === 0 && bestBlock.rows.length > 0 && (result.totalTransactions ?? 0) === 0) {
 		const genericResult = genericDetector.parse(bestBlock.headers, bestBlock.rows, blocks);
 		if (genericResult.positions.length > 0) {
-			return {
+			return rematar({
 				broker: { id: 'generic', name: 'CSV Genérico', icon: '📄', confidence: 0.1 },
 				positions: genericResult.positions,
 				warnings: [
@@ -1508,7 +1658,7 @@ export function importFromCSV(fileContent: string): ImportResult {
 				rawRows: bestBlock.rows.slice(0, 10),
 				delimiter,
 				blocks
-			};
+			});
 		}
 	}
 	
@@ -1516,7 +1666,7 @@ export function importFromCSV(fileContent: string): ImportResult {
 		result.warnings.push(`No se pudo extraer ninguna posición de las ${bestBlock.rows.length} filas del bloque/archivo.`);
 	}
 	
-	return {
+	return rematar({
 		broker: {
 			id: bestDetector.id,
 			name: bestDetector.name,
@@ -1532,5 +1682,5 @@ export function importFromCSV(fileContent: string): ImportResult {
 		rawRows: bestBlock.rows.slice(0, 10),
 		delimiter,
 		blocks
-	};
+	});
 }

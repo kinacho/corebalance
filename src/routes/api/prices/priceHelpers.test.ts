@@ -5,6 +5,7 @@ import {
 	correctSubunitCurrencies,
 	calculateHistoricalMetrics,
 	RELIABLE_FT_MAPPINGS,
+	diasDeCierre,
 	diasDeHistorialPedidos,
 	SPARKLINE_DIAS_MAX
 } from './priceHelpers';
@@ -297,10 +298,10 @@ describe('diasDeHistorialPedidos', () => {
 		expect(diasDeHistorialPedidos('1')).toBe(30);
 	});
 
-	/** El techo son 550 días ≈ 18 meses. Ver `SPARKLINE_DIAS_MAX` para por qué ese número. */
+	/** El techo son cinco años. Ver `SPARKLINE_DIAS_MAX` para por qué ese número. */
 	it('acota por arriba para que un parámetro absurdo no dispare nada', () => {
 		expect(diasDeHistorialPedidos('99999')).toBe(SPARKLINE_DIAS_MAX);
-		expect(SPARKLINE_DIAS_MAX).toBe(550);
+		expect(SPARKLINE_DIAS_MAX).toBe(1830);
 	});
 
 	/**
@@ -316,5 +317,25 @@ describe('diasDeHistorialPedidos', () => {
 
 	it('un decimal se trunca en vez de propagarse', () => {
 		expect(diasDeHistorialPedidos('120.9')).toBe(120);
+	});
+});
+
+describe('diasDeCierre', () => {
+	const dia = (y: number, m: number, d: number) => Date.UTC(y, m - 1, d) / 86_400_000;
+
+	it('⚠️ un cambio de divisa en verano lleva la hora de la víspera, y es del día siguiente', () => {
+		const julio = '2026-07-14T23:00:00Z';
+		expect(diasDeCierre([julio], 'Europe/London')).toEqual([dia(2026, 7, 15)]);
+		expect(diasDeCierre([julio])).toEqual([dia(2026, 7, 14)]);
+	});
+
+	it('la misma serie cruza el cambio de hora sin saltarse ni repetir un día', () => {
+		const alrededor = ['2026-03-27T00:00:00Z', '2026-03-29T23:00:00Z', '2026-03-30T23:00:00Z'];
+		expect(diasDeCierre(alrededor, 'Europe/London')).toEqual([dia(2026, 3, 27), dia(2026, 3, 30), dia(2026, 3, 31)]);
+	});
+
+	it('Tokio y Nueva York caen cada uno en su fecha', () => {
+		expect(diasDeCierre([new Date('2026-09-17T00:00:00Z')], 'Asia/Tokyo')).toEqual([dia(2026, 9, 17)]);
+		expect(diasDeCierre([new Date('2026-09-17T13:30:00Z')], 'America/New_York')).toEqual([dia(2026, 9, 17)]);
 	});
 });

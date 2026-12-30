@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { planificarImportacion, tickerDe } from './ledger-import';
+import { consolidarPorTicker, planificarImportacion, salidasYaApuntadas, tickerDe } from './ledger-import';
 import type { Transaction as OperacionCSV, ParsedPosition } from './types';
+import type { Transaction as TransaccionCartera } from '$lib/types';
 
 /**
  * La decisión de si un activo importado entra con libro de operaciones.
@@ -330,5 +331,137 @@ describe('tickerDe: una posición y sus operaciones acaban en el mismo activo', 
 		['y sin nada, no inventa', { isin: 'XX', name: 'Desconocido' }, null]
 	])('%s', (_, de, esperado) => {
 		expect(tickerDe(mapa, de)).toBe(esperado);
+	});
+});
+
+/*
+ * ─── Importar sobre una cartera que ya existe ───────────────────────────────
+ *
+ * Es el caso de quien se baja el extracto cada mes. Hasta el 30-dic-2026 las operaciones se añadían
+ * a las que hubiera y la segunda importación doblaba la cartera.
+ */
+describe('planificarImportacion sobre un libro que ya existe', () => {
+	const COMPRAS = [op('2025-02-10', 'BUY', 100, 10), op('2025-04-30', 'BUY', 45, 11)];
+	const enLibro = (ops: OperacionCSV[]) => plan(ops, 1).operaciones;
+	const sobre = (
+		operaciones: OperacionCSV[],
+		shares: number,
+		libro: TransaccionCartera[],
+		actual = { shares: 145, useLedger: true }
+	) =>
+		planificarImportacion({
+			posiciones: [posicion(shares, 10)],
+			operaciones,
+			tickerDe: () => 'ACME.F',
+			libro,
+			actual: () => actual,
+			nuevoId: idsFijos()
+		})[0];
+	/** El libro que deja importar las dos compras. */
+	const LIBRO = plan(COMPRAS, 145).operaciones;
+
+	it('el mismo fichero otra vez deja las mismas participaciones', () => {
+		const p = sobre(COMPRAS, 145, LIBRO);
+		expect(p.shares).toBe(145);
+		expect(p.operaciones).toEqual(LIBRO);
+		expect(p.fusion?.nuevas).toBe(0);
+	});
+
+	it('un fichero con solo los últimos meses suma sobre lo que ya había', () => {
+		const p = sobre([op('2025-06-02', 'BUY', 5, 12)], 5, LIBRO);
+		expect(p).toMatchObject({ conLibro: true, accion: 'libro', antes: 145 });
+		expect(p.shares).toBe(150);
+	});
+
+	it('una venta suelta vale si su compra está en el libro', () => {
+		const p = sobre([op('2025-06-02', 'SELL', 60, 12)], 0, LIBRO);
+		expect(p.conLibro).toBe(true);
+		expect(p.shares).toBe(85);
+	});
+
+	it('las operaciones de otro activo no se cuelan', () => {
+		const ajena = { ...LIBRO[0], id: 'ajena', ticker: 'OTRO.F' };
+		expect(sobre(COMPRAS, 145, [...LIBRO, ajena]).operaciones).toEqual(LIBRO);
+	});
+
+	it('el listado de posiciones que cuadra no apaga el libro', () => {
+		expect(sobre([], 145, LIBRO)).toMatchObject({ accion: 'nada', apagaLibro: false });
+	});
+
+	it('y el que no cuadra lo dice antes de apagarlo', () => {
+		expect(sobre([], 200, LIBRO)).toMatchObject({ accion: 'instantanea', apagaLibro: true });
+	});
+
+	it('si al fichero le faltan compras y ya tienes posición, la marca como dudosa', () => {
+		const ops = [op('2025-02-10', 'BUY', 10, 10), op('2025-06-02', 'SELL', 60, 12), op('2025-07-02', 'BUY', 5, 12)];
+		expect(sobre(ops, 5, [], { shares: 145, useLedger: false })).toMatchObject({ conLibro: false, dudosa: true });
+	});
+
+	it('un fichero sin un solo precio no monta un libro a coste cero', () => {
+		expect(enLibro([op('2025-02-10', 'BUY', 1, 10)])).toHaveLength(1);
+		const p = plan([op('2025-02-10', 'BUY', 100, 0)], 100);
+		expect(p).toMatchObject({ conLibro: false, motivo: 'sin-coste', accion: 'instantanea' });
+	});
+
+	it('lo que se vendió entero entra con su historia y a cero', () => {
+		const p = plan([op('2025-02-10', 'BUY', 100, 10), op('2025-06-01', 'SELL', 100, 12)], 0, 0);
+		expect(p).toMatchObject({ conLibro: true, accion: 'libro', shares: 0 });
+	});
+
+	it('y si no se puede contar su historia, no se escribe nada', () => {
+		expect(plan([op('2025-06-01', 'SELL', 100, 12)], 0, 0)).toMatchObject({ accion: 'nada', dudosa: false });
+	});
+
+	it('las dos patas de un traspaso ya apuntado conservan su identificador, y la nueva lo toma', () => {
+		const par = (id: string): OperacionCSV[] => [
+			{ ...op('2025-06-02', 'SELL', 50, 12), type: 'TRANSFER_OUT', transferId: id },
+			{ ...op('2025-06-05', 'BUY', 40, 15), isin: 'IE00TEST0002', type: 'TRANSFER_IN', transferId: id }
+		];
+		const planes = (ops: OperacionCSV[], libro: TransaccionCartera[]) =>
+			planificarImportacion({
+				posiciones: [posicion(95, 10), { ...posicion(40, 15), ticker: 'B.F' }],
+				operaciones: ops,
+				tickerDe: (o) => (o.isin === 'IE00TEST0002' ? 'B.F' : 'ACME.F'),
+				libro
+			});
+		const primera = planes([...COMPRAS, ...par('uno')], []).flatMap((p) => p.operaciones);
+		const soloOrigen = primera.filter((t) => t.ticker === 'ACME.F');
+		const segunda = planes([...COMPRAS, ...par('dos')], soloOrigen).flatMap((p) => p.operaciones);
+		expect(segunda.filter((t) => t.transferId).map((t) => t.transferId)).toEqual(['uno', 'uno']);
+	});
+});
+
+describe('consolidarPorTicker', () => {
+	const pos = (isin: string, shares: number, avgCost: number): ParsedPosition => ({ isin, name: isin, shares, avgCost, currency: 'EUR' });
+
+	it('junta dos líneas del mismo activo con su coste ponderado, y deja fuera lo que no se resuelve', () => {
+		const juntas = consolidarPorTicker([pos('A', 10, 100), pos('B', 30, 120), pos('C', 1, 1)], (p) => (p.isin === 'C' ? null : 'X'));
+		expect(juntas).toMatchObject([{ ticker: 'X', shares: 40, avgCost: 115 }]);
+	});
+
+	it('una posición cerrada no divide entre cero', () => {
+		expect(consolidarPorTicker([pos('A', 0, 0)], () => 'X')[0].avgCost).toBe(0);
+	});
+});
+
+describe('salidasYaApuntadas', () => {
+	const supuesta = (fecha: string, shares: number, price = 10) => ({ ...op(fecha, 'BUY', shares, price), directionAssumed: true });
+	const libroCon = (type: TransaccionCartera['type']): TransaccionCartera[] => [
+		{ ...plan([op('2025-08-19', 'BUY', 58.5, 10)], 58.5).operaciones[0], type }
+	];
+
+	it('recuerda qué orden ya se dijo que salía', () => {
+		const ops = [supuesta('2025-01-10', 58.5), supuesta('2025-08-19', 58.5)];
+		expect([...salidasYaApuntadas(ops, () => 'ACME.F', libroCon('transfer_out'))]).toEqual([1]);
+		expect(salidasYaApuntadas(ops, () => 'ACME.F', libroCon('buy')).size).toBe(0);
+	});
+
+	it('una salida apuntada solo vale por una orden', () => {
+		const ops = [supuesta('2025-08-19', 58.5), supuesta('2025-08-19', 58.5)];
+		expect(salidasYaApuntadas(ops, () => 'ACME.F', libroCon('sell')).size).toBe(1);
+	});
+
+	it('no toca las órdenes cuya dirección sí dice el fichero', () => {
+		expect(salidasYaApuntadas([op('2025-08-19', 'BUY', 58.5, 10)], () => 'ACME.F', libroCon('sell')).size).toBe(0);
 	});
 });

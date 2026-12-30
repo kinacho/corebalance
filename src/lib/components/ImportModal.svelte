@@ -5,7 +5,16 @@
 	import { LL, locale } from '$lib/i18n/i18n-svelte';
 	import { importFromCSV, importWithMapping, generateCsvSignature, reduceTransactionsToPositions } from '$lib/importers';
 	import type { ImportResult, ParsedPosition, MappingConfig, SkippedDetail } from '$lib/importers';
-	import { planificarImportacion, resueltoDe, tickerDe } from '$lib/importers/ledger-import';
+	import {
+		consolidarPorTicker,
+		planificarImportacion,
+		resueltoDe,
+		salidasYaApuntadas,
+		tickerDe,
+		type PlanDeActivo
+	} from '$lib/importers/ledger-import';
+	import { FicheroIlegible, leerFichero } from '$lib/importers/fichero';
+	import { claveDeGrupo } from '$lib/importers/orden';
 	import {
 		hayDireccionSupuesta,
 		sugerirTraspasos,
@@ -17,14 +26,18 @@
 	import { ASSET_ICONS } from '$lib/constants';
 	import { nextAssetColor } from '$lib/asset-colors';
 	import { resolveInstrumentType, canBeTransferred } from '$lib/instrument-type';
-	import type { Asset, AssetCategory } from '$lib/types';
+	import type { Asset, AssetCategory, HoldingData, Transaction } from '$lib/types';
 	import { resolveAssetIcon } from '$lib/asset-icon';
 	import { onMount, onDestroy } from 'svelte';
 	import { bloquearScroll, desbloquearScroll } from '$lib/modal-lock';
 	import ColumnMapper from './ColumnMapper.svelte';
 
-	interface Props { onClose: () => void; }
-	let { onClose }: Props = $props();
+	interface Props {
+		onClose: () => void;
+		/** Se ha escrito en la cartera: quien esté detrás no debe deshacerlo al cancelar lo suyo. */
+		onImported?: () => void;
+	}
+	let { onClose, onImported }: Props = $props();
 
 	/**
 	 * ⚠️ Quitaba el bloqueo **siempre**, y este modal solo se abre desde dentro de
@@ -44,12 +57,12 @@
 	let selectedPositions = $state<Set<string>>(new Set());
 	let targetCategory = $state<AssetCategory>('stocks');
 	let resolveError = $state<string | null>(null);
-	let importedCount = $state(0);
-	/** Cuántos activos han entrado con libro de operaciones, para decirlo al terminar. */
-	let conLibro = $state(0);
-	/** Los que traían operaciones y aun así entran sin libro, contados por motivo. */
-	let sinLibroPorDivisa = $state(0);
-	let sinLibroPorHistorial = $state(0);
+	/** El fichero del que no ha salido ni una posición, para enseñar por qué. */
+	let sinPosiciones = $state<ImportResult | null>(null);
+	/** Lo vendido o traspasado del todo entra por su historia, salvo que se diga lo contrario. */
+	let incluirCerradas = $state(true);
+	/** Lo que se ha hecho, para contarlo al terminar. */
+	let hecho = $state<PlanDeActivo[]>([]);
 	let activeSignature = $state<string>('');
 	let savedMapping = $state<MappingConfig | undefined>(undefined);
 	let showSkippedDetails = $state(false);
@@ -83,9 +96,7 @@
 		})
 	);
 	const costesHeredados = $derived(resolverCostesHeredados(operacionesDecididas));
-	const recalculo = $derived(
-		reduceTransactionsToPositions(operacionesDecididas)
-	);
+	const recalculo = $derived(reduceTransactionsToPositions(operacionesDecididas));
 	const posicionesRecalculadas = $derived(recalculo.positions);
 	/**
 	 * ⚠️ **Los avisos del agregador se enseñan aquí y no solo en la previsualización.**
@@ -179,12 +190,12 @@
 		importResult = {
 			...importResult,
 			positions: posicionesRecalculadas,
+			cerradas: recalculo.cerradas,
 			transactions: operacionesDecididas,
 			// Los del parseo más los que hayan salido de lo decidido, sin duplicar.
 			warnings: [...new Set([...importResult.warnings, ...avisosDelRecalculo])]
 		};
-		selectedPositions = new Set(posicionesRecalculadas.map((_, i) => String(i)));
-		step = 'preview';
+		abrirVistaPrevia();
 	}
 
 	// --- File Handling ---
@@ -201,53 +212,55 @@
 	function handleFileInput(e: Event) {
 		const input = e.target as HTMLInputElement;
 		const file = input.files?.[0];
+		// Sin vaciarlo, volver a elegir el mismo fichero tras un error no hace nada.
+		input.value = '';
 		if (file) processFile(file);
 	}
 
-	function processFile(file: File) {
-		if (!file.name.match(/\.(csv|txt|tsv)$/i)) {
+	async function processFile(file: File) {
+		if (!file.name.match(/\.(csv|txt|tsv|xlsx?|html?)$/i)) {
 			ui.addToast($LL.toasts.invalid_file_type(), 'error');
 			return;
 		}
-		if (file.size > 1 * 1024 * 1024) {
+		if (file.size > 5 * 1024 * 1024) {
 			ui.addToast($LL.toasts.file_too_large(), 'error');
 			return;
 		}
 
-		const reader = new FileReader();
-		reader.onload = (ev) => {
-			const text = ev.target?.result as string;
-			if (!text) return;
-			rawFileContent = text;
-			
+		sinPosiciones = null;
+		let result: ImportResult;
+		try {
+			rawFileContent = await leerFichero(await file.arrayBuffer());
 			// Obtenemos los datos crudos para el mapeo o importación directa
-			const result = importFromCSV(text);
-			importResult = result;
+			result = importFromCSV(rawFileContent);
+		} catch (e) {
+			const antiguo = e instanceof FicheroIlegible && e.motivo === 'xls-antiguo';
+			ui.addToast(antiguo ? $LL.toasts.file_old_excel() : $LL.toasts.file_unreadable(), 'error');
+			return;
+		}
+		importResult = result;
 
-			if (result.broker.id !== 'generic' && result.broker.confidence >= 0.7) {
-				// Bróker detectado correctamente, saltar el paso de mapeo
-				ui.addToast($LL.toasts.broker_detected({ brokerName: result.broker.name }), 'success');
-				startResolution(result);
-			} else {
-				// Bróker desconocido, requiere mapeo manual
-				if (result.rawHeaders && result.rawRows) {
-					activeSignature = generateCsvSignature(result.rawHeaders, result.rawRows);
-					try {
-						const saved = localStorage.getItem('csv_mapping_' + activeSignature);
-						if (saved) {
-							savedMapping = JSON.parse(saved);
-							ui.addToast($LL.toasts.mapping_loaded(), 'success');
-						} else {
-							savedMapping = undefined;
-						}
-					} catch {
-						savedMapping = undefined;
-					}
-				}
-				step = 'mapping';
-			}
-		};
-		reader.readAsText(file);
+		if (result.broker.id !== 'generic' && result.broker.confidence >= 0.7) {
+			// Bróker detectado correctamente, saltar el paso de mapeo
+			ui.addToast($LL.toasts.broker_detected({ brokerName: result.broker.name }), 'success');
+			startResolution(result);
+			return;
+		}
+
+		// Bróker desconocido, requiere mapeo manual
+		if (!result.rawHeaders?.length || !result.rawRows?.length) {
+			ui.addToast($LL.toasts.file_unreadable(), 'error');
+			return;
+		}
+		activeSignature = generateCsvSignature(result.rawHeaders, result.rawRows);
+		try {
+			const saved = localStorage.getItem('csv_mapping_' + activeSignature);
+			savedMapping = saved ? JSON.parse(saved) : undefined;
+			if (saved) ui.addToast($LL.toasts.mapping_loaded(), 'success');
+		} catch {
+			savedMapping = undefined;
+		}
+		step = 'mapping';
 	}
 
 	function handleManualMapping(mapping: MappingConfig) {
@@ -264,46 +277,59 @@
 	}
 
 	function startResolution(result: ImportResult) {
-		if (result.positions.length === 0) {
+		if (result.positions.length === 0 && !result.cerradas?.length) {
+			// Con el motivo de cada fila a la vista: el aviso solo decía que no había nada.
+			sinPosiciones = result;
 			ui.addToast($LL.toasts.no_positions_found(), 'error');
 			step = 'upload';
 			return;
 		}
-		// Select all by default
-		selectedPositions = new Set(result.positions.map((_, i) => String(i)));
-		resolveISINs(result.positions);
+		resolveISINs([...result.positions, ...(result.cerradas ?? [])]);
 	}
+
+	/** Los que admite `/api/resolve` en una petición: lo que pasa de ahí lo descarta sin decirlo. */
+	const POR_PETICION = 30;
 
 	// --- ISIN Resolution ---
 	async function resolveISINs(positions: ParsedPosition[]) {
 		step = 'resolving';
 		resolveError = null;
 
-		const isins = positions.filter(p => p.isin).map(p => p.isin);
-		const tickers = positions.filter(p => !p.isin && p.ticker).map(p => p.ticker!);
+		/*
+		 * ⚠️ Lo que ya está en la cartera se reconoce por su ISIN y no se vuelve a buscar. Yahoo no
+		 * contesta siempre lo mismo para un ISIN, y con otro ticker el mismo fondo entraba dos veces.
+		 */
+		const map: typeof resolvedMap = {};
+		for (const a of todosLosActivos()) {
+			if (a.isin) map[a.isin.toUpperCase()] = { ticker: a.ticker, name: a.name, type: '', exchange: '' };
+		}
+
+		const isins = [...new Set(positions.map((p) => p.isin).filter((isin) => isin && !map[isin]))];
+		const tickers = [...new Set(positions.filter((p) => !p.isin && p.ticker).map((p) => p.ticker!))];
 
 		try {
-			const res = await fetch('/api/resolve', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ isins: [...new Set(isins)], tickers: [...new Set(tickers)] })
-			});
+			for (let i = 0; i < Math.max(isins.length, tickers.length); i += POR_PETICION) {
+				const res = await fetch('/api/resolve', {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({
+						isins: isins.slice(i, i + POR_PETICION),
+						tickers: tickers.slice(i, i + POR_PETICION)
+					})
+				});
+				if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-			if (!res.ok) throw new Error(`HTTP ${res.status}`);
-			const data = await res.json();
-
-			const map: typeof resolvedMap = {};
-			for (const r of data.resolved || []) {
-				if (r.ticker) {
+				for (const r of (await res.json()).resolved || []) {
+					if (!r.ticker) continue;
 					map[r.query] = { ticker: r.ticker, name: r.name || r.ticker, type: r.type || '', exchange: r.exchange || '' };
 				}
 			}
-			resolvedMap = map;
-			step = siguientePaso();
 		} catch (e) {
+			// Se sigue con lo que haya: lo que falte se puede escribir a mano.
 			resolveError = e instanceof Error ? e.message : $LL.common.error_generic();
-			step = siguientePaso(); // Still show what we have
 		}
+		resolvedMap = map;
+		siguientePaso();
 	}
 
 	/**
@@ -314,11 +340,17 @@
 	 * el precio de un export concreto. Las sugerencias se calculan aquí, una vez, y no
 	 * en un `$derived`: dependen de las operaciones crudas, que ya no cambian.
 	 */
-	function siguientePaso(): Step {
+	function siguientePaso() {
 		const ops = importResult?.transactions ?? [];
-		if (!hayDireccionSupuesta(ops)) return 'preview';
+		if (!hayDireccionSupuesta(ops)) {
+			abrirVistaPrevia();
+			return;
+		}
 		traspasosSugeridos = sugerirTraspasos(ops, { esTraspasable });
-		return 'direccion';
+		// Lo que ya se dijo una vez que salía no hay que volver a decirlo cada mes.
+		salidasMarcadas = salidasYaApuntadas(ops, getResolvedTicker, portfolio.transactions);
+		traspasosConfirmados = [];
+		step = 'direccion';
 	}
 
 	/**
@@ -336,6 +368,8 @@
 	 */
 	function esTraspasable(op: { isin?: string; ticker?: string; name: string }): boolean {
 		const resuelto = resueltoDe(resolvedMap, { ...op, isin: op.isin || '' });
+		const enCartera = todosLosActivos().find((a) => a.ticker === resuelto?.ticker);
+		if (enCartera) return canBeTransferred(enCartera);
 		return canBeTransferred({
 			ticker: resuelto?.ticker || op.ticker || '',
 			name: resuelto?.name || op.name,
@@ -350,12 +384,107 @@
 	}
 
 	// --- Import Logic ---
-	function getResolvedTicker(pos: ParsedPosition): string | null {
-		return tickerDe(resolvedMap, pos);
+	const todosLosActivos = () => [...portfolio.coreAssets, ...portfolio.satelliteAssets, ...portfolio.stockAssets];
+
+	const cerradas = $derived(importResult?.cerradas ?? []);
+	const clavesCerradas = $derived(new Set(cerradas.map(claveDeGrupo)));
+
+	/**
+	 * El ticker de una posición **y** el de sus operaciones, con la misma regla.
+	 *
+	 * Lo ya vendido entra aunque no haya cotización, con su ISIN por ticker: no hay que valorarlo
+	 * hoy, y sus propias operaciones dicen a cuánto estaba.
+	 */
+	function getResolvedTicker(pos: { isin?: string; ticker?: string; name: string }): string | null {
+		return (
+			tickerDe(resolvedMap, pos) ?? (clavesCerradas.has(claveDeGrupo(pos)) ? pos.isin?.toUpperCase() || null : null)
+		);
 	}
 
 	function getResolvedName(pos: ParsedPosition): string {
 		return resueltoDe(resolvedMap, pos)?.name ?? pos.name;
+	}
+
+	/** Lo marcado, junto si dos líneas son el mismo activo. */
+	const consolidadas = $derived(
+		consolidarPorTicker(
+			[
+				...(importResult?.positions.filter((_, i) => selectedPositions.has(String(i))) ?? []),
+				...(incluirCerradas ? cerradas : [])
+			],
+			getResolvedTicker
+		)
+	);
+
+	/**
+	 * Lo que se va a escribir, activo por activo, **decidido antes de enseñarlo**.
+	 *
+	 * La vista previa y la confirmación leen el mismo plan, así que «tienes 100 → quedarán 120» no
+	 * puede decir una cosa y escribirse otra. Qué entra con libro, qué ya estaba y qué cambia lo
+	 * decide `ledger-import.ts`.
+	 */
+	const plan = $derived(
+		planificarImportacion({
+			posiciones: consolidadas,
+			operaciones: importResult?.transactions ?? [],
+			tickerDe: getResolvedTicker,
+			costesHeredados: resolverCostesHeredados(importResult?.transactions ?? []),
+			libro: portfolio.transactions,
+			actual: (ticker) => {
+				if (!portfolio.hasAsset(ticker)) return null;
+				const { shares = 0, useLedger = false } = portfolio.effectiveHoldings[ticker] ?? {};
+				return { shares, useLedger };
+			}
+		})
+	);
+	const planPorTicker = $derived(new Map(plan.map((p) => [p.ticker, p])));
+
+	/**
+	 * Todo marcado, menos lo que dejaría la cartera peor de lo que está: un activo del que el
+	 * fichero solo trae los últimos meses, o uno cuyo libro no cuadra con el fichero y habría que
+	 * apagar. Se puede marcar a mano, con el motivo delante.
+	 */
+	function abrirVistaPrevia() {
+		const posiciones = importResult?.positions ?? [];
+		// Los fondos y ETF, a la cartera principal: es donde hay objetivos que rebalancear.
+		const indexados = posiciones.filter((pos) => {
+			const r = resueltoDe(resolvedMap, pos);
+			return ['fund', 'etf'].includes(resolveInstrumentType(r?.ticker ?? '', r?.name ?? pos.name, r?.type, pos.isin));
+		});
+		targetCategory = indexados.length * 2 > posiciones.length ? 'core' : 'stocks';
+		selectedPositions = new Set(posiciones.map((_, i) => String(i)));
+		const malos = new Set(plan.filter((p) => p.dudosa || p.apagaLibro).map((p) => p.ticker));
+		avisoPorTicker = new Map(
+			plan
+				.filter((p) => malos.has(p.ticker))
+				.map((p) => [
+					p.ticker,
+					p.dudosa
+						? $LL.import.row_doubtful({ now: formatShares(p.antes ?? 0) })
+						: $LL.import.row_ledger_off({ now: formatShares(p.antes ?? 0), file: formatShares(p.shares) })
+				])
+		);
+		selectedPositions = new Set(
+			posiciones.flatMap((pos, i) => (malos.has(getResolvedTicker(pos) ?? '') ? [] : [String(i)]))
+		);
+		step = 'preview';
+	}
+
+	/** Por qué una fila sale sin marcar. */
+	let avisoPorTicker = $state<Map<string, string>>(new Map());
+
+	/** Qué le pasa a un activo que ya estaba en la cartera. */
+	function cambioDe(p: PlanDeActivo | undefined): string | null {
+		if (!p || p.antes === null) return null;
+		const iguales = Math.abs(p.antes - p.shares) < 1e-6;
+		const partes = [
+			iguales
+				? $LL.import.row_same({ shares: formatShares(p.antes) })
+				: $LL.import.row_change({ now: formatShares(p.antes), after: formatShares(p.shares) })
+		];
+		if (p.fusion?.repetidas) partes.push($LL.import.row_duplicates({ count: p.fusion.repetidas }));
+		if (p.fusion?.soloEnElLibro) partes.push($LL.import.row_kept({ count: p.fusion.soloEnElLibro }));
+		return partes.join(' · ');
 	}
 
 	function togglePosition(idx: string) {
@@ -371,24 +500,6 @@
 		} else {
 			selectedPositions = new Set(importResult.positions.map((_, i) => String(i)));
 		}
-	}
-
-	/**
-	 * ⚠️ **Esta función era la copia vieja y rota.** `AssetSearch.svelte` tenía la
-	 * misma escrita a mano, se arregló allí el respaldo aleatorio
-	 * (`ASSET_COLORS[Math.floor(Math.random() * …)]`, que puede devolver un tono
-	 * ya presente en la cartera) y aquí se quedó como estaba — así que la ruta de
-	 * importación de CSV, que es por donde entra una cartera entera de golpe,
-	 * seguía repartiendo colores al azar en cuanto se pasaba de seis activos.
-	 * Ahora las dos llaman a `$lib/asset-colors`, que es el único sitio con la
-	 * regla y tiene sus tests.
-	 */
-	function getNextColor(): string {
-		return nextAssetColor([
-			...portfolio.coreAssets,
-			...portfolio.satelliteAssets,
-			...portfolio.stockAssets
-		]);
 	}
 
 	async function confirmImport() {
@@ -414,140 +525,44 @@
 		}
 		// --- End Validation ---
 
-		let count = 0;
+		const porEscribir = plan.filter((p) => p.accion !== 'nada');
+		const posicionDe = new Map(consolidadas.map((c) => [c.ticker, c.posicion]));
+		const activos: Asset[] = [];
+		const libros = new Map<string, Transaction[]>();
+		const posiciones = new Map<string, HoldingData>();
 
-		/**
-		 * ⚠️ Consolidar por ticker **antes** de escribir, no escribir una posición detrás de
-		 * otra.
-		 *
-		 * `updateHolding` sustituye, no suma. Dentro de un mismo fichero eso significaba que
-		 * dos posiciones que resuelven al mismo ticker de Yahoo —las dos clases de un fondo,
-		 * o el ISIN viejo y el nuevo de un split— se pisaban: sobrevivía la última, mientras
-		 * `importedCount` contaba las dos y le decía al usuario que había importado ambas.
-		 * La invariante «dos posiciones con el mismo identificador se consolidan con coste
-		 * medio ponderado» ya la aplican `aggregateParsedPositions` y
-		 * `reduceTransactionsToPositions` dentro del parser; se perdía justo al escribir.
-		 *
-		 * Lo que **no** se ha cambiado, y es deliberado: importar un segundo CSV sobre un
-		 * activo que ya existe sigue sustituyendo en vez de sumar. Sumar arreglaría el caso
-		 * «el mismo fondo en dos brókeres» y rompería uno peor y más frecuente —reimportar
-		 * el mismo fichero duplicaría la cartera—, y el badge «⟳ Actualizar» de la
-		 * previsualización ya anuncia que esa fila reemplaza.
-		 */
-		const porTicker = new Map<string, { shares: number; totalCost: number; pos: ParsedPosition }>();
-		for (const [idx, pos] of importResult.positions.entries()) {
-			if (!selectedPositions.has(String(idx))) continue;
+		for (const p of porEscribir) {
+			posiciones.set(p.ticker, { shares: p.shares, avgCost: p.avgCost, useLedger: p.conLibro });
+			if (p.conLibro) libros.set(p.ticker, p.operaciones);
+			if (portfolio.hasAsset(p.ticker)) continue;
 
-			const ticker = getResolvedTicker(pos);
-			if (!ticker) continue;
-
-			const previo = porTicker.get(ticker);
-			if (previo) {
-				previo.shares += pos.shares;
-				previo.totalCost += pos.shares * pos.avgCost;
-			} else {
-				porTicker.set(ticker, { shares: pos.shares, totalCost: pos.shares * pos.avgCost, pos });
-			}
-		}
-
-		/**
-		 * Qué activos pueden entrar con **libro de operaciones**, decidido en
-		 * `ledger-import.ts` porque es lo que determina si la cartera enseña el número
-		 * correcto de participaciones. Un CSV con fechas trae la historia entera; sin
-		 * libro, el panel de IRPF queda apagado y la reconstrucción del patrimonio no
-		 * puede ir hacia atrás. Pero `effectiveHoldings` prefiere el libro a las
-		 * participaciones manuales, así que se activa sólo cuando cuadra.
-		 */
-		const plan = planificarImportacion({
-			posiciones: [...porTicker.entries()].map(([ticker, agrupado]) => ({
-				ticker,
-				posicion: agrupado.pos,
-				shares: agrupado.shares,
-				avgCost: agrupado.shares > 0 ? agrupado.totalCost / agrupado.shares : 0
-			})),
-			operaciones: importResult.transactions ?? [],
-			tickerDe: (op) => tickerDe(resolvedMap, op),
+			const pos = posicionDe.get(p.ticker)!;
+			const name = getResolvedName(pos);
 			/*
-			 * ⚠️ Se recalcula sobre `importResult.transactions`, que a estas alturas ya son
-			 * las decididas: `cerrarPasoDeDireccion()` las ha escrito ahí. Volver a calcular
-			 * en vez de arrastrar el `$derived` del paso es a propósito — el paso puede no
-			 * haber existido (un fichero que sí dice el tipo trae sus traspasos de fábrica,
-			 * y también heredan coste), así que este camino tiene que valer para los dos.
+			 * ⚠️ El tipo de Yahoo llega en `resolved.type`, y este es el único sitio de la importación
+			 * por el que puede pasar: guardado sin él, un fondo entraba como `other` para siempre y
+			 * ningún plan de traspaso lo proponía. Si Yahoo no lo conoce pero el extracto dice que se
+			 * traspasó, es un fondo: nada más se traspasa.
 			 */
-			costesHeredados: resolverCostesHeredados(importResult.transactions ?? [])
-		});
-		const planPorTicker = new Map(plan.map((p) => [p.ticker, p]));
-
-		for (const [ticker, agrupado] of porTicker) {
-			const pos = agrupado.pos;
-			const shares = agrupado.shares;
-			const avgCost = shares > 0 ? agrupado.totalCost / shares : 0;
-			const suPlan = planPorTicker.get(ticker);
-
-			/**
-			 * El orden importa: primero las operaciones, después `useLedger`. Al revés,
-			 * `ledgerHoldings` se recalcularía con el libro vacío y la posición pasaría por
-			 * cero antes de aparecer, que es un parpadeo a cero en el patrimonio.
-			 */
-			if (suPlan?.conLibro) {
-				portfolio.addTransactions(suPlan.operaciones);
-			}
-
-			if (portfolio.hasAsset(ticker)) {
-				// Update holdings only
-				portfolio.updateHolding(ticker, { shares, avgCost, useLedger: suPlan?.conLibro || undefined });
-				count++;
-				continue;
-			}
-
-			const resolved = resueltoDe(resolvedMap, pos);
-
-			const asset: Asset = {
-				ticker,
-				name: getResolvedName(pos),
+			const tipo =
+				resueltoDe(resolvedMap, pos)?.type || (p.operaciones.some((t) => t.transferId) ? 'MUTUALFUND' : '');
+			activos.push({
+				ticker: p.ticker,
+				name,
 				isin: pos.isin || '',
 				targetWeight: 0,
-				color: getNextColor(),
-				icon: resolveAssetIcon(ticker, getResolvedName(pos), resolved?.type || ''),
+				color: nextAssetColor([...todosLosActivos(), ...activos]),
+				icon: resolveAssetIcon(p.ticker, name, tipo),
 				ter: 0,
 				category: targetCategory,
-				/**
-				 * ⚠️ El tipo de Yahoo llega en `resolved.type` y se estaba tirando aquí.
-				 *
-				 * `MUTUALFUND` es la señal más limpia que existe para «fondo», y esta línea
-				 * es el **único** sitio de la ruta de importación por la que puede pasar: el
-				 * activo se guardaba sin `instrumentType`, así que lo rellenaba
-				 * `normalizeAssets()` con `resolveInstrumentType(..., '', ...)` —sin tipo de
-				 * Yahoo— y además lo **persistía**, dejando el valor equivocado fijado para
-				 * siempre. Un fondo entraba como `other` y ningún plan de traspaso lo
-				 * proponía nunca, sin error en ninguna parte.
-				 *
-				 * El valor ya se calculaba dos líneas más arriba, con un `mapType()` que
-				 * traducía el tipo de Yahoo a una etiqueta en castellano… y cuyo resultado no
-				 * leía nadie. Código muerto que era justo el dato que faltaba, así que la
-				 * función se ha borrado en lugar de dejarla ahí.
-				 */
-				instrumentType: resolveInstrumentType(
-					ticker,
-					getResolvedName(pos),
-					resolved?.type || '',
-					pos.isin || ''
-				)
-			};
-
-			portfolio.addAsset(asset);
-			portfolio.updateHolding(ticker, { shares, avgCost, useLedger: suPlan?.conLibro || undefined });
-			count++;
+				instrumentType: resolveInstrumentType(p.ticker, name, tipo, pos.isin || '')
+			});
 		}
 
-		conLibro = plan.filter((p) => p.conLibro).length;
-		// `sin-operaciones` no se cuenta: ese fichero nunca prometió un historial.
-		sinLibroPorDivisa = plan.filter((p) => p.motivo === 'divisa-no-base').length;
-		sinLibroPorHistorial = plan.filter(
-			(p) => p.motivo === 'historial-incompleto' || p.motivo === 'descuadre'
-		).length;
+		hecho = $state.snapshot(plan) as PlanDeActivo[];
+		portfolio.aplicarImportacion({ activos, libros, posiciones });
+		onImported?.();
 
-		importedCount = count;
 		step = 'done';
 		ui.hapticFeedback('heavy');
 
@@ -558,9 +573,25 @@
 	function handleKeydown(e: KeyboardEvent) { if (e.key === 'Escape') onClose(); }
 
 	const selectedCount = $derived(selectedPositions.size);
-	const resolvableCount = $derived(
-		importResult?.positions.filter((p, i) => selectedPositions.has(String(i)) && getResolvedTicker(p)).length ?? 0
-	);
+	/** Los que se van a escribir y valen algo; lo ya vendido se cuenta aparte. */
+	const resolvableCount = $derived(plan.filter((p) => p.accion !== 'nada' && p.shares > 0).length);
+	const cerradasUtiles = $derived(plan.filter((p) => p.accion !== 'nada' && !(p.shares > 0)).length);
+
+	const contar = (cumple: (p: PlanDeActivo) => boolean) => hecho.filter(cumple).length;
+	const sumar = (campo: 'nuevas' | 'repetidas') => hecho.reduce((n, p) => n + (p.fusion?.[campo] ?? 0), 0);
+	const resumen = $derived({
+		importados: contar((p) => p.accion !== 'nada' && p.shares > 0),
+		cerradas: contar((p) => p.accion !== 'nada' && !(p.shares > 0)),
+		alDia: contar((p) => p.accion === 'nada' && p.shares > 0),
+		// Cuántos han entrado con libro de operaciones, y por qué no los que traían alguna.
+		// `sin-operaciones` no se cuenta: ese fichero nunca prometió un historial.
+		conLibro: contar((p) => p.conLibro),
+		porDivisa: contar((p) => p.motivo === 'divisa-no-base'),
+		porHistorial: contar((p) => p.motivo === 'historial-incompleto' || p.motivo === 'descuadre'),
+		nuevas: sumar('nuevas'),
+		repetidas: sumar('repetidas'),
+		reimportado: hecho.some((p) => p.conLibro && p.antes !== null)
+	});
 </script>
 
 <svelte:window onkeydown={handleKeydown} />
@@ -596,8 +627,16 @@
 					<div class="upload-icon">📂</div>
 					<p class="upload-title">{$LL.import.upload_title()}</p>
 					<p class="upload-hint">{$LL.import.upload_hint()}</p>
-					<input type="file" accept=".csv,.tsv,.txt" class="file-input" onchange={handleFileInput} />
+					<input type="file" accept=".csv,.tsv,.txt,.xls,.xlsx,.html,.htm" class="file-input" onchange={handleFileInput} />
 				</div>
+				{#if sinPosiciones}
+					<div class="resolve-warning" role="alert">
+						<p class="sin-pos-titulo">⚠️ {$LL.import.empty_title({ broker: sinPosiciones.broker.name })}</p>
+						{#each [...new Set((sinPosiciones.skippedDetails ?? []).map((d) => d.reason))].slice(0, 4) as motivo}
+							<p class="sin-pos-motivo">· {motivo}</p>
+						{/each}
+					</div>
+				{/if}
 				<div class="broker-badges">
 					<span class="broker-badge">CSV Universal ({$LL.import.subtitle_mapping()})</span>
 				</div>
@@ -631,7 +670,7 @@
 			{:else if step === 'resolving'}
 				<div class="resolving-state">
 					<div class="resolving-spinner"></div>
-					<p>{$LL.import.resolving_count({ count: importResult?.positions.length ?? 0 })}</p>
+					<p>{$LL.import.resolving_count({ count: (importResult?.positions.length ?? 0) + cerradas.length })}</p>
 					<p class="resolving-hint">{$LL.import.resolving_hint()}</p>
 				</div>
 
@@ -820,6 +859,8 @@
 							{@const ticker = getResolvedTicker(pos)}
 							{@const isSelected = selectedPositions.has(String(idx))}
 							{@const alreadyExists = ticker ? portfolio.hasAsset(ticker) : false}
+							{@const aviso = ticker ? avisoPorTicker.get(ticker) : undefined}
+							{@const cambio = isSelected && ticker ? cambioDe(planPorTicker.get(ticker)) : null}
 							<div class="position-row-container">
 								<button class="position-row" class:selected={isSelected} class:unresolved={!ticker}
 									onclick={() => togglePosition(String(idx))}>
@@ -835,6 +876,8 @@
 											{#if pos.isin}<span class="pos-isin">{pos.isin}</span>{/if}
 											{#if alreadyExists}<span class="pos-exists">⟳ {$LL.import.update_badge()}</span>{/if}
 										</span>
+										{#if cambio}<span class="pos-cambio">{cambio}</span>{/if}
+										{#if aviso}<span class="pos-aviso">⚠️ {aviso}</span>{/if}
 									</div>
 									<div class="pos-numbers">
 										<span class="pos-shares">{formatShares(pos.shares)}</span>
@@ -852,7 +895,8 @@
 													resolvedMap[pos.isin || pos.ticker || pos.name] = {
 														ticker: val,
 														name: getResolvedName(pos),
-														type: 'EQUITY',
+														// Sin tipo: lo decide el ticker. «EQUITY» convertía un fondo en acción.
+														type: '',
 														exchange: ''
 													};
 												}
@@ -863,23 +907,50 @@
 							</div>
 						{/each}
 					</div>
+
+					{#if cerradas.length > 0}
+						<label class="cerradas-caja">
+							<input type="checkbox" bind:checked={incluirCerradas} />
+							<span>
+								<strong>{$LL.import.closed_title({ count: cerradas.length })}</strong>
+								<span class="cerradas-nombres">{cerradas.map(getResolvedName).join(' · ')}</span>
+								<span class="cerradas-porque">{$LL.import.closed_why()}</span>
+							</span>
+						</label>
+					{/if}
 				{/if}
 
 			<!-- STEP 4: Done -->
 			{:else if step === 'done'}
 				<div class="done-state">
 					<div class="done-icon">✅</div>
-					<p class="done-title">{$LL.import.done_title({ count: importedCount })}</p>
+					<p class="done-title">
+						{resumen.importados > 0 || resumen.cerradas === 0
+							? $LL.import.done_title({ count: resumen.importados })
+							: $LL.import.done_closed({ count: resumen.cerradas })}
+					</p>
 					<!-- Que el libro se haya activado tiene que verse: cambia de dónde salen las
 					     participaciones, enciende el panel fiscal y da historia al patrimonio. -->
-					{#if conLibro > 0}
-						<p class="done-ledger">📖 {$LL.import.done_ledger({ count: conLibro })}</p>
+					{#if resumen.reimportado}
+						<p class="done-ledger">🔁 {$LL.import.done_merge({ count: resumen.nuevas })}</p>
 					{/if}
-					{#if sinLibroPorDivisa > 0}
-						<p class="done-ledger">{$LL.import.done_no_ledger_currency({ count: sinLibroPorDivisa })}</p>
+					{#if resumen.repetidas > 0}
+						<p class="done-ledger">{$LL.import.done_duplicates({ count: resumen.repetidas })}</p>
 					{/if}
-					{#if sinLibroPorHistorial > 0}
-						<p class="done-ledger">{$LL.import.done_no_ledger_history({ count: sinLibroPorHistorial })}</p>
+					{#if resumen.conLibro > 0}
+						<p class="done-ledger">📖 {$LL.import.done_ledger({ count: resumen.conLibro })}</p>
+					{/if}
+					{#if resumen.cerradas > 0 && resumen.importados > 0}
+						<p class="done-ledger">{$LL.import.done_closed({ count: resumen.cerradas })}</p>
+					{/if}
+					{#if resumen.alDia > 0}
+						<p class="done-ledger">{$LL.import.done_up_to_date({ count: resumen.alDia })}</p>
+					{/if}
+					{#if resumen.porDivisa > 0}
+						<p class="done-ledger">{$LL.import.done_no_ledger_currency({ count: resumen.porDivisa })}</p>
+					{/if}
+					{#if resumen.porHistorial > 0}
+						<p class="done-ledger">{$LL.import.done_no_ledger_history({ count: resumen.porHistorial })}</p>
 					{/if}
 					<p class="done-hint">{$LL.import.done_hint()}</p>
 				</div>
@@ -893,9 +964,11 @@
 					{$LL.import.btn_continue()}
 				</button>
 			{:else if step === 'preview'}
-				<button class="btn-import" onclick={confirmImport} disabled={resolvableCount === 0}>
+				<button class="btn-import" onclick={confirmImport} disabled={resolvableCount + cerradasUtiles === 0}>
 					<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-					{$LL.import.btn_import_assets({ count: resolvableCount })}
+					{resolvableCount > 0
+						? $LL.import.btn_import_assets({ count: resolvableCount })
+						: $LL.import.btn_import_closed({ count: cerradasUtiles })}
 				</button>
 			{:else if step === 'done'}
 				<button class="btn-import" onclick={onClose}>
@@ -1051,6 +1124,15 @@
 	.pos-isin { font-family:'Monaco','Menlo',monospace; }
 	.pos-no-ticker { color:var(--state-negative); font-weight:600; }
 	.pos-exists { color:var(--accent-blue-ink); font-weight:600; padding:.05rem .3rem; background:rgba(59,130,246,.1); border-radius:4px; }
+	.pos-cambio, .pos-aviso { font-size:.66rem; line-height:1.4; white-space:normal; }
+	.pos-cambio { color:var(--text-muted); }
+	.pos-aviso { color:var(--accent-orange-ink); }
+	.sin-pos-titulo { margin:0; font-weight:700; }
+	.sin-pos-motivo { margin:.2rem 0 0; }
+	.cerradas-caja { display:flex; gap:.6rem; align-items:flex-start; padding:.7rem .8rem; border-radius:10px; background:var(--bg-card-hover); color:var(--text-secondary); font-size:.72rem; line-height:1.45; cursor:pointer; }
+	.cerradas-caja input { margin-top:.15rem; accent-color:var(--accent-blue); }
+	.cerradas-nombres, .cerradas-porque { display:block; }
+	.cerradas-porque { color:var(--text-muted); }
 	
 	.manual-ticker-edit { padding: 0.5rem 0.75rem 0.75rem; background: var(--bg-card-hover); border-radius: 0 0 12px 12px; margin-top: -4px; border: 1px solid var(--border-subtle); border-top: none; }
 	.manual-ticker-edit input { width: 100%; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--text-primary); padding: 0.4rem 0.6rem; font-size: 0.75rem; font-family: 'Monaco', monospace; outline: none; transition: all 0.2s; }

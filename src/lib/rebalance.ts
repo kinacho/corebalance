@@ -45,6 +45,8 @@ export function calculatePortfolioState(
 		 * El efectivo no entra aquí: `/api/prices` pre-rellena los `CASH-*` a 1,00 €.
 		 */
 		const priceMissing = shareCount > 0 && !(currentPrice > 0);
+		const costMissing =
+			shareCount > 0 && !isManual && data.totalCostBase === undefined && !(averageCost > 0);
 
 		const changePercent = priceMissing
 			? 0
@@ -94,8 +96,8 @@ export function calculatePortfolioState(
 		 * coste **se conserva** —el usuario puso ese dinero y la tarjeta tiene que
 		 * seguir diciéndolo—; lo que se va a cero es la resta.
 		 */
-		if (priceMissing) {
-			totalValue = 0;
+		if (priceMissing) totalValue = 0;
+		if (priceMissing || costMissing) {
 			profit = 0;
 			profitPercent = 0;
 		}
@@ -121,7 +123,8 @@ export function calculatePortfolioState(
 			mtdChangePercent: pData?.mtdChangePercent !== undefined ? (pData.mtdChangePercent / 100) : undefined,
 			oneMonthChangePercent: pData?.oneMonthChangePercent !== undefined ? (pData.oneMonthChangePercent / 100) : undefined,
 			sparkline: pData?.sparkline,
-			priceMissing
+			priceMissing,
+			costMissing
 		};
 	});
 
@@ -154,7 +157,8 @@ export function calculatePortfolioState(
 
 	const totalCapital = medibles.reduce((sum, pos) => sum + pos.totalValue, 0);
 	const totalInvested = medibles.reduce((sum, pos) => sum + pos.totalCost, 0);
-	const totalProfit = totalCapital - totalInvested;
+	const conCoste = medibles.filter((pos) => !pos.costMissing);
+	const totalProfit = conCoste.reduce((sum, pos) => sum + pos.totalValue, 0) - totalInvested;
 	const totalProfitPercent = totalInvested > 0 ? totalProfit / totalInvested : 0;
 
 	const unpriced =
@@ -234,6 +238,7 @@ export function calculatePortfolioState(
 		dailyChangeValue,
 		dailyChangePercent,
 		sparkline,
+		uncosted: medibles.length - conCoste.length,
 		unpriced
 	};
 }

@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { tick } from 'svelte';
 	import { portfolio } from '$lib/stores/portfolio.svelte';
+	import { formatPercent } from '$lib/utils';
+	import { instrumentTypeOf } from '$lib/instrument-type';
 	import { LL } from '$lib/i18n/i18n-svelte';
 	import Sparkline from './Sparkline.svelte';
 	import { descriptiveAssetLabel } from '$lib/asset-label';
@@ -154,6 +156,13 @@
 	 */
 	const pildoras = $derived(portfolio.portfolioState.positions.filter((p) => !p.priceMissing));
 
+	/** Un fondo o un ETF sin gastos apuntados: no es que no los tenga, es que no los sabemos. */
+	const faltaTer = $derived(
+		bloques
+			.flatMap((b) => b.estado.positions)
+			.some((p) => p.totalValue > 0 && !(p.asset.ter > 0) && ['fund', 'etf'].includes(instrumentTypeOf(p.asset)))
+	);
+
 	/** El signo se deriva una vez y no dos: antes estaba escrito en las dos expresiones. */
 	function signo(valor: number): string {
 		return valor > 0 ? '+' : '';
@@ -207,6 +216,14 @@
 				solo bloque con capital las cajas no llegan a ser botones, así que dentro del
 				cajón el aviso sería inalcanzable justo en la cartera más simple.
 			-->
+			{#each portfolio.preciosQueNoCuadran as { ticker, name, desfase } (ticker)}
+				<p class="aviso-sin-precio">
+					{$LL.dashboard.price_mismatch({ name, diff: formatPercent(Math.abs(desfase), 0) })}
+				</p>
+			{/each}
+			{#if portfolio.globalUncosted}
+				<p class="aviso-sin-precio">{$LL.dashboard.uncosted_label({ count: portfolio.globalUncosted })}</p>
+			{/if}
 			{#if portfolio.globalUnpriced}
 				<p class="aviso-sin-precio">
 					{$LL.dashboard.unpriced_label({ count: portfolio.globalUnpriced.count })}
@@ -343,8 +360,14 @@
 				<div class="metric-card efficiency">
 					<span class="metric-label">{$LL.dashboard.efficiency_label()}</span>
 					<div class="metric-row">
-						<span class="metric-value">{$LL.dashboard.percent(portfolio.globalWeightedAverageTer)}</span>
-						<span class="metric-badge neutral privacy-blur">{$LL.dashboard.currency(portfolio.globalAnnualCost)}{$LL.dashboard.per_year()}</span>
+						{#if faltaTer && !(portfolio.globalAnnualCost > 0)}
+							<span class="metric-value" title={$LL.dashboard.ter_unknown()}>—</span>
+						{:else}
+							<span class="metric-value" title={faltaTer ? $LL.dashboard.ter_unknown() : undefined}
+								>{faltaTer ? '≥ ' : ''}{$LL.dashboard.percent(portfolio.globalWeightedAverageTer)}</span
+							>
+							<span class="metric-badge neutral privacy-blur">{$LL.dashboard.currency(portfolio.globalAnnualCost)}{$LL.dashboard.per_year()}</span>
+						{/if}
 					</div>
 				</div>
 			</div>

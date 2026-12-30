@@ -1,12 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import {
 	buildPerformanceSeries,
-	investedSeries,
+	aportadoDiario,
 	moneyWeightedReturn,
 	periodReturn,
 	twrIndex
 } from './performance';
-import type { DailyPoint } from './types';
+import type { DailyPoint, PositionTimeline } from './types';
 
 function point(total: number, netFlow = 0): DailyPoint {
 	return {
@@ -70,21 +70,35 @@ describe('twrIndex', () => {
 	});
 });
 
-describe('investedSeries', () => {
-	it('se ancla en el invertido actual y camina hacia atrás', () => {
-		// Hoy hay 30.000 € invertidos y ayer entraron 10.000: antes eran 20.000.
-		const invested = investedSeries([point(0), point(0, 10000)], 30000);
-		expect(invested).toEqual([20000, 30000]);
+describe('aportadoDiario', () => {
+	const HOY = Date.UTC(2026, 8, 30);
+	const dia = (n: number) => HOY - n * 86400000;
+	const linea = (source: 'ledger' | 'edit', ...flujos: [haceDias: number, importe: number][]): PositionTimeline => ({
+		ticker: 'F',
+		segments: [{ from: null, to: null, shares: 0, source }],
+		flows: flujos.map(([n, amount]) => ({ date: dia(n), ticker: 'F', shares: 1, amount, kind: 'purchase' }))
+	});
+	const pedir = (lineas: PositionTimeline[], coste = 0) =>
+		aportadoDiario(lineas, { days: 4, hoy: HOY, costeDe: () => coste });
+
+	it('⚠️ quien compró por 1.000 y vendió por 1.500 había puesto 1.000, no 1.500', () => {
+		expect(pedir([linea('ledger', [3, 1000], [1, -1500])])).toEqual([1000, 1000, -500, -500]);
 	});
 
-	it('una venta reduce el invertido sin dejarlo negativo', () => {
-		const invested = investedSeries([point(0), point(0, -5000)], 0);
-		expect(invested).toEqual([5000, 0]);
+	it('lo aportado antes de la ventana ya estaba puesto el primer día', () => {
+		expect(pedir([linea('ledger', [90, 300], [2, 100])])).toEqual([300, 400, 400, 400]);
 	});
 
-	it('sin flujos es una línea plana', () => {
-		const invested = investedSeries([point(0), point(0), point(0)], 1000);
-		expect(invested).toEqual([1000, 1000, 1000]);
+	it('sin libro sólo se sabe el coste de hoy, y se deshace lo que se registró', () => {
+		expect(pedir([linea('edit', [1, 10000])], 30000)).toEqual([20000, 20000, 30000, 30000]);
+	});
+
+	it('sin libro, deshacer más de lo que costó se queda en cero', () => {
+		expect(pedir([linea('edit', [1, 500])], 200)).toEqual([0, 0, 200, 200]);
+	});
+
+	it('suma las dos clases de activo', () => {
+		expect(pedir([linea('ledger', [2, 100]), linea('edit')], 50)).toEqual([50, 150, 150, 150]);
 	});
 });
 
@@ -170,7 +184,7 @@ describe('moneyWeightedReturn', () => {
 describe('buildPerformanceSeries', () => {
 	it('empaqueta las tres series con la misma longitud', () => {
 		const points = [point(1000), point(1100, 50)];
-		const series = buildPerformanceSeries(points, 900);
+		const series = buildPerformanceSeries(points, [900, 900]);
 
 		expect(series.twr).toHaveLength(2);
 		expect(series.invested).toHaveLength(2);
@@ -181,7 +195,7 @@ describe('buildPerformanceSeries', () => {
 
 	it('el coste del timing es la diferencia entre MWR y TWR', () => {
 		const points = [point(1000), point(2000, 1000), point(1800)];
-		const series = buildPerformanceSeries(points, 2000);
+		const series = buildPerformanceSeries(points, [2000, 2000]);
 
 		expect(series.mwrPeriod).not.toBeNull();
 		expect(series.timingCostPp).toBeCloseTo(
@@ -197,12 +211,12 @@ describe('buildPerformanceSeries', () => {
 			{ ...point(1100), estimated: true },
 			point(1200)
 		];
-		expect(buildPerformanceSeries(points, 1000).firstMeasuredIndex).toBe(2);
+		expect(buildPerformanceSeries(points, [1000, 1000]).firstMeasuredIndex).toBe(2);
 	});
 
 	it('devuelve -1 si toda la ventana es estimada', () => {
 		const points = [{ ...point(1000), estimated: true }];
-		expect(buildPerformanceSeries(points, 1000).firstMeasuredIndex).toBe(-1);
+		expect(buildPerformanceSeries(points, [1000, 1000]).firstMeasuredIndex).toBe(-1);
 	});
 
 	/**
@@ -222,7 +236,7 @@ describe('buildPerformanceSeries', () => {
 			point(10000),
 			point(10200)
 		];
-		const series = buildPerformanceSeries(points, 9000);
+		const series = buildPerformanceSeries(points, [9000, 9000]);
 
 		// 10.200 / 10.000 − 1, y no 10.200 / 9.000 − 1.
 		expect(series.twrPeriod).toBeCloseTo(0.02, 6);
@@ -234,7 +248,7 @@ describe('buildPerformanceSeries', () => {
 			{ ...point(1000), estimated: true },
 			{ ...point(1500, 400), estimated: true }
 		];
-		const series = buildPerformanceSeries(points, 1000);
+		const series = buildPerformanceSeries(points, [1000, 1000]);
 
 		expect(series.twrPeriod).toBe(0);
 		expect(series.mwrPeriod).toBeNull();
@@ -243,7 +257,7 @@ describe('buildPerformanceSeries', () => {
 	});
 
 	it('`measuredDays` cuenta los días medidos, que es lo que el pie declara', () => {
-		const todosReales = buildPerformanceSeries([point(100), point(110), point(120)], 100);
+		const todosReales = buildPerformanceSeries([point(100), point(110), point(120)], [100, 100, 100]);
 		expect(todosReales.measuredDays).toBe(3);
 	});
 
@@ -253,16 +267,16 @@ describe('buildPerformanceSeries', () => {
 	 * que tienes» de «hay más y no cabe». Ver `range.ts`.
 	 */
 	it('propaga la fecha guardada más antigua, y por defecto es null', () => {
-		expect(buildPerformanceSeries([point(100), point(110)], 100).oldestKnownDate).toBeNull();
+		expect(buildPerformanceSeries([point(100), point(110)], [100, 100]).oldestKnownDate).toBeNull();
 		expect(
-			buildPerformanceSeries([point(100), point(110)], 100, '2024-03-01').oldestKnownDate
+			buildPerformanceSeries([point(100), point(110)], [100, 100], '2024-03-01').oldestKnownDate
 		).toBe('2024-03-01');
 	});
 
 	it('una venta no genera pérdida en la rentabilidad pero sí baja el patrimonio', () => {
 		// El caso que motivó todo el módulo: 500 → 200 participaciones.
 		const points = [point(40000), point(16000, -24000)];
-		const series = buildPerformanceSeries(points, 16000);
+		const series = buildPerformanceSeries(points, [16000, 16000]);
 
 		expect(series.twrPeriod).toBeCloseTo(0, 9);
 		expect(series.points[1].total).toBeLessThan(series.points[0].total);

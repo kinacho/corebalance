@@ -578,11 +578,41 @@ describe('rebalance.ts · casos que el mutation testing dejó al descubierto', (
 	 * ése es justo el caso que la protección existe para cubrir: una cartera vacía, o un
 	 * activo sin precio.
 	 */
+	describe('sin coste medio', () => {
+		const activos = [activoDe({ ticker: 'A' }), activoDe({ ticker: 'B' })];
+		const precios = { A: precioDe({ price: 50 }), B: precioDe({ price: 110 }) };
+
+		it('⚠️ no saberlo no es haberlo comprado gratis: la ganancia es solo la de lo demás', () => {
+			const state = calculatePortfolioState(
+				activos,
+				{ A: { shares: 10, avgCost: 0 }, B: { shares: 10, avgCost: 100 } },
+				precios
+			);
+			expect(state.positions[0]).toMatchObject({ costMissing: true, profit: 0, totalValue: 500 });
+			// Vale, y por tanto pesa; lo que no hace es ganar.
+			expect(state.totalCapital).toBe(1600);
+			expect(state.totalProfit).toBe(100);
+			expect(state.totalProfitPercent).toBeCloseTo(0.1, 12);
+			expect(state.uncosted).toBe(1);
+		});
+
+		it('no se acusa a lo que no se tiene, a una cuenta remunerada ni a lo que ya falta por precio', () => {
+			const cuenta = activoDe({ ticker: 'CASH-X', manualInterestRate: 0.02 });
+			const state = calculatePortfolioState(
+				[...activos, cuenta],
+				{ A: { shares: 0, avgCost: 0 }, B: { shares: 10, avgCost: 0 }, 'CASH-X': { shares: 100, avgCost: 0 } },
+				{ 'CASH-X': precioDe({ price: 1 }) }
+			);
+			expect(state.uncosted).toBe(0);
+			expect(state.unpriced?.count).toBe(1);
+		});
+	});
+
 	describe('divisiones con denominador cero', () => {
 		it('una posición con coste cero no explota en el porcentaje de beneficio', () => {
-			// Participaciones regaladas o importadas sin coste: valor sin coste.
+			// Participaciones regaladas: con libro, el cero es un dato y no un hueco.
 			const activo = [activoDe({ ticker: 'FREE' })];
-			const h: HoldingsMap = { FREE: { shares: 10, avgCost: 0 } };
+			const h: HoldingsMap = { FREE: { shares: 10, avgCost: 0, totalCostBase: 0 } };
 			const state = calculatePortfolioState(activo, h, { FREE: precioDe({ price: 50 }) });
 			const pos = state.positions[0];
 

@@ -1,6 +1,9 @@
 import type { Transaction as OperacionCSV, ParsedPosition } from './types';
-import type { Transaction as TransaccionCartera, TransactionType } from '$lib/types';
-import type { CosteHeredado } from './direccion';
+import { esSalidaDeTraspaso, type Transaction as TransaccionCartera, type TransactionType } from '$lib/types';
+import { calculateLedgerHoldings, participacionesQueFaltan } from '$lib/ledger';
+import { herenciaDe, type CosteHeredado, type HerenciaDeEntrada } from './direccion';
+import { fusionarConLibro, mismaLinea, type Fusion } from './fusion';
+import { esSalida, ordenarOperaciones, toleranciaDe } from './orden';
 
 /**
  * Decide qué activos de una importación pueden entrar con **libro de operaciones** y cuáles
@@ -24,17 +27,25 @@ import type { CosteHeredado } from './direccion';
  * historia* a *con historia e incorrecto*, que es peor. De ahí las tres condiciones de abajo.
  */
 
-/** Tolerancia en participaciones: `sanitizeHoldings` redondea a tres decimales. */
-const TOLERANCIA_PARTICIPACIONES = 0.005;
+export type MotivoSinLibro =
+	| 'sin-operaciones'
+	| 'historial-incompleto'
+	| 'divisa-no-base'
+	| 'sin-coste'
+	| 'descuadre';
 
-export type MotivoSinLibro = 'sin-operaciones' | 'historial-incompleto' | 'divisa-no-base' | 'descuadre';
+/** Lo que hay ahora mismo en la cartera de un activo. */
+export interface PosicionActual {
+	shares: number;
+	useLedger: boolean;
+}
 
 export interface PlanDeActivo {
 	ticker: string;
 	/** Participaciones y coste que van a la instantánea, vengan o no acompañadas de libro. */
 	shares: number;
 	avgCost: number;
-	/** Operaciones a escribir, ya en el formato de la cartera. Vacío si no procede. */
+	/** El libro del activo **entero**, ya con lo que había. Vacío si no procede. */
 	operaciones: TransaccionCartera[];
 	/** `true` si el activo debe quedar con `useLedger`. */
 	conLibro: boolean;
@@ -42,6 +53,21 @@ export interface PlanDeActivo {
 	motivo?: MotivoSinLibro;
 	/** Fecha de la primera operación, para poder decírselo al usuario. */
 	desde?: number;
+	/** Participaciones que tiene ahora en la cartera, o `null` si es un activo nuevo. */
+	antes: number | null;
+	/**
+	 * Qué se escribe:
+	 * - `libro`: las operaciones, y el libro manda.
+	 * - `instantanea`: solo participaciones y coste. Si llevaba libro, se apaga.
+	 * - `nada`: el fichero no aporta nada que no esté ya, o no se puede usar.
+	 */
+	accion: 'libro' | 'instantanea' | 'nada';
+	/** `true` si escribirlo apaga un libro que estaba en marcha y no cuadra con el fichero. */
+	apagaLibro: boolean;
+	/** `true` si se sabe que las cifras del fichero no son las de verdad: le faltan compras. */
+	dudosa: boolean;
+	/** Qué ha pasado al juntarlo con el libro que ya había. */
+	fusion?: Omit<Fusion, 'operaciones' | 'traspasosPrevios'>;
 }
 
 /**
@@ -51,33 +77,16 @@ export interface PlanDeActivo {
  * importa: comparar el neto contra la posición no sirve de nada cuando la posición se ha
  * calculado a partir de esas mismas operaciones —cuadra por construcción—. Lo que no cuadra
  * es una venta que aparece sin su compra, y eso pasa siempre que alguien descarga sólo los
- * últimos doce meses. `reduceTransactionsToPositions()` ya lo avisa en prosa; aquí se
- * recalcula para no tener que interpretar un texto.
+ * últimos doce meses.
+ *
+ * ⚠️ **Se mira el libro ya fusionado, no el fichero solo.** Quien importó el histórico entero en
+ * enero y sube en marzo el último trimestre trae ventas de cosas compradas antes, y esas compras
+ * están en el libro. Mirando solo el fichero se le apagaba el libro.
  */
-function faltaHistorial(operaciones: OperacionCSV[]): boolean {
-	const enOrden = [...operaciones].sort((a, b) => a.date.getTime() - b.date.getTime());
-	let acumuladas = 0;
-	for (const op of enOrden) {
-		if (esSalida(op)) {
-			if (op.shares > acumuladas + TOLERANCIA_PARTICIPACIONES) return true;
-			acumuladas -= op.shares;
-		} else {
-			acumuladas += op.shares;
-		}
-	}
-	return false;
+function faltaHistorial(operaciones: TransaccionCartera[]): boolean {
+	const mayorSalida = Math.max(0, ...operaciones.map((t) => t.shares));
+	return participacionesQueFaltan(operaciones) > toleranciaDe(mayorSalida);
 }
-
-/**
- * ⚠️ **Una salida de traspaso resta igual que una venta, y olvidarlo aquí es peor que
- * en cualquier otro sitio de este fichero.** Estas dos cuentas —`faltaHistorial` y el
- * neto contra la posición— son las que deciden si el activo entra **con libro**, y
- * `effectiveHoldings` prefiere el libro a las participaciones manuales. Contar una
- * salida como suma haría que el neto no cuadrase con la posición, así que el activo
- * caería a `descuadre` y perdería el libro sin decir por qué; o peor, si cuadrase por
- * casualidad, escribiría un libro con la posición inflada al doble de lo que salió.
- */
-const esSalida = (op: OperacionCSV) => op.type === 'SELL' || op.type === 'TRANSFER_OUT';
 
 type Identificable = Pick<OperacionCSV, 'isin' | 'ticker' | 'name'>;
 
@@ -98,9 +107,57 @@ export function tickerDe(mapa: Record<string, { ticker: string }>, de: Identific
 	return resueltoDe(mapa, de)?.ticker || de.ticker?.toUpperCase() || null;
 }
 
+/** Una operación del fichero, como la guarda el libro. */
+function alLibro(
+	op: OperacionCSV,
+	ticker: string,
+	divisaBase: string,
+	herencia: HerenciaDeEntrada | null,
+	nuevoId: () => string
+): TransaccionCartera {
+	const tipo: TransactionType =
+		op.type === 'SELL'
+			? 'sell'
+			: op.type === 'TRANSFER_OUT'
+				? 'transfer_out'
+				: op.type === 'TRANSFER_IN'
+					? 'transfer_in'
+					: 'buy';
+
+	return {
+		id: nuevoId(),
+		ticker,
+		type: tipo,
+		date: op.date.getTime(),
+		shares: op.shares,
+		price: op.price,
+		currency: op.currency || divisaBase,
+		// El CSV no desglosa comisiones por operación ni el cambio del día.
+		fees: 0,
+		fxRate: 1,
+		...(op.transferId ? { transferId: op.transferId } : {}),
+		/*
+		 * ⚠️ **El coste heredado solo se escribe en la pata de ENTRADA, y solo cuando se sabe.** Es
+		 * lo que hace que el diferimiento signifique «pagas después sobre la misma ganancia» en vez
+		 * de «la ganancia desaparece»: sin `carriedCostBase` la entrada crea un lote FIFO al precio
+		 * del día y la ficha del destino declara «plusvalía 0 € · impuesto 0 €», que es un número
+		 * falso y no una ausencia de número.
+		 *
+		 * Sin herencia —origen sin libro, o con historial que no llega— el campo se queda fuera a
+		 * propósito. Afirmar un coste que nadie ha comprobado es el defecto del importador que metía
+		 * activos a coste 0: el problema no era el cero, era afirmarlo.
+		 */
+		...(herencia ? { carriedCostBase: herencia.coste } : {}),
+		...(herencia && herencia.fechaLote !== null ? { carriedLotDate: herencia.fechaLote } : {})
+	};
+}
+
 export function planificarImportacion(opciones: {
-	/** Posiciones ya consolidadas y con su ticker resuelto. */
-	posiciones: { ticker: string; posicion: ParsedPosition; shares: number; avgCost: number }[];
+	/**
+	 * Posiciones ya consolidadas y con su ticker resuelto. Una con cero participaciones es un fondo
+	 * que se vendió o se traspasó entero: entra por su historia, no por lo que vale.
+	 */
+	posiciones: { ticker: string; shares: number; avgCost: number }[];
 	/** Todas las operaciones del fichero. */
 	operaciones: OperacionCSV[];
 	/** Resuelve el ticker de una operación (por ISIN o por su propio ticker). */
@@ -113,14 +170,19 @@ export function planificarImportacion(opciones: {
 	 * se escriben sin `carriedCostBase`, que es el comportamiento anterior a la 1.22.0.
 	 */
 	costesHeredados?: Map<string, CosteHeredado>;
+	/** El libro tal y como está, de todos los activos. */
+	libro?: TransaccionCartera[];
+	/** Lo que hay en la cartera de un ticker, o `null` si no está. */
+	actual?: (ticker: string) => PosicionActual | null;
 	/** Generador de identificadores, inyectable para poder probar. */
 	nuevoId?: () => string;
 }): PlanDeActivo[] {
-	const { posiciones, operaciones, tickerDe, divisaBase = 'EUR', costesHeredados } = opciones;
+	const { posiciones, operaciones, tickerDe, divisaBase = 'EUR', libro = [] } = opciones;
+	const costes = opciones.costesHeredados ?? new Map<string, CosteHeredado>();
 	const nuevoId = opciones.nuevoId ?? (() => crypto.randomUUID());
 
 	const porTicker = new Map<string, OperacionCSV[]>();
-	for (const op of operaciones) {
+	for (const op of ordenarOperaciones(operaciones)) {
 		const ticker = tickerDe(op);
 		if (!ticker) continue;
 		const lista = porTicker.get(ticker) ?? [];
@@ -128,11 +190,37 @@ export function planificarImportacion(opciones: {
 		porTicker.set(ticker, lista);
 	}
 
-	return posiciones.map(({ ticker, shares, avgCost }): PlanDeActivo => {
-		const base = { ticker, shares, avgCost, operaciones: [], conLibro: false } as const;
-		const suyas = porTicker.get(ticker) ?? [];
+	const traspasosPrevios = new Map<string, string>();
 
-		if (suyas.length === 0) return { ...base, operaciones: [], motivo: 'sin-operaciones' };
+	const planes = posiciones.map(({ ticker, shares, avgCost }): PlanDeActivo => {
+		const suyas = porTicker.get(ticker) ?? [];
+		const previas = libro.filter((t) => t.ticker === ticker);
+		const hay = opciones.actual?.(ticker) ?? null;
+		const antes = hay?.shares ?? null;
+
+		/**
+		 * Sin libro posible. ⚠️ **Una instantánea que cuadra con el libro no lo toca**: apagarlo
+		 * por haber subido el listado de posiciones tiraba el cálculo fiscal y la historia para
+		 * escribir el mismo número que ya había.
+		 */
+		const sinLibro = (motivo: MotivoSinLibro): PlanDeActivo => {
+			const llevaLibro = hay?.useLedger === true;
+			const cuadra = hay !== null && Math.abs(hay.shares - shares) <= toleranciaDe(shares);
+			return {
+				ticker,
+				shares,
+				avgCost,
+				operaciones: [],
+				conLibro: false,
+				motivo,
+				antes,
+				accion: shares <= 0 || (llevaLibro && cuadra) ? 'nada' : 'instantanea',
+				apagaLibro: shares > 0 && llevaLibro && !cuadra,
+				dudosa: motivo === 'historial-incompleto' && (antes ?? 0) > 0
+			};
+		};
+
+		if (suyas.length === 0) return sinLibro('sin-operaciones');
 
 		/**
 		 * ⚠️ Sólo la divisa base, y no es una limitación cosmética: el libro guarda un
@@ -141,75 +229,104 @@ export function planificarImportacion(opciones: {
 		 * no deja el coste «aproximado»: lo deja mal por lo que se haya movido el par desde
 		 * entonces. Mejor instantánea correcta que libro inventado.
 		 */
-		if (suyas.some((op) => (op.currency || divisaBase) !== divisaBase)) {
-			return { ...base, operaciones: [], motivo: 'divisa-no-base' };
+		if (suyas.some((op) => (op.currency || divisaBase) !== divisaBase)) return sinLibro('divisa-no-base');
+
+		// Sin un solo precio, el libro afirmaría que todo costó cero y que todo es plusvalía.
+		const entradas = suyas.filter((op) => !esSalida(op));
+		if (entradas.length > 0 && entradas.every((op) => !(op.price > 0))) return sinLibro('sin-coste');
+
+		const delFichero = suyas.map((op) =>
+			alLibro(op, ticker, divisaBase, herenciaDe(op, operaciones, costes), nuevoId)
+		);
+		const { operaciones: enteras, traspasosPrevios: ids, ...fusion } = fusionarConLibro(previas, delFichero);
+		if (faltaHistorial(enteras)) return sinLibro('historial-incompleto');
+
+		// El fichero contra sí mismo, si se basta solo: su neto tiene que ser su posición.
+		if (!faltaHistorial(delFichero)) {
+			const neto = suyas.reduce((total, op) => total + (esSalida(op) ? -op.shares : op.shares), 0);
+			if (Math.abs(neto - shares) > toleranciaDe(Math.max(shares, ...suyas.map((op) => op.shares)))) {
+				return sinLibro('descuadre');
+			}
 		}
 
-		if (faltaHistorial(suyas)) {
-			return { ...base, operaciones: [], motivo: 'historial-incompleto' };
-		}
-
-		const neto = suyas.reduce((total, op) => total + (esSalida(op) ? -op.shares : op.shares), 0);
-		if (Math.abs(neto - shares) > TOLERANCIA_PARTICIPACIONES) {
-			return { ...base, operaciones: [], motivo: 'descuadre' };
-		}
-
-		const enOrden = [...suyas].sort((a, b) => a.date.getTime() - b.date.getTime());
+		for (const [nuevo, previo] of ids) traspasosPrevios.set(nuevo, previo);
+		const queda = calculateLedgerHoldings(enteras, [], enteras[enteras.length - 1].date)[ticker];
 		return {
 			ticker,
-			shares,
-			avgCost,
+			shares: queda.shares,
+			avgCost: queda.avgCost,
+			operaciones: enteras,
 			conLibro: true,
-			desde: enOrden[0].date.getTime(),
-			operaciones: enOrden.map((op) => {
-				const tipo: TransactionType =
-					op.type === 'SELL'
-						? 'sell'
-						: op.type === 'TRANSFER_OUT'
-							? 'transfer_out'
-							: op.type === 'TRANSFER_IN'
-								? 'transfer_in'
-								: 'buy';
-
-				const transaccion: TransaccionCartera = {
-					id: nuevoId(),
-					ticker,
-					type: tipo,
-					date: op.date.getTime(),
-					shares: op.shares,
-					price: op.price,
-					currency: op.currency || divisaBase,
-					// El CSV no desglosa comisiones por operación ni el cambio del día.
-					fees: 0,
-					fxRate: 1
-				};
-
-				if (op.transferId) transaccion.transferId = op.transferId;
-
-				/*
-				 * ⚠️ **El coste heredado solo se escribe en la pata de ENTRADA, y solo
-				 * cuando se sabe.** Es lo que hace que el diferimiento signifique «pagas
-				 * después sobre la misma ganancia» en vez de «la ganancia desaparece»: sin
-				 * `carriedCostBase` la entrada crea un lote FIFO al precio del día y la
-				 * ficha del destino declara «plusvalía 0 € · impuesto 0 €», que es un número
-				 * falso y no una ausencia de número.
-				 *
-				 * Un `coste` a `null` —origen sin libro, o con historial que no llega— deja
-				 * el campo fuera a propósito, que reproduce el comportamiento anterior a la
-				 * 1.22.0. Afirmar un coste que nadie ha comprobado es el defecto del
-				 * importador que metía activos a coste 0: el problema no era el cero, era
-				 * afirmarlo.
-				 */
-				if (op.type === 'TRANSFER_IN' && op.transferId) {
-					const heredado = costesHeredados?.get(op.transferId);
-					if (heredado?.coste !== null && heredado?.coste !== undefined) {
-						transaccion.carriedCostBase = heredado.coste;
-						if (heredado.fechaLote !== null) transaccion.carriedLotDate = heredado.fechaLote;
-					}
-				}
-
-				return transaccion;
-			})
+			desde: enteras[0].date,
+			antes,
+			accion: 'libro',
+			apagaLibro: false,
+			dudosa: false,
+			fusion
 		};
 	});
+
+	// Las dos patas de un traspaso ya apuntado conservan su identificador, y si una es nueva lo toma.
+	for (const plan of planes) {
+		plan.operaciones = plan.operaciones.map((t) => {
+			const previo = t.transferId && traspasosPrevios.get(t.transferId);
+			return previo ? { ...t, transferId: previo } : t;
+		});
+	}
+	return planes;
+}
+
+/**
+ * Junta las posiciones que resuelven al mismo ticker.
+ *
+ * Dos clases de un fondo, o el ISIN viejo y el nuevo de un split, acaban siendo el mismo activo en
+ * Yahoo. Escribirlas una detrás de otra se pisaba: sobrevivía la última y el contador decía dos.
+ */
+export function consolidarPorTicker(
+	posiciones: ParsedPosition[],
+	tickerDe: (pos: ParsedPosition) => string | null
+): { ticker: string; posicion: ParsedPosition; shares: number; avgCost: number }[] {
+	const porTicker = new Map<string, { posicion: ParsedPosition; shares: number; coste: number }>();
+	for (const posicion of posiciones) {
+		const ticker = tickerDe(posicion);
+		if (!ticker) continue;
+		const previa = porTicker.get(ticker);
+		if (previa) {
+			previa.shares += posicion.shares;
+			previa.coste += posicion.shares * posicion.avgCost;
+		} else {
+			porTicker.set(ticker, { posicion, shares: posicion.shares, coste: posicion.shares * posicion.avgCost });
+		}
+	}
+	return [...porTicker].map(([ticker, { posicion, shares, coste }]) => ({
+		ticker,
+		posicion,
+		shares,
+		avgCost: shares > 0 ? coste / shares : 0
+	}));
+}
+
+/**
+ * Las operaciones del fichero que el libro ya tiene apuntadas como salida, por su índice.
+ *
+ * Para el paso de dirección: quien ya dijo una vez que aquello fue un reembolso no tiene que
+ * volver a decirlo cada vez que sube el extracto, y si se le olvidara se le desharía.
+ */
+export function salidasYaApuntadas(
+	operaciones: OperacionCSV[],
+	tickerDe: (op: OperacionCSV) => string | null,
+	libro: TransaccionCartera[]
+): Set<number> {
+	const salidas = libro.filter((t) => t.type === 'sell' || esSalidaDeTraspaso(t.type));
+	const indices = new Set<number>();
+	for (const [idx, op] of operaciones.entries()) {
+		const ticker = tickerDe(op);
+		if (!ticker || !op.directionAssumed) continue;
+		const suya = alLibro(op, ticker, 'EUR', null, () => '');
+		const donde = salidas.findIndex((t) => t.ticker === ticker && mismaLinea(t, suya));
+		if (donde === -1) continue;
+		indices.add(idx);
+		salidas.splice(donde, 1);
+	}
+	return indices;
 }

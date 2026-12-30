@@ -20,13 +20,12 @@
  */
 export const SPARKLINE_DIAS_DEFECTO = 30;
 /**
- * 550 días ≈ 18 meses. Sube de 400 porque 400 eran trece meses y **el techo no debe ser lo
- * que corta la historia de alguien que aporta desde hace año y medio**: quien limita ahí es
- * el activo, y eso ya se ve —Yahoo tiene 229 cierres de un fondo indexado corriente—. Un
- * techo sigue haciendo falta: la serie viaja en la respuesta de precios y pedir diez años
- * sería pedir un array que nadie va a dibujar.
+ * Cinco años. **El techo no debe ser lo que corta la historia de quien lleva tiempo aportando**: a
+ * dieciocho meses, a quien importaba tres años de operaciones le aparecía el patrimonio a medias.
+ * Medido: Yahoo contesta 1.274 cierres en 0,3 s. Y no pesa en el sondeo, porque lo largo se pide
+ * una vez al día y se guarda en su propia entrada de la caché.
  */
-export const SPARKLINE_DIAS_MAX = 550;
+export const SPARKLINE_DIAS_MAX = 1830;
 
 /**
  * Cuántos cierres pide el cliente, acotado para que un parámetro absurdo no dispare nada.
@@ -149,6 +148,22 @@ export function correctSubunitCurrencies(
 	}
 
 	return { price: finalPrice, sparkline: finalSparkline, currency: finalCurrency };
+}
+
+/**
+ * El día de calendario de cada cierre, en días desde 1970.
+ *
+ * ⚠️ **Yahoo no fecha los cierres, los sella con la hora de apertura del mercado**, y hay que leer
+ * el día en el huso de la bolsa: una divisa en horario de verano lleva las 23:00 UTC de la
+ * víspera. El `gmtoffset` que manda no sirve, porque es el de hoy y la mitad de la serie es de la
+ * otra estación.
+ */
+export function diasDeCierre(fechas: (Date | string)[], timeZone = 'UTC'): number[] {
+	const formato = new Intl.DateTimeFormat('en-US', { timeZone, year: 'numeric', month: 'numeric', day: 'numeric' });
+	return fechas.map((f) => {
+		const partes = Object.fromEntries(formato.formatToParts(new Date(f)).map((p) => [p.type, Number(p.value)]));
+		return Date.UTC(partes.year, partes.month - 1, partes.day) / 86_400_000;
+	});
 }
 
 interface HistoricalQuote {

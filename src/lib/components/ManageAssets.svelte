@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { portfolio } from '$lib/stores/portfolio.svelte';
 	import { ui } from '$lib/stores/ui.svelte';
-	import type { Asset, AssetCategory, InstrumentType } from '$lib/types';
+	import type { Asset, AssetCategory, HoldingsMap, InstrumentType, Transaction } from '$lib/types';
 	import { formatPercent } from '$lib/utils';
 	import { instrumentTypeOf } from '$lib/instrument-type';
 	import {
@@ -17,6 +17,7 @@
 	import AssetSearch from './AssetSearch.svelte';
 	import ImportModal from './ImportModal.svelte';
 	import LedgerModal from './LedgerModal.svelte';
+	import PosicionesCerradas from './PosicionesCerradas.svelte';
 	import { createDragDropManager } from '$lib/stores/useDragDrop.svelte';
 
 	interface Props {
@@ -42,7 +43,13 @@
 		.map(([key, definition]) => ({ key, name: definition.name }))
 		.sort((a, b) => a.name.localeCompare(b.name));
 
-	let originalState: any;
+	let originalState: {
+		core: Asset[];
+		satellite: Asset[];
+		stock: Asset[];
+		holdings: HoldingsMap;
+		transactions: Transaction[];
+	};
 
 	/**
 	 * El reparto de pesos vive en `$lib/weights`, no aquí. No es interfaz: decide los
@@ -65,9 +72,35 @@
 			core: JSON.parse(JSON.stringify(portfolio.coreAssets)),
 			satellite: JSON.parse(JSON.stringify(portfolio.satelliteAssets)),
 			stock: JSON.parse(JSON.stringify(portfolio.stockAssets)),
-			holdings: JSON.parse(JSON.stringify(portfolio.holdings))
+			holdings: JSON.parse(JSON.stringify(portfolio.holdings)),
+			transactions: $state.snapshot(portfolio.transactions) as Transaction[]
 		};
 	});
+
+	/**
+	 * Lo que se escribe desde el libro o el importador está confirmado allí, y «Cancelar» solo
+	 * deshace lo de este panel.
+	 *
+	 * ⚠️ **Cerrar el panel con la X deshacía la importación entera.** La X es cancelar, y cancelar
+	 * vuelve a la foto de cuando se abrió: importabas, leías «completado», cerrabas y no había nada.
+	 *
+	 * `ticker` limita qué activo recién añadido se da por bueno; sin él, todos.
+	 */
+	function consolidar(ticker?: string) {
+		const borrados = Object.entries(originalState.holdings).filter(([t]) => !portfolio.hasAsset(t));
+		originalState.holdings = {
+			...Object.fromEntries(borrados),
+			...($state.snapshot(portfolio.holdings) as HoldingsMap)
+		};
+		const previos = new Set(
+			[...originalState.core, ...originalState.satellite, ...originalState.stock].map((a) => a.ticker)
+		);
+		const nuevos = (lista: Asset[]) =>
+			$state.snapshot(lista).filter((a) => !previos.has(a.ticker) && (!ticker || a.ticker === ticker)) as Asset[];
+		originalState.core.push(...nuevos(portfolio.coreAssets));
+		originalState.satellite.push(...nuevos(portfolio.satelliteAssets));
+		originalState.stock.push(...nuevos(portfolio.stockAssets));
+	}
 
 	onDestroy(() => {
 		desbloquearScroll();
@@ -75,7 +108,16 @@
 	});
 
 	function handleCancel() {
-		if (originalState) portfolio.restoreState(originalState);
+		if (originalState) {
+			/*
+			 * ⚠️ Solo vuelven las operaciones de lo que se borró aquí: sin ellas el activo regresaba
+			 * con el libro vacío, o sea a cero. Restaurar el libro entero borraría lo que otro
+			 * dispositivo haya apuntado mientras el panel estaba abierto.
+			 */
+			const borradas = originalState.transactions.filter((t) => !portfolio.hasAsset(t.ticker));
+			const { transactions: _, ...resto } = originalState;
+			portfolio.restoreState({ ...resto, transactions: [...portfolio.transactions, ...borradas] });
+		}
 		onClose();
 	}
 
@@ -86,9 +128,9 @@
 	}
 
 	const sections = $derived([
-		{ id: 'core' as AssetCategory, label: $LL.manage.title_core(), assets: portfolio.coreAssets, description: $LL.manage.desc_core(), showWeights: true },
-		{ id: 'stocks' as AssetCategory, label: $LL.manage.title_stocks(), assets: portfolio.stockAssets, description: $LL.manage.desc_stocks(), showWeights: false },
-		{ id: 'satellite' as AssetCategory, label: $LL.manage.title_satellite(), assets: portfolio.satelliteAssets, description: $LL.manage.desc_satellite(), showWeights: false }
+		{ id: 'core' as AssetCategory, label: $LL.manage.title_core(), assets: portfolio.coreActivos, description: $LL.manage.desc_core(), showWeights: true },
+		{ id: 'stocks' as AssetCategory, label: $LL.manage.title_stocks(), assets: portfolio.stockActivos, description: $LL.manage.desc_stocks(), showWeights: false },
+		{ id: 'satellite' as AssetCategory, label: $LL.manage.title_satellite(), assets: portfolio.satelliteActivos, description: $LL.manage.desc_satellite(), showWeights: false }
 	]);
 
 	/** Peso total del Core (debe sumar 100%) */
@@ -121,7 +163,7 @@
 
 	function handleWeightChange(ticker: string, newPercent: number) {
 		const { weights, error } = redistributeWeights(
-			portfolio.coreAssets,
+			portfolio.coreActivos,
 			ticker,
 			newPercent,
 			lockedAssets
@@ -188,7 +230,7 @@
 
 	function confirmRemove(asset: Asset) {
 		if (confirm($LL.manage.confirm_delete({ name: asset.name, ticker: asset.ticker }))) {
-			if (asset.category === 'core') {
+			if (portfolio.coreActivos.some((a) => a.ticker === asset.ticker)) {
 				handleWeightChange(asset.ticker, 0);
 			}
 			portfolio.removeAsset(asset.ticker);
@@ -200,9 +242,9 @@
 	/** Distribuir pesos equitativamente entre activos del core */
 	function equalizeWeights() {
 		lockedAssets = {}; // Liberar todos los candados al igualar
-		if (portfolio.coreAssets.length === 0) return;
+		if (portfolio.coreActivos.length === 0) return;
 
-		aplicarPesos(repartirIgual(portfolio.coreAssets));
+		aplicarPesos(repartirIgual(portfolio.coreActivos));
 		ui.hapticFeedback('medium');
 	}
 
@@ -241,11 +283,11 @@
 {/if}
 
 {#if showImport}
-	<ImportModal onClose={() => showImport = false} />
+	<ImportModal onClose={() => showImport = false} onImported={() => consolidar()} />
 {/if}
 
 {#if showLedger && ledgerAsset}
-	<LedgerModal asset={ledgerAsset} onClose={() => { showLedger = false; ledgerAsset = null; }} />
+	<LedgerModal asset={ledgerAsset} onClose={() => { consolidar(ledgerAsset?.ticker); showLedger = false; ledgerAsset = null; }} />
 {/if}
 
 <div class="manage-overlay" role="dialog" aria-modal="true" aria-label={$LL.manage.title()}>
@@ -580,6 +622,10 @@
 				</div>
 			{/each}
 
+			{#if portfolio.activosCerrados.length > 0}
+				<PosicionesCerradas onLibro={openLedger} onBorrar={confirmRemove} />
+			{/if}
+
 			<!-- Import CSV Button -->
 			<div class="import-section">
 				<button id="tour-import-csv" class="import-csv-btn" onclick={() => showImport = true}>
@@ -588,7 +634,7 @@
 					</svg>
 					{$LL.import.title()} (Beta)
 				</button>
-				<p class="import-hint">DEGIRO · Trading 212 · Interactive Brokers · MyInvestor</p>
+				<p class="import-hint">MyInvestor · Inversis · DEGIRO · Trading 212 · Interactive Brokers</p>
 			</div>
 		</div>
 

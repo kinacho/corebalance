@@ -93,3 +93,44 @@ describe('reduceTransactionsToPositions', () => {
 		expect(warnings).toEqual([]);
 	});
 });
+
+describe('lo que se vendió del todo', () => {
+	const dia = (d: number) => new Date(2026, 0, d);
+
+	it('sale aparte, a cero, y no como posición', () => {
+		const r = reduceTransactionsToPositions([
+			tx({ type: 'BUY', shares: 10, price: 100, date: dia(1) }),
+			tx({ type: 'TRANSFER_OUT', shares: 10, price: 120, date: dia(9) })
+		]);
+		expect(r.positions).toEqual([]);
+		expect(r.cerradas).toMatchObject([{ isin: 'IE00B4L5Y983', shares: 0 }]);
+	});
+
+	it('el resto que deja el redondeo no la mantiene abierta', () => {
+		const r = reduceTransactionsToPositions([
+			tx({ type: 'BUY', shares: 1024.1503, price: 11, date: dia(1) }),
+			tx({ type: 'SELL', shares: 1024.15, price: 12, date: dia(9) })
+		]);
+		expect(r.positions).toEqual([]);
+		expect(r.cerradas).toHaveLength(1);
+	});
+
+	it('pero un satoshi de más sigue siendo tuyo', () => {
+		const r = reduceTransactionsToPositions([
+			tx({ type: 'BUY', shares: 0.01, price: 80000, date: dia(1) }),
+			tx({ type: 'SELL', shares: 0.008, price: 90000, date: dia(9) })
+		]);
+		expect(r.positions[0].shares).toBeCloseTo(0.002, 10);
+		expect(r.cerradas).toEqual([]);
+	});
+
+	it('si se volvió a comprar, está abierta', () => {
+		const r = reduceTransactionsToPositions([
+			tx({ type: 'BUY', shares: 10, price: 100, date: dia(1) }),
+			tx({ type: 'SELL', shares: 10, price: 120, date: dia(9) }),
+			tx({ type: 'BUY', shares: 4, price: 130, date: dia(20) })
+		]);
+		expect(r.positions).toMatchObject([{ shares: 4, avgCost: 130 }]);
+		expect(r.cerradas).toEqual([]);
+	});
+});

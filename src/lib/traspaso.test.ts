@@ -414,6 +414,14 @@ describe('comparación con la vía de solo aportar', () => {
 		expect(result.monthsToConvergeByContribution).toBeGreaterThan(0);
 	});
 
+	it('⚠️ el dinero va donde hay objetivos, como en el panel de la aportación', () => {
+		const sueltas = makePositions([{ ticker: 'SUELTA', type: 'equity', value: 100_000, target: 0 }]);
+		const meses = (...extra: { category: 'stocks'; positions: PortfolioPosition[] }[]) =>
+			calculateTaxAwareRebalance([{ category: 'core', positions }, ...extra], [], { now: NOW, contribution: 200 })
+				.monthsToConvergeByContribution;
+		expect(meses({ category: 'stocks', positions: sueltas })).toBe(meses());
+	});
+
 	it('una aportación mayor converge antes', () => {
 		const slow = calculateTaxAwareRebalance([{ category: 'core', positions }], [], {
 			now: NOW,

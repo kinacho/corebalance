@@ -52,7 +52,7 @@
 			portfolio.applyTransfer(payload);
 			estado = 'hecho';
 			/**
-			 * ⚠️ El billete de un solo uso que usa la landing en «Empezar gratis».
+			 * ⚠️ El billete de un solo uso que usa la landing en «Abrir la calculadora».
 			 *
 			 * El portero del dashboard echa a la portada a quien no tenga sesión ni
 			 * activos, y lo evalúa en cuanto el store se declara inicializado — que puede

@@ -1,6 +1,9 @@
 import { buildFifoLots, simulateSale } from '$lib/fiscal';
 import type { Transaction as TransaccionCartera } from '$lib/types';
 import type { Transaction as OperacionCSV } from './types';
+import { claveDeGrupo, esSalida, importeDe, ordenarOperaciones } from './orden';
+
+export { claveDeGrupo };
 
 /**
  * Qué hacer cuando el fichero **no dice** si cada orden entra o sale.
@@ -58,18 +61,13 @@ export const VENTANA_TRASPASO_DIAS = 10;
  */
 export const TOLERANCIA_IMPORTE = 0.05;
 
-const MS_POR_DIA = 24 * 60 * 60 * 1000;
-
 /**
- * Cómo se agrupan las operaciones de un mismo activo.
- *
- * ⚠️ Escrita una vez y exportada porque `aggregator.ts` agrupaba con esta misma
- * expresión copiada a mano. Dos criterios de agrupación que se separen no dan un
- * error: dan dos posiciones donde había una.
+ * Lo mismo cuando el fichero ya dice que son traspasos. Más ancha, porque aquí no hay riesgo de
+ * confundir dos aportaciones: solo falta saber qué salida va con qué entrada.
  */
-export function claveDeGrupo(op: Pick<OperacionCSV, 'isin' | 'ticker' | 'name'>): string {
-	return (op.isin || op.ticker || op.name).toUpperCase();
-}
+export const VENTANA_DECLARADA_DIAS = 21;
+
+const MS_POR_DIA = 24 * 60 * 60 * 1000;
 
 /** ¿Queda alguna operación cuya dirección haya tenido que suponer el parser? */
 export function hayDireccionSupuesta(ops: OperacionCSV[]): boolean {
@@ -96,8 +94,6 @@ export interface DecisionDeDireccion {
 	traspasos?: ParejaSugerida[];
 }
 
-const importeDe = (op: OperacionCSV) => op.shares * op.price;
-
 /**
  * Cuántas participaciones tiene el grupo de `op` justo **antes** de ella.
  *
@@ -112,7 +108,7 @@ function participacionesAntesDe(ops: OperacionCSV[], indice: number): number {
 	for (const [i, op] of ops.entries()) {
 		if (i === indice || claveDeGrupo(op) !== clave) continue;
 		if (op.date.getTime() > cuando) continue;
-		acumuladas += op.type === 'SELL' || op.type === 'TRANSFER_OUT' ? -op.shares : op.shares;
+		acumuladas += esSalida(op) ? -op.shares : op.shares;
 	}
 	return acumuladas;
 }
@@ -280,8 +276,44 @@ export interface CosteHeredado {
 	costeParcial: number | null;
 }
 
+/** Lo que una entrada de traspaso trae puesto: su valor de adquisición y su antigüedad. */
+export interface HerenciaDeEntrada {
+	coste: number;
+	fechaLote: number | null;
+}
+
+/**
+ * La parte del coste de un traspaso que le toca a **esta** entrada.
+ *
+ * Casi siempre es toda: una salida y una entrada. Pero una gestora puede partir un traspaso en
+ * dos destinos, y entonces el valor de adquisición se reparte en proporción a lo que entró en
+ * cada uno. Asignarlo entero a las dos entradas lo contaría dos veces y borraría plusvalía.
+ *
+ * `null` si no se sabe, que es distinto de cero: ver `CosteHeredado`.
+ */
+export function herenciaDe(
+	entrada: OperacionCSV,
+	ops: OperacionCSV[],
+	costes: Map<string, CosteHeredado>
+): HerenciaDeEntrada | null {
+	if (entrada.type !== 'TRANSFER_IN' || !entrada.transferId) return null;
+	const heredado = costes.get(entrada.transferId);
+	if (!heredado || heredado.coste === null) return null;
+
+	const total = ops
+		.filter((op) => op.type === 'TRANSFER_IN' && op.transferId === entrada.transferId)
+		.reduce((suma, op) => suma + importeDe(op), 0);
+	const parte = total > 0 ? importeDe(entrada) / total : 1;
+	return { coste: heredado.coste * parte, fechaLote: heredado.fechaLote };
+}
+
 /** Convierte una operación del importador al `Transaction` del libro, para poder usar FIFO. */
-function comoTransaccionDeCartera(op: OperacionCSV, ticker: string, id: string): TransaccionCartera {
+function comoTransaccionDeCartera(
+	op: OperacionCSV,
+	ticker: string,
+	id: string,
+	herencia: HerenciaDeEntrada | null
+): TransaccionCartera {
 	const tipo =
 		op.type === 'SELL'
 			? 'sell'
@@ -304,7 +336,9 @@ function comoTransaccionDeCartera(op: OperacionCSV, ticker: string, id: string):
 		 * niega a montar libro con divisa distinta de la base por ese motivo, así que
 		 * aquí un 1 es correcto en todos los casos que llegan a escribirse.
 		 */
-		fxRate: 1
+		fxRate: 1,
+		...(herencia ? { carriedCostBase: herencia.coste } : {}),
+		...(herencia && herencia.fechaLote !== null ? { carriedLotDate: herencia.fechaLote } : {})
 	};
 }
 
@@ -320,44 +354,123 @@ function comoTransaccionDeCartera(op: OperacionCSV, ticker: string, id: string):
  * entero: los lotes que existen en ese momento son los únicos que se pueden consumir.
  * Y se agrupa por ISIN, no por ticker, para no depender de que la resolución contra
  * Yahoo haya funcionado.
+ *
+ * ⚠️ **Encadena.** El dinero que va de A a B y luego de B a C lleva hasta C el coste de A. Antes
+ * la entrada en B se convertía sin su coste heredado, así que al salir de B viajaba lo suscrito
+ * en B: la plusvalía de A desaparecía en el segundo salto, sin aviso.
  */
 export function resolverCostesHeredados(ops: OperacionCSV[]): Map<string, CosteHeredado> {
 	const resultado = new Map<string, CosteHeredado>();
+	const enOrden = ordenarOperaciones(ops);
+	const salidas = enOrden.flatMap((op) => (op.type === 'TRANSFER_OUT' && op.transferId ? [op.transferId] : []));
 
-	// Estable: a igualdad de fecha manda el orden del fichero.
-	const enOrden = [...ops].sort((a, b) => a.date.getTime() - b.date.getTime());
+	// Por orden de salida: cuando se llega a B → C, lo que B heredó de A ya está resuelto.
+	for (const transferId of new Set(salidas)) {
+		let coste = 0;
+		let fechaLote: number | null = null;
+		let conLotes = false;
+		let completo = true;
 
-	for (const [posicion, op] of enOrden.entries()) {
-		if (op.type !== 'TRANSFER_OUT' || !op.transferId) continue;
+		for (const [posicion, op] of enOrden.entries()) {
+			if (op.type !== 'TRANSFER_OUT' || op.transferId !== transferId) continue;
 
-		const clave = claveDeGrupo(op);
-		const previas = enOrden
-			.slice(0, posicion)
-			.filter((o) => claveDeGrupo(o) === clave)
-			.map((o, i) => comoTransaccionDeCartera(o, clave, `prev-${i}`));
+			const clave = claveDeGrupo(op);
+			const previas = enOrden.slice(0, posicion).filter((o) => claveDeGrupo(o) === clave);
+			const lotes = buildFifoLots(
+				previas.map((o, i) =>
+					comoTransaccionDeCartera(o, clave, `prev-${i}`, herenciaDe(o, enOrden, resultado))
+				),
+				clave
+			);
+			if (lotes.length === 0) {
+				completo = false;
+				continue;
+			}
 
-		const lotes = buildFifoLots(previas, clave);
-
-		if (lotes.length === 0) {
-			resultado.set(op.transferId, {
-				coste: null,
-				fechaLote: null,
-				estado: 'sin-libro',
-				costeParcial: null
-			});
-			continue;
+			const salida = simulateSale(lotes, op.shares, op.price);
+			conLotes = true;
+			if (salida.incomplete) completo = false;
+			coste += salida.acquisitionCost;
+			if (salida.oldestLotDate !== null) {
+				fechaLote = fechaLote === null ? salida.oldestLotDate : Math.min(fechaLote, salida.oldestLotDate);
+			}
 		}
 
-		const salida = simulateSale(lotes, op.shares, op.price);
-		const parcial = salida.incomplete;
-
-		resultado.set(op.transferId, {
-			coste: parcial ? null : salida.acquisitionCost,
-			fechaLote: salida.oldestLotDate,
-			estado: parcial ? 'parcial' : 'completo',
-			costeParcial: salida.acquisitionCost
+		resultado.set(transferId, {
+			coste: conLotes && completo ? coste : null,
+			fechaLote,
+			estado: !conLotes ? 'sin-libro' : completo ? 'completo' : 'parcial',
+			costeParcial: conLotes ? coste : null
 		});
 	}
+
+	return resultado;
+}
+
+/**
+ * Enlaza las dos patas de los traspasos que el fichero **sí** declara.
+ *
+ * Aquí la dirección no se adivina: el bróker ha escrito «traspaso salida» y «traspaso entrada».
+ * Lo que falta es saber cuál va con cuál, y sin eso el coste de adquisición no viaja —la ficha del
+ * destino declara plusvalía cero— ni se puede borrar un traspaso entero desde el libro.
+ *
+ * Primero una a una, por importe parecido. Lo que sobra se junta por tandas, porque una gestora
+ * puede partir un traspaso en dos destinos, o servir dos salidas en tres entradas: si en unos días
+ * salió lo mismo que entró, es el mismo dinero. Lo que no cuadra se queda suelto, que es un
+ * traspaso sin coste heredado y no uno inventado.
+ */
+export function enlazarTraspasos(
+	ops: OperacionCSV[],
+	nuevoId: () => string = () => crypto.randomUUID()
+): OperacionCSV[] {
+	const resultado = ops.map((op) => ({ ...op }));
+	const sueltas = (tipo: OperacionCSV['type']) =>
+		resultado.filter((op) => op.type === tipo && !op.transferId);
+	const parecidos = (a: number, b: number) =>
+		Math.max(a, b) > 0 && Math.abs(a - b) / Math.max(a, b) <= TOLERANCIA_IMPORTE;
+	const suma = (lista: OperacionCSV[]) => lista.reduce((t, op) => t + importeDe(op), 0);
+
+	const parejas = sueltas('TRANSFER_OUT').flatMap((salida) =>
+		sueltas('TRANSFER_IN')
+			.filter((entrada) => claveDeGrupo(entrada) !== claveDeGrupo(salida))
+			.map((entrada) => {
+				const [sale, entra] = [importeDe(salida), importeDe(entrada)];
+				const dias = (entrada.date.getTime() - salida.date.getTime()) / MS_POR_DIA;
+				return { salida, entrada, dias, sale, entra };
+			})
+			.filter(({ dias, sale, entra }) => dias > -1 && dias <= VENTANA_DECLARADA_DIAS && parecidos(sale, entra))
+			.map((p) => ({ ...p, desviacion: Math.abs(p.sale - p.entra) / Math.max(p.sale, p.entra) }))
+	);
+	parejas.sort((x, y) => x.desviacion - y.desviacion || x.dias - y.dias);
+	for (const { salida, entrada } of parejas) {
+		if (salida.transferId || entrada.transferId) continue;
+		salida.transferId = entrada.transferId = nuevoId();
+	}
+
+	// Lo que queda, por tandas: patas seguidas sin un hueco mayor que la ventana.
+	const resto = [...sueltas('TRANSFER_OUT'), ...sueltas('TRANSFER_IN')].sort(
+		(a, b) => a.date.getTime() - b.date.getTime()
+	);
+	let tanda: OperacionCSV[] = [];
+	const cerrarTanda = () => {
+		const salen = tanda.filter((op) => op.type === 'TRANSFER_OUT');
+		const entran = tanda.filter((op) => op.type === 'TRANSFER_IN');
+		// Un fondo a los dos lados es una cadena (A→B→C), y juntarla mezclaría sus costes.
+		const cadena = salen.some((s) => entran.some((e) => claveDeGrupo(e) === claveDeGrupo(s)));
+		if (salen.length > 0 && entran.length > 0 && !cadena && parecidos(suma(salen), suma(entran))) {
+			const transferId = nuevoId();
+			for (const op of tanda) op.transferId = transferId;
+		}
+		tanda = [];
+	};
+	for (const op of resto) {
+		const inicio = tanda[0]?.date.getTime();
+		if (inicio !== undefined && op.date.getTime() - inicio > VENTANA_DECLARADA_DIAS * MS_POR_DIA) {
+			cerrarTanda();
+		}
+		tanda.push(op);
+	}
+	cerrarTanda();
 
 	return resultado;
 }

@@ -4,6 +4,8 @@
 	import { formatEUR } from '$lib/utils';
 	import LeccionDelPanel from './LeccionDelPanel.svelte';
 	import PanelHerramienta from './PanelHerramienta.svelte';
+	import MandoDinero from './MandoDinero.svelte';
+	import { horizonteDelGrafico, mesesHastaRecuperar, valorTrasCaida } from '$lib/crisis';
 	/**
 	 * ⚠️ Registro selectivo, no `chart.js/auto`. `auto` arrastra **todos** los
 	 * controladores, escalas y plugins de la librería —incluidos radar, polar,
@@ -30,9 +32,7 @@
 	import { ui } from '$lib/stores/ui.svelte';
 	import { LL, locale } from '$lib/i18n/i18n-svelte';
 
-	import { fade, fly } from 'svelte/transition';
-	import { tweened } from 'svelte/motion';
-	import { cubicOut } from 'svelte/easing';
+	import { fade } from 'svelte/transition';
 
 	const HISTORIC_CRISES = $derived([
 		{ name: 'DotCom (2000)', drop: 49, recovery: $LL.crisis_simulator.crises.dotcom.recovery(), desc: $LL.crisis_simulator.crises.dotcom.desc() },
@@ -41,9 +41,9 @@
 	]);
 
 	// --- State (Runes) ---
-	let initialCapital = $state(portfolio.globalCapital || 10000);
+	let initialCapital = $state<number | null>(portfolio.globalCapital || 10000);
 	let dropPercent = $state(40);
-	let monthlyDca = $state(portfolio.contribution || 500);
+	let monthlyDca = $state<number | null>(portfolio.contribution || 500);
 	let expectedReturn = $state(7);
 	/**
 	 * Abierto/cerrado lo decide el padre: una herramienta abierta a la vez.
@@ -82,89 +82,42 @@
 
 	// --- Calculations ---
 	const maxCapital = $derived(Math.max(1000000, portfolio.globalCapital * 2));
-	// Interés compuesto, como la herramienta pública: `/ 12` daba 88 meses donde ella da 91.
-	const monthlyRate = $derived(Math.pow(1 + expectedReturn / 100, 1 / 12) - 1);
-	const capitalAfterDrop = $derived(initialCapital * (1 - dropPercent / 100));
+	const supuesto = $derived({
+		capital: Math.max(0, initialCapital ?? 0),
+		caida: dropPercent,
+		aportacion: Math.max(0, monthlyDca ?? 0),
+		rentabilidad: expectedReturn
+	});
+	const sinAportar = $derived({ ...supuesto, aportacion: 0 });
+	const mesesSin = $derived(mesesHastaRecuperar(sinAportar));
+	const mesesCon = $derived(mesesHastaRecuperar(supuesto));
+	const ahorrados = $derived(mesesSin === null || mesesCon === null ? null : mesesSin - mesesCon);
 
 	const projectionData = $derived.by(() => {
-		const pointsWithoutDca: { x: number; y: number }[] = [];
-		const pointsWithDca: { x: number; y: number }[] = [];
-		
-		let months = 0;
-		let recoveredWithout = false;
-		let recoveredWith = false;
-		
-		const maxMonths = 360; // Límite de 30 años para evitar loops infinitos
-		
-		while ((!recoveredWithout || !recoveredWith) && months < maxMonths) {
-			// Sin DCA
-			const valNoDca = capitalAfterDrop * Math.pow(1 + monthlyRate, months);
-			pointsWithoutDca.push({ x: months, y: valNoDca });
-			if (valNoDca >= initialCapital) recoveredWithout = true;
-			
-			// Con DCA
-			let valWithDca;
-			if (monthlyRate === 0) {
-				valWithDca = capitalAfterDrop + (monthlyDca * months);
-			} else {
-				valWithDca = capitalAfterDrop * Math.pow(1 + monthlyRate, months) + 
-							 monthlyDca * ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate);
-			}
-			pointsWithDca.push({ x: months, y: valWithDca });
-			if (valWithDca >= initialCapital) recoveredWith = true;
-			
-			months++;
-			
-			// Si ya se recuperaron ambos, añadimos unos meses extra para el gráfico
-			if (recoveredWithout && recoveredWith && months % 12 === 0) break;
-		}
-		
-		return { pointsWithoutDca, pointsWithDca, totalMonths: months };
-	});
-
-	const stats = $derived.by(() => {
-		const { pointsWithoutDca, pointsWithDca } = projectionData;
-		
-		const monthsToRecoverNoDca = pointsWithoutDca.findIndex(p => p.y >= initialCapital);
-		const monthsToRecoverWithDca = pointsWithDca.findIndex(p => p.y >= initialCapital);
-		
-		const totalDca = (monthsToRecoverWithDca > 0 ? monthsToRecoverWithDca : 0) * monthlyDca;
-		const timeSaved = (monthsToRecoverNoDca > 0 && monthsToRecoverWithDca > 0) 
-			? monthsToRecoverNoDca - monthsToRecoverWithDca 
-			: 0;
-
+		const meses = Array.from({ length: horizonteDelGrafico([mesesSin, mesesCon]) + 1 }, (_, i) => i);
 		return {
-			valueAfterDrop: capitalAfterDrop,
-			monthsNoDca: monthsToRecoverNoDca,
-			monthsWithDca: monthsToRecoverWithDca,
-			totalDca,
-			timeSaved
+			// Cada línea acaba donde recupera: es lo que se pregunta, y prolongada aplastaba la otra.
+			pointsWithoutDca: meses.map((x) => ({ x, y: x > (mesesSin ?? Infinity) ? null : valorTrasCaida(sinAportar, x) })),
+			pointsWithDca: meses.map((x) => ({ x, y: x > (mesesCon ?? Infinity) ? null : valorTrasCaida(supuesto, x) }))
 		};
 	});
 
-	// --- Animated Stats (Tweened) ---
-	const tValueAfterDrop = tweened(0, { duration: 600, easing: cubicOut });
-	const tMonthsNoDca = tweened(0, { duration: 600, easing: cubicOut });
-	const tMonthsWithDca = tweened(0, { duration: 600, easing: cubicOut });
-	const tTotalDca = tweened(0, { duration: 600, easing: cubicOut });
-	const tTimeSaved = tweened(0, { duration: 600, easing: cubicOut });
+	/** «Nunca» solo si de verdad no vuelve: más de un siglo también se dice, pero no es lo mismo. */
+	function plazo(meses: number | null): string {
+		if (meses === null) return $LL.crisis_simulator.never();
+		return meses > 1200 ? $LL.crisis_simulator.over_century() : $LL.crisis_simulator.months({ months: meses });
+	}
 
-	$effect(() => {
-		tValueAfterDrop.set(stats.valueAfterDrop);
-		tMonthsNoDca.set(stats.monthsNoDca);
-		tMonthsWithDca.set(stats.monthsWithDca);
-		tTotalDca.set(stats.totalDca);
-		tTimeSaved.set(stats.timeSaved);
-	});
-
-
-	function getEstimatedDate(months: number) {
-		if (months < 0) return $LL.crisis_simulator.never();
+	function getEstimatedDate(months: number | null) {
+		if (months === null || months > 1200) return '';
 		const d = new Date();
 		d.setMonth(d.getMonth() + months);
 		const loc = $locale === 'es' ? 'es-ES' : 'en-US';
-		return d.toLocaleDateString(loc, { month: 'short', year: '2-digit' });
+		return d.toLocaleDateString(loc, { month: 'short', year: 'numeric' });
 	}
+
+	/** Un punto donde la línea vuelve al capital de partida, y ninguno más. */
+	const soloAlFinal = (meses: number | null) => (ctx: { dataIndex: number }) => (ctx.dataIndex === meses ? 4 : 0);
 
 	// --- Chart Logic ---
 	let chartCanvas: HTMLCanvasElement;
@@ -190,7 +143,7 @@
 			datasets: [
 				{
 					label: $LL.crisis_simulator.original_capital(),
-					data: Array(pointsWithDca.length).fill(initialCapital),
+					data: Array(pointsWithDca.length).fill(supuesto.capital),
 					borderColor: () => chartAxisInk(),
 					borderDash: [5, 5],
 					borderWidth: 1.5,
@@ -205,7 +158,8 @@
 					borderColor: CATEGORY_COLORS.core,
 					backgroundColor: 'rgba(37, 99, 235, 0.14)',
 					borderWidth: 2,
-					pointRadius: 0,
+					pointRadius: soloAlFinal(mesesCon),
+					pointBackgroundColor: CATEGORY_COLORS.core,
 					fill: true,
 					tension: 0
 				},
@@ -214,7 +168,8 @@
 					data: pointsWithoutDca.map(p => p.y),
 					borderColor: () => chartAxisInk(),
 					borderWidth: 2,
-					pointRadius: 0,
+					pointRadius: soloAlFinal(mesesSin),
+					pointBackgroundColor: () => chartAxisInk(),
 					fill: false,
 					tension: 0
 				}
@@ -223,6 +178,7 @@
 
 		if (chart) {
 			chart.data = data;
+			if (chart.options.scales?.y) (chart.options.scales.y as { suggestedMax?: number }).suggestedMax = supuesto.capital * 1.1;
 			chart.update('none');
 		} else {
 			applyChartDefaults();
@@ -251,6 +207,7 @@
 						y: {
 							...valueAxis,
 							min: 0,
+							suggestedMax: supuesto.capital * 1.1,
 							ticks: {
 								...valueAxis.ticks,
 								callback: (val, _i, ticks) =>
@@ -292,9 +249,7 @@
 
 	{#snippet cifra()}
 		<!--
-			⚠️ El supuesto, no el resultado, y además **el valor crudo y no el animado**:
-			`stats` viaja por stores `tweened` de 600 ms, así que una cabecera plegada con
-			una cifra derivada de ahí enseñaría un número contando solo.
+			⚠️ El supuesto, no el resultado.
 		-->
 		<span class="supuesto">{$LL.crisis_simulator.assumption({ drop: `−${dropPercent}` })}</span>
 	{/snippet}
@@ -320,14 +275,14 @@
 				</div>
 
 				<div class="controls-grid">
-					<div class="control-item">
-						<div class="control-header">
-							<label class="control-label" for="capital-range">{$LL.crisis_simulator.initial_capital()}</label>
-							<span class="control-value">{formatEUR(initialCapital)}</span>
-						</div>
-						<input id="capital-range" type="range" min="0" max={maxCapital} step="100" bind:value={initialCapital} oninput={() => hasManuallyEdited = true} />
-					</div>
-
+					<MandoDinero
+						id="crisis-capital"
+						etiqueta={$LL.crisis_simulator.initial_capital()}
+						bind:valor={initialCapital}
+						max={maxCapital}
+						paso={100}
+						onEditar={() => (hasManuallyEdited = true)}
+					/>
 
 					<div class="control-item">
 						<div class="control-header">
@@ -356,13 +311,14 @@
 						{/each}
 					</div>
 
-					<div class="control-item">
-						<div class="control-header">
-							<label class="control-label" for="dca">{$LL.crisis_simulator.dca_contribution()}</label>
-							<span class="control-value">{formatEUR(monthlyDca)}</span>
-						</div>
-						<input id="dca" type="range" min="0" max="10000" step="50" bind:value={monthlyDca} oninput={() => hasManuallyEditedDca = true} />
-					</div>
+					<MandoDinero
+						id="dca"
+						etiqueta={$LL.crisis_simulator.dca_contribution()}
+						bind:valor={monthlyDca}
+						max={3000}
+						paso={25}
+						onEditar={() => (hasManuallyEditedDca = true)}
+					/>
 
 					<div class="control-item">
 						<div class="control-header">
@@ -402,31 +358,30 @@
 				<div class="stats-grid">
 					<div class="stat-card highlight-red">
 						<span class="stat-label">{$LL.crisis_simulator.after_drop()}</span>
-						<span class="stat-value">{formatEUR($tValueAfterDrop)}</span>
+						<span class="stat-value">{formatEUR(valorTrasCaida(supuesto, 0))}</span>
 					</div>
 
 					<div class="stat-card">
 						<span class="stat-label">{$LL.crisis_simulator.without_dca()}</span>
-						<span class="stat-value">{$tMonthsNoDca.toFixed(0)} <small>{$LL.crisis_simulator.months({ months: 0 }).replace('0 ', '')}</small></span>
-						<span class="stat-sub">{getEstimatedDate(Math.round($tMonthsNoDca))}</span>
+						<span class="stat-value">{plazo(mesesSin)}</span>
+						<span class="stat-sub">{getEstimatedDate(mesesSin)}</span>
 					</div>
 
 					<div class="stat-card highlight-green">
 						<span class="stat-label">{$LL.crisis_simulator.with_dca()}</span>
-						<span class="stat-value">{$tMonthsWithDca.toFixed(0)} <small>{$LL.crisis_simulator.months({ months: 0 }).replace('0 ', '')}</small></span>
-						<span class="stat-sub">{getEstimatedDate(Math.round($tMonthsWithDca))}</span>
+						<span class="stat-value">{plazo(mesesCon)}</span>
+						<span class="stat-sub">{getEstimatedDate(mesesCon)}</span>
 					</div>
 
 					<div class="stat-card">
 						<span class="stat-label">{$LL.crisis_simulator.time_saved()}</span>
-						<span class="stat-value text-green">{$tTimeSaved.toFixed(0)} <small>{$LL.crisis_simulator.months({ months: 0 }).replace('0 ', '')}</small></span>
-						<span class="stat-sub">{$LL.crisis_simulator.less_wait()}</span>
+						<span class="stat-value text-green">{ahorrados === null ? '—' : plazo(ahorrados)}</span>
 					</div>
 				</div>
 
 
 				<footer class="legal-footer">
-					<p>{$LL.crisis_simulator.total_dca({ total: formatEUR($tTotalDca) })}</p>
+					<p>{$LL.crisis_simulator.total_dca({ total: formatEUR((mesesCon ?? 0) * supuesto.aportacion) })}</p>
 				</footer>
 </PanelHerramienta>
 

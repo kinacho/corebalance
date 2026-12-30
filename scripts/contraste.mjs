@@ -336,6 +336,11 @@ function fondoDeLaRegla(cuerpo, tema) {
 
 	if (RE_HEX.test(valor)) return aRgb(valor.slice(0, 7));
 
+	// Los dos únicos nombres que se usan aquí. Sin ellos, `background: white` se daba por fondo
+	// desconocido y el texto se medía contra el tema: azul claro sobre blanco pasaba en oscuro.
+	if (/^white$/i.test(valor)) return [255, 255, 255];
+	if (/^black$/i.test(valor)) return [0, 0, 0];
+
 	const rgbaM = valor.match(RE_RGBA);
 	// Con alfa no se puede resolver: lo de detrás es desconocido.
 	if (rgbaM && (rgbaM[4] === undefined || parseFloat(rgbaM[4]) === 1))

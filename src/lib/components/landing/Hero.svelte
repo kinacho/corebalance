@@ -26,6 +26,7 @@
             {$LL.landing.cta_demo()}
           </button>
         </div>
+        <p class="cta-nota">{$LL.landing.cta_note()}</p>
         <div class="secondary-ctas">
           <a href="#how-it-works" class="btn-text" aria-label={$LL.nav.aria_cta_how()}>{$LL.landing.cta_how()}</a>
         </div>
@@ -274,6 +275,7 @@
   }
 
   .cta-group { display: flex; flex-direction: column; gap: 1.5rem; }
+  .cta-nota { margin: -0.75rem 0 0; font-size: 0.9rem; color: var(--text-muted); }
   .main-ctas { display: flex; flex-wrap: wrap; gap: 1rem; }
 
   .btn-lg { padding: 1.1rem 2.5rem; font-size: 1.05rem; border-radius: 14px; font-weight: 700; }

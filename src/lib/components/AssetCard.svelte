@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { portfolio } from '$lib/stores/portfolio.svelte';
 	import type { PortfolioPosition, HoldingData } from '$lib/types';
-	import { formatCurrency, isMarketOpen } from '$lib/utils';
+	import { formatCurrency, isMarketOpen, simboloDivisa } from '$lib/utils';
 	import { tickerLabel } from '$lib/asset-label';
 	import LedgerModal from './LedgerModal.svelte';
 	import EditReasonPrompt from './EditReasonPrompt.svelte';
@@ -62,7 +62,7 @@
 	);
 
 	const assetCurrency = $derived(portfolio.prices[position.asset.ticker]?.currency || 'EUR');
-	const currencySymbol = $derived(assetCurrency === 'USD' ? '$' : '€');
+	const currencySymbol = $derived(simboloDivisa(assetCurrency));
 
 	function handleHoldingsInput(e: Event) {
 		if (useLedger) return;
@@ -333,12 +333,16 @@
 				<div class="metric pnl-metric" class:positive={position.profit > 0} class:negative={position.profit < 0}>
 					<span class="metric-label">{$LL.dashboard.total()}</span>
 					<div class="metric-content">
-						<span class="metric-value privacy-blur">
-							{position.profit > 0 ? '+' : ''}{$LL.dashboard.currency(position.profit)}
-						</span>
-						<span class="profit-tag">
-							{position.profit > 0 ? '+' : ''}{$LL.dashboard.percent(position.profitPercent)}
-						</span>
+						{#if position.costMissing}
+							<span class="cost-period">{$LL.dashboard.cost_missing()}</span>
+						{:else}
+							<span class="metric-value privacy-blur">
+								{position.profit > 0 ? '+' : ''}{$LL.dashboard.currency(position.profit)}
+							</span>
+							<span class="profit-tag">
+								{position.profit > 0 ? '+' : ''}{$LL.dashboard.percent(position.profitPercent)}
+							</span>
+						{/if}
 					</div>
 				</div>
 			{/if}
@@ -412,7 +416,7 @@
 
 	.asset-card:hover {
 		border-color: color-mix(in srgb, var(--text-primary) 15%, transparent);
-		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+		box-shadow: var(--card-shadow);
 		background: var(--bg-card);
 	}
 
@@ -432,7 +436,7 @@
 		background: var(--bg-card-hover);
 		border-color: color-mix(in srgb, var(--text-primary) 20%, transparent);
 		transform: translateY(-4px);
-		box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+		box-shadow: var(--card-shadow);
 	}
 
 	.asset-card::before {

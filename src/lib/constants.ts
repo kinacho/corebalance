@@ -272,6 +272,9 @@ export const STORAGE_KEY_COPIES = 'corebalance_copias';
  */
 export const STORAGE_KEY_THEME = 'corebalance_theme';
 
+/** El índice con el que se compara el gráfico de evolución. */
+export const STORAGE_KEY_COMPARED_INDEX = 'corebalance_comparar_indice';
+
 
 
 /** Tabs del dashboard */

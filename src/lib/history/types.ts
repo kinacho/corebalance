@@ -141,15 +141,15 @@ export interface PerformanceSeries {
 	 * Fecha del snapshot guardado más antiguo, aunque caiga fuera de la ventana
 	 * reconstruida. `null` si no hay historial guardado.
 	 *
-	 * Existe porque la serie no puede pasar de `HISTORY_DAYS` (30) —el sparkline de Yahoo
-	 * no da más— y sin este dato el gráfico no puede distinguir «esto es todo lo que
-	 * tienes» de «hay más historial y no cabe en la reconstrucción». Los rangos `YTD` y
+	 * Existe porque la serie tiene un tope de días y sin este dato el gráfico no puede
+	 * distinguir «esto es todo lo que tienes» de «hay más historial y no cabe en la
+	 * reconstrucción». Los rangos `YTD` y
 	 * `Todo` no avisaban de nada por eso, y `Todo` es el rango por defecto.
 	 */
 	oldestKnownDate: string | null;
 	/**
 	 * Días del tramo estimado que llevan **la forma del índice** en vez de una recta al primer
-	 * precio conocido. Ver `alignPriceSeriesWithProxy`.
+	 * precio conocido. Ver `serieDePrecios`.
 	 *
 	 * Lo lee el aviso del gráfico para decir *con qué* se ha reconstruido, que es la diferencia
 	 * entre una estimación explicada y una cifra sin procedencia. Viaja en la serie y no como
@@ -158,6 +158,8 @@ export interface PerformanceSeries {
 	 * diez tests de golpe.
 	 */
 	reconstructedWithIndexDays: number;
+	/** El tramo estimado de algún activo pasa por los precios de sus propias operaciones. */
+	reconstructedWithTrades: boolean;
 }
 
 /** Entrada de la reconstrucción. Todo precalculado por el llamante. */

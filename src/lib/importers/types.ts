@@ -1,5 +1,5 @@
 /** Brókeres soportados para importación automática */
-export type BrokerId = 'degiro' | 'trading212' | 'interactive_brokers' | 'myinvestor' | 'generic';
+export type BrokerId = 'degiro' | 'trading212' | 'interactive_brokers' | 'myinvestor' | 'inversis' | 'generic';
 
 /** Roles posibles para una columna de CSV */
 export type ColumnRole =
@@ -80,6 +80,13 @@ export interface ImportResult {
 	broker: BrokerInfo;
 	/** Posiciones parseadas correctamente */
 	positions: ParsedPosition[];
+	/**
+	 * Las que el fichero compra y luego vende o traspasa del todo, con cero participaciones.
+	 *
+	 * Aparte de `positions` porque no son cartera: son historia. Sin sus operaciones el patrimonio
+	 * de esos meses sale a cero.
+	 */
+	cerradas?: ParsedPosition[];
 	/** Avisos y problemas no críticos encontrados */
 	warnings: string[];
 	/** Número de filas que no se pudieron parsear */

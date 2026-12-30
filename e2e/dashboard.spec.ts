@@ -147,3 +147,51 @@ test.describe('Dashboard', () => {
 		expect(estado.entradas).toBeLessThan(200);
 	});
 });
+
+for (const viewport of [
+	{ width: 1440, height: 900 },
+	{ width: 390, height: 844 }
+]) {
+	test(`⚠️ la cinta de la demo no tapa la cabecera al bajar, a ${viewport.width} px`, async ({ page }) => {
+		await page.setViewportSize(viewport);
+		await page.addInitScript(() => localStorage.setItem('corebalance_tour_seen', 'true'));
+		await page.goto('/');
+		await page.locator('.hero .btn-demo').click();
+		await expect(page.locator('.demo-ribbon')).toBeVisible();
+		await page.evaluate(() => window.scrollTo(0, 900));
+		const borde = (sel: string, lado: 'top' | 'bottom') =>
+			page.locator(sel).evaluate((e, l) => e.getBoundingClientRect()[l], lado);
+		await expect
+			.poll(async () => (await borde('.dashboard-header', 'top')) - (await borde('.demo-ribbon', 'bottom')))
+			.toBeGreaterThanOrEqual(-1);
+		expect(await borde('.dashboard-header', 'top')).toBeLessThan(120);
+	});
+}
+
+/**
+ * La cabecera encoge al bajar, y al encoger mueve la página. Con un solo umbral volvía a cruzarlo:
+ * parada entre 21 y 36 px temblaba sin fin, y los clics sobre ella tardaban veinte segundos.
+ */
+test('⚠️ la cabecera se queda quieta se pare donde se pare la página', async ({ page }) => {
+	await sembrarCartera(page, SIN_OBJETIVOS);
+	await abrirDashboard(page);
+	const inquietas = await page.evaluate(async () => {
+		const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
+		const cabecera = document.querySelector('.dashboard-header')!;
+		const malas: number[] = [];
+		for (const y of [16, 21, 24, 28, 32, 36, 41, 46]) {
+			scrollTo(0, 0);
+			await espera(350);
+			scrollTo(0, y);
+			await espera(500);
+			const altos = new Set<number>();
+			for (let i = 0; i < 12; i++) {
+				await new Promise((r) => requestAnimationFrame(r));
+				altos.add(Math.round(cabecera.getBoundingClientRect().height));
+			}
+			if (altos.size > 1) malas.push(y);
+		}
+		return malas;
+	});
+	expect(inquietas).toEqual([]);
+});

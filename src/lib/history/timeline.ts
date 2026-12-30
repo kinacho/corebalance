@@ -1,6 +1,7 @@
-import { esSalidaDeTraspaso, type Transaction } from '$lib/types';
+import { esEntradaDeTraspaso, esSalidaDeTraspaso, type Transaction } from '$lib/types';
 import type { Flow, HoldingEdit, PositionTimeline, TimelineSegment } from './types';
 import { isFlowReason } from './types';
+import { diaDeOperacion } from './dias';
 
 const EPS = 1e-6;
 
@@ -80,6 +81,39 @@ export function buildTimelineFromEdits(
 }
 
 /**
+ * Los traspasos que tienen sus dos patas en el libro, y el día en que el dinero llegó.
+ *
+ * Entre la salida y la entrada pasan días —cinco en el extracto real que se midió— y el dinero no
+ * está en ninguno de los dos fondos. Sin esto el patrimonio se hundía esos días, y la salida y la
+ * entrada contaban como una retirada y una aportación que nunca hubo.
+ *
+ * Una salida que su fondo no puede pagar no cuenta: faltan compras por apuntar, y darla por
+ * cubierta haría aparecer en el destino un dinero sin origen que se leería como rentabilidad.
+ */
+export function traspasosCompletos(transactions: Transaction[]): Map<string, number> {
+	const llegada = new Map<string, number>();
+	for (const t of transactions) {
+		if (t.transferId && esEntradaDeTraspaso(t.type)) llegada.set(t.transferId, diaDeOperacion(t.date));
+	}
+	const saldo: Record<string, number> = {};
+	const completos = new Map<string, number>();
+	for (const t of [...transactions].sort((a, b) => a.date - b.date)) {
+		if (t.type === 'dividend') continue;
+		const antes = saldo[t.ticker] ?? 0;
+		if (t.type !== 'sell' && !esSalidaDeTraspaso(t.type)) {
+			saldo[t.ticker] = antes + t.shares;
+			continue;
+		}
+		saldo[t.ticker] = Math.max(0, antes - t.shares);
+		const dia = t.transferId ? llegada.get(t.transferId) : undefined;
+		if (dia !== undefined && esSalidaDeTraspaso(t.type) && t.shares <= antes * 1.001 + EPS) {
+			completos.set(t.transferId!, dia);
+		}
+	}
+	return completos;
+}
+
+/**
  * Construye la línea temporal de un activo a partir del libro de transacciones.
  *
  * Es la misma estructura que produce `buildTimelineFromEdits`, solo con más
@@ -93,10 +127,13 @@ export function buildTimelineFromEdits(
  */
 export function buildTimelineFromLedger(
 	ticker: string,
-	transactions: Transaction[]
+	transactions: Transaction[],
+	traspasos: Map<string, number> = new Map()
 ): PositionTimeline {
+	const llegadaDe = (t: Transaction) => (t.transferId ? traspasos.get(t.transferId) : undefined);
 	const sorted = transactions
 		.filter((t) => t.ticker === ticker)
+		.map((t) => ({ ...t, date: llegadaDe(t) ?? diaDeOperacion(t.date) }))
 		.sort((a, b) => a.date - b.date);
 
 	if (sorted.length === 0) {
@@ -157,7 +194,11 @@ export function buildTimelineFromLedger(
 			segments.push({ from: tx.date, to: null, shares: running, source: 'ledger' });
 		}
 
-		const amount = (delta * tx.price + (delta > 0 ? tx.fees || 0 : 0)) * fx;
+		// Un traspaso no mete ni saca dinero de la cartera: sólo lo cambia de fondo.
+		if (llegadaDe(tx) !== undefined) continue;
+
+		// Las comisiones suman en los dos sentidos: comprar cuesta más y al vender llega menos.
+		const amount = (delta * tx.price + (tx.fees || 0)) * fx;
 		flows.push({
 			date: tx.date,
 			ticker,

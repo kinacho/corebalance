@@ -38,6 +38,14 @@
 		return map;
 	});
 
+	/** Sin un solo objetivo no hay reparto que recomendar: salía «0,00 €» en cada fondo, con su ✓. */
+	const sinObjetivos = $derived(!!result && !result.allocations.some((a) => a.asset.targetWeight > 0));
+
+	/** Lo que no se ha podido repartir, por ejemplo porque un activo no tiene precio. */
+	const sinRepartir = $derived(
+		result ? result.totalContribution - result.allocations.reduce((s, a) => s + a.amountToInvest, 0) : 0
+	);
+
 	function handleInput(e: Event) {
 		const target = e.target as HTMLInputElement;
 		editValue = target.value;
@@ -115,7 +123,15 @@
 					{/if}
 				</div>
 
-				{#if result && result.totalContribution > 0}
+				{#if result && result.totalContribution > 0 && sinObjetivos}
+					<p class="hint">{$LL.rebalance_panel.no_targets()}</p>
+					<button
+						class="btn-objetivos"
+						onclick={() => window.dispatchEvent(new CustomEvent('tour-step', { detail: { target: 'manage' } }))}
+					>
+						{$LL.rebalance_panel.no_targets_action()}
+					</button>
+				{:else if result && result.totalContribution > 0}
 					<div class="results-section">
 						<h3 class="section-heading">{$LL.rebalance_panel.recommended_heading()}</h3>
 
@@ -170,7 +186,7 @@
 											<span class="convergence-label" class:improved={improvement > 0}>
 												{improvement > 0 ? '→' : ''} {formatPercent(Math.abs(resultW), 1)}
 											</span>
-										{:else}
+										{:else if targetW > 0}
 											<span class="convergence-label perfect">✓</span>
 										{/if}
 									</div>
@@ -182,6 +198,10 @@
 								<span class="legend-item"><span class="legend-line"></span>{$LL.rebalance_panel.legend_target()}</span>
 							</div>
 						</div>
+
+						{#if sinRepartir > 1}
+							<p class="hint">{$LL.rebalance_panel.unallocated({ amount: formatEUR(sinRepartir) })}</p>
+						{/if}
 
 						<div class="total-summary">
 							<span class="total-label">{$LL.rebalance_panel.new_capital()}</span>
@@ -329,6 +349,20 @@
 		font-size: 0.7rem;
 		font-weight: 600;
 		color: var(--text-faint);
+	}
+
+	.btn-objetivos {
+		align-self: center;
+		min-height: 44px;
+		padding: 0.6rem 1.25rem;
+		border: 1px solid var(--border-subtle);
+		border-radius: 12px;
+		background: var(--bg-card);
+		color: var(--text-primary);
+		font: inherit;
+		font-size: 0.85rem;
+		font-weight: 700;
+		cursor: pointer;
 	}
 
 	.total-summary {

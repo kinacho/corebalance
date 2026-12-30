@@ -6,7 +6,7 @@ import { yahooFinance } from '$lib/server/yahoo';
 import { checkRateLimit } from '$lib/server/rateLimit';
 
 // Fallback en memoria para desarrollo local si no hay KV configurado
-const historyCache: Record<string, { timestamp: number, sparkline: number[], ytd?: number, mtd?: number, oneMonth?: number, diasPedidos?: number }> = {};
+const historyCache: Record<string, { timestamp: number, sparkline: number[], dias?: number[], ytd?: number, mtd?: number, oneMonth?: number, diasPedidos?: number }> = {};
 const CACHE_TTL_SECONDS = 60 * 60 * 4; // 4 horas
 const CACHE_TTL_MS = CACHE_TTL_SECONDS * 1000;
 
@@ -16,24 +16,35 @@ const CACHE_TTL_MS = CACHE_TTL_SECONDS * 1000;
  * responder. Sin cambiar la clave, durante cuatro horas —el TTL— una petición de 250 días
  * habría recibido las 30 que dejó ahí el sondeo anterior, y el gráfico habría salido corto
  * sin ningún error de por medio.
+ *
+ * Y a `v3` por lo mismo: ahora cada cierre va con su día, y una entrada sin ellos volvería a
+ * repartir los precios de dieciocho meses como si la bolsa abriera los domingos.
+ *
+ * ⚠️ El histórico largo va en **su propia entrada**: compartida, el sondeo de cada 30 segundos
+ * leía de Redis cinco años de cierres para quedarse con los treinta últimos.
  */
-async function getCachedHistory(ticker: string) {
+const claveHistorial = (ticker: string, dias: number) =>
+	`price_history_v3:${ticker}${dias > SPARKLINE_DIAS_DEFECTO ? ':largo' : ''}`;
+
+async function getCachedHistory(ticker: string, dias: number) {
+	const clave = claveHistorial(ticker, dias);
 	try {
-		return redis ? await redis.get(`price_history_v2:${ticker}`) : historyCache[ticker];
+		return redis ? await redis.get(clave) : historyCache[clave];
 	} catch (e) {
-		return historyCache[ticker];
+		return historyCache[clave];
 	}
 }
 
 async function setCachedHistory(ticker: string, data: any) {
+	const clave = claveHistorial(ticker, data.diasPedidos);
 	try {
 		if (redis) {
-			await redis.set(`price_history_v2:${ticker}`, data, { ex: CACHE_TTL_SECONDS });
+			await redis.set(clave, data, { ex: CACHE_TTL_SECONDS });
 		} else {
-			historyCache[ticker] = { ...data, timestamp: Date.now() };
+			historyCache[clave] = { ...data, timestamp: Date.now() };
 		}
 	} catch (e) {
-		historyCache[ticker] = { ...data, timestamp: Date.now() };
+		historyCache[clave] = { ...data, timestamp: Date.now() };
 	}
 }
 
@@ -43,6 +54,7 @@ import {
 	fetchFTPrice,
 	correctSubunitCurrencies,
 	calculateHistoricalMetrics,
+	diasDeCierre,
 	diasDeHistorialPedidos,
 	SPARKLINE_DIAS_DEFECTO
 } from './priceHelpers';
@@ -245,7 +257,8 @@ for (const t of cashTickers) {
 	 * pedida. Pedir más días no estorba a ningún cálculo: `calculateHistoricalMetrics` busca
 	 * sus tres cortes dentro de la serie, y `slice(-diasHistorial)` recorta al final.
 	 */
-	const inicioVentanaPedida = new Date(now - diasHistorial * 24 * 60 * 60 * 1000);
+	// Con una semana de margen: el primer día puede caer en festivo, y su precio es el del cierre anterior.
+	const inicioVentanaPedida = new Date(now - (diasHistorial + 7) * 24 * 60 * 60 * 1000);
 	const desdeCuando = inicioVentanaPedida < dec20PrevYear ? inicioVentanaPedida : dec20PrevYear;
 
 	/**
@@ -256,10 +269,7 @@ for (const t of cashTickers) {
 	 * puntos** para un ticker y **383** para otro que tenía la caché fría. La diferencia era
 	 * sólo quién la había llenado antes.
 	 *
-	 * Y no es un caso de borde: el sondeo periódico pide el rango por defecto **cada 30
-	 * segundos**, mientras la petición larga se hace una sola vez al cargar. Así que la
-	 * entrada corta es la norma y la larga la excepción — el histórico largo casi nunca
-	 * llegaba.
+	 * Dentro de la entrada larga sigue pasando: una cartera pide un año y la siguiente cinco.
 	 *
 	 * Se compara contra `diasPedidos` y no contra `sparkline.length`, porque son cosas
 	 * distintas: si a Yahoo se le piden 550 días de un fondo que sólo tiene 229 cierres, la
@@ -272,7 +282,7 @@ for (const t of cashTickers) {
 	 */
 	const cacheCheckResults = await Promise.all(
 		tickersParaYahoo.map(async (ticker) => {
-			const cached = await getCachedHistory(ticker) as any;
+			const cached = await getCachedHistory(ticker, diasHistorial) as any;
 			const vigente = cached && (now - (cached.timestamp || 0) < CACHE_TTL_MS);
 			const alcanza = (cached?.diasPedidos ?? SPARKLINE_DIAS_DEFECTO) >= diasHistorial;
 			if (vigente && alcanza) {
@@ -287,6 +297,7 @@ for (const t of cashTickers) {
 		ticker: r.ticker,
 		quote: quoteMap.get(r.ticker),
 		sparkline: r.cached.sparkline,
+		dias: r.cached.dias,
 		ytd: r.cached.ytd,
 		mtd: r.cached.mtd,
 		oneMonth: r.cached.oneMonth
@@ -300,7 +311,7 @@ for (const t of cashTickers) {
 	};
 
 	const chunks = chunkArray(missTickers, 3);
-	const results: PromiseSettledResult<{ ticker: string, quote: any, sparkline: number[], ytd: number | undefined, mtd: number | undefined, oneMonth: number | undefined }>[] = [];
+	const results: PromiseSettledResult<{ ticker: string, quote: any, sparkline: number[], dias: number[], ytd: number | undefined, mtd: number | undefined, oneMonth: number | undefined }>[] = [];
 
 	/**
 	 * Añadir los hits de caché ya formateados como fulfilled.
@@ -332,6 +343,7 @@ for (const t of cashTickers) {
 				if (!quote) throw new Error(`No se encontró cotización para ${ticker}`);
 
 				let sparkline: number[] = [];
+				let dias: number[] = [];
 				let ytd: number | undefined = quote.ytdReturn;
 				let mtd: number | undefined = undefined;
 				let oneMonth: number | undefined = undefined;
@@ -344,9 +356,10 @@ for (const t of cashTickers) {
 					const chart = await yahooFinance.chart(ticker, queryOptions);
 					
 					const validQuotes = chart.quotes.filter(q => q.close !== null);
-					// Se guarda **entera** y se recorta al responder: así una petición corta no
-					// deja el caché sin datos para la siguiente petición larga.
-					sparkline = validQuotes.map(q => q.close) as number[];
+					// Siete cifras bastan para cualquier precio, y Yahoo manda dieciséis: es la mitad
+					// de la respuesta.
+					sparkline = validQuotes.map(q => Number(q.close!.toPrecision(7))).slice(-diasHistorial);
+					dias = diasDeCierre(validQuotes.map(q => q.date), chart.meta?.exchangeTimezoneName).slice(-diasHistorial);
 					
 					// Calcular métricas usando helper
 					if (validQuotes.length > 0) {
@@ -380,17 +393,18 @@ for (const t of cashTickers) {
 					
 					// `diasPedidos` es lo que hace utilizable esta entrada: dice hasta dónde se
 					// preguntó, que es distinto de cuánto contestó Yahoo.
-					await setCachedHistory(ticker, { timestamp: now, sparkline, ytd, mtd, oneMonth, diasPedidos: diasHistorial });
+					await setCachedHistory(ticker, { timestamp: now, sparkline, dias, ytd, mtd, oneMonth, diasPedidos: diasHistorial });
 				} catch (e) {
 					console.error(`Error fetching history for ${ticker}:`, e);
-					const fallback = await getCachedHistory(ticker) as any;
+					const fallback = await getCachedHistory(ticker, diasHistorial) as any;
 					sparkline = fallback?.sparkline || [];
+					dias = fallback?.dias || [];
 					ytd = fallback?.ytd ?? ytd;
 					mtd = fallback?.mtd;
 					oneMonth = fallback?.oneMonth;
 				}
 
-				return { ticker, quote, sparkline, ytd, mtd, oneMonth };
+				return { ticker, quote, sparkline, dias, ytd, mtd, oneMonth };
 			})
 		);
 		
@@ -419,7 +433,7 @@ for (const t of cashTickers) {
 
 	for (const result of results) {
 		if (result.status === 'fulfilled') {
-			const { ticker, quote, sparkline, ytd: yahooYtd, mtd, oneMonth } = result.value;
+			const { ticker, quote, sparkline, dias, ytd: yahooYtd, mtd, oneMonth } = result.value;
 			let { price: p, sparkline: correctedSparkline, currency } = correctSubunitCurrencies(quote.regularMarketPrice, sparkline, quote.currency ?? 'EUR');
 			let change = quote.regularMarketChangePercent;
 			let ytd = yahooYtd;
@@ -445,9 +459,9 @@ for (const t of cashTickers) {
 				currency: currency,
 				name: quote.shortName ?? quote.longName ?? ticker,
 				change: change ?? 0,
-				// El recorte se hace aquí y no al cachear: el caché guarda la serie completa y
-				// cada petición se lleva los días que ha pedido.
+				// También aquí: la entrada larga puede traer más días de los que se piden.
 				sparkline: correctedSparkline.slice(-diasHistorial),
+				sparklineDays: dias.slice(-diasHistorial),
 				marketState: quote.marketState,
 				lastUpdate: quote.regularMarketTime ? new Date(quote.regularMarketTime).getTime() : undefined,
 				ytdChangePercent: ytd,

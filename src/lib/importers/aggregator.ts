@@ -1,4 +1,4 @@
-import { claveDeGrupo } from './direccion';
+import { claveDeGrupo, ordenarOperaciones, toleranciaDe } from './orden';
 import type { Transaction, ParsedPosition } from './types';
 
 /**
@@ -26,14 +26,20 @@ import type { Transaction, ParsedPosition } from './types';
  *
  * El coste heredado no se pierde: `ledger-import.ts` lo sigue escribiendo como
  * `carriedCostBase` en la pata de entrada, y de ahí lo lee `fiscal.ts`.
+ *
+ * ⚠️ **`cerradas` son las posiciones que acabaron a cero, y tirarlas costaba la historia entera.**
+ * Un fondo traspasado del todo desaparecía aquí con todas sus operaciones, así que el patrimonio
+ * salía a cero hasta el día del traspaso y de golpe entero: quien movió su cartera en septiembre
+ * no veía nada de los veinte meses anteriores.
  */
 export function reduceTransactionsToPositions(transactions: Transaction[]): {
 	positions: ParsedPosition[];
+	cerradas: ParsedPosition[];
 	warnings: string[];
 } {
 	const warnings: string[] = [];
 	// 1. Ordenar cronológicamente (de más antigua a más reciente)
-	const sorted = [...transactions].sort((a, b) => a.date.getTime() - b.date.getTime());
+	const sorted = ordenarOperaciones(transactions);
 
 	const positions = new Map<string, {
 		isin: string;
@@ -42,6 +48,8 @@ export function reduceTransactionsToPositions(transactions: Transaction[]): {
 		shares: number;
 		totalCost: number; // Coste total acumulado en la divisa original
 		currency: string;
+		/** Lo máximo que llegó a haber: la medida contra la que un resto es calderilla. */
+		maximo: number;
 	}>();
 
 	for (const tx of sorted) {
@@ -57,6 +65,7 @@ export function reduceTransactionsToPositions(transactions: Transaction[]): {
 			if (existing) {
 				existing.shares += tx.shares;
 				existing.totalCost += txCost;
+				existing.maximo = Math.max(existing.maximo, existing.shares);
 				// Mantener el nombre más largo/descriptivo
 				if (tx.name.length > existing.name.length) {
 					existing.name = tx.name;
@@ -70,7 +79,8 @@ export function reduceTransactionsToPositions(transactions: Transaction[]): {
 					name: tx.name,
 					shares: tx.shares,
 					totalCost: txCost,
-					currency: tx.currency
+					currency: tx.currency,
+					maximo: tx.shares
 				});
 			}
 		} else if (sale) {
@@ -94,7 +104,7 @@ export function reduceTransactionsToPositions(transactions: Transaction[]): {
 					// Las ventas NO cambian el coste medio unitario de las acciones restantes.
 					existing.totalCost = existing.shares * prevAvgCost;
 				} else {
-					if (existing.shares < -0.0001) {
+					if (existing.shares < -toleranciaDe(tx.shares)) {
 						warnings.push(
 							`Se ${verbo} más títulos de ${existing.name} de los que constan comprados en el archivo ` +
 							`(faltan ${Math.abs(existing.shares).toLocaleString('es-ES')}). La posición queda a 0; ` +
@@ -115,18 +125,22 @@ export function reduceTransactionsToPositions(transactions: Transaction[]): {
 	}
 
 	const consolidated: ParsedPosition[] = [];
-	for (const [_, data] of positions) {
-		if (data.shares > 0.0001) {
-			consolidated.push({
-				isin: data.isin,
-				ticker: data.ticker,
-				name: data.name,
-				shares: data.shares,
-				avgCost: data.totalCost / data.shares,
-				currency: data.currency
-			});
-		}
+	const cerradas: ParsedPosition[] = [];
+	for (const data of positions.values()) {
+		/*
+		 * ⚠️ El resto se compara con lo que llegó a haber, no con 0,0001 a secas: en un fondo eso es
+		 * redondeo del bróker, y en bitcoin son ocho euros que desaparecían de la cartera.
+		 */
+		const viva = data.shares > Math.max(1e-9, data.maximo * 1e-5);
+		(viva ? consolidated : cerradas).push({
+			isin: data.isin,
+			ticker: data.ticker,
+			name: data.name,
+			shares: viva ? data.shares : 0,
+			avgCost: viva ? data.totalCost / data.shares : 0,
+			currency: data.currency
+		});
 	}
 
-	return { positions: consolidated, warnings };
+	return { positions: consolidated, cerradas, warnings };
 }

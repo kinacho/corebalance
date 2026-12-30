@@ -435,7 +435,11 @@ function monthsToConverge(categories: CategoryInput[], contribution: number): nu
 
 	// Se reparte la aportación entre categorías en proporción a su capital, que es
 	// lo que mantiene la proporción entre categorías que el usuario ya tiene.
-	const capitals = categories.map((c) => sum(c.positions.map((p) => p.totalValue)));
+	// Solo entre las que tienen objetivos: el panel de la aportación mete ahí todo el dinero, y
+	// contar las demás decía «2 meses» al lado de un reparto que lo dejaba cuadrado hoy.
+	const capitals = categories.map((c) =>
+		c.positions.some(conObjetivo) ? sum(c.positions.map((p) => p.totalValue)) : 0
+	);
 	const totalCapital = sum(capitals);
 	if (totalCapital <= 0) return null;
 

@@ -42,6 +42,37 @@
 	const { id, titulo, subtitulo, abierto, onAlternar, objetivoTour, icono, cifra, children }: Props =
 		$props();
 
+	let cabecera: HTMLButtonElement | undefined = $state();
+
+	/**
+	 * ⚠️ **Al tocar una herramienta se cierra la que estaba abierta, y si estaba encima, la que
+	 * acabas de tocar se iba de la pantalla**: medido a 390 px, de 430 a −273. El navegador lo
+	 * compensa solo si lo que ancla queda por debajo, así que entre dos vecinas no lo hace.
+	 *
+	 * Se sigue la cabecera mientras dura el plegado y se suelta en cuanto la persona desplaza.
+	 */
+	const DURA_EL_PLEGADO = 450;
+
+	function alternar() {
+		const antes = cabecera?.getBoundingClientRect().top ?? 0;
+		// Antes de avisar: `abierto` viene del padre y cambia dentro de la llamada.
+		const abre = !abierto;
+		onAlternar(abre);
+		if (!abre || !window.matchMedia('(max-width: 1023px)').matches) return;
+		const fin = performance.now() + DURA_EL_PLEGADO;
+		const soltar = new AbortController();
+		for (const gesto of ['wheel', 'touchmove', 'keydown'])
+			window.addEventListener(gesto, () => soltar.abort(), { signal: soltar.signal, passive: true });
+		const seguir = () => {
+			if (soltar.signal.aborted || !cabecera) return;
+			const salto = cabecera.getBoundingClientRect().top - antes;
+			if (Math.abs(salto) >= 1) window.scrollBy({ top: salto, behavior: 'instant' });
+			if (performance.now() < fin) requestAnimationFrame(seguir);
+			else soltar.abort();
+		};
+		requestAnimationFrame(seguir);
+	}
+
 	$effect(() => {
 		if (!objetivoTour) return;
 		const abrir = (e: Event) => {
@@ -63,7 +94,8 @@
 <div {id} class="panel" class:open={abierto} data-abierta={abierto}>
 	<button
 		class="panel-header"
-		onclick={() => onAlternar(!abierto)}
+		bind:this={cabecera}
+		onclick={alternar}
 		aria-expanded={abierto}
 		aria-controls="{id}-contenido"
 	>

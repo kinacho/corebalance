@@ -96,6 +96,16 @@ export default defineConfig({
 				// avisar de que enseñan un mes.
 				'src/lib/history/performance.ts',
 				'src/lib/history/range.ts',
+				// Añadidos el 30-dic-2026: colocan cada precio en su día y deciden qué se suma, qué se
+				// repite y qué se conserva al volver a importar. Un error ahí no falla, se dibuja.
+				'src/lib/history/dias.ts',
+				'src/lib/history/serie.ts',
+				'src/lib/history/timeline.ts',
+				'src/lib/history/comparacion.ts',
+				'src/lib/crisis.ts',
+				'src/lib/importers/orden.ts',
+				'src/lib/importers/fusion.ts',
+				'src/lib/importers/fichero.ts',
 				// Añadidos el 10-ago-2026. Los dos deciden algo y los dos nacieron de un
 				// defecto: `asset-label.ts` decide qué se lee en cada celda del mapa —y su
 				// trabajo es justo que dos fondos de la misma gestora no acaben con el mismo
@@ -199,7 +209,7 @@ export default defineConfig({
 				 * `crypto.randomUUID` por defecto —los tests inyectan ids para poder afirmar
 				 * sobre ellos— y en `ledger-import.ts` quedan cuatro ramas de guardas.
 				 */
-				'src/lib/importers/direccion.ts': { statements: 94, branches: 84, functions: 86 },
+				'src/lib/importers/direccion.ts': { statements: 95, branches: 87, functions: 94 },
 				'src/lib/importers/ledger-import.ts': { statements: 98, branches: 91, functions: 90 },
 				/**
 				 * Medido al nacer la suite, 10-ago-2026. Las ramas se quedan en 67 y es honesto
@@ -211,7 +221,16 @@ export default defineConfig({
 				'src/lib/db/LocalDBStorage.ts': { statements: 83, branches: 67, functions: 100 },
 				// Medidos al añadirlos, 10-ago-2026.
 				'src/lib/history/performance.ts': { statements: 94, branches: 90, functions: 100 },
-				'src/lib/history/range.ts': { statements: 100, branches: 95, functions: 100 }
+				'src/lib/history/range.ts': { statements: 100, branches: 95, functions: 100 },
+				// Medidos al nacer, 30-dic-2026, con `training/` apartado como en CI.
+				'src/lib/history/dias.ts': { statements: 100, branches: 100, functions: 100 },
+				'src/lib/history/serie.ts': { statements: 99, branches: 95, functions: 95 },
+				'src/lib/history/timeline.ts': { statements: 95, branches: 93, functions: 100 },
+				'src/lib/history/comparacion.ts': { statements: 100, branches: 100, functions: 100 },
+				'src/lib/crisis.ts': { statements: 100, branches: 100, functions: 100 },
+				'src/lib/importers/orden.ts': { statements: 100, branches: 100, functions: 100 },
+				'src/lib/importers/fusion.ts': { statements: 100, branches: 97, functions: 100 },
+				'src/lib/importers/fichero.ts': { statements: 96, branches: 85, functions: 95 }
 			}
 		}
 	},

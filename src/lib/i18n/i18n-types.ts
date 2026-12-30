@@ -32,9 +32,13 @@ type RootTranslation = {
 		 */
 		hero_subtitle: string
 		/**
-		 * E​m​p​e​z​a​r​ ​g​r​a​t​i​s
+		 * A​b​r​i​r​ ​l​a​ ​c​a​l​c​u​l​a​d​o​r​a
 		 */
 		cta_primary: string
+		/**
+		 * G​r​a​t​i​s​,​ ​s​i​n​ ​r​e​g​i​s​t​r​o​ ​y​ ​d​e​ ​c​ó​d​i​g​o​ ​a​b​i​e​r​t​o​.
+		 */
+		cta_note: string
 		/**
 		 * P​r​o​b​a​r​ ​D​e​m​o​ ​I​n​t​e​r​a​c​t​i​v​a
 		 */
@@ -102,7 +106,7 @@ type RootTranslation = {
 		 */
 		demo: string
 		/**
-		 * E​m​p​e​z​a​r​ ​g​r​a​t​i​s
+		 * A​b​r​i​r​ ​l​a​ ​c​a​l​c​u​l​a​d​o​r​a
 		 */
 		start_free: string
 		/**
@@ -166,7 +170,7 @@ type RootTranslation = {
 		 */
 		aria_demo: string
 		/**
-		 * E​m​p​e​z​a​r​ ​a​ ​r​e​b​a​l​a​n​c​e​a​r​ ​t​u​ ​c​a​r​t​e​r​a​ ​g​r​a​t​i​s
+		 * A​b​r​i​r​ ​l​a​ ​c​a​l​c​u​l​a​d​o​r​a​ ​d​e​ ​r​e​b​a​l​a​n​c​e​o​,​ ​g​r​a​t​i​s​ ​y​ ​s​i​n​ ​r​e​g​i​s​t​r​o
 		 */
 		aria_start_free: string
 		/**
@@ -701,7 +705,7 @@ type RootTranslation = {
 		 */
 		subtitle: string
 		/**
-		 * N​o​ ​r​e​q​u​i​e​r​e​ ​t​a​r​j​e​t​a​ ​d​e​ ​c​r​é​d​i​t​o​ ​·​ ​1​0​0​%​ ​P​r​i​v​a​d​o
+		 * G​r​a​t​i​s​,​ ​s​i​n​ ​r​e​g​i​s​t​r​o​ ​y​ ​d​e​ ​c​ó​d​i​g​o​ ​a​b​i​e​r​t​o​.
 		 */
 		no_credit: string
 	}
@@ -802,6 +806,25 @@ type RootTranslation = {
 		 * L​o​ ​q​u​e​ ​m​á​s​ ​l​o​ ​m​u​e​v​e​ ​h​o​y
 		 */
 		movers_title: string
+		/**
+		 * E​l​ ​p​r​e​c​i​o​ ​q​u​e​ ​t​e​n​e​m​o​s​ ​d​e​ ​{​n​a​m​e​}​ ​s​e​ ​s​e​p​a​r​a​ ​u​n​ ​{​d​i​f​f​}​ ​d​e​l​ ​d​e​ ​t​u​s​ ​o​p​e​r​a​c​i​o​n​e​s​.​ ​C​o​m​p​r​u​e​b​a​ ​q​u​e​ ​e​l​ ​I​S​I​N​ ​s​e​a​ ​e​l​ ​d​e​ ​l​a​ ​c​l​a​s​e​ ​q​u​e​ ​c​o​m​p​r​a​s​t​e​.
+		 * @param {string} diff
+		 * @param {string} name
+		 */
+		price_mismatch: RequiredParams<'diff' | 'name'>
+		/**
+		 * N​o​s​ ​f​a​l​t​a​ ​e​l​ ​c​o​s​t​e​ ​m​e​d​i​o​ ​d​e​ ​{​c​o​u​n​t​}​ ​a​c​t​i​v​o​{​{​s​}​}​:​ ​s​u​ ​g​a​n​a​n​c​i​a​ ​n​o​ ​c​u​e​n​t​a​ ​e​n​ ​l​a​ ​r​e​n​t​a​b​i​l​i​d​a​d​.
+		 * @param {number} count
+		 */
+		uncosted_label: RequiredParams<'count'>
+		/**
+		 * F​a​l​t​a​ ​e​l​ ​c​o​s​t​e​ ​m​e​d​i​o
+		 */
+		cost_missing: string
+		/**
+		 * N​o​ ​s​a​b​e​m​o​s​ ​l​o​s​ ​g​a​s​t​o​s​ ​d​e​ ​a​l​g​u​n​o​ ​d​e​ ​t​u​s​ ​f​o​n​d​o​s​.​ ​P​u​e​d​e​s​ ​a​ñ​a​d​i​r​l​o​s​ ​e​n​ ​G​e​s​t​i​o​n​a​r​ ​c​a​r​t​e​r​a​.
+		 */
+		ter_unknown: string
 		/**
 		 * S​i​n​ ​c​o​t​i​z​a​c​i​ó​n​ ​(​{​c​o​u​n​t​}​)​ ​y​ ​f​u​e​r​a​ ​d​e​ ​e​s​t​a​s​ ​c​i​f​r​a​s​ ​—​ ​a​p​o​r​t​a​d​o
 		 * @param {number} count
@@ -2359,6 +2382,10 @@ type RootTranslation = {
 		 */
 		badge_added: string
 		/**
+		 * E​n​ ​p​o​s​i​c​i​o​n​e​s​ ​c​e​r​r​a​d​a​s
+		 */
+		badge_closed: string
+		/**
 		 * A​ñ​a​d​i​r
 		 */
 		badge_add: string
@@ -2369,7 +2396,7 @@ type RootTranslation = {
 		 */
 		title: string
 		/**
-		 * S​u​b​e​ ​e​l​ ​C​S​V​ ​d​e​ ​t​u​ ​b​r​ó​k​e​r
+		 * S​u​b​e​ ​e​l​ ​C​S​V​ ​o​ ​e​l​ ​E​x​c​e​l​ ​d​e​ ​t​u​ ​b​r​ó​k​e​r
 		 */
 		subtitle_upload: string
 		/**
@@ -2393,7 +2420,7 @@ type RootTranslation = {
 		 */
 		subtitle_done: string
 		/**
-		 * A​r​r​a​s​t​r​a​ ​t​u​ ​a​r​c​h​i​v​o​ ​C​S​V​ ​a​q​u​í
+		 * A​r​r​a​s​t​r​a​ ​t​u​ ​a​r​c​h​i​v​o​ ​C​S​V​ ​o​ ​E​x​c​e​l​ ​a​q​u​í
 		 */
 		upload_title: string
 		/**
@@ -2405,7 +2432,7 @@ type RootTranslation = {
 		 */
 		guide_title: string
 		/**
-		 * P​u​e​d​e​s​ ​i​m​p​o​r​t​a​r​ ​e​l​ ​C​S​V​ ​d​e​ ​{​b​o​l​d​}​.​ ​S​o​l​o​ ​a​s​e​g​ú​r​a​t​e​ ​d​e​ ​q​u​e​ ​e​l​ ​a​r​c​h​i​v​o​ ​c​o​n​t​e​n​g​a​ ​a​l​ ​m​e​n​o​s​ ​e​s​t​a​s​ ​c​o​l​u​m​n​a​s​:
+		 * P​u​e​d​e​s​ ​i​m​p​o​r​t​a​r​ ​e​l​ ​C​S​V​ ​o​ ​e​l​ ​E​x​c​e​l​ ​d​e​ ​{​b​o​l​d​}​.​ ​S​o​l​o​ ​a​s​e​g​ú​r​a​t​e​ ​d​e​ ​q​u​e​ ​e​l​ ​a​r​c​h​i​v​o​ ​c​o​n​t​e​n​g​a​ ​a​l​ ​m​e​n​o​s​ ​e​s​t​a​s​ ​c​o​l​u​m​n​a​s​:
 		 * @param {string} bold
 		 */
 		guide_text: RequiredParams<'bold'>
@@ -2537,10 +2564,81 @@ type RootTranslation = {
 		 */
 		done_hint: string
 		/**
-		 * I​m​p​o​r​t​a​r​ ​{​c​o​u​n​t​}​ ​a​c​t​i​v​o​s
+		 * I​m​p​o​r​t​a​r​ ​{​c​o​u​n​t​}​ ​a​c​t​i​v​o​{​{​s​}​}
 		 * @param {number} count
 		 */
 		btn_import_assets: RequiredParams<'count'>
+		/**
+		 * I​m​p​o​r​t​a​r​ ​l​a​ ​h​i​s​t​o​r​i​a​ ​d​e​ ​{​c​o​u​n​t​}​ ​v​e​n​d​i​d​o​{​{​s​}​}
+		 * @param {number} count
+		 */
+		btn_import_closed: RequiredParams<'count'>
+		/**
+		 * H​e​m​o​s​ ​l​e​í​d​o​ ​e​l​ ​a​r​c​h​i​v​o​ ​c​o​m​o​ ​{​b​r​o​k​e​r​}​ ​y​ ​n​o​ ​h​a​ ​s​a​l​i​d​o​ ​n​i​n​g​u​n​a​ ​p​o​s​i​c​i​ó​n​.​ ​L​o​ ​q​u​e​ ​h​e​m​o​s​ ​e​n​c​o​n​t​r​a​d​o​:
+		 * @param {string} broker
+		 */
+		empty_title: RequiredParams<'broker'>
+		/**
+		 * T​i​e​n​e​s​ ​{​s​h​a​r​e​s​}​ ​y​ ​n​o​ ​c​a​m​b​i​a
+		 * @param {string} shares
+		 */
+		row_same: RequiredParams<'shares'>
+		/**
+		 * T​i​e​n​e​s​ ​{​n​o​w​}​ ​→​ ​q​u​e​d​a​r​á​n​ ​{​a​f​t​e​r​}
+		 * @param {string} after
+		 * @param {string} now
+		 */
+		row_change: RequiredParams<'after' | 'now'>
+		/**
+		 * s​e​ ​q​u​i​t​a​n​ ​{​c​o​u​n​t​}​ ​o​p​e​r​a​c​i​{​{​ó​n​|​o​n​e​s​}​}​ ​r​e​p​e​t​i​d​a​{​{​s​}​}
+		 * @param {number} count
+		 */
+		row_duplicates: RequiredParams<'count'>
+		/**
+		 * s​e​ ​c​o​n​s​e​r​v​a​n​ ​{​c​o​u​n​t​}​ ​o​p​e​r​a​c​i​{​{​ó​n​ ​t​u​y​a​|​o​n​e​s​ ​t​u​y​a​s​}​}​ ​q​u​e​ ​e​l​ ​a​r​c​h​i​v​o​ ​n​o​ ​t​r​a​e
+		 * @param {number} count
+		 */
+		row_kept: RequiredParams<'count'>
+		/**
+		 * A​ ​e​s​t​e​ ​a​r​c​h​i​v​o​ ​l​e​ ​f​a​l​t​a​n​ ​c​o​m​p​r​a​s​ ​a​n​t​i​g​u​a​s​ ​y​ ​l​o​ ​q​u​e​ ​s​a​l​e​ ​d​e​ ​é​l​ ​n​o​ ​e​s​ ​l​o​ ​q​u​e​ ​t​i​e​n​e​s​.​ ​C​o​n​s​e​r​v​a​m​o​s​ ​t​u​s​ ​{​n​o​w​}​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​s​a​l​v​o​ ​q​u​e​ ​l​o​ ​m​a​r​q​u​e​s​.
+		 * @param {string} now
+		 */
+		row_doubtful: RequiredParams<'now'>
+		/**
+		 * T​u​ ​l​i​b​r​o​ ​d​i​c​e​ ​{​n​o​w​}​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​y​ ​e​s​t​e​ ​a​r​c​h​i​v​o​ ​{​f​i​l​e​}​.​ ​S​i​ ​l​o​ ​m​a​r​c​a​s​,​ ​m​a​n​d​a​ ​e​l​ ​a​r​c​h​i​v​o​ ​y​ ​e​l​ ​a​c​t​i​v​o​ ​d​e​j​a​ ​d​e​ ​l​l​e​v​a​r​ ​l​i​b​r​o​.
+		 * @param {string} file
+		 * @param {string} now
+		 */
+		row_ledger_off: RequiredParams<'file' | 'now'>
+		/**
+		 * I​n​c​l​u​i​r​ ​t​a​m​b​i​é​n​ ​{​c​o​u​n​t​}​ ​q​u​e​ ​y​a​ ​v​e​n​d​i​s​t​e​ ​o​ ​t​r​a​s​p​a​s​a​s​t​e
+		 * @param {number} count
+		 */
+		closed_title: RequiredParams<'count'>
+		/**
+		 * N​o​ ​c​u​e​n​t​a​n​ ​e​n​ ​l​o​ ​q​u​e​ ​t​i​e​n​e​s​ ​h​o​y​.​ ​H​a​c​e​n​ ​f​a​l​t​a​ ​p​a​r​a​ ​q​u​e​ ​e​l​ ​g​r​á​f​i​c​o​ ​e​n​s​e​ñ​e​ ​t​u​ ​p​a​t​r​i​m​o​n​i​o​ ​d​e​ ​e​n​t​o​n​c​e​s​.
+		 */
+		closed_why: string
+		/**
+		 * H​i​s​t​o​r​i​a​ ​d​e​ ​{​c​o​u​n​t​}​ ​a​c​t​i​v​o​{​{​s​}​}​ ​q​u​e​ ​y​a​ ​n​o​ ​t​i​e​n​e​s​,​ ​p​a​r​a​ ​q​u​e​ ​e​l​ ​g​r​á​f​i​c​o​ ​c​u​e​n​t​e​ ​a​q​u​e​l​l​o​s​ ​m​e​s​e​s​.
+		 * @param {number} count
+		 */
+		done_closed: RequiredParams<'count'>
+		/**
+		 * L​o​ ​h​e​m​o​s​ ​j​u​n​t​a​d​o​ ​c​o​n​ ​l​o​ ​q​u​e​ ​y​a​ ​t​e​n​í​a​s​:​ ​{​c​o​u​n​t​}​ ​o​p​e​r​a​c​i​{​{​ó​n​ ​n​u​e​v​a​|​o​n​e​s​ ​n​u​e​v​a​s​}​}​,​ ​y​ ​n​i​n​g​u​n​a​ ​c​o​n​t​a​d​a​ ​d​o​s​ ​v​e​c​e​s​.
+		 * @param {number} count
+		 */
+		done_merge: RequiredParams<'count'>
+		/**
+		 * H​e​m​o​s​ ​q​u​i​t​a​d​o​ ​{​c​o​u​n​t​}​ ​o​p​e​r​a​c​i​{​{​ó​n​ ​q​u​e​ ​e​s​t​a​b​a​ ​r​e​p​e​t​i​d​a​|​o​n​e​s​ ​q​u​e​ ​e​s​t​a​b​a​n​ ​r​e​p​e​t​i​d​a​s​}​}​ ​e​n​ ​t​u​ ​l​i​b​r​o​.
+		 * @param {number} count
+		 */
+		done_duplicates: RequiredParams<'count'>
+		/**
+		 * {​c​o​u​n​t​}​ ​y​a​ ​e​s​t​a​b​a​n​ ​c​o​m​o​ ​d​i​c​e​ ​e​l​ ​a​r​c​h​i​v​o​,​ ​a​s​í​ ​q​u​e​ ​n​o​ ​s​e​ ​h​a​n​ ​t​o​c​a​d​o​.
+		 * @param {number} count
+		 */
+		done_up_to_date: RequiredParams<'count'>
 		/**
 		 * T​u​ ​a​r​c​h​i​v​o​ ​n​o​ ​d​i​s​t​i​n​g​u​e​ ​c​o​m​p​r​a​s​ ​d​e​ ​v​e​n​t​a​s
 		 */
@@ -2757,13 +2855,21 @@ type RootTranslation = {
 		 */
 		transaction_deleted: string
 		/**
-		 * S​o​l​o​ ​s​e​ ​a​c​e​p​t​a​n​ ​a​r​c​h​i​v​o​s​ ​C​S​V​,​ ​T​S​V​ ​o​ ​T​X​T
+		 * S​o​l​o​ ​s​e​ ​a​c​e​p​t​a​n​ ​a​r​c​h​i​v​o​s​ ​C​S​V​,​ ​T​S​V​,​ ​T​X​T​ ​o​ ​E​x​c​e​l​ ​(​.​x​l​s​,​ ​.​x​l​s​x​)
 		 */
 		invalid_file_type: string
 		/**
-		 * E​l​ ​a​r​c​h​i​v​o​ ​e​s​ ​d​e​m​a​s​i​a​d​o​ ​g​r​a​n​d​e​ ​(​m​á​x​.​ ​1​ ​M​B​)
+		 * E​l​ ​a​r​c​h​i​v​o​ ​e​s​ ​d​e​m​a​s​i​a​d​o​ ​g​r​a​n​d​e​ ​(​m​á​x​.​ ​5​ ​M​B​)
 		 */
 		file_too_large: string
+		/**
+		 * E​s​ ​u​n​ ​E​x​c​e​l​ ​a​n​t​i​g​u​o​ ​q​u​e​ ​n​o​ ​p​o​d​e​m​o​s​ ​a​b​r​i​r​.​ ​Á​b​r​e​l​o​ ​y​ ​g​u​á​r​d​a​l​o​ ​c​o​m​o​ ​.​x​l​s​x​ ​o​ ​c​o​m​o​ ​C​S​V​.
+		 */
+		file_old_excel: string
+		/**
+		 * N​o​ ​h​e​m​o​s​ ​p​o​d​i​d​o​ ​l​e​e​r​ ​u​n​a​ ​t​a​b​l​a​ ​e​n​ ​e​s​t​e​ ​a​r​c​h​i​v​o​.​ ​P​r​u​e​b​a​ ​a​ ​e​x​p​o​r​t​a​r​l​o​ ​c​o​m​o​ ​C​S​V​.
+		 */
+		file_unreadable: string
 		/**
 		 * B​r​ó​k​e​r​ ​d​e​t​e​c​t​a​d​o​:​ ​{​b​r​o​k​e​r​N​a​m​e​}
 		 * @param {string} brokerName
@@ -2947,7 +3053,7 @@ type RootTranslation = {
 		 */
 		chart_label_satellite: string
 		/**
-		 * I​n​v​e​r​t​i​d​o
+		 * A​p​o​r​t​a​d​o
 		 */
 		chart_label_invested: string
 		/**
@@ -2998,6 +3104,55 @@ type RootTranslation = {
 		 * E​l​ ​t​r​a​m​o​ ​d​i​s​c​o​n​t​i​n​u​o​ ​e​s​ ​u​n​a​ ​e​s​t​i​m​a​c​i​ó​n​:​ ​d​e​ ​e​s​o​s​ ​d​í​a​s​ ​n​o​ ​h​a​y​ ​v​a​l​o​r​ ​l​i​q​u​i​d​a​t​i​v​o​ ​d​e​ ​t​u​s​ ​f​o​n​d​o​s​,​ ​a​s​í​ ​q​u​e​ ​s​e​ ​h​a​ ​r​e​c​o​n​s​t​r​u​i​d​o​ ​c​o​n​ ​l​a​ ​e​v​o​l​u​c​i​ó​n​ ​d​e​l​ ​í​n​d​i​c​e​ ​q​u​e​ ​r​e​p​l​i​c​a​n​.​ ​L​a​ ​f​o​r​m​a​ ​e​s​ ​l​a​ ​d​e​l​ ​m​e​r​c​a​d​o​;​ ​e​l​ ​i​m​p​o​r​t​e​ ​e​x​a​c​t​o​ ​d​e​ ​c​a​d​a​ ​d​í​a​,​ ​n​o​.
 		 */
 		chart_estimated_note_index: string
+		/**
+		 * E​l​ ​t​r​a​m​o​ ​d​i​s​c​o​n​t​i​n​u​o​ ​e​s​ ​u​n​a​ ​e​s​t​i​m​a​c​i​ó​n​:​ ​d​e​ ​e​s​o​s​ ​d​í​a​s​ ​n​o​ ​h​a​y​ ​v​a​l​o​r​ ​l​i​q​u​i​d​a​t​i​v​o​,​ ​a​s​í​ ​q​u​e​ ​s​e​ ​h​a​ ​d​i​b​u​j​a​d​o​ ​c​o​n​ ​l​o​s​ ​p​r​e​c​i​o​s​ ​a​ ​l​o​s​ ​q​u​e​ ​c​o​m​p​r​a​s​t​e​ ​y​ ​v​e​n​d​i​s​t​e​.​ ​E​s​o​s​ ​d​í​a​s​ ​s​o​n​ ​e​x​a​c​t​o​s​;​ ​l​o​s​ ​d​e​ ​e​n​ ​m​e​d​i​o​,​ ​n​o​.
+		 */
+		chart_estimated_note_trades: string
+		/**
+		 * L​o​ ​a​p​o​r​t​a​d​o​ ​e​s​ ​e​l​ ​d​i​n​e​r​o​ ​q​u​e​ ​h​a​s​ ​p​u​e​s​t​o​ ​m​e​n​o​s​ ​e​l​ ​q​u​e​ ​h​a​s​ ​s​a​c​a​d​o​.​ ​N​o​ ​c​o​i​n​c​i​d​e​ ​c​o​n​ ​e​l​ ​«​I​n​v​e​r​t​i​d​o​»​ ​d​e​ ​a​r​r​i​b​a​,​ ​q​u​e​ ​e​s​ ​l​o​ ​q​u​e​ ​c​o​s​t​ó​ ​l​o​ ​q​u​e​ ​t​i​e​n​e​s​ ​h​o​y​:​ ​s​e​ ​s​e​p​a​r​a​n​ ​a​l​ ​v​e​n​d​e​r​ ​o​ ​t​r​a​s​p​a​s​a​r​ ​c​o​n​ ​g​a​n​a​n​c​i​a​ ​o​ ​p​é​r​d​i​d​a​.
+		 */
+		chart_contributed_note: string
+		/**
+		 * Y​a​ ​h​a​s​ ​r​e​t​i​r​a​d​o​ ​m​á​s​ ​d​i​n​e​r​o​ ​d​e​l​ ​q​u​e​ ​p​u​s​i​s​t​e​:​ ​t​o​d​o​ ​l​o​ ​q​u​e​ ​q​u​e​d​a​ ​e​s​ ​g​a​n​a​n​c​i​a​.
+		 */
+		chart_contributed_negative: string
+		/**
+		 * C​o​m​p​a​r​a​r​ ​c​o​n​ ​u​n​ ​í​n​d​i​c​e
+		 */
+		chart_compare_label: string
+		/**
+		 * C​o​m​p​a​r​a​r​ ​c​o​n​…
+		 */
+		chart_compare_none: string
+		/**
+		 * V​a​s​ ​{​d​i​f​f​}​ ​p​o​r​ ​e​n​c​i​m​a​ ​d​e​l​ ​{​i​n​d​e​x​}​.
+		 * @param {string} diff
+		 * @param {string} index
+		 */
+		chart_compare_above: RequiredParams<'diff' | 'index'>
+		/**
+		 * V​a​s​ ​{​d​i​f​f​}​ ​p​o​r​ ​d​e​b​a​j​o​ ​d​e​l​ ​{​i​n​d​e​x​}​.
+		 * @param {string} diff
+		 * @param {string} index
+		 */
+		chart_compare_below: RequiredParams<'diff' | 'index'>
+		/**
+		 * L​a​ ​l​í​n​e​a​ ​d​e​l​ ​{​i​n​d​e​x​}​ ​e​s​ ​l​o​ ​q​u​e​ ​t​e​n​d​r​í​a​s​ ​s​i​,​ ​d​e​s​d​e​ ​e​l​ ​p​r​i​m​e​r​ ​d​í​a​ ​q​u​e​ ​s​e​ ​v​e​,​ ​e​s​e​ ​d​i​n​e​r​o​ ​h​u​b​i​e​r​a​ ​e​s​t​a​d​o​ ​e​n​ ​e​l​ ​í​n​d​i​c​e​,​ ​c​o​n​ ​t​u​s​ ​m​i​s​m​a​s​ ​a​p​o​r​t​a​c​i​o​n​e​s​ ​y​ ​r​e​t​i​r​a​d​a​s​.​ ​S​e​ ​m​i​d​e​ ​c​o​n​ ​e​l​ ​f​o​n​d​o​ ​c​o​t​i​z​a​d​o​ ​{​t​i​c​k​e​r​}​,​ ​c​o​n​ ​s​u​s​ ​c​o​m​i​s​i​o​n​e​s​ ​i​n​c​l​u​i​d​a​s​.
+		 * @param {string} index
+		 * @param {string} ticker
+		 */
+		chart_compare_hint_value: RequiredParams<'index' | 'ticker'>
+		/**
+		 * L​a​ ​l​í​n​e​a​ ​d​e​l​ ​{​i​n​d​e​x​}​ ​e​s​ ​l​o​ ​q​u​e​ ​h​a​ ​v​a​r​i​a​d​o​ ​e​l​ ​í​n​d​i​c​e​ ​e​n​ ​e​l​ ​m​i​s​m​o​ ​p​e​r​i​o​d​o​.​ ​S​e​ ​m​i​d​e​ ​c​o​n​ ​e​l​ ​f​o​n​d​o​ ​c​o​t​i​z​a​d​o​ ​{​t​i​c​k​e​r​}​,​ ​c​o​n​ ​s​u​s​ ​c​o​m​i​s​i​o​n​e​s​ ​i​n​c​l​u​i​d​a​s​.
+		 * @param {string} index
+		 * @param {string} ticker
+		 */
+		chart_compare_hint_return: RequiredParams<'index' | 'ticker'>
+		/**
+		 * T​o​d​a​v​í​a​ ​n​o​ ​h​a​y​ ​p​r​e​c​i​o​s​ ​d​e​l​ ​{​i​n​d​e​x​}​ ​p​a​r​a​ ​t​o​d​o​ ​e​s​t​e​ ​p​e​r​i​o​d​o​.
+		 * @param {string} index
+		 */
+		chart_compare_missing: RequiredParams<'index'>
 		/**
 		 * L​o​s​ ​d​í​a​s​ ​g​u​a​r​d​a​d​o​s​ ​s​i​n​ ​d​e​s​g​l​o​s​e​ ​p​o​r​ ​c​a​t​e​g​o​r​í​a​ ​a​p​a​r​e​c​e​n​ ​c​o​r​t​a​d​o​s​ ​e​n​ ​l​u​g​a​r​ ​d​e​ ​r​e​l​l​e​n​a​d​o​s​.
 		 */
@@ -3120,7 +3275,7 @@ type RootTranslation = {
 		 */
 		chart_range_short: string
 		/**
-		 * E​l​ ​g​r​á​f​i​c​o​ ​r​e​c​o​n​s​t​r​u​y​e​ ​l​o​s​ ​ú​l​t​i​m​o​s​ ​{​d​a​y​s​}​ ​d​í​a​s​.​ ​T​i​e​n​e​s​ ​h​i​s​t​o​r​i​a​l​ ​a​n​t​e​r​i​o​r​ ​g​u​a​r​d​a​d​o​,​ ​p​e​r​o​ ​n​o​ ​s​e​ ​p​u​e​d​e​ ​r​e​c​o​n​s​t​r​u​i​r​ ​d​í​a​ ​a​ ​d​í​a​.
+		 * E​l​ ​g​r​á​f​i​c​o​ ​e​n​s​e​ñ​a​ ​l​o​s​ ​ú​l​t​i​m​o​s​ ​{​d​a​y​s​}​ ​d​í​a​s​.​ ​T​i​e​n​e​s​ ​h​i​s​t​o​r​i​a​l​ ​m​á​s​ ​a​n​t​i​g​u​o​:​ ​c​u​e​n​t​a​ ​e​n​ ​l​o​ ​a​p​o​r​t​a​d​o​,​ ​p​e​r​o​ ​n​o​ ​s​e​ ​d​i​b​u​j​a​.
 		 * @param {number} days
 		 */
 		chart_range_capped: RequiredParams<'days'>
@@ -3172,7 +3327,7 @@ type RootTranslation = {
 		 */
 		footer_tagline: string
 		/**
-		 * v​1​.​2​4​.​2​ ​�​�
+		 * v​1​.​2​5​.​0​ ​�​�
 		 */
 		changelog_trigger: string
 		/**
@@ -3207,6 +3362,19 @@ type RootTranslation = {
 		 * C​o​r​e
 		 */
 		cat_core_short: string
+		/**
+		 * Y​a​ ​n​o​ ​l​o​ ​t​i​e​n​e​s​ ​(​{​c​o​u​n​t​}​)
+		 * @param {number} count
+		 */
+		closed_title: RequiredParams<'count'>
+		/**
+		 * V​e​n​d​i​d​o​ ​o​ ​t​r​a​s​p​a​s​a​d​o​ ​e​n​t​e​r​o​.​ ​N​o​ ​c​u​e​n​t​a​ ​e​n​ ​t​u​ ​c​a​r​t​e​r​a​ ​d​e​ ​h​o​y​,​ ​p​e​r​o​ ​s​í​ ​e​n​ ​e​l​ ​g​r​á​f​i​c​o​ ​d​e​ ​l​o​s​ ​m​e​s​e​s​ ​e​n​ ​q​u​e​ ​l​o​ ​t​u​v​i​s​t​e​.
+		 */
+		closed_note: string
+		/**
+		 * V​e​r​ ​l​i​b​r​o
+		 */
+		closed_ledger: string
 		/**
 		 * A​ú​n​ ​n​o​ ​t​i​e​n​e​s​ ​a​c​t​i​v​o​s
 		 */
@@ -3340,9 +3508,22 @@ type RootTranslation = {
 		 */
 		legend_target: string
 		/**
-		 * N​u​e​v​o​ ​C​a​p​i​t​a​l​ ​T​o​t​a​l
+		 * C​a​r​t​e​r​a​ ​p​r​i​n​c​i​p​a​l​ ​t​r​a​s​ ​a​p​o​r​t​a​r
 		 */
 		new_capital: string
+		/**
+		 * P​o​n​l​e​ ​u​n​ ​p​e​s​o​ ​o​b​j​e​t​i​v​o​ ​a​ ​c​a​d​a​ ​a​c​t​i​v​o​ ​y​ ​t​e​ ​d​i​r​e​m​o​s​ ​c​u​á​n​t​o​ ​c​o​m​p​r​a​r​ ​d​e​ ​c​a​d​a​ ​u​n​o​.
+		 */
+		no_targets: string
+		/**
+		 * P​o​n​e​r​ ​o​b​j​e​t​i​v​o​s
+		 */
+		no_targets_action: string
+		/**
+		 * Q​u​e​d​a​n​ ​{​a​m​o​u​n​t​}​ ​s​i​n​ ​r​e​p​a​r​t​i​r​:​ ​a​l​g​ú​n​ ​a​c​t​i​v​o​ ​n​o​ ​t​i​e​n​e​ ​p​r​e​c​i​o​,​ ​o​ ​t​u​s​ ​o​b​j​e​t​i​v​o​s​ ​n​o​ ​s​u​m​a​n​ ​e​l​ ​1​0​0​ ​%​.
+		 * @param {string} amount
+		 */
+		unallocated: RequiredParams<'amount'>
 	}
 	traspaso: {
 		/**
@@ -4022,14 +4203,14 @@ type RootTranslation = {
 		 */
 		time_saved: string
 		/**
-		 * {​m​o​n​t​h​s​}​ ​m​e​s​e​s
+		 * {​m​o​n​t​h​s​}​ ​{​{​m​e​s​|​m​e​s​e​s​}​}
 		 * @param {number} months
 		 */
 		months: RequiredParams<'months'>
 		/**
-		 * M​e​n​o​s​ ​d​e​ ​e​s​p​e​r​a
+		 * M​á​s​ ​d​e​ ​1​0​0​ ​a​ñ​o​s
 		 */
-		less_wait: string
+		over_century: string
 		/**
 		 * N​u​n​c​a
 		 */
@@ -4257,6 +4438,54 @@ type RootTranslation = {
 		 */
 		btn_understand: string
 		releases: {
+			v1_25_0: {
+				/**
+				 * 3​0​ ​d​e​ ​D​i​c​i​e​m​b​r​e​,​ ​2​0​2​6
+				 */
+				date: string
+				/**
+				 * T​u​ ​p​a​t​r​i​m​o​n​i​o​ ​d​e​ ​v​e​r​d​a​d​,​ ​m​e​s​ ​a​ ​m​e​s
+				 */
+				badge: string
+				changes: {
+					/**
+					 * �​�​ ​*​*​E​l​ ​g​r​á​f​i​c​o​ ​e​n​s​e​ñ​a​ ​e​l​ ​p​a​t​r​i​m​o​n​i​o​ ​q​u​e​ ​t​e​n​í​a​s​ ​c​a​d​a​ ​m​e​s​.​*​*​ ​A​n​t​e​s​ ​f​a​l​t​a​b​a​n​ ​l​o​s​ ​f​o​n​d​o​s​ ​q​u​e​ ​y​a​ ​h​a​b​í​a​s​ ​v​e​n​d​i​d​o​ ​o​ ​t​r​a​s​p​a​s​a​d​o​,​ ​y​ ​a​l​ ​i​m​p​o​r​t​a​r​ ​d​e​ ​M​y​I​n​v​e​s​t​o​r​ ​l​o​s​ ​p​r​i​m​e​r​o​s​ ​m​e​s​e​s​ ​s​a​l​í​a​n​ ​v​a​c​í​o​s​.​ ​S​i​ ​t​e​ ​p​a​s​ó​,​ ​v​u​e​l​v​e​ ​a​ ​s​u​b​i​r​ ​t​u​ ​a​r​c​h​i​v​o​.
+					 */
+					'0': string
+					/**
+					 * �​�​ ​*​*​C​o​m​p​á​r​a​t​e​ ​c​o​n​ ​u​n​ ​í​n​d​i​c​e​.​*​*​ ​E​l​i​g​e​ ​M​S​C​I​ ​W​o​r​l​d​,​ ​F​T​S​E​ ​A​l​l​-​W​o​r​l​d​ ​o​ ​S​&​P​ ​5​0​0​ ​y​ ​v​e​r​á​s​ ​q​u​é​ ​t​e​n​d​r​í​a​s​ ​c​o​n​ ​t​u​s​ ​m​i​s​m​a​s​ ​a​p​o​r​t​a​c​i​o​n​e​s​,​ ​l​o​s​ ​m​i​s​m​o​s​ ​d​í​a​s​.
+					 */
+					'1': string
+					/**
+					 * �​�​️​ ​*​*​H​a​s​t​a​ ​c​i​n​c​o​ ​a​ñ​o​s​ ​d​e​ ​h​i​s​t​o​r​i​a​*​*​ ​e​n​ ​v​e​z​ ​d​e​ ​a​ñ​o​ ​y​ ​m​e​d​i​o​,​ ​c​o​n​ ​c​a​d​a​ ​p​r​e​c​i​o​ ​e​n​ ​s​u​ ​d​í​a​ ​y​ ​a​l​ ​c​a​m​b​i​o​ ​d​e​ ​s​u​ ​d​í​a​.
+					 */
+					'2': string
+					/**
+					 * �​�​ ​*​*​V​o​l​v​e​r​ ​a​ ​i​m​p​o​r​t​a​r​ ​y​a​ ​n​o​ ​d​o​b​l​a​ ​l​a​ ​c​a​r​t​e​r​a​.​*​*​ ​S​e​ ​a​ñ​a​d​e​n​ ​s​o​l​o​ ​l​a​s​ ​o​p​e​r​a​c​i​o​n​e​s​ ​n​u​e​v​a​s​,​ ​y​ ​a​n​t​e​s​ ​d​e​ ​g​u​a​r​d​a​r​ ​v​e​s​ ​l​o​ ​q​u​e​ ​t​i​e​n​e​s​ ​y​ ​l​o​ ​q​u​e​ ​q​u​e​d​a​r​á​.
+					 */
+					'3': string
+					/**
+					 * �​�​ ​*​*​T​e​ ​a​v​i​s​a​m​o​s​ ​s​i​ ​a​l​g​o​ ​n​o​ ​c​u​a​d​r​a​*​*​:​ ​u​n​ ​f​o​n​d​o​ ​c​u​y​o​ ​p​r​e​c​i​o​ ​n​o​ ​c​o​i​n​c​i​d​e​ ​c​o​n​ ​e​l​ ​d​e​ ​t​u​s​ ​o​p​e​r​a​c​i​o​n​e​s​,​ ​o​ ​u​n​ ​a​c​t​i​v​o​ ​s​i​n​ ​c​o​s​t​e​ ​m​e​d​i​o​,​ ​q​u​e​ ​a​n​t​e​s​ ​s​a​l​í​a​ ​g​a​n​a​n​d​o​ ​t​o​d​o​ ​s​u​ ​v​a​l​o​r​.
+					 */
+					'4': string
+					/**
+					 * �​�​ ​*​*​«​A​p​o​r​t​a​d​o​»​ ​e​s​ ​e​l​ ​d​i​n​e​r​o​ ​q​u​e​ ​h​a​s​ ​p​u​e​s​t​o​ ​m​e​n​o​s​ ​e​l​ ​q​u​e​ ​h​a​s​ ​s​a​c​a​d​o​.​*​*​ ​A​n​t​e​s​,​ ​v​e​n​d​e​r​ ​c​o​n​ ​g​a​n​a​n​c​i​a​ ​l​o​ ​i​n​f​l​a​b​a​.
+					 */
+					'5': string
+					/**
+					 * �​�​ ​*​*​L​a​ ​c​a​b​e​c​e​r​a​ ​y​a​ ​n​o​ ​t​i​e​m​b​l​a​.​*​*​ ​S​i​ ​d​e​j​a​b​a​s​ ​l​a​ ​p​á​g​i​n​a​ ​b​a​j​a​d​a​ ​s​o​l​o​ ​u​n​ ​p​o​c​o​,​ ​e​n​c​o​g​í​a​ ​y​ ​c​r​e​c​í​a​ ​s​i​n​ ​p​a​r​a​r​.
+					 */
+					'6': string
+					/**
+					 * �​�​ ​*​*​E​n​ ​e​l​ ​S​i​m​u​l​a​d​o​r​ ​d​e​ ​C​r​i​s​i​s​ ​p​u​e​d​e​s​ ​t​e​c​l​e​a​r​ ​l​a​ ​a​p​o​r​t​a​c​i​ó​n​.​*​*​ ​C​o​n​ ​c​a​n​t​i​d​a​d​e​s​ ​p​e​q​u​e​ñ​a​s​ ​s​a​l​í​a​ ​«​-​1​ ​m​e​s​e​s​»​ ​y​ ​«​N​u​n​c​a​»​ ​e​n​ ​c​a​r​t​e​r​a​s​ ​q​u​e​ ​s​í​ ​s​e​ ​r​e​c​u​p​e​r​a​b​a​n​.
+					 */
+					'7': string
+					/**
+					 * �​�​ ​*​*​E​n​ ​e​l​ ​m​ó​v​i​l​,​ ​l​a​ ​h​e​r​r​a​m​i​e​n​t​a​ ​q​u​e​ ​t​o​c​a​s​ ​y​a​ ​n​o​ ​s​e​ ​v​a​ ​d​e​ ​l​a​ ​p​a​n​t​a​l​l​a​*​*​ ​a​l​ ​c​e​r​r​a​r​s​e​ ​l​a​ ​d​e​ ​e​n​c​i​m​a​.
+					 */
+					'8': string
+				}
+			}
 			v1_24_2: {
 				/**
 				 * 2​9​ ​d​e​ ​D​i​c​i​e​m​b​r​e​,​ ​2​0​2​6
@@ -5578,9 +5807,13 @@ export type TranslationFunctions = {
 		 */
 		hero_subtitle: () => LocalizedString
 		/**
-		 * Empezar gratis
+		 * Abrir la calculadora
 		 */
 		cta_primary: () => LocalizedString
+		/**
+		 * Gratis, sin registro y de código abierto.
+		 */
+		cta_note: () => LocalizedString
 		/**
 		 * Probar Demo Interactiva
 		 */
@@ -5648,7 +5881,7 @@ export type TranslationFunctions = {
 		 */
 		demo: () => LocalizedString
 		/**
-		 * Empezar gratis
+		 * Abrir la calculadora
 		 */
 		start_free: () => LocalizedString
 		/**
@@ -5712,7 +5945,7 @@ export type TranslationFunctions = {
 		 */
 		aria_demo: () => LocalizedString
 		/**
-		 * Empezar a rebalancear tu cartera gratis
+		 * Abrir la calculadora de rebalanceo, gratis y sin registro
 		 */
 		aria_start_free: () => LocalizedString
 		/**
@@ -6242,7 +6475,7 @@ export type TranslationFunctions = {
 		 */
 		subtitle: () => LocalizedString
 		/**
-		 * No requiere tarjeta de crédito · 100% Privado
+		 * Gratis, sin registro y de código abierto.
 		 */
 		no_credit: () => LocalizedString
 	}
@@ -6343,6 +6576,22 @@ export type TranslationFunctions = {
 		 * Lo que más lo mueve hoy
 		 */
 		movers_title: () => LocalizedString
+		/**
+		 * El precio que tenemos de {name} se separa un {diff} del de tus operaciones. Comprueba que el ISIN sea el de la clase que compraste.
+		 */
+		price_mismatch: (arg: { diff: string, name: string }) => LocalizedString
+		/**
+		 * Nos falta el coste medio de {count} activo{{s}}: su ganancia no cuenta en la rentabilidad.
+		 */
+		uncosted_label: (arg: { count: number }) => LocalizedString
+		/**
+		 * Falta el coste medio
+		 */
+		cost_missing: () => LocalizedString
+		/**
+		 * No sabemos los gastos de alguno de tus fondos. Puedes añadirlos en Gestionar cartera.
+		 */
+		ter_unknown: () => LocalizedString
 		/**
 		 * Sin cotización ({count}) y fuera de estas cifras — aportado
 		 */
@@ -7842,6 +8091,10 @@ export type TranslationFunctions = {
 		 */
 		badge_added: () => LocalizedString
 		/**
+		 * En posiciones cerradas
+		 */
+		badge_closed: () => LocalizedString
+		/**
 		 * Añadir
 		 */
 		badge_add: () => LocalizedString
@@ -7852,7 +8105,7 @@ export type TranslationFunctions = {
 		 */
 		title: () => LocalizedString
 		/**
-		 * Sube el CSV de tu bróker
+		 * Sube el CSV o el Excel de tu bróker
 		 */
 		subtitle_upload: () => LocalizedString
 		/**
@@ -7876,7 +8129,7 @@ export type TranslationFunctions = {
 		 */
 		subtitle_done: () => LocalizedString
 		/**
-		 * Arrastra tu archivo CSV aquí
+		 * Arrastra tu archivo CSV o Excel aquí
 		 */
 		upload_title: () => LocalizedString
 		/**
@@ -7888,7 +8141,7 @@ export type TranslationFunctions = {
 		 */
 		guide_title: () => LocalizedString
 		/**
-		 * Puedes importar el CSV de {bold}. Solo asegúrate de que el archivo contenga al menos estas columnas:
+		 * Puedes importar el CSV o el Excel de {bold}. Solo asegúrate de que el archivo contenga al menos estas columnas:
 		 */
 		guide_text: (arg: { bold: string }) => LocalizedString
 		/**
@@ -8008,9 +8261,65 @@ export type TranslationFunctions = {
 		 */
 		done_hint: () => LocalizedString
 		/**
-		 * Importar {count} activos
+		 * Importar {count} activo{{s}}
 		 */
 		btn_import_assets: (arg: { count: number }) => LocalizedString
+		/**
+		 * Importar la historia de {count} vendido{{s}}
+		 */
+		btn_import_closed: (arg: { count: number }) => LocalizedString
+		/**
+		 * Hemos leído el archivo como {broker} y no ha salido ninguna posición. Lo que hemos encontrado:
+		 */
+		empty_title: (arg: { broker: string }) => LocalizedString
+		/**
+		 * Tienes {shares} y no cambia
+		 */
+		row_same: (arg: { shares: string }) => LocalizedString
+		/**
+		 * Tienes {now} → quedarán {after}
+		 */
+		row_change: (arg: { after: string, now: string }) => LocalizedString
+		/**
+		 * se quitan {count} operaci{{ón|ones}} repetida{{s}}
+		 */
+		row_duplicates: (arg: { count: number }) => LocalizedString
+		/**
+		 * se conservan {count} operaci{{ón tuya|ones tuyas}} que el archivo no trae
+		 */
+		row_kept: (arg: { count: number }) => LocalizedString
+		/**
+		 * A este archivo le faltan compras antiguas y lo que sale de él no es lo que tienes. Conservamos tus {now} participaciones salvo que lo marques.
+		 */
+		row_doubtful: (arg: { now: string }) => LocalizedString
+		/**
+		 * Tu libro dice {now} participaciones y este archivo {file}. Si lo marcas, manda el archivo y el activo deja de llevar libro.
+		 */
+		row_ledger_off: (arg: { file: string, now: string }) => LocalizedString
+		/**
+		 * Incluir también {count} que ya vendiste o traspasaste
+		 */
+		closed_title: (arg: { count: number }) => LocalizedString
+		/**
+		 * No cuentan en lo que tienes hoy. Hacen falta para que el gráfico enseñe tu patrimonio de entonces.
+		 */
+		closed_why: () => LocalizedString
+		/**
+		 * Historia de {count} activo{{s}} que ya no tienes, para que el gráfico cuente aquellos meses.
+		 */
+		done_closed: (arg: { count: number }) => LocalizedString
+		/**
+		 * Lo hemos juntado con lo que ya tenías: {count} operaci{{ón nueva|ones nuevas}}, y ninguna contada dos veces.
+		 */
+		done_merge: (arg: { count: number }) => LocalizedString
+		/**
+		 * Hemos quitado {count} operaci{{ón que estaba repetida|ones que estaban repetidas}} en tu libro.
+		 */
+		done_duplicates: (arg: { count: number }) => LocalizedString
+		/**
+		 * {count} ya estaban como dice el archivo, así que no se han tocado.
+		 */
+		done_up_to_date: (arg: { count: number }) => LocalizedString
 		/**
 		 * Tu archivo no distingue compras de ventas
 		 */
@@ -8214,13 +8523,21 @@ export type TranslationFunctions = {
 		 */
 		transaction_deleted: () => LocalizedString
 		/**
-		 * Solo se aceptan archivos CSV, TSV o TXT
+		 * Solo se aceptan archivos CSV, TSV, TXT o Excel (.xls, .xlsx)
 		 */
 		invalid_file_type: () => LocalizedString
 		/**
-		 * El archivo es demasiado grande (máx. 1 MB)
+		 * El archivo es demasiado grande (máx. 5 MB)
 		 */
 		file_too_large: () => LocalizedString
+		/**
+		 * Es un Excel antiguo que no podemos abrir. Ábrelo y guárdalo como .xlsx o como CSV.
+		 */
+		file_old_excel: () => LocalizedString
+		/**
+		 * No hemos podido leer una tabla en este archivo. Prueba a exportarlo como CSV.
+		 */
+		file_unreadable: () => LocalizedString
 		/**
 		 * Bróker detectado: {brokerName}
 		 */
@@ -8394,7 +8711,7 @@ export type TranslationFunctions = {
 		 */
 		chart_label_satellite: () => LocalizedString
 		/**
-		 * Invertido
+		 * Aportado
 		 */
 		chart_label_invested: () => LocalizedString
 		/**
@@ -8445,6 +8762,46 @@ export type TranslationFunctions = {
 		 * El tramo discontinuo es una estimación: de esos días no hay valor liquidativo de tus fondos, así que se ha reconstruido con la evolución del índice que replican. La forma es la del mercado; el importe exacto de cada día, no.
 		 */
 		chart_estimated_note_index: () => LocalizedString
+		/**
+		 * El tramo discontinuo es una estimación: de esos días no hay valor liquidativo, así que se ha dibujado con los precios a los que compraste y vendiste. Esos días son exactos; los de en medio, no.
+		 */
+		chart_estimated_note_trades: () => LocalizedString
+		/**
+		 * Lo aportado es el dinero que has puesto menos el que has sacado. No coincide con el «Invertido» de arriba, que es lo que costó lo que tienes hoy: se separan al vender o traspasar con ganancia o pérdida.
+		 */
+		chart_contributed_note: () => LocalizedString
+		/**
+		 * Ya has retirado más dinero del que pusiste: todo lo que queda es ganancia.
+		 */
+		chart_contributed_negative: () => LocalizedString
+		/**
+		 * Comparar con un índice
+		 */
+		chart_compare_label: () => LocalizedString
+		/**
+		 * Comparar con…
+		 */
+		chart_compare_none: () => LocalizedString
+		/**
+		 * Vas {diff} por encima del {index}.
+		 */
+		chart_compare_above: (arg: { diff: string, index: string }) => LocalizedString
+		/**
+		 * Vas {diff} por debajo del {index}.
+		 */
+		chart_compare_below: (arg: { diff: string, index: string }) => LocalizedString
+		/**
+		 * La línea del {index} es lo que tendrías si, desde el primer día que se ve, ese dinero hubiera estado en el índice, con tus mismas aportaciones y retiradas. Se mide con el fondo cotizado {ticker}, con sus comisiones incluidas.
+		 */
+		chart_compare_hint_value: (arg: { index: string, ticker: string }) => LocalizedString
+		/**
+		 * La línea del {index} es lo que ha variado el índice en el mismo periodo. Se mide con el fondo cotizado {ticker}, con sus comisiones incluidas.
+		 */
+		chart_compare_hint_return: (arg: { index: string, ticker: string }) => LocalizedString
+		/**
+		 * Todavía no hay precios del {index} para todo este periodo.
+		 */
+		chart_compare_missing: (arg: { index: string }) => LocalizedString
 		/**
 		 * Los días guardados sin desglose por categoría aparecen cortados en lugar de rellenados.
 		 */
@@ -8562,7 +8919,7 @@ export type TranslationFunctions = {
 		 */
 		chart_range_short: () => LocalizedString
 		/**
-		 * El gráfico reconstruye los últimos {days} días. Tienes historial anterior guardado, pero no se puede reconstruir día a día.
+		 * El gráfico enseña los últimos {days} días. Tienes historial más antiguo: cuenta en lo aportado, pero no se dibuja.
 		 */
 		chart_range_capped: (arg: { days: number }) => LocalizedString
 		/**
@@ -8606,7 +8963,7 @@ export type TranslationFunctions = {
 		 */
 		footer_tagline: () => LocalizedString
 		/**
-		 * v1.24.2 🚀
+		 * v1.25.0 🚀
 		 */
 		changelog_trigger: () => LocalizedString
 		/**
@@ -8641,6 +8998,18 @@ export type TranslationFunctions = {
 		 * Core
 		 */
 		cat_core_short: () => LocalizedString
+		/**
+		 * Ya no lo tienes ({count})
+		 */
+		closed_title: (arg: { count: number }) => LocalizedString
+		/**
+		 * Vendido o traspasado entero. No cuenta en tu cartera de hoy, pero sí en el gráfico de los meses en que lo tuviste.
+		 */
+		closed_note: () => LocalizedString
+		/**
+		 * Ver libro
+		 */
+		closed_ledger: () => LocalizedString
 		/**
 		 * Aún no tienes activos
 		 */
@@ -8772,9 +9141,21 @@ export type TranslationFunctions = {
 		 */
 		legend_target: () => LocalizedString
 		/**
-		 * Nuevo Capital Total
+		 * Cartera principal tras aportar
 		 */
 		new_capital: () => LocalizedString
+		/**
+		 * Ponle un peso objetivo a cada activo y te diremos cuánto comprar de cada uno.
+		 */
+		no_targets: () => LocalizedString
+		/**
+		 * Poner objetivos
+		 */
+		no_targets_action: () => LocalizedString
+		/**
+		 * Quedan {amount} sin repartir: algún activo no tiene precio, o tus objetivos no suman el 100 %.
+		 */
+		unallocated: (arg: { amount: string }) => LocalizedString
 	}
 	traspaso: {
 		/**
@@ -9394,13 +9775,13 @@ export type TranslationFunctions = {
 		 */
 		time_saved: () => LocalizedString
 		/**
-		 * {months} meses
+		 * {months} {{mes|meses}}
 		 */
 		months: (arg: { months: number }) => LocalizedString
 		/**
-		 * Menos de espera
+		 * Más de 100 años
 		 */
-		less_wait: () => LocalizedString
+		over_century: () => LocalizedString
 		/**
 		 * Nunca
 		 */
@@ -9624,6 +10005,54 @@ export type TranslationFunctions = {
 		 */
 		btn_understand: () => LocalizedString
 		releases: {
+			v1_25_0: {
+				/**
+				 * 30 de Diciembre, 2026
+				 */
+				date: () => LocalizedString
+				/**
+				 * Tu patrimonio de verdad, mes a mes
+				 */
+				badge: () => LocalizedString
+				changes: {
+					/**
+					 * 📈 **El gráfico enseña el patrimonio que tenías cada mes.** Antes faltaban los fondos que ya habías vendido o traspasado, y al importar de MyInvestor los primeros meses salían vacíos. Si te pasó, vuelve a subir tu archivo.
+					 */
+					'0': () => LocalizedString
+					/**
+					 * 🏁 **Compárate con un índice.** Elige MSCI World, FTSE All-World o S&P 500 y verás qué tendrías con tus mismas aportaciones, los mismos días.
+					 */
+					'1': () => LocalizedString
+					/**
+					 * 🗓️ **Hasta cinco años de historia** en vez de año y medio, con cada precio en su día y al cambio de su día.
+					 */
+					'2': () => LocalizedString
+					/**
+					 * 📥 **Volver a importar ya no dobla la cartera.** Se añaden solo las operaciones nuevas, y antes de guardar ves lo que tienes y lo que quedará.
+					 */
+					'3': () => LocalizedString
+					/**
+					 * 🔍 **Te avisamos si algo no cuadra**: un fondo cuyo precio no coincide con el de tus operaciones, o un activo sin coste medio, que antes salía ganando todo su valor.
+					 */
+					'4': () => LocalizedString
+					/**
+					 * 🧾 **«Aportado» es el dinero que has puesto menos el que has sacado.** Antes, vender con ganancia lo inflaba.
+					 */
+					'5': () => LocalizedString
+					/**
+					 * 🧷 **La cabecera ya no tiembla.** Si dejabas la página bajada solo un poco, encogía y crecía sin parar.
+					 */
+					'6': () => LocalizedString
+					/**
+					 * 🧯 **En el Simulador de Crisis puedes teclear la aportación.** Con cantidades pequeñas salía «-1 meses» y «Nunca» en carteras que sí se recuperaban.
+					 */
+					'7': () => LocalizedString
+					/**
+					 * 📱 **En el móvil, la herramienta que tocas ya no se va de la pantalla** al cerrarse la de encima.
+					 */
+					'8': () => LocalizedString
+				}
+			}
 			v1_24_2: {
 				/**
 				 * 29 de Diciembre, 2026

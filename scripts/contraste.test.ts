@@ -187,6 +187,14 @@ describe('las excepciones', () => {
  * que es anterior y ajeno a esta rama. Queda apuntado porque la próxima persona
  * que lo vea sospechará lo mismo.
  */
+describe('un fondo escrito con su nombre', () => {
+	it('⚠️ `background: white` es un fondo, no un desconocido', () => {
+		const css = '.boton { background: white; color: var(--accent-blue-ink); }';
+		expect(analizarCss(css, 'dark')[0]?.ratio).toBeLessThan(3);
+		expect(analizarCss(css, 'light')).toEqual([]);
+	});
+});
+
 describe('el barrido completo', () => {
 	it('está expuesto para que el paso de CI lo ejecute', () => {
 		expect(typeof auditar).toBe('function');

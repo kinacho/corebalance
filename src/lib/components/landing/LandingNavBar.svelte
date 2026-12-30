@@ -54,10 +54,10 @@
 
     <!-- Menú Desktop Links -->
     <div class="nav-links">
-      <a href={$link('/#features')} aria-label={$LL.nav.aria_features()}>{$LL.nav.features()}</a>
+      <a class="ancla" href={$link('/#features')} aria-label={$LL.nav.aria_features()}>{$LL.nav.features()}</a>
       <a href={$link('/#how-it-works')} aria-label={$LL.nav.aria_how_it_works()}>{$LL.nav.how_it_works()}</a>
-      <a href={$link('/#why-us')} aria-label={$LL.nav.aria_why_us()}>{$LL.nav.why_us()}</a>
-      <a href={$link('/#educational')} aria-label={$LL.nav.aria_faq()}>{$LL.nav.faq()}</a>
+      <a class="ancla" href={$link('/#why-us')} aria-label={$LL.nav.aria_why_us()}>{$LL.nav.why_us()}</a>
+      <a class="ancla" href={$link('/#educational')} aria-label={$LL.nav.aria_faq()}>{$LL.nav.faq()}</a>
       {#if isEs}<a class="destacado" href="/cursos" aria-label="Cursos gratuitos de inversión indexada (novedad)">Cursos</a>{/if}
           <a href={$link('/herramientas')} aria-label={$LL.nav.aria_tools()}>{$LL.nav.tools()}</a>
       <a href={$link('/blog')} aria-label={$LL.nav.aria_blog()}>{$LL.nav.blog()}</a>
@@ -158,7 +158,7 @@
   }
 
   .nav-container {
-    max-width: 1250px;
+    max-width: 1500px;
     margin: 0 auto;
     width: 100%;
     padding: 0 2rem;
@@ -205,14 +205,25 @@
 
   .nav-links {
     display: none;
-    gap: 2.25rem; /* Separación elegante y equilibrada entre las palabras */
+    gap: 1.75rem;
     align-items: center;
     justify-content: center;
   }
 
-  @media (min-width: 1140px) { /* Subido de 1024px a 1140px para asegurar espacio en pantallas intermedias */
+  @media (min-width: 1200px) {
     .nav-links {
       display: flex;
+    }
+  }
+
+  /*
+   * ⚠️ Con los siete enlaces la barra pide unos 1.520 px y se dibujaba desde 1.140: «Empezar» quedaba
+   * fuera de la pantalla en cualquier portátil. Las secciones de esta misma página ceden primero,
+   * que a ellas se llega bajando.
+   */
+  @media (max-width: 1599px) {
+    .nav-links a.ancla {
+      display: none;
     }
   }
 
@@ -234,7 +245,7 @@
    * «Cursos» es lo único nuevo del menú y se leía exactamente igual que los otros seis.
    *
    * ⚠️ El distintivo **no puede añadir ancho**, y eso decide toda la solución. Este menú
-   * solo aparece a partir de 1140 px, y ese punto de corte se subió desde 1024 px
+   * solo aparece a partir de 1200 px, y ese punto de corte se subió desde 1024 px
    * precisamente porque los textos se partían en dos líneas: una píldora «Nuevo» al lado
    * del enlace serían unos 50 px más y volveríamos a estar al borde de aquello. Así que el
    * punto va en `::after` posicionado en absoluto —fuera del flujo, cero ancho ocupado— y
@@ -274,7 +285,7 @@
     align-items: center;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 900px) {
     .nav-actions {
       display: flex;
     }
@@ -340,7 +351,7 @@
     background: var(--bg-card-hover);
   }
 
-  @media (min-width: 1140px) {
+  @media (min-width: 1200px) {
     .menu-toggle {
       display: none;
     }
@@ -351,7 +362,7 @@
    * `background: var(--bg-card)` — que en tema claro es `#ffffff`.**
    *
    * O sea: hamburguesa blanca sobre botón blanco. Y no es un rincón: es la
-   * **única entrada a la navegación por debajo de 1140 px**, porque `.nav-links`
+   * **única entrada a la navegación por debajo de 1200 px**, porque `.nav-links`
    * está oculto ahí. Ningún barrido lo había renderizado nunca, porque todos
    * miden a 1440 y a esa anchura `.menu-toggle` es `display: none`.
    *

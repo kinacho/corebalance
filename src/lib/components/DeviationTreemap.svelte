@@ -560,7 +560,7 @@
 						width={cell.rect.w}
 						height={cell.rect.h}
 						fill={cell.fill}
-						stroke="rgba(5, 5, 10, 0.9)"
+						stroke="var(--chart-surface)"
 						stroke-width={unitsFor(2)}
 						rx={unitsFor(3)}
 					/>
@@ -661,8 +661,9 @@
 
 	/* La cabecera de bloque va sobre el fondo del panel, no sobre una celda, así
 	   que lleva tinta apagada: nombra la sección, no compite con los datos. */
+	/* Se pinta sobre la página, no dentro de una celda: en blanco fijo no existía en claro. */
 	.block-label {
-		fill: rgba(255, 255, 255, 0.5);
+		fill: var(--text-muted);
 		font-weight: 700;
 		/* ⚠️ Este valor está también en `BLOCK_LABEL_TRACKING`, arriba, y los dos
 		   tienen que ir a la vez: el ancho se estima en el guion y el espaciado entre

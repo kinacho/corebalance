@@ -1,4 +1,5 @@
-import type { DailyPoint, PerformanceSeries } from './types';
+import type { DailyPoint, PerformanceSeries, PositionTimeline } from './types';
+import { DAY_MS } from './dias';
 
 /**
  * Índice time-weighted base 100.
@@ -38,22 +39,46 @@ export function twrIndex(points: DailyPoint[]): number[] {
 }
 
 /**
- * Capital neto aportado día a día.
+ * Lo que habías puesto de tu bolsillo, neto, cada día de la ventana.
  *
- * Se ancla en el invertido actual y camina hacia atrás restando los flujos, en
- * lugar de acumular hacia delante desde un origen desconocido. Así la escalera
- * termina exactamente en la cifra que muestra la cabecera y las dos no se
- * contradicen.
+ * ⚠️ **Con libro se suma hacia delante desde cero; sin libro se camina hacia atrás desde el coste.**
+ * Lo segundo era lo único que había, y con una venta de por medio miente: quien compró por 1.000 €
+ * y vendió por 1.500 tiene hoy coste cero, y al deshacer la venta el gráfico decía que había puesto
+ * 1.500 € —una pérdida pintada en rojo sobre una inversión que ganó un 50 %—. Con el libro se sabe
+ * lo que entró y lo que salió, y no hay nada que deducir.
+ *
+ * Por eso puede no terminar en el «Invertido» de la cabecera, que es lo que costó lo que tienes
+ * hoy: se separan al vender o al traspasar con ganancia. Y puede ser negativo, si has sacado más de
+ * lo que pusiste.
  */
-export function investedSeries(points: DailyPoint[], currentInvested: number): number[] {
-	const invested = new Array(points.length).fill(0);
-	if (points.length === 0) return invested;
+export function aportadoDiario(
+	timelines: PositionTimeline[],
+	opciones: { days: number; hoy: number; costeDe: (ticker: string) => number }
+): number[] {
+	const { days, hoy, costeDe } = opciones;
+	const primerDia = hoy - (days - 1) * DAY_MS;
+	const total: number[] = new Array(days).fill(0);
 
-	invested[points.length - 1] = currentInvested;
-	for (let i = points.length - 1; i > 0; i--) {
-		invested[i - 1] = Math.max(0, invested[i] - points[i].netFlow);
+	for (const { ticker, segments, flows } of timelines) {
+		const movido: number[] = new Array(days).fill(0);
+		let antes = 0;
+		for (const flujo of flows) {
+			const i = Math.floor((flujo.date - primerDia) / DAY_MS);
+			if (i < 0) antes += flujo.amount;
+			else if (i < days) movido[i] += flujo.amount;
+		}
+		if (segments[0]?.source === 'ledger') {
+			let puesto = antes;
+			for (let i = 0; i < days; i++) total[i] += puesto += movido[i];
+		} else {
+			let puesto = costeDe(ticker);
+			for (let i = days - 1; i >= 0; i--) {
+				total[i] += puesto;
+				puesto = Math.max(0, puesto - movido[i]);
+			}
+		}
 	}
-	return invested;
+	return total;
 }
 
 interface PeriodFlow {
@@ -166,12 +191,12 @@ export function periodReturn(index: number[]): number {
  */
 export function buildPerformanceSeries(
 	points: DailyPoint[],
-	currentInvested: number,
+	invested: number[],
 	oldestKnownDate: string | null = null,
-	reconstructedWithIndexDays = 0
+	reconstructedWithIndexDays = 0,
+	reconstructedWithTrades = false
 ): PerformanceSeries {
 	const twr = twrIndex(points);
-	const invested = investedSeries(points, currentInvested);
 	const gain = points.map((point, i) => point.total - invested[i]);
 	const firstMeasuredIndex = points.findIndex((point) => !point.estimated);
 
@@ -190,6 +215,7 @@ export function buildPerformanceSeries(
 		firstMeasuredIndex,
 		measuredDays: medido ? points.length - firstMeasuredIndex : 0,
 		oldestKnownDate,
-		reconstructedWithIndexDays
+		reconstructedWithIndexDays,
+		reconstructedWithTrades
 	};
 }

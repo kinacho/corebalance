@@ -45,6 +45,8 @@ vi.mock('$lib/stores/portfolio.svelte', () => {
 			hasAnyHoldings: true,
 			/** Lo que no se puede valorar. `undefined` = todo tiene precio. */
 			globalUnpriced: undefined,
+			globalUncosted: 0,
+			preciosQueNoCuadran: [],
 			/**
 			 * ⚠️ Los tres estados llevan `positions`, y hace falta: el cajón de «hoy» los
 			 * recorre para ordenar lo que más mueve el día. Si el store dejara de
@@ -500,6 +502,35 @@ describe('HeroSummary — el cajón por cartera', () => {
 		expect(nombres).not.toContain('SXR8');
 
 		portfolio.portfolioState.positions = original;
+	});
+
+	it('avisa de los activos que no cuentan en la rentabilidad por no saber su coste', async () => {
+		const portfolio = await sembrarTresBloques();
+		portfolio.globalUncosted = 1;
+		const { container, rerender } = render(HeroSummary);
+		expect(container.querySelector('.aviso-sin-precio')?.textContent).toBe(
+			'Nos falta el coste medio de 1 activo: su ganancia no cuenta en la rentabilidad.'
+		);
+		portfolio.globalUncosted = 0;
+		await rerender({});
+	});
+
+	it('unos gastos que no se conocen no son un 0,00 %', async () => {
+		const portfolio = await sembrarTresBloques();
+		const { positions } = portfolio.portfolioState;
+		const texto = () => render(HeroSummary).container.querySelector('.efficiency')!.textContent!.replace(/\s+/g, ' ');
+		const conTer = (ter: number) =>
+			positions.map((p) => ({ ...p, totalValue: 7000, asset: { ...p.asset, ter, instrumentType: 'fund' as const } }));
+
+		portfolio.portfolioState.positions = conTer(0.002);
+		expect(texto()).not.toMatch(/≥|—/);
+		portfolio.portfolioState.positions = conTer(0);
+		expect(texto()).toContain('≥ 0,50');
+		portfolio.globalAnnualCost = 0;
+		expect(texto()).toContain('—');
+
+		portfolio.globalAnnualCost = 50;
+		portfolio.portfolioState.positions = positions;
 	});
 
 	it('y no dice nada cuando todo tiene precio', async () => {

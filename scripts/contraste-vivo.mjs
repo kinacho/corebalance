@@ -444,10 +444,12 @@ async function pasadaHover(page, etiqueta, tema) {
 }
 
 const nav = await chromium.launch();
+// Directo a vite y no por `npx`: en Windows eso mete una consola en medio, `kill()` cerraba solo
+// la consola y el servidor se quedaba abierto bloqueando el siguiente `vite preview`.
 const servidor = spawn(
-	process.platform === 'win32' ? 'npx.cmd' : 'npx',
-	['vite', 'preview', '--port', String(PORT), '--strictPort'],
-	{ cwd: ROOT, stdio: 'ignore', shell: process.platform === 'win32' }
+	process.execPath,
+	['node_modules/vite/bin/vite.js', 'preview', '--port', String(PORT), '--strictPort'],
+	{ cwd: ROOT, stdio: 'ignore' }
 );
 
 try {

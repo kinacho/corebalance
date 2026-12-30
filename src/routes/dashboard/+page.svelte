@@ -3,6 +3,7 @@
   import { onMount } from "svelte";
   import Header from "$lib/components/Header.svelte";
   import PortfolioSection from "$lib/components/PortfolioSection.svelte";
+  import PosicionesCerradas from "$lib/components/PosicionesCerradas.svelte";
   import HeroSummary from "$lib/components/HeroSummary.svelte";
   import DonutChart from "$lib/components/DonutChart.svelte";
   import HistoryChart from "$lib/components/HistoryChart.svelte";
@@ -53,8 +54,9 @@ import { formatCompactCurrency } from "$lib/chart-format";
     if (portfolio.isInitialized) {
       const bypassLanding = browser ? sessionStorage.getItem('bypassLanding') === 'true' : false;
       
-      // Espejo simétrico de la landing: permitimos estancia si es demo, usuario registrado o tiene activos
-      const hasSession = portfolio.isDemo || portfolio.user || portfolio.hasAnyHoldings;
+      // ⚠️ `tieneActivos` y no `hasAnyHoldings`: a quien había añadido sus fondos y aún no les
+      // había puesto participaciones, recargar lo echaba a la portada.
+      const hasSession = portfolio.isDemo || portfolio.user || portfolio.tieneActivos;
       
       if (!hasSession && !bypassLanding) {
         goto('/');
@@ -558,14 +560,14 @@ import { formatCompactCurrency } from "$lib/chart-format";
             title={`${$LL.db.reclassify_core()} (${portfolio.targetLabel})`}
             portfolioState={portfolio.portfolioState}
             loading={portfolio.loading}
-            skeletonCount={portfolio.coreAssets.length || 3}
+            skeletonCount={portfolio.coreActivos.length || 3}
           />
 
           <PortfolioSection
             title={$LL.db.reclassify_stocks()}
             portfolioState={portfolio.stockState}
             loading={portfolio.loading}
-            skeletonCount={portfolio.stockAssets.length || 2}
+            skeletonCount={portfolio.stockActivos.length || 2}
             marginTop={true}
           />
 
@@ -573,9 +575,13 @@ import { formatCompactCurrency } from "$lib/chart-format";
             title={$LL.db.reclassify_satellite()}
             portfolioState={portfolio.satelliteState}
             loading={portfolio.loading}
-            skeletonCount={portfolio.satelliteAssets.length || 2}
+            skeletonCount={portfolio.satelliteActivos.length || 2}
             marginTop={true}
           />
+
+          {#if portfolio.activosCerrados.length > 0}
+            <PosicionesCerradas />
+          {/if}
         </section>
 
         <!--
@@ -779,7 +785,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
   /* --- Navigation (Mobile) --- */
   .tabs-sticky-nav {
     position: sticky;
-    top: 4rem; /* Debajo del header */
+    top: calc(4rem + var(--alto-cinta)); /* Debajo del header */
     z-index: 90;
     /*
      * ⚠️ **Era `#05050a` a fuego, que es el valor de `--bg-primary` del tema
@@ -1455,7 +1461,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
      */
     .sidebar {
       position: sticky;
-      top: 6rem;
+      top: calc(6rem + var(--alto-cinta));
       display: flex;
       flex-direction: column;
       gap: 2.5rem;

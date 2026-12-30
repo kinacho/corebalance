@@ -36,6 +36,8 @@ export interface Movimiento {
 	currency: string;
 	fees: number;
 	fxRate: number;
+	/** Une las dos patas de un traspaso. */
+	transferId?: string;
 }
 
 export interface Semilla {

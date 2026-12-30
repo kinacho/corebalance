@@ -50,7 +50,7 @@ const CON_FLUJO_SOLO_ESTIMADO = [
 
 const store = {
 	isPrivate: false,
-	performanceSeries: buildPerformanceSeries(CON_FLUJO_MEDIDO, 9800)
+	performanceSeries: buildPerformanceSeries(CON_FLUJO_MEDIDO, CON_FLUJO_MEDIDO.map(() => 9800))
 };
 
 vi.mock('$lib/stores/portfolio.svelte', () => ({
@@ -66,7 +66,7 @@ async function renderPanel() {
 
 describe('TimingCost.svelte', () => {
 	it('declara sobre cuántos días reales están medidas las cifras', async () => {
-		store.performanceSeries = buildPerformanceSeries(CON_FLUJO_MEDIDO, 9800);
+		store.performanceSeries = buildPerformanceSeries(CON_FLUJO_MEDIDO, CON_FLUJO_MEDIDO.map(() => 9800));
 		const { container } = await renderPanel();
 
 		// Tres puntos no estimados de los cinco.
@@ -83,7 +83,7 @@ describe('TimingCost.svelte', () => {
 	 * el panel con él sería comparar dos números que no lo han visto.
 	 */
 	it('no compara cuando el único flujo cae en los días estimados', async () => {
-		store.performanceSeries = buildPerformanceSeries(CON_FLUJO_SOLO_ESTIMADO, 9800);
+		store.performanceSeries = buildPerformanceSeries(CON_FLUJO_SOLO_ESTIMADO, CON_FLUJO_SOLO_ESTIMADO.map(() => 9800));
 		const { container } = await renderPanel();
 
 		expect(container.textContent).toContain('Hace falta al menos una aportación');
@@ -91,7 +91,7 @@ describe('TimingCost.svelte', () => {
 	});
 
 	it('con cifras medidas enseña las tres casillas y la diferencia', async () => {
-		store.performanceSeries = buildPerformanceSeries(CON_FLUJO_MEDIDO, 9800);
+		store.performanceSeries = buildPerformanceSeries(CON_FLUJO_MEDIDO, CON_FLUJO_MEDIDO.map(() => 9800));
 		const { container } = await renderPanel();
 
 		expect(container.querySelectorAll('.figure')).toHaveLength(3);
