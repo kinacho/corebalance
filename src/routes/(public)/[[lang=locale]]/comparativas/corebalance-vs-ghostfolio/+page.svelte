@@ -565,7 +565,7 @@
 
   .highlight-card {
     background: rgba(16, 185, 129, 0.04);
-    border-color: rgba(16, 185, 129, 0.15);
+    border-color: var(--border-strong);
   }
 
   .highlight-card h4 {
