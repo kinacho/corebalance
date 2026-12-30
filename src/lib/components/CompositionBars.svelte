@@ -180,7 +180,7 @@
 	}
 
 	.block-name {
-		font-size: 0.64rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		letter-spacing: 0.1em;
 		text-transform: uppercase;
@@ -191,7 +191,7 @@
 	}
 
 	.block-weight {
-		font-size: 0.72rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		color: var(--text-muted);
 		flex-shrink: 0;
@@ -211,7 +211,7 @@
 	}
 
 	.row-name {
-		font-size: 0.78rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		color: var(--text-primary);
 		overflow: hidden;
@@ -220,7 +220,7 @@
 	}
 
 	.row-dev {
-		font-size: 0.68rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		text-align: right;
 		white-space: nowrap;
@@ -229,7 +229,7 @@
 	.row-track {
 		position: relative;
 		height: 11px;
-		border-radius: 4px;
+		border-radius: var(--radio-s);
 		background: var(--bg-card-hover);
 	}
 
@@ -237,7 +237,7 @@
 		position: absolute;
 		top: -3px;
 		height: 17px;
-		border-radius: 4px;
+		border-radius: var(--radio-s);
 		background: color-mix(in srgb, var(--text-primary) 13%, transparent);
 	}
 
@@ -246,7 +246,7 @@
 		top: 0;
 		left: 0;
 		height: 11px;
-		border-radius: 4px;
+		border-radius: var(--radio-s);
 		/* Sin degradado ni halo: el relleno es el dato. */
 	}
 
@@ -261,7 +261,7 @@
 	}
 
 	.row-pct {
-		font-size: 0.76rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		color: var(--text-primary);
 		text-align: right;
@@ -279,7 +279,7 @@
 		display: flex;
 		align-items: center;
 		gap: 0.4rem;
-		font-size: 0.66rem;
+		font-size: var(--texto-xs);
 		font-weight: 600;
 		color: var(--text-muted);
 	}
@@ -304,7 +304,7 @@
 
 	.empty {
 		margin: 0;
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		color: var(--text-muted);
 	}
 </style>

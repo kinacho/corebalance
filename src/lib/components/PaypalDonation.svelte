@@ -46,7 +46,7 @@
 	}
 
 	.donation-label {
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		color: var(--text-faint);
 		text-transform: uppercase;
@@ -67,9 +67,9 @@
 		padding: 0.5rem 0.75rem;
 		background: rgba(16, 185, 129, 0.08);
 		border: 1px solid rgba(16, 185, 129, 0.2);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		color: var(--accent-green-ink);
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		text-decoration: none;
 		transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -78,7 +78,6 @@
 	.amount-chip:hover {
 		background: rgba(16, 185, 129, 0.15);
 		border-color: var(--accent-green);
-		transform: translateY(-2px);
 		box-shadow: 0 4px 12px rgba(16, 185, 129, 0.1);
 	}
 
@@ -89,7 +88,7 @@
 		padding: 0.5rem 1rem;
 		background: rgba(0, 112, 186, 0.08);
 		border: 1px solid rgba(0, 112, 186, 0.2);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		/*
 		 * ⚠️ El azul de PayPal es de marca, así que no puede cambiar de tono — pero
 		 * `#0070ba` da 3,19:1 sobre oscuro y su versión clara `#4aa8e0` da 2,4:1
@@ -99,7 +98,7 @@
 		 * misma razón: aquí tampoco puede haber un token por marca.
 		 */
 		color: color-mix(in srgb, #0070ba 72%, var(--text-primary));
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		text-decoration: none;
 		transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -108,7 +107,6 @@
 	.paypal-btn:hover {
 		background: rgba(0, 112, 186, 0.15);
 		border-color: #0070ba;
-		transform: translateY(-2px);
 		box-shadow: 0 4px 12px rgba(0, 112, 186, 0.1);
 	}
 

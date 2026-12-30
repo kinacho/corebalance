@@ -21,9 +21,9 @@
  * atrás, se encuentra un dashboard vacío. Y como es una SPA, al volver se remonta todo el
  * estado local (pestaña activa, mapas plegados o ampliados, rango del histórico).
  *
- * **Ocho de los doce paneles.** Los cuatro que quedan fuera, con su motivo:
+ * **Ocho de los once paneles.** Los tres que quedan fuera, con su motivo:
  *
- * - `CompositionBars`, `DonutChart` y `Projections` no tienen lección que los explique.
+ * - `CompositionBars` y `Projections` no tienen lección que los explique.
  * - ⚠️ **`HistoryChart` la tiene y se queda fuera igual.** Su pareja sería `twr-vs-mwr`, que
  *   es la lección *anterior* a `el-coste-del-timing` en el mismo curso y sobre el mismo
  *   asunto —la diferencia entre lo que rindió tu cartera y lo que rendiste tú—, y

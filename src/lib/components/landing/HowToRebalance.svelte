@@ -108,20 +108,6 @@
     }
   }
 
-  /* Efecto de brillo de fondo */
-  .howto-section::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, rgba(59, 130, 246, 0.03) 0%, transparent 70%);
-    z-index: 0;
-    pointer-events: none;
-  }
-
   .container {
     max-width: 1200px;
     margin: 0 auto;
@@ -145,7 +131,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    font-size: 0.8rem;
+    font-size: var(--texto-s);
     margin-bottom: 1rem;
     display: block;
   }
@@ -160,15 +146,12 @@
   }
 
   .text-gradient {
-    background: linear-gradient(135deg, var(--accent-blue) 0%, #1d4ed8 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--accent-blue-ink);
   }
 
   .section-desc {
     color: var(--text-muted);
-    font-size: 1rem;
+    font-size: var(--texto-base);
     max-width: 700px;
     margin: 0 auto;
     line-height: 1.6;
@@ -176,7 +159,7 @@
 
   @media (min-width: 768px) {
     .section-desc {
-      font-size: 1.1rem;
+      font-size: var(--texto-l);
     }
   }
 
@@ -202,7 +185,7 @@
     background: rgba(255, 255, 255, 0.01);
     border: 1px solid var(--border-subtle);
     padding: 1.5rem;
-    border-radius: 20px;
+    border-radius: var(--radio-l);
     transition: all 0.3s ease;
   }
 
@@ -215,14 +198,13 @@
   }
 
   .howto-step:hover {
-    transform: translateY(-4px);
     background: var(--bg-card);
     border-color: rgba(59, 130, 246, 0.2);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
   }
 
   .step-badge {
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.2) 100%);
+    background: rgba(59, 130, 246, 0.1);
     border: 1px solid rgba(59, 130, 246, 0.3);
     color: var(--accent-blue-ink);
     width: 40px;
@@ -232,7 +214,7 @@
     justify-content: center;
     border-radius: 50%;
     font-weight: 800;
-    font-size: 1.1rem;
+    font-size: var(--texto-l);
     flex-shrink: 0;
     box-shadow: 0 0 15px rgba(59, 130, 246, 0.15);
   }
@@ -241,34 +223,34 @@
     .step-badge {
       width: 48px;
       height: 48px;
-      font-size: 1.25rem;
+      font-size: var(--texto-xl);
     }
   }
 
   .step-body h3 {
     color: var(--text-primary);
-    font-size: 1.1rem;
+    font-size: var(--texto-l);
     font-weight: 700;
     margin: 0 0 0.5rem 0;
   }
 
   @media (min-width: 480px) {
     .step-body h3 {
-      font-size: 1.2rem;
+      font-size: var(--texto-l);
       margin-bottom: 0.75rem;
     }
   }
 
   .step-body p {
     color: var(--text-muted);
-    font-size: 0.9rem;
+    font-size: var(--texto-m);
     line-height: 1.6;
     margin: 0;
   }
 
   @media (min-width: 480px) {
     .step-body p {
-      font-size: 0.95rem;
+      font-size: var(--texto-base);
     }
   }
 
@@ -276,10 +258,10 @@
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.03) 0%, rgba(96, 165, 250, 0.01) 100%);
+    background: rgba(59, 130, 246, 0.03);
     border: 1px solid rgba(59, 130, 246, 0.15);
     padding: 1.5rem;
-    border-radius: 20px;
+    border-radius: var(--radio-l);
     max-width: 900px;
     margin: 0 auto;
     align-items: flex-start;
@@ -294,20 +276,20 @@
   }
 
   .note-icon {
-    font-size: 1.75rem;
+    font-size: var(--titulo-s);
     line-height: 1;
   }
 
   .note-content h4 {
     color: var(--text-primary);
-    font-size: 1.1rem;
+    font-size: var(--texto-l);
     font-weight: 700;
     margin: 0 0 0.5rem 0;
   }
 
   .note-content p {
     color: var(--text-muted);
-    font-size: 0.9rem;
+    font-size: var(--texto-m);
     line-height: 1.6;
     margin: 0;
   }

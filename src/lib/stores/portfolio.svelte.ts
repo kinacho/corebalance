@@ -776,14 +776,6 @@ export class PortfolioStore {
 	});
 
 
-	moodColor = $derived.by(() => {
-		if (this.globalDailyChangePercent > 0.005) return '#10b981';
-		if (this.globalDailyChangePercent > 0) return '#34d399';
-		if (this.globalDailyChangePercent < -0.005) return '#f43f5e';
-		if (this.globalDailyChangePercent < 0) return '#f59e0b';
-		return '#6366f1';
-	});
-
 	rebalanceResult: RebalanceResult | null = $derived(this.contribution > 0 && Object.keys(this.prices).length > 0 ? calculateRebalance(this.coreActivos, this.effectiveHoldings, this.pricesWithFx, this.contribution) : null);
 	/** Hay algo que perder: activos añadidos, aunque aún no tengan participaciones. */
 	tieneActivos = $derived(this.coreAssets.length + this.satelliteAssets.length + this.stockAssets.length > 0);

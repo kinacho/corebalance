@@ -103,7 +103,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    font-size: 0.8rem;
+    font-size: var(--texto-s);
     margin-bottom: 1rem;
     display: block;
   }
@@ -118,22 +118,19 @@
   }
 
   .text-gradient {
-    background: linear-gradient(135deg, var(--accent-blue) 0%, #1d4ed8 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--accent-blue-ink);
   }
 
   .section-header p {
     color: var(--text-muted);
-    font-size: 1rem;
+    font-size: var(--texto-base);
     max-width: 600px;
     margin: 0 auto;
   }
 
   @media (min-width: 768px) {
     .section-header p {
-      font-size: 1.1rem;
+      font-size: var(--texto-l);
     }
   }
 
@@ -153,37 +150,36 @@
     background: var(--bg-elevated);
     border: 1px solid var(--border-subtle);
     padding: 1.5rem;
-    border-radius: 20px;
+    border-radius: var(--radio-l);
     transition: all 0.3s ease;
   }
 
   @media (min-width: 768px) {
     .feature-card {
       padding: 2.5rem;
-      border-radius: 24px;
+      border-radius: var(--radio-l);
     }
   }
 
   .feature-card:hover {
-    transform: translateY(-5px);
     border-color: rgba(59, 130, 246, 0.3);
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
   }
 
   .icon {
-    font-size: 2rem;
+    font-size: var(--titulo-m);
     margin-bottom: 1rem;
   }
 
   @media (min-width: 768px) {
     .icon {
-      font-size: 2.5rem;
+      font-size: var(--titulo-l);
       margin-bottom: 1.5rem;
     }
   }
 
   h3 {
-    font-size: 1.15rem;
+    font-size: var(--texto-l);
     font-weight: 700;
     margin-bottom: 0.75rem;
     color: var(--text-primary);
@@ -191,7 +187,7 @@
 
   @media (min-width: 768px) {
     h3 {
-      font-size: 1.25rem;
+      font-size: var(--texto-xl);
       margin-bottom: 1rem;
     }
   }
@@ -200,12 +196,12 @@
     color: var(--text-muted);
     line-height: 1.6;
     margin: 0;
-    font-size: 0.9rem;
+    font-size: var(--texto-m);
   }
 
   @media (min-width: 768px) {
     .feature-card p {
-      font-size: 0.95rem;
+      font-size: var(--texto-base);
     }
   }
 </style>

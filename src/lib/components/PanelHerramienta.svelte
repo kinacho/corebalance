@@ -125,7 +125,7 @@
 	.panel {
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
-		border-radius: 20px;
+		border-radius: var(--radio-l);
 		overflow: hidden;
 		transition: border-color 0.3s ease;
 		/*
@@ -168,7 +168,7 @@
 		align-items: center;
 		justify-content: center;
 		background: var(--bg-card-hover);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		color: var(--accent-blue-ink);
 	}
 
@@ -184,7 +184,7 @@
 	}
 
 	.panel-title {
-		font-size: 1rem;
+		font-size: var(--texto-base);
 		font-weight: 700;
 		color: var(--text-primary);
 		margin: 0;
@@ -192,7 +192,7 @@
 	}
 
 	.panel-subtitle {
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		color: var(--text-muted);
 		margin: 0.1rem 0 0 0;
 	}

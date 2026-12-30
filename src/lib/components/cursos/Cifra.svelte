@@ -35,7 +35,7 @@
 	.cifra {
 		padding: 1rem 1.1rem;
 		border: 1px solid var(--border-subtle);
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		background: var(--bg-card);
 		/* Nivel objeto. En claro la sombra es lo que despega la tarjeta de una página
 		   casi blanca, donde el borde cargaba solo; en oscuro `--card-shadow` es negro
@@ -64,14 +64,14 @@
 	}
 	.etiqueta {
 		margin: 0;
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		line-height: 1.35;
 		color: var(--text-primary);
 	}
 	.matiz {
 		margin: 0.35rem 0 0;
-		font-size: 0.76rem;
+		font-size: var(--texto-s);
 		line-height: 1.45;
 		color: var(--text-muted);
 	}

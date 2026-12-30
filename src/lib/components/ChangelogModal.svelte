@@ -293,8 +293,6 @@
 		position: fixed;
 		inset: 0;
 		background: var(--bg-scrim);
-		backdrop-filter: blur(12px);
-		-webkit-backdrop-filter: blur(12px);
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -308,10 +306,8 @@
 		max-width: 600px;
 		max-height: 80vh;
 		background: var(--bg-overlay);
-		backdrop-filter: blur(24px) saturate(200%);
-		-webkit-backdrop-filter: blur(24px) saturate(200%);
 		border: 1px solid var(--border-subtle);
-		border-radius: 20px;
+		border-radius: var(--radio-l);
 		box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(59, 130, 246, 0.05);
 		display: flex;
 		flex-direction: column;
@@ -344,11 +340,11 @@
 	}
 
 	.changelog-icon {
-		font-size: 1.3rem;
+		font-size: var(--texto-xl);
 	}
 
 	.changelog-title {
-		font-size: 1.2rem;
+		font-size: var(--texto-l);
 		font-weight: 800;
 		color: var(--text-primary);
 		margin: 0;
@@ -358,7 +354,7 @@
 		background: transparent;
 		border: none;
 		color: var(--text-faint);
-		font-size: 1.2rem;
+		font-size: var(--texto-l);
 		cursor: pointer;
 		transition: all 0.2s;
 		width: 32px;
@@ -420,16 +416,16 @@
 	}
 
 	.version-label {
-		font-size: 1.15rem;
+		font-size: var(--texto-l);
 		font-weight: 800;
 		color: var(--text-primary);
 	}
 
 	.version-badge {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		padding: 0.15rem 0.4rem;
-		border-radius: 100px;
+		border-radius: var(--radio-full);
 	}
 
 	.timeline-dot {
@@ -445,7 +441,7 @@
 	.timeline-content-card {
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
-		border-radius: 14px;
+		border-radius: var(--radio-m);
 		padding: 1rem;
 		transition: all 0.2s;
 	}
@@ -460,7 +456,7 @@
 	}
 
 	.release-date {
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		color: var(--text-faint);
 	}
@@ -474,7 +470,7 @@
 	}
 
 	.changes-list li {
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		color: var(--text-secondary);
 		line-height: 1.4;
 	}
@@ -488,7 +484,7 @@
 		font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 		font-size: 0.92em;
 		padding: 0.05rem 0.3rem;
-		border-radius: 5px;
+		border-radius: var(--radio-s);
 		background: var(--bg-card-hover);
 		color: var(--text-primary);
 	}
@@ -506,9 +502,9 @@
 		background: var(--accent-blue);
 		color: var(--text-on-accent);
 		border: none;
-		border-radius: 10px;
+		border-radius: var(--radio-m);
 		font-weight: 700;
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		cursor: pointer;
 		transition: all 0.2s;
 		box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
@@ -516,7 +512,6 @@
 
 	.btn-primary:hover {
 		background: var(--accent-blue);
-		transform: translateY(-1px);
 		box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
 	}
 

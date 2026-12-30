@@ -342,16 +342,16 @@
 		display: flex;
 		gap: 0.25rem;
 		background: var(--bg-card-hover);
-		border-radius: 999px;
+		border-radius: var(--radio-full);
 		padding: 0.2rem;
 		align-self: flex-start;
 	}
 
 	.mode-btn {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		padding: 0.3rem 0.7rem;
-		border-radius: 999px;
+		border-radius: var(--radio-full);
 		border: none;
 		background: none;
 		color: var(--text-muted);
@@ -367,7 +367,7 @@
 	.map {
 		width: 100%;
 		height: auto;
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		display: block;
 		/* La proporción la fija el atributo `style` en línea, porque cambia con el
 		   ancho de pantalla y el viewBox no se puede tocar desde una media query. */
@@ -403,7 +403,7 @@
 		grid-template-columns: 9px minmax(80px, 1fr) 2fr auto;
 		align-items: center;
 		gap: 0.5rem;
-		font-size: 0.72rem;
+		font-size: var(--texto-xs);
 	}
 
 	/* La muestra de color es lo que ata cada fila a su rectángulo del mapa. Sin
@@ -426,15 +426,15 @@
 	.rank-bar {
 		height: 6px;
 		background: var(--bg-card-hover);
-		border-radius: 999px;
+		border-radius: var(--radio-full);
 		overflow: hidden;
 	}
 
 	.rank-bar i {
 		display: block;
 		height: 100%;
-		background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
-		border-radius: 999px;
+		background: var(--accent-blue);
+		border-radius: var(--radio-full);
 	}
 
 	.rank-pct {
@@ -449,7 +449,7 @@
 	}
 
 	.notes-summary {
-		font-size: 0.68rem;
+		font-size: var(--texto-xs);
 		color: var(--text-muted);
 		cursor: pointer;
 		list-style: none;
@@ -465,7 +465,7 @@
 
 	.notes-summary::before {
 		content: '▸';
-		font-size: 0.6rem;
+		font-size: var(--text-micro);
 		transition: transform 0.2s ease;
 	}
 
@@ -481,7 +481,7 @@
 	}
 
 	.note {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		color: var(--text-muted);
 		margin: 0;
 		line-height: 1.5;
@@ -493,12 +493,12 @@
 	}
 
 	.empty {
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		color: var(--text-muted);
 		margin: 0;
 		padding: 1rem;
 		background: var(--bg-card-hover);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 	}
 
 	@media (max-width: 640px) {
@@ -511,14 +511,14 @@
 		.mode-btn {
 			flex: 1;
 			padding: 0.55rem 0.5rem;
-			font-size: 0.72rem;
+			font-size: var(--texto-xs);
 		}
 
 		.rank-row {
 			/* Sin la barra: en 340 px de ancho robaba sitio al nombre, que es lo
 			   que hay que poder leer. */
 			grid-template-columns: 9px 1fr auto;
-			font-size: 0.78rem;
+			font-size: var(--texto-s);
 			gap: 0.55rem;
 		}
 
@@ -527,7 +527,7 @@
 		}
 
 		.note {
-			font-size: 0.68rem;
+			font-size: var(--texto-xs);
 		}
 	}
 </style>

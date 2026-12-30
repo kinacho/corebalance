@@ -44,6 +44,7 @@
 	const anchoDe = (valor: number) => (mayor > 0 ? Math.max(2, (valor / mayor) * 100) : 0);
 </script>
 
+{#if datos.empresas.length > 0}
 <PanelHerramienta
 	id="tour-concentracion"
 	titulo={$LL.concentracion.title()}
@@ -70,9 +71,6 @@
 	     dentro es HTML inválido, además de robarle el clic. -->
 	<LeccionDelPanel panel="concentracion" />
 
-				{#if datos.empresas.length === 0}
-					<p class="empty">{$LL.concentracion.empty()}</p>
-				{:else}
 					{#if datos.valorSolapado > 0}
 						<p class="titular">
 							{$LL.concentracion.headline({
@@ -202,29 +200,21 @@
 							<p class="nota">{$LL.concentracion.disclaimer()}</p>
 						</div>
 					</details>
-				{/if}
 </PanelHerramienta>
+{/if}
 
 <style>
 	/* El armazón plegable vive en `PanelHerramienta.svelte`; aquí solo el contenido. */
-	.empty {
-		font-size: 0.85rem;
-		color: var(--text-muted);
-		margin: 0;
-		padding: 1rem;
-		background: var(--bg-card-hover);
-		border-radius: 12px;
-	}
 
 	.titular {
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		line-height: 1.5;
 		color: var(--text-primary);
 		margin: 0;
 		padding: 0.9rem 1rem;
 		background: var(--tint-warn);
 		border: 1px solid var(--tint-warn-line);
-		border-radius: 14px;
+		border-radius: var(--radio-m);
 	}
 
 	.titular.sin {
@@ -234,7 +224,7 @@
 	}
 
 	.section-heading {
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
@@ -255,7 +245,7 @@
 		padding: 0.7rem 0.8rem;
 		background: var(--bg-card-hover);
 		border: 1px solid transparent;
-		border-radius: 14px;
+		border-radius: var(--radio-m);
 	}
 
 	/* La fila solapada se marca con borde, no con otro color de texto: el color de
@@ -272,7 +262,7 @@
 	}
 
 	.emp-nombre {
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-weight: 600;
 		color: var(--text-primary);
 		overflow: hidden;
@@ -282,7 +272,7 @@
 	}
 
 	.emp-pct {
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		color: var(--text-secondary);
 		white-space: nowrap;
 		flex-shrink: 0;
@@ -300,7 +290,7 @@
 		min-width: 0;
 		height: 6px;
 		background: var(--bg-elevated);
-		border-radius: 999px;
+		border-radius: var(--radio-full);
 		overflow: hidden;
 	}
 
@@ -308,11 +298,11 @@
 		display: block;
 		height: 100%;
 		background: var(--accent-blue);
-		border-radius: 999px;
+		border-radius: var(--radio-full);
 	}
 
 	.emp-valor {
-		font-size: 0.78rem;
+		font-size: var(--texto-s);
 		color: var(--text-secondary);
 		white-space: nowrap;
 		flex-shrink: 0;
@@ -346,13 +336,13 @@
 	}
 
 	.par {
-		font-size: 0.78rem;
+		font-size: var(--texto-s);
 		line-height: 1.5;
 		color: var(--text-secondary);
 		margin: 0 0 0.6rem 0;
 		padding: 0.7rem 0.8rem;
 		background: var(--bg-card-hover);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 	}
 
 	.par-nota {
@@ -366,12 +356,12 @@
 		align-self: flex-start;
 		margin-top: 0.7rem;
 		padding: 0.4rem 0.8rem;
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		color: var(--accent-blue-ink);
 		background: var(--bg-card-hover);
 		border: 1px solid var(--border-subtle);
-		border-radius: 999px;
+		border-radius: var(--radio-full);
 		cursor: pointer;
 	}
 
@@ -380,7 +370,7 @@
 	}
 
 	.nota {
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		color: var(--text-muted);
 		margin: 0;
 		line-height: 1.5;
@@ -396,7 +386,7 @@
 	}
 
 	.notas-summary {
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		font-weight: 600;
 		color: var(--text-muted);
 		cursor: pointer;

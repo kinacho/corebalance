@@ -207,16 +207,16 @@
 	}
 	input {
 		padding: 0.7rem 0.85rem;
-		border-radius: 10px;
+		border-radius: var(--radio-m);
 		border: 1px solid rgba(255, 255, 255, 0.14);
 		background: var(--bg-card);
 		color: var(--text-primary);
-		font-size: 1rem;
+		font-size: var(--texto-base);
 		font-variant-numeric: tabular-nums;
 	}
 	.destacada {
 		padding: 1.5rem;
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		border: 1px solid var(--border-subtle);
 		background: var(--bg-card);
 		margin-bottom: 1.5rem;
@@ -238,7 +238,7 @@
 	.pie {
 		margin: 0;
 		color: var(--text-muted);
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 	}
 	table {
 		width: 100%;
@@ -250,7 +250,7 @@
 		padding: 0.7rem 0.5rem;
 		text-align: right;
 		border-bottom: 1px solid var(--border-subtle);
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 	}
 	thead th,
 	tbody th {
@@ -272,12 +272,12 @@
 	.letra,
 	.siguiente {
 		margin-top: 2.5rem;
-		font-size: 0.88rem;
+		font-size: var(--texto-m);
 		color: var(--text-muted);
 		line-height: 1.7;
 	}
 	.letra h2 {
-		font-size: 0.95rem;
+		font-size: var(--texto-base);
 		text-transform: uppercase;
 		letter-spacing: 0.06em;
 		margin: 0 0 0.75rem;

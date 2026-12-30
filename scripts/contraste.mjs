@@ -43,10 +43,8 @@ export const UMBRAL_AA = 4.5;
 /**
  * Los fondos contra los que se mide, por tema.
  *
- * Tres por tema y no uno: una tarjeta no es el fondo de página, y la malla del
- * fondo cambia de color con el P&L del día (`+layout.svelte` inyecta
- * `--bg-mesh-*`), así que el peor caso realista es su zona más clara. Se exige el
- * umbral contra **el peor de los tres**.
+ * Tres por tema y no uno: la página, la tarjeta y la superficie más clara que se pone
+ * encima de una tarjeta. Se exige el umbral contra **el peor de los tres**.
  */
 export const FONDOS = {
 	dark: ['#05050a', '#0d0d12', '#131f2e'],

@@ -456,7 +456,7 @@
 		gap: 1.5rem;
 		padding: 1.25rem;
 		background: var(--bg-card-hover);
-		border-radius: 20px;
+		border-radius: var(--radio-l);
 		border: 1px solid var(--border-subtle);
 	}
 
@@ -473,7 +473,7 @@
 	}
 
 	.control-label {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		color: var(--text-faint);
 		text-transform: uppercase;
@@ -481,7 +481,7 @@
 	}
 
 	.control-value {
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--accent-blue-ink);
 	}
@@ -492,7 +492,7 @@
 		width: 100%;
 		height: 4px;
 		background: var(--track);
-		border-radius: 10px;
+		border-radius: var(--radio-m);
 		outline: none;
 		touch-action: pan-y pinch-zoom;
 	}
@@ -510,7 +510,7 @@
 	.results-card {
 		padding: 1.25rem;
 		background: var(--bg-card);
-		border-radius: 20px;
+		border-radius: var(--radio-l);
 		border: 1px solid var(--border-subtle);
 	}
 
@@ -522,14 +522,14 @@
 	}
 
 	.metric-label {
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		color: var(--text-faint);
 		display: block;
 		margin-bottom: 0.5rem;
 	}
 
 	.metric-value {
-		font-size: 1.75rem;
+		font-size: var(--titulo-s);
 		font-weight: 800;
 		color: var(--text-primary);
 		letter-spacing: -0.02em;
@@ -548,12 +548,12 @@
 	}
 
 	.sub-label {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		color: var(--text-faint);
 	}
 
 	.sub-value {
-		font-size: 0.95rem;
+		font-size: var(--texto-base);
 		font-weight: 700;
 		color: var(--text-primary);
 	}
@@ -578,7 +578,7 @@
 		display: flex;
 		align-items: center;
 		gap: 0.4rem;
-		font-size: 0.68rem;
+		font-size: var(--texto-xs);
 		font-weight: 600;
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
@@ -609,7 +609,7 @@
 
 	.metric-range {
 		margin: 0.5rem 0 0;
-		font-size: 0.72rem;
+		font-size: var(--texto-xs);
 		line-height: 1.45;
 		color: var(--text-muted);
 	}
@@ -651,16 +651,16 @@
 		padding: 0.5rem 0.7rem;
 		background: var(--bg-overlay);
 		border: 1px solid var(--border-subtle);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		pointer-events: none;
 		white-space: nowrap;
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		color: var(--text-primary);
 		z-index: 2;
 	}
 
 	.chart-tooltip strong {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
 		color: var(--text-muted);
@@ -669,11 +669,11 @@
 
 	.tooltip-part {
 		color: var(--text-muted);
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 	}
 
 	.legal-footer {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		color: var(--text-faint);
 		text-align: center;
 		font-style: italic;
@@ -698,9 +698,9 @@
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
 		color: var(--text-secondary);
-		border-radius: 99px;
+		border-radius: var(--radio-full);
 		padding: 0.4rem 0.8rem;
-		font-size: 0.72rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		cursor: pointer;
 		transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -722,7 +722,7 @@
 		align-items: center;
 		background: var(--bg-card-hover);
 		border: 1px solid var(--border-subtle);
-		border-radius: 10px;
+		border-radius: var(--radio-m);
 		padding: 0.25rem 0.5rem 0.25rem 0.75rem;
 		margin-left: 0.5rem;
 		height: 28px;
@@ -733,7 +733,7 @@
 		background: transparent;
 		border: none;
 		color: var(--text-primary);
-		font-size: 0.78rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		outline: none;
 		text-align: right;
@@ -749,7 +749,7 @@
 	}
 
 	.currency-symbol {
-		font-size: 0.72rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		color: var(--text-muted);
 		margin-left: 0.2rem;

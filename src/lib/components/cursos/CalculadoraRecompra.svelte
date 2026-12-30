@@ -74,7 +74,7 @@
 		margin: 2rem 0;
 		padding: 1.35rem;
 		border: 1px solid var(--border-subtle);
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		/* Ver `CalculadoraAccDist`: blanco al 2,5 % no es superficie en tema claro. */
 		background: var(--bg-card);
 	}
@@ -88,11 +88,11 @@
 		flex: 1;
 		min-width: 140px;
 		padding: 0.6rem 0.8rem;
-		border-radius: 10px;
+		border-radius: var(--radio-m);
 		border: 1px solid var(--border-subtle);
 		background: transparent;
 		color: var(--text-muted);
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-weight: 600;
 		cursor: pointer;
 		font-family: inherit;
@@ -114,24 +114,24 @@
 		gap: 0.3rem;
 	}
 	label span {
-		font-size: 0.66rem;
+		font-size: var(--texto-xs);
 		text-transform: uppercase;
 		letter-spacing: 0.06em;
 		color: var(--text-muted);
 	}
 	input {
 		padding: 0.55rem 0.7rem;
-		border-radius: 9px;
+		border-radius: var(--radio-m);
 		border: 1px solid var(--border-subtle);
 		/* Un peldaño por debajo de la tarjeta; ver `CalculadoraAccDist`. */
 		background: var(--bg-card-hover);
 		color: var(--text-primary);
-		font-size: 0.95rem;
+		font-size: var(--texto-base);
 		width: 100%;
 	}
 	.espera {
 		margin: 0;
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		color: var(--text-muted);
 	}
 	.salida {
@@ -141,7 +141,7 @@
 	}
 	.etiqueta {
 		margin: 0 0 0.3rem;
-		font-size: 0.66rem;
+		font-size: var(--texto-xs);
 		text-transform: uppercase;
 		letter-spacing: 0.08em;
 		color: var(--text-muted);
@@ -158,14 +158,14 @@
 	}
 	.pie {
 		margin: 0;
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		color: var(--text-muted);
 	}
 	.veredicto {
 		margin: 0.9rem 0 0;
 		padding-top: 0.9rem;
 		border-top: 1px solid var(--border-subtle);
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		color: var(--text-primary);
 	}
 </style>

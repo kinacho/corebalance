@@ -104,7 +104,6 @@
 />
 
 <div class="author-page">
-	<div class="background-mesh"></div>
 
 	<LandingNavBar onStart={() => goto($link('/'))} />
 
@@ -196,7 +195,7 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.5rem;
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		color: var(--text-muted);
 		margin-bottom: 2.5rem;
 	}
@@ -224,7 +223,7 @@
 		font-weight: 700;
 		text-transform: uppercase;
 		letter-spacing: 0.1em;
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		display: block;
 		margin-bottom: 0.75rem;
 	}
@@ -240,7 +239,7 @@
 
 	.job-title {
 		color: var(--text-secondary);
-		font-size: 1.05rem;
+		font-size: var(--texto-base);
 		margin: 0 0 1.25rem;
 	}
 
@@ -252,13 +251,13 @@
 	}
 
 	.author-links a {
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-weight: 600;
 		color: var(--accent-blue-ink);
 		background: rgba(59, 130, 246, 0.1);
 		border: 1px solid rgba(59, 130, 246, 0.2);
 		padding: 0.45rem 0.9rem;
-		border-radius: 9999px;
+		border-radius: var(--radio-full);
 		text-decoration: none;
 		transition: all 0.2s ease;
 	}
@@ -269,14 +268,14 @@
 	}
 
 	.bio p {
-		font-size: 1.05rem;
+		font-size: var(--texto-base);
 		line-height: 1.8;
 		color: var(--text-secondary);
 		margin: 0 0 1.25rem;
 	}
 
 	h2 {
-		font-size: 1.25rem;
+		font-size: var(--texto-xl);
 		font-weight: 800;
 		color: var(--text-primary);
 		letter-spacing: -0.01em;
@@ -293,37 +292,37 @@
 	}
 
 	.topic-list li {
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		color: var(--accent-violet-ink);
 		background: rgba(139, 92, 246, 0.1);
 		padding: 0.3rem 0.75rem;
-		border-radius: 9999px;
+		border-radius: var(--radio-full);
 	}
 
 	.disclaimer {
 		margin-top: 3rem;
 		padding: 1.5rem;
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		border: 1px solid var(--border-subtle);
 		background: var(--bg-card);
 	}
 
 	.disclaimer h2 {
 		margin: 0 0 0.5rem;
-		font-size: 1rem;
+		font-size: var(--texto-base);
 	}
 
 	.disclaimer p {
 		margin: 0;
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		line-height: 1.65;
 		color: var(--text-secondary);
 	}
 
 	.posts-subtitle {
 		color: var(--text-muted);
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		margin: -0.5rem 0 1.25rem;
 	}
 
@@ -341,7 +340,7 @@
 		flex-direction: column;
 		gap: 0.25rem;
 		padding: 1rem 1.25rem;
-		border-radius: 14px;
+		border-radius: var(--radio-m);
 		border: 1px solid var(--border-subtle);
 		background: var(--bg-card);
 		text-decoration: none;
@@ -356,12 +355,12 @@
 	.post-title {
 		font-weight: 700;
 		color: var(--text-primary);
-		font-size: 0.98rem;
+		font-size: var(--texto-base);
 		line-height: 1.4;
 	}
 
 	.post-meta {
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		color: var(--text-muted);
 	}
 </style>

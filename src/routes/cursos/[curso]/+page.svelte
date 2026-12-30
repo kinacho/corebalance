@@ -137,7 +137,7 @@
 		margin: 0 0 1.75rem;
 		padding: 2.5rem 1.75rem 2.25rem;
 		border: 1px solid var(--border-subtle);
-		border-radius: 20px;
+		border-radius: var(--radio-l);
 		background: var(--surface-quiet);
 	}
 	.nivel {
@@ -156,7 +156,7 @@
 	}
 	.gancho {
 		margin: 0 0 0.6rem;
-		font-size: 1.15rem;
+		font-size: var(--texto-l);
 		line-height: 1.55;
 		color: var(--text-primary);
 	}
@@ -169,7 +169,7 @@
 		display: inline-block;
 		margin-bottom: 1rem;
 		padding: 0.85rem 1.4rem;
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		background: var(--accent-blue);
 		color: var(--text-on-accent);
 		font-weight: 700;
@@ -179,7 +179,7 @@
 		margin: 3rem 0;
 	}
 	section h2 {
-		font-size: 0.95rem;
+		font-size: var(--texto-base);
 		text-transform: uppercase;
 		letter-spacing: 0.06em;
 		color: var(--text-muted);
@@ -206,7 +206,7 @@
 		gap: 1rem;
 		padding: 1rem 1.15rem;
 		border: 1px solid var(--border-subtle);
-		border-radius: 14px;
+		border-radius: var(--radio-m);
 		background: var(--bg-card);
 		box-shadow: var(--card-shadow);
 		text-decoration: none;
@@ -234,7 +234,7 @@
 		line-height: 1.35;
 	}
 	.g {
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		color: var(--text-muted);
 		line-height: 1.5;
 	}
@@ -247,13 +247,13 @@
 	.gratis {
 		padding: 1.25rem 1.4rem;
 		border: 1px dashed var(--border-subtle);
-		border-radius: 14px;
+		border-radius: var(--radio-m);
 		color: var(--text-muted);
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 	}
 	.gratis h2 {
 		margin: 0 0 0.6rem;
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		color: var(--text-primary);
 		text-transform: none;
 		letter-spacing: 0;

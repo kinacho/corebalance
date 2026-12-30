@@ -272,10 +272,8 @@
   /* Personalización Premium para Driver.js */
   :global(.corebalance-tour-theme) {
     background: var(--bg-overlay) !important;
-    backdrop-filter: blur(20px) !important;
-    -webkit-backdrop-filter: blur(20px) !important;
     border: 1px solid var(--border-subtle) !important;
-    border-radius: 16px !important;
+    border-radius: var(--radio-l) !important;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255,255,255,0.05) inset !important;
     color: var(--text-primary) !important;
     font-family: inherit !important;
@@ -284,14 +282,14 @@
   }
 
   :global(.corebalance-tour-theme .driver-popover-title) {
-    font-size: 1.15rem !important;
+    font-size: var(--texto-l) !important;
     font-weight: 800 !important;
     color: var(--text-primary) !important;
     margin-bottom: 8px !important;
   }
 
   :global(.corebalance-tour-theme .driver-popover-description) {
-    font-size: 0.9rem !important;
+    font-size: var(--texto-m) !important;
     color: var(--text-muted) !important;
     line-height: 1.5 !important;
   }
@@ -302,7 +300,7 @@
 
   :global(.corebalance-tour-theme .driver-popover-progress-text) {
     color: var(--text-faint) !important;
-    font-size: 0.8rem !important;
+    font-size: var(--texto-s) !important;
     font-weight: 600 !important;
   }
 
@@ -311,9 +309,9 @@
     background: rgba(255, 255, 255, 0.1) !important;
     border: none !important;
     color: var(--text-primary) !important;
-    border-radius: 8px !important;
+    border-radius: var(--radio-m) !important;
     padding: 8px 12px !important;
-    font-size: 0.85rem !important;
+    font-size: var(--texto-m) !important;
     font-weight: 600 !important;
     text-shadow: none !important;
     cursor: pointer !important;
@@ -337,7 +335,6 @@
 
   :global(.corebalance-tour-theme .driver-popover-next-btn:hover) {
     background: var(--accent-blue) !important;
-    transform: translateY(-1px) !important;
   }
 
   :global(.corebalance-tour-theme .driver-popover-prev-btn:hover) {
@@ -357,11 +354,11 @@
     }
     
     :global(.corebalance-tour-theme .driver-popover-title) {
-      font-size: 1.05rem !important;
+      font-size: var(--texto-base) !important;
     }
     
     :global(.corebalance-tour-theme .driver-popover-description) {
-      font-size: 0.85rem !important;
+      font-size: var(--texto-m) !important;
     }
   }
 </style>

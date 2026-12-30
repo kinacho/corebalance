@@ -644,7 +644,7 @@
 	.treemap {
 		width: 100%;
 		height: auto;
-		border-radius: 10px;
+		border-radius: var(--radio-m);
 		overflow: hidden;
 		display: block;
 	}
@@ -703,7 +703,7 @@
 		align-items: center;
 		gap: 0.8rem;
 		flex-wrap: wrap;
-		font-size: 0.68rem;
+		font-size: var(--texto-xs);
 		color: var(--text-muted);
 	}
 
@@ -728,18 +728,18 @@
 	}
 
 	.empty {
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		color: var(--text-muted);
 		margin: 0;
 		padding: 1rem;
 		background: var(--bg-card-hover);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 	}
 
 	@media (max-width: 640px) {
 		.legend {
 			gap: 0.6rem;
-			font-size: 0.65rem;
+			font-size: var(--texto-xs);
 		}
 
 		.legend-total {

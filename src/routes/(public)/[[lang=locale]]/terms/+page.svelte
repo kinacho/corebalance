@@ -107,7 +107,7 @@
   }
 
   h1 {
-    font-size: 2.5rem;
+    font-size: var(--titulo-l);
     font-weight: 800;
     margin-bottom: 0.5rem;
     letter-spacing: -0.02em;
@@ -115,7 +115,7 @@
 
   .update-date {
     color: var(--text-muted);
-    font-size: 0.9rem;
+    font-size: var(--texto-m);
     margin-bottom: 3rem;
   }
 
@@ -124,7 +124,7 @@
   }
 
   h2 {
-    font-size: 1.5rem;
+    font-size: var(--titulo-s);
     font-weight: 700;
     margin-bottom: 1rem;
     color: var(--accent-blue-ink);
@@ -149,7 +149,7 @@
     background: rgba(239, 68, 68, 0.1);
     border: 1px solid rgba(239, 68, 68, 0.2);
     padding: 1.5rem;
-    border-radius: 16px;
+    border-radius: var(--radio-l);
     margin-bottom: 1rem;
   }
 

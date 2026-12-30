@@ -78,7 +78,7 @@
 		margin: 2rem 0;
 		padding: 1.3rem 1.4rem;
 		border: 1px solid var(--border-subtle);
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		background: var(--bg-card);
 		/* Nivel objeto; ver `Cifra`. */
 		box-shadow: var(--card-shadow);
@@ -94,14 +94,14 @@
 		margin-bottom: 0.6rem;
 	}
 	.etiqueta {
-		font-size: 0.78rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		color: var(--text-muted);
 	}
 	.actual {
-		font-size: 1rem;
+		font-size: var(--texto-base);
 		font-weight: 800;
 		color: var(--text-primary);
 		font-variant-numeric: tabular-nums;
@@ -165,7 +165,7 @@
 	}
 	.etiqueta-resultado {
 		margin: 0 0 0.3rem;
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		color: var(--text-muted);
 	}
 	.resultado {
@@ -178,7 +178,7 @@
 	}
 	.nota {
 		margin: 0.7rem 0 0;
-		font-size: 0.78rem;
+		font-size: var(--texto-s);
 		line-height: 1.5;
 		color: var(--text-muted);
 	}

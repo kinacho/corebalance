@@ -81,7 +81,7 @@
 		margin: 0 0 3rem;
 		padding: 2.5rem 1.75rem 2.25rem;
 		border: 1px solid var(--border-subtle);
-		border-radius: 20px;
+		border-radius: var(--radio-l);
 		background: var(--surface-quiet);
 	}
 	.eyebrow {
@@ -102,7 +102,7 @@
 		/* El margen inferior lo lleva ahora la placa. */
 		margin: 0;
 		max-width: 60ch;
-		font-size: 1.05rem;
+		font-size: var(--texto-base);
 		line-height: 1.65;
 		color: var(--text-muted);
 	}
@@ -118,7 +118,7 @@
 		display: block;
 		padding: 1.5rem;
 		border: 1px solid var(--border-subtle);
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		background: var(--bg-card);
 		box-shadow: var(--card-shadow);
 		text-decoration: none;
@@ -138,7 +138,7 @@
 		display: inline-block;
 		padding: 0.25rem 0.6rem;
 		border: 1px solid var(--border-subtle);
-		border-radius: 999px;
+		border-radius: var(--radio-full);
 		background: var(--bg-card-hover);
 		font-size: var(--text-micro);
 		font-weight: 800;
@@ -148,7 +148,7 @@
 	}
 	.lista h2 {
 		margin: 0.5rem 0 0.6rem;
-		font-size: 1.35rem;
+		font-size: var(--texto-xl);
 		line-height: 1.25;
 	}
 	.lista p {
@@ -157,20 +157,20 @@
 		line-height: 1.6;
 	}
 	.ir {
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--accent-blue-ink);
 	}
 	.gratis {
 		padding: 1.25rem 1.4rem;
 		border: 1px dashed var(--border-subtle);
-		border-radius: 14px;
+		border-radius: var(--radio-m);
 		color: var(--text-muted);
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 	}
 	.gratis h2 {
 		margin: 0 0 0.6rem;
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		color: var(--text-primary);
 	}
 	.gratis ul {

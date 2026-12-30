@@ -110,7 +110,6 @@
 />
 
 <div class="hub-page">
-  <div class="background-mesh"></div>
 
   <LandingNavBar onStart={() => goto($link('/'))} />
 
@@ -194,15 +193,14 @@
     color: var(--text-on-accent);
     border: none;
     padding: 0.85rem 2rem;
-    border-radius: 12px;
+    border-radius: var(--radio-m);
     font-weight: 700;
-    font-size: 1rem;
+    font-size: var(--texto-base);
     cursor: pointer;
     box-shadow: 0 4px 15px rgba(37, 99, 235, 0.2);
     transition: all 0.2s ease;
   }
   .btn-primary:hover {
-    transform: translateY(-2px);
     box-shadow: 0 12px 32px rgba(37, 99, 235, 0.4);
   }
 
@@ -214,11 +212,11 @@
   .category-badge {
     display: inline-block;
     padding: 0.35rem 0.85rem;
-    border-radius: 999px;
+    border-radius: var(--radio-full);
     background: rgba(139, 92, 246, 0.1);
     border: 1px solid rgba(139, 92, 246, 0.25);
     color: var(--accent-violet-ink);
-    font-size: 0.75rem;
+    font-size: var(--texto-s);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -234,7 +232,7 @@
   }
 
   .hub-lead {
-    font-size: 1.05rem;
+    font-size: var(--texto-base);
     line-height: 1.7;
     color: var(--text-muted);
     margin: 0 0 1rem;
@@ -249,7 +247,7 @@
   .compare-card {
     display: block;
     padding: 1.75rem;
-    border-radius: 18px;
+    border-radius: var(--radio-l);
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
     text-decoration: none;
@@ -261,7 +259,6 @@
   }
 
   .compare-card:hover {
-    transform: translateY(-3px);
     border-color: rgba(168, 85, 247, 0.5);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
   }
@@ -276,7 +273,7 @@
   }
 
   .compare-title {
-    font-size: 1.2rem;
+    font-size: var(--texto-l);
     font-weight: 700;
     margin: 0;
     letter-spacing: -0.01em;
@@ -289,10 +286,10 @@
 
   .compare-kind {
     padding: 0.25rem 0.6rem;
-    border-radius: 8px;
+    border-radius: var(--radio-m);
     background: var(--bg-card-hover);
     color: var(--text-muted);
-    font-size: 0.7rem;
+    font-size: var(--texto-xs);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -300,14 +297,14 @@
   }
 
   .compare-body {
-    font-size: 0.92rem;
+    font-size: var(--texto-m);
     line-height: 1.7;
     color: var(--text-muted);
     margin: 0 0 0.9rem;
   }
 
   .compare-verdict {
-    font-size: 0.9rem;
+    font-size: var(--texto-m);
     font-weight: 600;
     color: var(--text-primary);
     margin: 0 0 1.25rem;
@@ -316,7 +313,7 @@
   }
 
   .compare-cta {
-    font-size: 0.85rem;
+    font-size: var(--texto-m);
     font-weight: 700;
     color: var(--accent-violet-ink);
   }
@@ -324,20 +321,20 @@
   .hub-note {
     max-width: 760px;
     padding: 2rem;
-    border-radius: 18px;
+    border-radius: var(--radio-l);
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
   }
 
   .hub-note h2 {
-    font-size: 1.3rem;
+    font-size: var(--texto-xl);
     font-weight: 700;
     margin: 0 0 1rem;
     letter-spacing: -0.01em;
   }
 
   .hub-note p {
-    font-size: 0.95rem;
+    font-size: var(--texto-base);
     line-height: 1.7;
     color: var(--text-muted);
     margin: 0 0 1.5rem;

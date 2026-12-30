@@ -672,8 +672,6 @@
 		position: fixed;
 		inset: 0;
 		background: var(--bg-scrim);
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
 		border: none;
 		cursor: default;
 	}
@@ -684,10 +682,8 @@
 		max-width: 640px;
 		max-height: 85vh;
 		background: var(--bg-overlay);
-		backdrop-filter: blur(40px) saturate(200%);
-		-webkit-backdrop-filter: blur(40px) saturate(200%);
 		border: 1px solid var(--border-subtle);
-		border-radius: 24px;
+		border-radius: var(--radio-l);
 		overflow: hidden;
 		display: flex;
 		flex-direction: column;
@@ -709,14 +705,14 @@
 	}
 
 	.manage-title {
-		font-size: 1.15rem;
+		font-size: var(--texto-l);
 		font-weight: 700;
 		color: var(--text-primary);
 		margin: 0;
 	}
 
 	.manage-subtitle {
-		font-size: 0.72rem;
+		font-size: var(--texto-xs);
 		color: var(--text-muted);
 		margin: 0;
 	}
@@ -724,7 +720,7 @@
 	.close-btn {
 		width: 36px;
 		height: 36px;
-		border-radius: 10px;
+		border-radius: var(--radio-m);
 		border: 1px solid var(--border-subtle);
 		background: var(--bg-card);
 		color: var(--text-muted);
@@ -752,7 +748,7 @@
 	.section-block {
 		background: var(--bg-card-hover);
 		border: 1px solid var(--border-subtle);
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		padding: 1rem;
 		display: flex;
 		flex-direction: column;
@@ -774,14 +770,14 @@
 	}
 
 	.section-label {
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--text-primary);
 		margin: 0;
 	}
 
 	.section-desc {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		color: var(--text-faint);
 		margin: 0;
 	}
@@ -800,9 +796,9 @@
 		padding: 0.25rem 0.55rem;
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
-		border-radius: 6px;
+		border-radius: var(--radio-s);
 		color: var(--text-muted);
-		font-size: 0.62rem;
+		font-size: var(--text-micro);
 		font-weight: 600;
 		cursor: pointer;
 		transition: all 0.15s;
@@ -820,8 +816,8 @@
 		align-items: center;
 		gap: 0.3rem;
 		padding: 0.25rem 0.55rem;
-		border-radius: 8px;
-		font-size: 0.72rem;
+		border-radius: var(--radio-m);
+		font-size: var(--texto-xs);
 		font-weight: 700;
 	}
 
@@ -836,7 +832,7 @@
 	}
 
 	.weight-check, .weight-warn {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 	}
 
 	/* Weight distribution bar */
@@ -847,7 +843,7 @@
 	.weight-bar {
 		display: flex;
 		height: 10px;
-		border-radius: 6px;
+		border-radius: var(--radio-s);
 		overflow: hidden;
 		background: var(--bg-card-hover);
 		gap: 2px;
@@ -857,14 +853,14 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		border-radius: 4px;
+		border-radius: var(--radio-s);
 		transition: width 0.3s ease;
 		position: relative;
 		min-width: 4px;
 	}
 
 	.bar-label {
-		font-size: 0.5rem;
+		font-size: var(--text-micro);
 		font-weight: 800;
 		color: var(--text-primary);
 		text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
@@ -884,7 +880,7 @@
 		background: var(--bg-card-hover);
 		border: 1px solid var(--border-subtle);
 		border-left: 3px solid var(--accent);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		padding: 0.75rem;
 		gap: 0.75rem;
 		position: relative;
@@ -912,7 +908,7 @@
 		margin-right: -0.2rem;
 		color: var(--text-faint);
 		cursor: inherit;
-		border-radius: 4px;
+		border-radius: var(--radio-s);
 		transition: all 0.15s;
 	}
 
@@ -936,7 +932,7 @@
 		flex: 1;
 		cursor: grab;
 		padding: 0.3rem 0.5rem 0.3rem 0.3rem;
-		border-radius: 8px;
+		border-radius: var(--radio-m);
 		transition: all 0.2s ease;
 		user-select: none;
 		-webkit-user-select: none;
@@ -952,7 +948,7 @@
 	}
 
 	.asset-icon {
-		font-size: 1.1rem;
+		font-size: var(--texto-l);
 		flex-shrink: 0;
 	}
 
@@ -962,7 +958,7 @@
 
 	.asset-name {
 		display: block;
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		color: var(--text-primary);
 		white-space: nowrap;
@@ -974,7 +970,7 @@
 		display: flex;
 		align-items: center;
 		gap: 0.4rem;
-		font-size: 0.6rem;
+		font-size: var(--text-micro);
 		color: var(--text-faint);
 		font-family: 'Monaco', 'Menlo', monospace;
 		margin-top: 0.1rem;
@@ -983,7 +979,7 @@
 	.asset-ter-badge {
 		padding: 0.05rem 0.3rem;
 		background: var(--bg-card-hover);
-		border-radius: 4px;
+		border-radius: var(--radio-s);
 		color: var(--text-muted);
 		font-weight: 600;
 	}
@@ -997,11 +993,11 @@
 
 	.action-move {
 		padding: 0.2rem 0.1rem 0.2rem 0.35rem;
-		border-radius: 6px;
+		border-radius: var(--radio-s);
 		border: 1px solid var(--border-subtle);
 		background: var(--bg-card);
 		color: var(--text-muted);
-		font-size: 0.58rem;
+		font-size: var(--text-micro);
 		font-weight: 700;
 		cursor: pointer;
 		transition: all 0.15s;
@@ -1026,11 +1022,11 @@
 
 	.action-ter {
 		padding: 0.2rem 0.45rem;
-		border-radius: 6px;
+		border-radius: var(--radio-s);
 		border: 1px solid var(--border-subtle);
 		background: var(--bg-card);
 		color: var(--text-muted);
-		font-size: 0.58rem;
+		font-size: var(--text-micro);
 		font-weight: 700;
 		cursor: pointer;
 		transition: all 0.15s;
@@ -1046,11 +1042,11 @@
 
 	.action-ledger {
 		padding: 0.2rem 0.45rem;
-		border-radius: 6px;
+		border-radius: var(--radio-s);
 		border: 1px solid var(--border-subtle);
 		background: var(--bg-card);
 		color: var(--text-muted);
-		font-size: 0.58rem;
+		font-size: var(--text-micro);
 		font-weight: 700;
 		cursor: pointer;
 		transition: all 0.15s;
@@ -1071,7 +1067,7 @@
 	.action-delete {
 		width: 28px;
 		height: 28px;
-		border-radius: 7px;
+		border-radius: var(--radio-m);
 		border: 1px solid var(--border-subtle);
 		background: var(--bg-card);
 		color: var(--text-faint);
@@ -1096,7 +1092,7 @@
 	}
 
 	.ter-label {
-		font-size: 0.58rem;
+		font-size: var(--text-micro);
 		color: var(--text-muted);
 		font-weight: 600;
 		text-transform: uppercase;
@@ -1107,9 +1103,9 @@
 		padding: 0.2rem 0.35rem;
 		background: var(--bg-card-hover);
 		border: 1px solid rgba(59, 130, 246, 0.3);
-		border-radius: 6px;
+		border-radius: var(--radio-s);
 		color: var(--text-primary);
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		outline: none;
 	}
@@ -1149,13 +1145,13 @@
 	.ter-save, .ter-cancel {
 		width: 24px;
 		height: 24px;
-		border-radius: 6px;
+		border-radius: var(--radio-s);
 		border: none;
 		cursor: pointer;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		transition: all 0.1s;
 	}
@@ -1195,7 +1191,7 @@
 		align-items: center;
 		justify-content: center;
 		padding: 5px;
-		border-radius: 6px;
+		border-radius: var(--radio-s);
 		transition: all 0.2s ease;
 		flex-shrink: 0;
 	}
@@ -1241,10 +1237,6 @@
 		transition: transform 0.15s;
 	}
 
-	.weight-slider::-webkit-slider-thumb:hover {
-		transform: scale(1.15);
-	}
-
 	.weight-slider::-webkit-slider-thumb:active {
 		cursor: grabbing;
 		transform: scale(1.2);
@@ -1266,7 +1258,7 @@
 		gap: 0.1rem;
 		background: var(--bg-card-hover);
 		border: 1px solid var(--border-subtle);
-		border-radius: 8px;
+		border-radius: var(--radio-m);
 		padding: 0.25rem 0.15rem 0.25rem 0.35rem;
 		min-width: 62px;
 		flex-shrink: 0;
@@ -1277,7 +1269,7 @@
 		background: transparent;
 		border: none;
 		color: var(--text-primary);
-		font-size: 0.82rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		outline: none;
 		text-align: right;
@@ -1299,7 +1291,7 @@
 	}
 
 	.weight-percent-sign {
-		font-size: 0.72rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		color: var(--text-muted);
 	}
@@ -1313,9 +1305,9 @@
 		padding: 0.65rem;
 		background: rgba(59, 130, 246, 0.05);
 		border: 1.5px dashed rgba(59, 130, 246, 0.2);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		color: var(--accent-blue-ink);
-		font-size: 0.78rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		cursor: pointer;
 		transition: all 0.2s;
@@ -1342,11 +1334,11 @@
 		justify-content: center;
 		gap: 0.6rem;
 		padding: 0.9rem;
-		background: linear-gradient(135deg, var(--surface-green), var(--surface-green));
+		background: var(--surface-green);
 		border: none;
-		border-radius: 14px;
+		border-radius: var(--radio-m);
 		color: var(--text-on-accent);
-		font-size: 1rem;
+		font-size: var(--texto-base);
 		font-weight: 700;
 		cursor: pointer;
 		transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -1354,7 +1346,6 @@
 	}
 
 	.btn-save:hover {
-		transform: translateY(-2px);
 		box-shadow: 0 12px 25px rgba(16, 185, 129, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 		/*
 		 * ⚠️ El reposo usa `--surface-green` y el hover se había quedado en
@@ -1363,7 +1354,7 @@
 		 * color está en el bloque de reposo y el fondo que lo rompe, en el de hover.
 		 * Lo cazó el barrido en vivo con la pasada de `:hover`, no el estático.
 		 */
-		background: linear-gradient(135deg, var(--surface-green), var(--surface-green));
+		background: var(--surface-green);
 		filter: brightness(1.1);
 	}
 
@@ -1399,24 +1390,24 @@
 		gap: 0.5rem;
 		width: 100%;
 		padding: 0.7rem;
-		background: linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(59, 130, 246, 0.08));
+		background: rgba(139, 92, 246, 0.08);
 		border: 1.5px dashed rgba(139, 92, 246, 0.25);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		color: var(--accent-violet-ink);
-		font-size: 0.78rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		cursor: pointer;
 		transition: all 0.2s;
 	}
 
 	.import-csv-btn:hover {
-		background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(59, 130, 246, 0.12));
+		background: rgba(139, 92, 246, 0.15);
 		border-color: rgba(139, 92, 246, 0.45);
 		color: var(--accent-violet-ink);
 	}
 
 	.import-hint {
-		font-size: 0.6rem;
+		font-size: var(--text-micro);
 		color: var(--text-faint);
 		margin: 0.4rem 0 0;
 	}
@@ -1443,7 +1434,7 @@
 
 		.action-move, .action-ter, .action-ledger, .action-delete {
 			padding: 0.35rem 0.55rem;
-			font-size: 0.68rem;
+			font-size: var(--texto-xs);
 			height: auto;
 			display: inline-flex;
 			align-items: center;
@@ -1452,7 +1443,7 @@
 		.action-delete {
 			width: 32px;
 			height: 32px;
-			border-radius: 8px;
+			border-radius: var(--radio-m);
 		}
 	}
 </style>

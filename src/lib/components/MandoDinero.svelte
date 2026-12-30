@@ -65,7 +65,7 @@
 	}
 
 	label {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		color: var(--text-faint);
 		text-transform: uppercase;
@@ -78,8 +78,8 @@
 		gap: 0.3rem;
 		padding: 0.25rem 0.6rem;
 		border: 1px solid var(--border-strong);
-		border-radius: 8px;
-		font-size: 0.85rem;
+		border-radius: var(--radio-m);
+		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--accent-blue-ink);
 	}
@@ -114,7 +114,7 @@
 		width: 100%;
 		height: 4px;
 		background: var(--track);
-		border-radius: 10px;
+		border-radius: var(--radio-m);
 		touch-action: pan-y pinch-zoom;
 	}
 

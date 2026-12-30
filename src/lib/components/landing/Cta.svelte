@@ -39,24 +39,13 @@
   }
 
   .cta-card {
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
+    background: rgba(59, 130, 246, 0.1);
     border: 1px solid rgba(59, 130, 246, 0.2);
     padding: 4rem 2rem;
-    border-radius: 32px;
+    border-radius: var(--radio-l);
     text-align: center;
     position: relative;
     overflow: hidden;
-  }
-
-  .cta-card::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
-    z-index: 0;
   }
 
   h2 {
@@ -70,15 +59,12 @@
   }
 
   .text-gradient {
-    background: linear-gradient(135deg, var(--accent-blue) 0%, #1d4ed8 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--accent-blue-ink);
   }
 
   p {
     color: var(--text-secondary);
-    font-size: 1.2rem;
+    font-size: var(--texto-l);
     margin-bottom: 3rem;
     position: relative;
     z-index: 1;
@@ -95,21 +81,20 @@
 
   .btn-lg {
     padding: 1.25rem 3rem;
-    font-size: 1.1rem;
+    font-size: var(--texto-l);
   }
 
   .btn-primary {
     background: var(--accent-blue);
     color: var(--text-on-accent);
     border: none;
-    border-radius: 16px;
+    border-radius: var(--radio-l);
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s ease;
   }
 
   .btn-primary:hover {
-    transform: translateY(-2px);
     box-shadow: 0 12px 32px rgba(59, 130, 246, 0.4);
   }
 
@@ -118,9 +103,9 @@
     color: var(--accent-violet-ink);
     border: 1px solid rgba(139, 92, 246, 0.3);
     padding: 0.8rem 2rem;
-    border-radius: 14px;
+    border-radius: var(--radio-m);
     font-weight: 700;
-    font-size: 1rem;
+    font-size: var(--texto-base);
     cursor: pointer;
     transition: all 0.2s ease;
   }
@@ -129,12 +114,11 @@
     background: rgba(139, 92, 246, 0.2);
     color: var(--accent-violet-ink);
     border-color: rgba(139, 92, 246, 0.5);
-    transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(139, 92, 246, 0.2);
   }
 
   .no-credit {
-    font-size: 0.85rem;
+    font-size: var(--texto-m);
     color: var(--text-faint);
   }
 </style>

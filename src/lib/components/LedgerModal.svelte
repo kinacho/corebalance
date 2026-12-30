@@ -1221,7 +1221,6 @@
 		position: absolute;
 		inset: 0;
 		background: var(--bg-scrim);
-		backdrop-filter: blur(4px);
 		border: none;
 		width: 100%;
 		height: 100%;
@@ -1233,7 +1232,7 @@
 		max-width: 500px;
 		background: var(--bg-overlay);
 		border: 1px solid var(--border-subtle);
-		border-radius: 24px;
+		border-radius: var(--radio-l);
 		overflow: hidden;
 		box-shadow: 0 30px 60px rgba(0,0,0,0.8);
 		display: flex;
@@ -1247,7 +1246,7 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		background: linear-gradient(to bottom right, rgba(255,255,255,0.02), transparent);
+		background: rgba(255,255,255,0.02);
 		border-top: 4px solid var(--accent);
 	}
 
@@ -1258,18 +1257,18 @@
 	}
 
 	.asset-icon {
-		font-size: 2rem;
+		font-size: var(--titulo-m);
 	}
 
 	.asset-name {
-		font-size: 1.1rem;
+		font-size: var(--texto-l);
 		font-weight: 700;
 		color: var(--text-primary);
 		margin: 0;
 	}
 
 	.asset-ticker {
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		color: var(--text-faint);
 		margin: 0;
 		font-family: monospace;
@@ -1281,7 +1280,7 @@
 		color: var(--text-primary);
 		width: 32px;
 		height: 32px;
-		border-radius: 8px;
+		border-radius: var(--radio-m);
 		cursor: pointer;
 	}
 
@@ -1300,7 +1299,7 @@
 		border-bottom: 2px solid transparent;
 		padding: 0.7rem 0.9rem;
 		font: inherit;
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		color: var(--text-muted);
 		cursor: pointer;
@@ -1332,7 +1331,7 @@
 	.mode-selector {
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		padding: 1rem;
 		display: flex;
 		align-items: center;
@@ -1348,13 +1347,13 @@
 
 	.mode-title {
 		font-weight: 700;
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		color: var(--text-primary);
 		display: block;
 	}
 
 	.mode-desc {
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		color: var(--text-faint);
 		margin: 0.2rem 0 0;
 	}
@@ -1364,8 +1363,8 @@
 		color: var(--text-on-accent);
 		border: none;
 		padding: 0.5rem 0.8rem;
-		border-radius: 10px;
-		font-size: 0.8rem;
+		border-radius: var(--radio-m);
+		font-size: var(--texto-s);
 		font-weight: 600;
 		cursor: pointer;
 		white-space: nowrap;
@@ -1384,13 +1383,13 @@
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
 		padding: 0.75rem;
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		text-align: center;
 	}
 
 	.stat-label {
 		display: block;
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		color: var(--text-faint);
 		text-transform: uppercase;
 		margin-bottom: 0.2rem;
@@ -1398,7 +1397,7 @@
 
 	.stat-value {
 		font-weight: 700;
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		color: var(--text-primary);
 	}
 
@@ -1415,7 +1414,7 @@
 	}
 
 	.section-header h3 {
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		margin: 0;
 		color: var(--text-primary);
 	}
@@ -1434,8 +1433,8 @@
 		border: 1px dashed var(--border-subtle);
 		color: var(--text-primary);
 		padding: 0.3rem 0.6rem;
-		border-radius: 6px;
-		font-size: 0.75rem;
+		border-radius: var(--radio-s);
+		font-size: var(--texto-s);
 		cursor: pointer;
 	}
 
@@ -1444,8 +1443,8 @@
 		border: 1px solid var(--border-subtle);
 		color: var(--text-primary);
 		padding: 0.3rem 0.6rem;
-		border-radius: 6px;
-		font-size: 0.75rem;
+		border-radius: var(--radio-s);
+		font-size: var(--texto-s);
 		font-weight: 600;
 		cursor: pointer;
 	}
@@ -1455,7 +1454,7 @@
 	.transfer-form {
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		padding: 1rem;
 		display: flex;
 		flex-direction: column;
@@ -1473,7 +1472,7 @@
 		gap: 0.4rem;
 		background: var(--bg-card-hover);
 		border: 1px solid var(--border-subtle);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		padding: 0.75rem;
 	}
 
@@ -1502,7 +1501,7 @@
 	}
 
 	.ruta-icono {
-		font-size: 1.15rem;
+		font-size: var(--texto-l);
 		flex-shrink: 0;
 		line-height: 1;
 	}
@@ -1516,7 +1515,7 @@
 	}
 
 	.ruta-nombre {
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--text-primary);
 		overflow: hidden;
@@ -1550,14 +1549,14 @@
 
 	.flecha-glifo {
 		color: var(--text-muted);
-		font-size: 1rem;
+		font-size: var(--texto-base);
 		line-height: 1;
 	}
 
 	/* El importe vive en la flecha: es la respuesta a «cuánto muevo» justo donde ya
 	   estás mirando la dirección. */
 	.flecha-importe {
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--text-primary);
 	}
@@ -1589,7 +1588,7 @@
 		gap: 0.5rem;
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
-		border-radius: 8px;
+		border-radius: var(--radio-m);
 		padding: 0.45rem 0.55rem;
 		cursor: pointer;
 		text-align: left;
@@ -1601,7 +1600,7 @@
 	}
 
 	.destino-nombre {
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		color: var(--text-primary);
 		flex: 1;
@@ -1624,7 +1623,7 @@
 	}
 
 	.grupo-rotulo {
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		color: var(--text-faint);
 		font-weight: 600;
 	}
@@ -1640,9 +1639,9 @@
 		background: var(--bg-card-hover);
 		border: 1px solid var(--border-subtle);
 		color: var(--text-muted);
-		border-radius: 8px;
+		border-radius: var(--radio-m);
 		padding: 0.45rem 0.3rem;
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		cursor: pointer;
 	}
@@ -1657,7 +1656,7 @@
 		background: none;
 		border: none;
 		color: var(--text-muted);
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		cursor: pointer;
 		align-self: flex-start;
@@ -1671,13 +1670,13 @@
 		gap: 0.45rem;
 		background: var(--bg-card-hover);
 		border: 1px solid var(--border-subtle);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		padding: 0.7rem 0.8rem;
 	}
 
 	.resumen-linea {
 		margin: 0;
-		font-size: 0.78rem;
+		font-size: var(--texto-s);
 		line-height: 1.45;
 		color: var(--text-secondary);
 	}
@@ -1720,7 +1719,7 @@
 		color: var(--accent-orange-ink);
 		background: var(--tint-warn);
 		border: 1px solid var(--tint-warn-line);
-		border-radius: 10px;
+		border-radius: var(--radio-m);
 		padding: 0.5rem 0.7rem;
 	}
 
@@ -1735,7 +1734,7 @@
 	.add-tx-form {
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		padding: 1rem;
 		display: flex;
 		flex-direction: column;
@@ -1743,7 +1742,7 @@
 	}
 
 	.form-title {
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--accent-blue-ink);
 		margin: 0 0 0.25rem 0;
@@ -1775,7 +1774,7 @@
 	}
 
 	.form-group label {
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		color: var(--text-faint);
 		font-weight: 600;
 	}
@@ -1783,10 +1782,10 @@
 	.form-group input, .form-group select {
 		background: var(--bg-card-hover);
 		border: 1px solid var(--border-subtle);
-		border-radius: 8px;
+		border-radius: var(--radio-m);
 		padding: 0.5rem;
 		color: var(--text-primary);
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		/*
 		 * Que el campo ocupe su columna en vez de su ancho intrínseco, y `border-box`
 		 * para que el relleno y el borde no lo saquen de ella. `.currency-input` lleva su
@@ -1810,7 +1809,7 @@
 		color: var(--text-on-accent);
 		border: none;
 		padding: 0.75rem;
-		border-radius: 10px;
+		border-radius: var(--radio-m);
 		font-weight: 700;
 		cursor: pointer;
 		margin-top: 0.5rem;
@@ -1825,7 +1824,7 @@
 	.tx-item {
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		padding: 0.75rem;
 		display: flex;
 		align-items: center;
@@ -1857,13 +1856,13 @@
 	}
 
 	.tx-type-label {
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		color: var(--text-primary);
 	}
 
 	.tx-date {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		color: var(--text-faint);
 	}
 
@@ -1874,13 +1873,13 @@
 	}
 
 	.tx-shares {
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--text-primary);
 	}
 
 	.tx-price {
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		color: var(--text-faint);
 	}
 
@@ -1898,7 +1897,7 @@
 		text-align: center;
 		padding: 2rem;
 		color: var(--text-faint);
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-style: italic;
 	}
 
@@ -1906,23 +1905,23 @@
 		text-align: center;
 		padding: 2rem 1rem;
 		background: var(--bg-card);
-		border-radius: 20px;
+		border-radius: var(--radio-l);
 		border: 1px dashed rgba(255,255,255,0.1);
 	}
 
 	.notice-icon {
-		font-size: 2.5rem;
+		font-size: var(--titulo-l);
 		margin-bottom: 1rem;
 	}
 
 	.manual-notice p {
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		color: var(--text-secondary);
 		line-height: 1.5;
 	}
 
 	.notice-sub {
-		font-size: 0.75rem !important;
+		font-size: var(--texto-s) !important;
 		color: var(--text-faint) !important;
 		margin-top: 1rem;
 	}
@@ -1934,7 +1933,7 @@
 		z-index: 11;
 		background: var(--bg-overlay);
 		border: 1px solid rgba(255,255,255,0.15);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		padding: 0.75rem;
 		width: 240px;
 		box-shadow: 0 8px 32px rgba(0,0,0,0.6);
@@ -1951,16 +1950,16 @@
 		color: var(--text-primary);
 		cursor: pointer;
 		padding: 0.25rem 0.5rem;
-		border-radius: 6px;
-		font-size: 1rem;
+		border-radius: var(--radio-s);
+		font-size: var(--texto-base);
 	}
 	.picker-header button:hover { background: var(--bg-card-hover); }
-	.picker-title { font-weight: 600; font-size: 0.85rem; text-transform: capitalize; flex: 1; text-align: center; }
+	.picker-title { font-weight: 600; font-size: var(--texto-m); text-transform: capitalize; flex: 1; text-align: center; }
 	.picker-weekdays {
 		display: grid;
 		grid-template-columns: repeat(7, 1fr);
 		text-align: center;
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		color: var(--text-faint);
 		margin-bottom: 0.25rem;
 	}
@@ -1971,8 +1970,8 @@
 	}
 	.day-btn {
 		aspect-ratio: 1;
-		border-radius: 6px;
-		font-size: 0.75rem;
+		border-radius: var(--radio-s);
+		font-size: var(--texto-s);
 		color: var(--text-secondary);
 		background: none;
 		border: none;
@@ -1987,8 +1986,8 @@
 	}
 	.month-btn, .year-btn {
 		padding: 0.4rem;
-		border-radius: 6px;
-		font-size: 0.8rem;
+		border-radius: var(--radio-s);
+		font-size: var(--texto-s);
 		color: var(--text-secondary);
 		background: none;
 		border: none;

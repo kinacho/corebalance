@@ -49,7 +49,6 @@
 
 <div class="blog-page">
   <!-- Mesh de fondo animado idéntico al resto de la web -->
-  <div class="background-mesh"></div>
   
   <LandingNavBar onStart={() => goto(homePath)} />
 
@@ -150,7 +149,7 @@
   }
 
   .section-label-text {
-    font-size: 0.75rem;
+    font-size: var(--texto-s);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -161,7 +160,7 @@
   .tools-subtitle {
     text-align: center;
     color: var(--text-muted);
-    font-size: 0.95rem;
+    font-size: var(--texto-base);
     margin-bottom: 2rem;
   }
 
@@ -182,9 +181,9 @@
     align-items: flex-start;
     gap: 1.25rem;
     padding: 1.5rem;
-    border-radius: 20px;
+    border-radius: var(--radio-l);
     border: 1px solid rgba(139, 92, 246, 0.2);
-    background: linear-gradient(135deg, rgba(139, 92, 246, 0.05) 0%, rgba(59, 130, 246, 0.03) 100%);
+    background: rgba(139, 92, 246, 0.05);
     text-decoration: none;
     color: inherit;
     position: relative;
@@ -196,9 +195,9 @@
     content: '';
     position: absolute;
     inset: 0;
-    border-radius: 20px;
+    border-radius: var(--radio-l);
     padding: 1px;
-    background: linear-gradient(135deg, rgba(139, 92, 246, 0.4), rgba(59, 130, 246, 0.2));
+    background: rgba(139, 92, 246, 0.4);
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
@@ -210,8 +209,7 @@
 
   .tool-card:hover {
     border-color: rgba(139, 92, 246, 0.4);
-    background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(59, 130, 246, 0.06) 100%);
-    transform: translateY(-3px);
+    background: rgba(139, 92, 246, 0.1);
     box-shadow: 0 12px 30px rgba(139, 92, 246, 0.12);
   }
 
@@ -220,7 +218,7 @@
   }
 
   .tool-icon {
-    font-size: 2rem;
+    font-size: var(--titulo-m);
     line-height: 1;
     flex-shrink: 0;
     width: 48px;
@@ -229,7 +227,7 @@
     align-items: center;
     justify-content: center;
     background: rgba(139, 92, 246, 0.1);
-    border-radius: 12px;
+    border-radius: var(--radio-m);
   }
 
   .tool-body {
@@ -239,19 +237,19 @@
 
   .tool-badge {
     display: inline-block;
-    font-size: 0.7rem;
+    font-size: var(--texto-xs);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--accent-violet-ink);
     background: rgba(139, 92, 246, 0.12);
     padding: 0.2rem 0.6rem;
-    border-radius: 9999px;
+    border-radius: var(--radio-full);
     margin-bottom: 0.5rem;
   }
 
   .tool-title {
-    font-size: 1.1rem;
+    font-size: var(--texto-l);
     font-weight: 700;
     color: var(--text-primary);
     margin: 0 0 0.4rem;
@@ -259,24 +257,20 @@
   }
 
   .tool-description {
-    font-size: 0.875rem;
+    font-size: var(--texto-m);
     color: var(--text-muted);
     line-height: 1.5;
     margin: 0;
   }
 
   .tool-cta {
-    font-size: 0.8rem;
+    font-size: var(--texto-s);
     font-weight: 700;
     color: var(--accent-violet-ink);
     white-space: nowrap;
     align-self: center;
     flex-shrink: 0;
     transition: transform 0.2s ease;
-  }
-
-  .tool-card:hover .tool-cta {
-    transform: translateX(3px);
   }
 
   .blog-page {
@@ -304,25 +298,22 @@
   }
 
   .gradient-text {
-    font-size: 3rem;
+    font-size: var(--titulo-xl);
     font-weight: 800;
     margin-bottom: 1rem;
     letter-spacing: -0.03em;
-    background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent-violet-ink) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--text-primary);
   }
 
   @media (max-width: 768px) {
     .gradient-text {
-      font-size: 2.25rem;
+      font-size: var(--titulo-l);
     }
   }
 
   .subtitle {
     color: var(--text-muted);
-    font-size: 1.15rem;
+    font-size: var(--texto-l);
     max-width: 600px;
     margin: 0 auto;
     line-height: 1.6;
@@ -331,11 +322,9 @@
   .no-posts-card {
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    border-radius: 24px;
+    border-radius: var(--radio-l);
     padding: 4rem 2rem;
     text-align: center;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
   }
 
   .no-posts-card p {
@@ -352,13 +341,11 @@
   .post-card {
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    border-radius: 20px;
+    border-radius: var(--radio-l);
     cursor: pointer;
     overflow: hidden;
     position: relative;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -371,9 +358,9 @@
     left: 0;
     right: 0;
     bottom: 0;
-    border-radius: 20px;
+    border-radius: var(--radio-l);
     padding: 1px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
+    background: rgba(255, 255, 255, 0.1);
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
@@ -383,14 +370,13 @@
   }
 
   .post-card:hover {
-    transform: translateY(-4px);
     background: var(--bg-card);
     border-color: rgba(139, 92, 246, 0.2);
     box-shadow: 0 12px 30px rgba(139, 92, 246, 0.08);
   }
 
   .post-card:hover::before {
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.4) 0%, rgba(139, 92, 246, 0.4) 100%);
+    background: rgba(59, 130, 246, 0.4);
   }
 
   .card-content {
@@ -403,7 +389,7 @@
   }
 
   .post-meta {
-    font-size: 0.85rem;
+    font-size: var(--texto-m);
     color: var(--text-muted);
     margin-bottom: 1rem;
     display: flex;
@@ -412,7 +398,7 @@
   }
 
   .post-title {
-    font-size: 1.35rem;
+    font-size: var(--texto-xl);
     font-weight: 700;
     line-height: 1.4;
     margin: 0 0 1rem;
@@ -425,7 +411,7 @@
   }
 
   .post-description {
-    font-size: 0.95rem;
+    font-size: var(--texto-base);
     line-height: 1.6;
     color: var(--text-secondary);
     margin: 0 0 1.5rem;
@@ -440,12 +426,12 @@
   }
 
   .tag-badge {
-    font-size: 0.75rem;
+    font-size: var(--texto-s);
     font-weight: 600;
     color: var(--accent-blue-ink);
     background: rgba(59, 130, 246, 0.1);
     padding: 0.25rem 0.6rem;
-    border-radius: 9999px;
+    border-radius: var(--radio-full);
   }
 
   .card-footer {
@@ -455,7 +441,7 @@
   }
 
   .read-link {
-    font-size: 0.9rem;
+    font-size: var(--texto-m);
     font-weight: 700;
     color: var(--accent-blue-ink);
     display: inline-flex;
@@ -472,16 +458,12 @@
     transition: transform 0.2s ease;
   }
 
-  .post-card:hover .arrow-icon {
-    transform: translateX(4px);
-  }
-
   .btn-secondary {
     background: var(--bg-card-hover);
     color: var(--text-primary);
     border: 1px solid var(--border-subtle);
     padding: 0.75rem 1.5rem;
-    border-radius: 12px;
+    border-radius: var(--radio-m);
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;

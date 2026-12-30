@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { portfolio } from '$lib/stores/portfolio.svelte';
 	import type { PortfolioPosition, HoldingData } from '$lib/types';
-	import { formatCurrency, formatPrice, formatPercent, isMarketOpen, simboloDivisa } from '$lib/utils';
+	import { formatEUR, formatPrice, formatPercent, isMarketOpen, simboloDivisa } from '$lib/utils';
 	import { tickerLabel } from '$lib/asset-label';
 	import LedgerModal from './LedgerModal.svelte';
 	import EditReasonPrompt from './EditReasonPrompt.svelte';
@@ -153,23 +153,16 @@
 
 	<div class="cell-metrics">
 		<div class="metric-pair">
-			<span class="m-label">Precio</span>
+			<span class="m-label">{$LL.dashboard.price()}</span>
 			<span class="m-value">{formatPrice(portfolio.prices[position.asset.ticker]?.price || 0, assetCurrency)}</span>
 		</div>
 		<div class="metric-pair">
-			<span class="m-label">Total</span>
-			<span class="m-value highlight privacy-blur">{formatCurrency(position.totalValue, 'EUR')}</span>
+			<span class="m-label">{$LL.dashboard.total()}</span>
+			<span class="m-value highlight privacy-blur">{formatEUR(position.totalValue)}</span>
 		</div>
 	</div>
 
 	<div class="cell-performance">
-		<div class="perf-row daily" class:positive={position.dailyChangePercent > 0} class:negative={position.dailyChangePercent < 0}>
-			<span class="perf-label">Hoy</span>
-			<div class="perf-values">
-				<span class="perf-val privacy-blur">{position.dailyChangeValue > 0 ? '+' : ''}{formatCurrency(position.dailyChangeValue, 'EUR')}</span>
-				<span class="perf-pct">({position.dailyChangePercent > 0 ? '+' : ''}{formatPercent(position.dailyChangePercent)})</span>
-			</div>
-		</div>
 		<button 
 			class="perf-row clickable-perf" 
 			class:positive={((perfFilter === 'YTD' ? position.ytdChangePercent : perfFilter === 'MTD' ? position.mtdChangePercent : position.oneMonthChangePercent) ?? 0) > 0} 
@@ -208,7 +201,7 @@
 				{#if position.costMissing}
 					<span class="perf-pct">{$LL.dashboard.cost_missing()}</span>
 				{:else}
-					<span class="perf-val privacy-blur">{position.profit > 0 ? '+' : ''}{formatCurrency(position.profit, 'EUR')}</span>
+					<span class="perf-val privacy-blur">{position.profit > 0 ? '+' : ''}{formatEUR(position.profit)}</span>
 					<span class="perf-pct">({position.profit > 0 ? '+' : ''}{formatPercent(position.profitPercent)})</span>
 				{/if}
 			</div>
@@ -280,12 +273,12 @@
 	}
 
 	.asset-icon {
-		font-size: 1.25rem;
+		font-size: var(--texto-xl);
 		width: 36px;
 		height: 36px;
 		background: var(--bg-card-hover);
 		border: 1px solid var(--border-subtle);
-		border-radius: 8px;
+		border-radius: var(--radio-m);
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -306,7 +299,7 @@
 		position: absolute;
 		top: -6px;
 		right: -6px;
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		filter: drop-shadow(0 0 2px rgba(0,0,0,0.5));
 	}
 
@@ -334,13 +327,13 @@
 	}
 
 	.asset-ticker {
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--text-primary);
 	}
 
 	.asset-name {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		color: var(--text-muted);
 		white-space: nowrap;
 		overflow: hidden;
@@ -360,7 +353,7 @@
 	}
 
 	.input-mini label {
-		font-size: 0.6rem;
+		font-size: var(--text-micro);
 		color: var(--text-faint);
 		text-transform: uppercase;
 	}
@@ -369,10 +362,10 @@
 		width: 100%;
 		background: var(--bg-card-hover);
 		border: 1px solid var(--border-subtle);
-		border-radius: 6px;
+		border-radius: var(--radio-s);
 		padding: 0.3rem 0.4rem;
 		color: var(--text-primary);
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		outline: none;
 	}
 
@@ -389,7 +382,7 @@
 	.metric-pair {
 		display: flex;
 		justify-content: space-between;
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 	}
 
 	.m-label {
@@ -417,7 +410,7 @@
 		align-items: center;
 		justify-content: space-between;
 		width: 100%;
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 	}
 
@@ -435,7 +428,7 @@
 	}
 
 	.perf-label {
-		font-size: 0.6rem;
+		font-size: var(--text-micro);
 		text-transform: uppercase;
 		opacity: 0.5;
 		margin-right: 0.5rem;
@@ -479,7 +472,7 @@
 	}
 
 	.perf-pct {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		opacity: 0.8;
 	}
 
@@ -490,13 +483,13 @@
 	}
 
 	.w-current {
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		font-weight: 800;
 		color: var(--text-primary);
 	}
 
 	.w-target {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		color: var(--text-faint);
 	}
 

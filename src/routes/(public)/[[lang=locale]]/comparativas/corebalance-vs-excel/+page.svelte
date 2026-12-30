@@ -88,7 +88,6 @@
 />
 
 <div class="compare-page">
-  <div class="background-mesh"></div>
 
   <LandingNavBar onStart={() => goto($link('/'))} />
 
@@ -335,7 +334,7 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.85rem;
+    font-size: var(--texto-m);
     color: var(--text-muted);
     margin-bottom: 2rem;
     justify-content: center;
@@ -365,33 +364,30 @@
   }
 
   .category-badge {
-    font-size: 0.8rem;
+    font-size: var(--texto-s);
     font-weight: 700;
     text-transform: uppercase;
     color: var(--accent-blue-ink);
     background: rgba(59, 130, 246, 0.1);
     padding: 0.35rem 0.85rem;
-    border-radius: 9999px;
+    border-radius: var(--radio-full);
     letter-spacing: 0.05em;
     display: inline-block;
     margin-bottom: 1.5rem;
   }
 
   .gradient-text {
-    font-size: 3.2rem;
+    font-size: var(--titulo-xl);
     font-weight: 800;
     line-height: 1.15;
     margin-bottom: 1.5rem;
     letter-spacing: -0.03em;
-    background: linear-gradient(135deg, var(--text-primary) 40%, var(--accent-violet-ink) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--text-primary);
   }
 
   @media (max-width: 768px) {
     .gradient-text {
-      font-size: 2.25rem;
+      font-size: var(--titulo-l);
     }
     .mobile-break {
       display: none;
@@ -400,7 +396,7 @@
 
   .subtitle {
     color: var(--text-muted);
-    font-size: 1.2rem;
+    font-size: var(--texto-l);
     max-width: 700px;
     margin: 0 auto;
     line-height: 1.6;
@@ -423,19 +419,17 @@
   .intro-card {
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    border-radius: 24px;
+    border-radius: var(--radio-l);
     padding: 2.5rem;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
   }
 
   .corebalance-intro {
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.06) 0%, rgba(139, 92, 246, 0.03) 100%);
+    background: rgba(59, 130, 246, 0.06);
     border-color: rgba(59, 130, 246, 0.15);
   }
 
   .intro-card h3 {
-    font-size: 1.6rem;
+    font-size: var(--titulo-s);
     font-weight: 800;
     margin-top: 0;
     margin-bottom: 0.5rem;
@@ -444,7 +438,7 @@
   .tagline {
     color: var(--accent-blue-ink);
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: var(--texto-base);
     margin-bottom: 1.5rem;
   }
 
@@ -453,7 +447,7 @@
   }
 
   .description {
-    font-size: 1rem;
+    font-size: var(--texto-base);
     line-height: 1.6;
     color: var(--text-secondary);
     margin: 0;
@@ -465,7 +459,7 @@
   }
 
   .table-section h2 {
-    font-size: 2rem;
+    font-size: var(--titulo-m);
     font-weight: 800;
     margin-bottom: 2rem;
     text-align: center;
@@ -474,7 +468,7 @@
   .table-wrapper {
     overflow-x: auto;
     border: 1px solid var(--border-subtle);
-    border-radius: 20px;
+    border-radius: var(--radio-l);
     background: rgba(255, 255, 255, 0.01);
   }
 
@@ -488,7 +482,7 @@
   th, td {
     padding: 1.25rem 1.5rem;
     border-bottom: 1px solid var(--border-subtle);
-    font-size: 1rem;
+    font-size: var(--texto-base);
   }
 
   th {
@@ -518,7 +512,7 @@
   }
 
   .case-study-section h2 {
-    font-size: 2rem;
+    font-size: var(--titulo-m);
     font-weight: 800;
     margin-bottom: 0.5rem;
     text-align: center;
@@ -528,7 +522,7 @@
     color: var(--text-muted);
     text-align: center;
     margin-bottom: 2.5rem;
-    font-size: 1.1rem;
+    font-size: var(--texto-l);
   }
 
   .study-grid {
@@ -547,12 +541,12 @@
   .study-card {
     background: rgba(255, 255, 255, 0.01);
     border: 1px solid var(--border-subtle);
-    border-radius: 20px;
+    border-radius: var(--radio-l);
     padding: 2rem;
   }
 
   .study-card h4 {
-    font-size: 1.25rem;
+    font-size: var(--texto-xl);
     font-weight: 700;
     margin-top: 0;
     margin-bottom: 1.25rem;
@@ -560,7 +554,7 @@
   }
 
   .highlight-card {
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.04) 0%, rgba(59, 130, 246, 0.02) 100%);
+    background: rgba(16, 185, 129, 0.04);
     border-color: rgba(16, 185, 129, 0.15);
   }
 
@@ -592,7 +586,7 @@
   }
 
   .details-section h2 {
-    font-size: 2rem;
+    font-size: var(--titulo-m);
     font-weight: 800;
     margin-bottom: 2.5rem;
     text-align: center;
@@ -614,13 +608,13 @@
   .details-card {
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    border-radius: 20px;
+    border-radius: var(--radio-l);
     padding: 2.5rem;
   }
 
   .pros-title {
     color: var(--state-positive);
-    font-size: 1.3rem;
+    font-size: var(--texto-xl);
     font-weight: 700;
     margin-top: 0;
     margin-bottom: 1.5rem;
@@ -628,7 +622,7 @@
 
   .cons-title {
     color: var(--state-negative);
-    font-size: 1.3rem;
+    font-size: var(--texto-xl);
     font-weight: 700;
     margin-top: 0;
     margin-bottom: 1.5rem;
@@ -647,7 +641,7 @@
     margin-bottom: 1.25rem;
     line-height: 1.6;
     color: var(--text-secondary);
-    font-size: 0.95rem;
+    font-size: var(--texto-base);
   }
 
   .check-icon {
@@ -664,7 +658,7 @@
   }
 
   .faq-section h2 {
-    font-size: 2rem;
+    font-size: var(--titulo-m);
     font-weight: 800;
     margin-bottom: 2.5rem;
     text-align: center;
@@ -684,7 +678,7 @@
   }
 
   .faq-item h4 {
-    font-size: 1.15rem;
+    font-size: var(--texto-l);
     font-weight: 700;
     margin-top: 0;
     margin-bottom: 0.75rem;
@@ -699,9 +693,9 @@
 
   /* CTA final */
   .conclusion-cta {
-    background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
+    background: rgba(139, 92, 246, 0.1);
     border: 1px solid rgba(139, 92, 246, 0.2);
-    border-radius: 24px;
+    border-radius: var(--radio-l);
     padding: 3.5rem 2rem;
     text-align: center;
     position: relative;
@@ -716,7 +710,7 @@
   }
 
   .conclusion-cta h2 {
-    font-size: 2rem;
+    font-size: var(--titulo-m);
     font-weight: 800;
     margin-top: 0;
     margin-bottom: 1rem;
@@ -727,7 +721,7 @@
     color: var(--text-secondary);
     line-height: 1.6;
     margin-bottom: 2rem;
-    font-size: 1.05rem;
+    font-size: var(--texto-base);
   }
 
   .btn-primary {
@@ -735,9 +729,9 @@
     color: var(--text-on-accent);
     border: none;
     padding: 0.85rem 2rem;
-    border-radius: 12px;
+    border-radius: var(--radio-m);
     font-weight: 700;
-    font-size: 1rem;
+    font-size: var(--texto-base);
     cursor: pointer;
     box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
     transition: all 0.2s ease;
@@ -745,7 +739,6 @@
 
   .btn-primary:hover {
     filter: brightness(1.1);
-    transform: translateY(-1px);
     box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
   }
 
@@ -758,7 +751,7 @@
   }
 
   .other-comparisons h2 {
-    font-size: 1.4rem;
+    font-size: var(--texto-xl);
     font-weight: 800;
     letter-spacing: -0.02em;
     margin: 0 0 1.25rem;
@@ -776,18 +769,17 @@
   .other-comparisons a {
     display: block;
     padding: 1rem 1.25rem;
-    border-radius: 16px;
+    border-radius: var(--radio-l);
     border: 1px solid var(--border-subtle);
     background: var(--bg-card);
     color: var(--text-primary);
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: var(--texto-base);
     text-decoration: none;
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .other-comparisons a:hover {
-    transform: translateY(-3px);
     border-color: rgba(59, 130, 246, 0.28);
     background: var(--bg-card);
   }

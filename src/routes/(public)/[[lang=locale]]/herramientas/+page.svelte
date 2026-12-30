@@ -262,7 +262,6 @@
 />
 
 <div class="hub-page">
-  <div class="background-mesh"></div>
 
   <LandingNavBar onStart={() => goto($link('/'))} />
 
@@ -387,10 +386,10 @@
     display: inline-block;
     margin-top: 1.5rem;
     padding: 0.9rem 1.6rem;
-    border-radius: 16px;
+    border-radius: var(--radio-l);
     background: var(--accent-blue);
     color: var(--text-on-accent);
-    font-size: 1rem;
+    font-size: var(--texto-base);
     font-weight: 700;
     text-decoration: none;
     transition:
@@ -398,7 +397,6 @@
       box-shadow 0.2s ease;
   }
   .cta-app:hover {
-    transform: translateY(-2px);
     box-shadow: 0 12px 32px rgba(37, 99, 235, 0.4);
   }
 
@@ -410,11 +408,11 @@
   .category-badge {
     display: inline-block;
     padding: 0.35rem 0.85rem;
-    border-radius: 999px;
+    border-radius: var(--radio-full);
     background: rgba(59, 130, 246, 0.1);
     border: 1px solid rgba(59, 130, 246, 0.25);
     color: var(--accent-blue-ink);
-    font-size: 0.75rem;
+    font-size: var(--texto-s);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -430,7 +428,7 @@
   }
 
   .hub-lead {
-    font-size: 1.05rem;
+    font-size: var(--texto-base);
     line-height: 1.7;
     color: var(--text-muted);
     margin: 0 0 1rem;
@@ -447,7 +445,7 @@
     display: flex;
     flex-direction: column;
     padding: 1.75rem;
-    border-radius: 18px;
+    border-radius: var(--radio-l);
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
     text-decoration: none;
@@ -459,7 +457,6 @@
   }
 
   .tool-card:hover {
-    transform: translateY(-4px);
     border-color: var(--card-accent);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
   }
@@ -481,10 +478,10 @@
   .tool-badge {
     align-self: flex-start;
     padding: 0.25rem 0.6rem;
-    border-radius: 8px;
+    border-radius: var(--radio-m);
     background: color-mix(in srgb, var(--card-accent) 12%, transparent);
     color: var(--card-ink);
-    font-size: 0.7rem;
+    font-size: var(--texto-xs);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -492,21 +489,21 @@
   }
 
   .tool-name {
-    font-size: 1.25rem;
+    font-size: var(--texto-xl);
     font-weight: 700;
     margin: 0 0 0.4rem;
     letter-spacing: -0.01em;
   }
 
   .tool-question {
-    font-size: 0.95rem;
+    font-size: var(--texto-base);
     font-weight: 600;
     color: var(--card-ink);
     margin: 0 0 0.9rem;
   }
 
   .tool-body {
-    font-size: 0.9rem;
+    font-size: var(--texto-m);
     line-height: 1.65;
     color: var(--text-muted);
     margin: 0 0 1.5rem;
@@ -514,7 +511,7 @@
   }
 
   .tool-cta {
-    font-size: 0.85rem;
+    font-size: var(--texto-m);
     font-weight: 700;
     color: var(--card-ink);
   }
@@ -530,7 +527,7 @@
 
   .hub-steps h2,
   .hub-faq h2 {
-    font-size: 1.3rem;
+    font-size: var(--texto-xl);
     font-weight: 700;
     margin: 0 0 0.75rem;
     letter-spacing: -0.01em;
@@ -566,13 +563,13 @@
     border-radius: 50%;
     background: var(--bg-card-hover);
     border: 1px solid var(--border-subtle);
-    font-size: 0.82rem;
+    font-size: var(--texto-s);
     font-weight: 800;
     color: var(--text-primary);
   }
 
   .step-title {
-    font-size: 1rem;
+    font-size: var(--texto-base);
     font-weight: 700;
     margin: 0.15rem 0 0.4rem;
     color: var(--text-primary);
@@ -607,20 +604,20 @@
     max-width: 760px;
     margin-top: 3.5rem;
     padding: 2rem;
-    border-radius: 18px;
+    border-radius: var(--radio-l);
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
   }
 
   .hub-note h2 {
-    font-size: 1.3rem;
+    font-size: var(--texto-xl);
     font-weight: 700;
     margin: 0 0 1rem;
     letter-spacing: -0.01em;
   }
 
   .hub-note p {
-    font-size: 0.95rem;
+    font-size: var(--texto-base);
     line-height: 1.7;
     color: var(--text-muted);
     margin: 0 0 1.5rem;

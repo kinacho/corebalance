@@ -48,14 +48,10 @@ vi.mock('$lib/stores/portfolio.svelte', () => {
 			globalUncosted: 0,
 			preciosQueNoCuadran: [],
 			/**
-			 * ⚠️ Los tres estados llevan `positions`, y hace falta: el cajón de «hoy» los
-			 * recorre para ordenar lo que más mueve el día. Si el store dejara de
+			 * ⚠️ Los tres estados llevan `positions`, y hace falta: de ahí salen las píldoras y
+			 * saber si falta algún TER. Si el store dejara de
 			 * publicarlas, esto revienta — que es lo que tiene que pasar, igual que con
 			 * `performanceSeries` más abajo.
-			 *
-			 * El orden natural del array (12, −80, 40) **no** es el orden correcto y el
-			 * mayor en magnitud es un negativo: así el test del orden no puede pasar por
-			 * accidente ni con el `sort` quitado ni con el signo sin valor absoluto.
 			 */
 			portfolioState: {
 				totalCapital: 7000,
@@ -207,9 +203,8 @@ describe('HeroSummary.svelte', () => {
 	        portfolio.loading = false;
 	        portfolio.prices = { 'AAPL': { price: 150, currency: 'USD', name: 'Apple Inc', change: 1.5 } };
 	        const { container } = render(HeroSummary);
-	        // Cuatro cajas, dos líneas: «Cambio hoy» y el TER son cifras de un
-	        // instante y no tienen historia que dibujar.
-	        expect(container.querySelectorAll('.metric-card').length).toBe(4);
+	        // Tres cajas, dos líneas: el TER es la cifra de un instante.
+	        expect(container.querySelectorAll('.metric-card').length).toBe(3);
 	        expect(container.querySelectorAll('.metric-spark svg').length).toBe(2);
 	});
 
@@ -228,7 +223,7 @@ describe('HeroSummary.svelte', () => {
 });
 
 describe('HeroSummary — el cajón por cartera', () => {
-	it('arranca cerrado, inerte y con las dos cajas sin desplegar', async () => {
+	it('arranca cerrado, inerte y con la caja sin desplegar', async () => {
 		await sembrarTresBloques();
 		const { container } = render(HeroSummary);
 
@@ -263,27 +258,6 @@ describe('HeroSummary — el cajón por cartera', () => {
 			.map((c) => leerEuros(c.textContent))
 			.reduce((a, b) => a + b, 0);
 		expect(suma).toBeCloseTo(cabecera, 2);
-
-		await fireEvent.click(caja(container, 'Cambio Hoy'));
-		const cabeceraHoy = leerEuros(caja(container, 'Cambio Hoy').querySelector('.metric-value')?.textContent);
-		const sumaHoy = [...container.querySelectorAll('.bloque-cifra')]
-			.map((c) => leerEuros(c.textContent))
-			.reduce((a, b) => a + b, 0);
-		expect(sumaHoy).toBeCloseTo(cabeceraHoy, 2);
-	});
-
-	it('solo hay un cajón abierto a la vez', async () => {
-		await sembrarTresBloques();
-		const { container } = render(HeroSummary);
-
-		await fireEvent.click(caja(container, 'Rentabilidad'));
-		await fireEvent.click(caja(container, 'Cambio Hoy'));
-
-		const abiertas = [...container.querySelectorAll('button.metric-card')].filter(
-			(b) => b.getAttribute('aria-expanded') === 'true'
-		);
-		expect(abiertas.length).toBe(1);
-		expect(abiertas[0].querySelector('.metric-label')?.textContent?.trim()).toBe('Cambio Hoy');
 	});
 
 	it('volver a tocar la misma caja lo cierra', async () => {
@@ -301,10 +275,10 @@ describe('HeroSummary — el cajón por cartera', () => {
 		await sembrarTresBloques();
 		const { container } = render(HeroSummary);
 
-		await fireEvent.click(caja(container, 'Cambio Hoy'));
+		await fireEvent.click(caja(container, 'Rentabilidad'));
 		expect(container.querySelector('.hero-cajon.cerrado')).toBeNull();
 
-		await fireEvent.keyDown(caja(container, 'Cambio Hoy'), { key: 'Escape' });
+		await fireEvent.keyDown(caja(container, 'Rentabilidad'), { key: 'Escape' });
 		expect(container.querySelector('.hero-cajon.cerrado')).not.toBeNull();
 	});
 
@@ -323,69 +297,26 @@ describe('HeroSummary — el cajón por cartera', () => {
 		expect(caja(solo, 'Rentabilidad').tagName).toBe('DIV');
 	});
 
-	it('«hoy» ordena lo que más lo mueve por valor absoluto, no por signo ni por el orden del array', async () => {
-		await sembrarTresBloques();
-		const { container } = render(HeroSummary);
-
-		await fireEvent.click(caja(container, 'Cambio Hoy'));
-
-		const nombres = [...container.querySelectorAll('.mover-nombre')].map((n) => n.textContent?.trim());
-		/*
-		 * El array llega como 12, −80, 40: el mayor en magnitud es el negativo y va
-		 * primero.
-		 *
-		 * ⚠️ Esperaba `'AAPL'` y ahora espera `'Apple'`, y el cambio de contrato se
-		 * reescribe aquí en vez de borrar la prueba: esta lista **ya no rotula con el
-		 * ticker**. `tickerLabel()` lo prefería —bien para una celda estrecha— pero
-		 * esta lista contesta a «qué está moviendo tu dinero hoy», y ahí un ticker
-		 * obliga a traducir antes de entender la respuesta. Ver
-		 * `descriptiveAssetLabel()`.
-		 */
-		expect(nombres[0]).toBe('Apple');
-		expect(nombres[1]).not.toBe('IWDA.AS');
-		expect(nombres.length).toBe(3);
-	});
-
-	it('la lista rotula con el nombre y no con el ticker, aunque el ticker sea legible', async () => {
-		await sembrarTresBloques();
-		const { container } = render(HeroSummary);
-
-		await fireEvent.click(caja(container, 'Cambio Hoy'));
-
-		const nombres = [...container.querySelectorAll('.mover-nombre')].map((n) => n.textContent?.trim());
-		// `AAPL` e `IWDA.AS` son tickers perfectamente legibles: antes se servían tal
-		// cual, que es justo lo que este caso impide que vuelva.
-		expect(nombres).not.toContain('AAPL');
-		expect(nombres).not.toContain('IWDA.AS');
-		expect(nombres.every((n) => (n ?? '').length > 0)).toBe(true);
-	});
-
-	it('un fondo no se rotula con su ISIN', async () => {
-		await sembrarTresBloques();
-		const { container } = render(HeroSummary);
-
-		await fireEvent.click(caja(container, 'Cambio Hoy'));
-
-		const nombres = [...container.querySelectorAll('.mover-nombre')].map((n) => n.textContent?.trim());
-		expect(nombres).not.toContain('IE00B4L5Y983');
-	});
-
-	it('el cajón de rentabilidad enseña lo aportado y el de hoy no', async () => {
+	it('el cajón enseña lo aportado en cada cartera', async () => {
 		await sembrarTresBloques();
 		const { container } = render(HeroSummary);
 
 		await fireEvent.click(caja(container, 'Rentabilidad'));
 		expect(container.querySelectorAll('.bloque-aportado').length).toBe(3);
-		expect(container.querySelector('.cajon-movers')).toBeNull();
+	});
 
-		await fireEvent.click(caja(container, 'Cambio Hoy'));
-		expect(container.querySelectorAll('.bloque-aportado').length).toBe(0);
-		expect(container.querySelector('.cajon-movers')).not.toBeNull();
+	it('⚠️ el cambio del día no sale: mirar cada día es el hábito que esta app evita', async () => {
+		await sembrarTresBloques();
+		const { container } = render(HeroSummary);
+
+		// El fixture lleva 100 € de cambio diario en el total y 60 en el bloque principal.
+		await fireEvent.click(caja(container, 'Rentabilidad'));
+		expect(container.textContent).not.toMatch(/hoy|\+60,00/i);
 	});
 
 	/**
-	 * ⚠️ Lo que solo se ve midiendo: a 390 × 844 el cajón de «hoy» acababa en el píxel
-	 * 947 y la lista de movers quedaba entera fuera de pantalla. En jsdom todos los
+	 * ⚠️ Lo que solo se ve midiendo: a 390 × 844 el cajón podía acabar 100 px fuera de
+	 * pantalla. En jsdom todos los
 	 * rectángulos son cero, así que hay que fabricar el desbordamiento; lo que se
 	 * comprueba es la decisión, no la geometría del navegador.
 	 */
@@ -400,7 +331,7 @@ describe('HeroSummary — el cajón por cartera', () => {
 		const scrollBy = vi.mocked(window.scrollBy);
 		scrollBy.mockClear();
 
-		await fireEvent.click(caja(container, 'Cambio Hoy'));
+		await fireEvent.click(caja(container, 'Rentabilidad'));
 
 		expect(scrollBy).toHaveBeenCalledTimes(1);
 		// Lo que sobra (103) más el margen de aire.
@@ -421,7 +352,7 @@ describe('HeroSummary — el cajón por cartera', () => {
 		const scrollBy = vi.mocked(window.scrollBy);
 		scrollBy.mockClear();
 
-		await fireEvent.click(caja(container, 'Cambio Hoy'));
+		await fireEvent.click(caja(container, 'Rentabilidad'));
 
 		expect(scrollBy).not.toHaveBeenCalled();
 
@@ -496,10 +427,6 @@ describe('HeroSummary — el cajón por cartera', () => {
 
 		// Dos posiciones en el bloque principal, una sola píldora.
 		expect(container.querySelectorAll('.asset-pill').length).toBe(1);
-		// Y tampoco entra en lo que más mueve el día, porque no mueve nada.
-		await fireEvent.click(caja(container, 'Cambio Hoy'));
-		const nombres = [...container.querySelectorAll('.mover-nombre')].map((n) => n.textContent?.trim());
-		expect(nombres).not.toContain('SXR8');
 
 		portfolio.portfolioState.positions = original;
 	});
@@ -546,11 +473,6 @@ describe('HeroSummary — el cajón por cartera', () => {
 
 		await fireEvent.click(caja(container, 'Rentabilidad'));
 		for (const cifra of container.querySelectorAll('.bloque-cifra, .bloque-aportado-valor')) {
-			expect(cifra.classList.contains('privacy-blur')).toBe(true);
-		}
-
-		await fireEvent.click(caja(container, 'Cambio Hoy'));
-		for (const cifra of container.querySelectorAll('.mover-valor')) {
 			expect(cifra.classList.contains('privacy-blur')).toBe(true);
 		}
 	});

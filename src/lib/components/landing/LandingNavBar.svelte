@@ -143,16 +143,12 @@
   }
 
   .navbar.scrolled {
-    background: var(--bg-scrim);
-    backdrop-filter: blur(20px) saturate(160%);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    background: var(--bg-elevated);
     border-bottom: 1px solid var(--border-subtle);
   }
 
   @media (max-width: 768px) {
     .navbar.scrolled {
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
       background: var(--bg-elevated);
     }
   }
@@ -197,7 +193,7 @@
   }
 
   .brand-name {
-    font-size: 1.25rem;
+    font-size: var(--texto-xl);
     font-weight: 800;
     letter-spacing: -0.02em;
     color: var(--text-primary);
@@ -230,7 +226,7 @@
   .nav-links a {
     color: var(--text-muted);
     text-decoration: none;
-    font-size: 0.9rem;
+    font-size: var(--texto-m);
     font-weight: 500;
     letter-spacing: 0.01em;
     white-space: nowrap; /* SOLUCIÓN AL BUG: Impide totalmente que los textos se rompan en 2 líneas */
@@ -297,9 +293,9 @@
     color: var(--text-on-accent);
     border: none;
     padding: 0.6rem 1.35rem;
-    border-radius: 12px;
+    border-radius: var(--radio-m);
     font-weight: 600;
-    font-size: 0.9rem;
+    font-size: var(--texto-m);
     cursor: pointer;
     transition: all 0.2s ease;
     box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
@@ -307,7 +303,6 @@
 
   .btn-primary:hover {
     filter: brightness(1.1);
-    transform: translateY(-1px);
     box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
   }
 
@@ -317,9 +312,9 @@
     color: var(--accent-violet-ink);
     border: 1px solid rgba(139, 92, 246, 0.25);
     padding: 0.6rem 1.35rem;
-    border-radius: 12px;
+    border-radius: var(--radio-m);
     font-weight: 600;
-    font-size: 0.9rem;
+    font-size: var(--texto-m);
     cursor: pointer;
     transition: all 0.2s ease;
   }
@@ -328,7 +323,6 @@
     background: rgba(139, 92, 246, 0.18);
     color: var(--accent-violet-ink);
     border-color: rgba(139, 92, 246, 0.45);
-    transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(139, 92, 246, 0.15);
   }
 
@@ -341,7 +335,7 @@
     height: 44px;
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    border-radius: 12px;
+    border-radius: var(--radio-m);
     cursor: pointer;
     z-index: 1010;
     transition: all 0.2s ease;
@@ -402,8 +396,6 @@
     width: 100%;
     height: calc(100vh - 72px);
     background: var(--bg-overlay);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
     z-index: 999;
     display: flex;
     flex-direction: column;
@@ -421,7 +413,7 @@
   .mobile-menu-links a {
     color: var(--text-secondary);
     text-decoration: none;
-    font-size: 1.15rem;
+    font-size: var(--texto-l);
     font-weight: 600;
     transition: color 0.2s ease;
     padding: 0.5rem 0;

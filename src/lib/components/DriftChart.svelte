@@ -261,9 +261,7 @@
 </script>
 
 <div class="drift">
-	{#if driftAssets.length === 0}
-		<p class="empty">{$LL.db.drift_empty_no_targets()}</p>
-	{:else if !hasData}
+	{#if !hasData}
 		<p class="empty">{$LL.db.drift_empty_no_history()}</p>
 	{:else}
 		<div class="head">
@@ -315,7 +313,7 @@
 		display: flex;
 		align-items: center;
 		gap: 0.45rem;
-		font-size: 0.76rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		color: var(--state-negative);
 	}
@@ -343,7 +341,7 @@
 		display: flex;
 		align-items: center;
 		gap: 0.35rem;
-		font-size: 0.66rem;
+		font-size: var(--texto-xs);
 		font-weight: 600;
 		letter-spacing: 0.04em;
 		color: var(--text-muted);
@@ -379,7 +377,7 @@
 
 	.empty {
 		margin: 0;
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		line-height: 1.5;
 		color: var(--text-muted);
 	}

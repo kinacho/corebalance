@@ -325,19 +325,19 @@
 	/* El armazón plegable vive en `PanelHerramienta.svelte`; aquí solo el contenido. */
 
 	.empty {
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		color: var(--text-muted);
 		margin: 0;
 		padding: 1rem;
 		background: var(--bg-card-hover);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 	}
 
 	.section-heading {
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
@@ -347,7 +347,7 @@
 
 	.heading-amount {
 		margin-left: auto;
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		text-transform: none;
 		letter-spacing: normal;
 		color: var(--text-primary);
@@ -377,7 +377,7 @@
 		padding: 0.85rem;
 		background: var(--bg-card-hover);
 		border: 1px solid rgba(16, 185, 129, 0.2);
-		border-radius: 14px;
+		border-radius: var(--radio-m);
 		margin-bottom: 0.5rem;
 	}
 
@@ -400,7 +400,7 @@
 	}
 
 	.move-emoji {
-		font-size: 1.1rem;
+		font-size: var(--texto-l);
 		flex-shrink: 0;
 	}
 
@@ -411,7 +411,7 @@
 	}
 
 	.move-name {
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		color: var(--text-primary);
 		overflow: hidden;
@@ -420,13 +420,13 @@
 	}
 
 	.move-shares {
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		color: var(--text-muted);
 	}
 
 	.move-arrow {
 		color: var(--text-faint);
-		font-size: 1rem;
+		font-size: var(--texto-base);
 		flex-shrink: 0;
 	}
 
@@ -440,13 +440,13 @@
 	}
 
 	.move-amount {
-		font-size: 1rem;
+		font-size: var(--texto-base);
 		font-weight: 700;
 		color: var(--text-primary);
 	}
 
 	.move-kind {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		text-transform: uppercase;
 		letter-spacing: 0.04em;
@@ -470,9 +470,9 @@
 		background: var(--bg-card-hover);
 		border: 1px solid var(--border-subtle);
 		color: var(--text-primary);
-		border-radius: 8px;
+		border-radius: var(--radio-m);
 		padding: 0.4rem 0.7rem;
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		cursor: pointer;
 	}
@@ -482,7 +482,7 @@
 	}
 
 	.tax-item {
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		color: var(--text-muted);
 		display: flex;
 		gap: 0.35rem;
@@ -501,18 +501,18 @@
 		padding: 0.85rem;
 		background: rgba(244, 63, 94, 0.08);
 		border: 1px solid rgba(244, 63, 94, 0.25);
-		border-radius: 14px;
+		border-radius: var(--radio-m);
 	}
 
 	.warning strong {
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		color: var(--state-negative);
 		display: block;
 		margin-bottom: 0.35rem;
 	}
 
 	.warning p {
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		color: var(--text-muted);
 		margin: 0;
 		line-height: 1.5;
@@ -520,14 +520,14 @@
 
 	.warning-note {
 		margin-top: 0.4rem !important;
-		font-size: 0.68rem !important;
+		font-size: var(--texto-xs) !important;
 		color: var(--text-muted) !important;
 	}
 
 	.summary {
 		padding: 0.85rem;
 		background: var(--bg-card);
-		border-radius: 14px;
+		border-radius: var(--radio-m);
 		display: flex;
 		flex-direction: column;
 		gap: 0.4rem;
@@ -541,17 +541,17 @@
 	}
 
 	.summary-row.muted .summary-label {
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		color: var(--text-muted);
 	}
 
 	.summary-label {
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		color: var(--text-muted);
 	}
 
 	.summary-figure {
-		font-size: 1.1rem;
+		font-size: var(--texto-l);
 		font-weight: 700;
 		color: var(--accent-orange-ink);
 	}
@@ -561,14 +561,14 @@
 	}
 
 	.comparison-text {
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		color: var(--text-muted);
 		margin: 0;
 		line-height: 1.55;
 	}
 
 	.verdict {
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		color: var(--accent-orange-ink);
 		margin: 0.5rem 0 0 0;
@@ -580,7 +580,7 @@
 	}
 
 	.footnote {
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		color: var(--text-muted);
 		margin: 0;
 		line-height: 1.5;
@@ -591,11 +591,11 @@
 	}
 
 	.footnote.sources {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 	}
 
 	.disclaimer {
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		color: var(--text-muted);
 		margin: 0;
 		line-height: 1.55;

@@ -174,7 +174,6 @@
 		position: fixed;
 		inset: 0;
 		background: var(--bg-scrim);
-		backdrop-filter: blur(8px);
 		z-index: 2000;
 		display: flex;
 		align-items: center;
@@ -187,7 +186,7 @@
 		max-width: 500px;
 		background: var(--bg-overlay);
 		border: 1px solid var(--border-subtle);
-		border-radius: 28px;
+		border-radius: var(--radio-l);
 		position: relative;
 		padding: 2.5rem;
 		box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
@@ -202,7 +201,7 @@
 		color: var(--text-muted);
 		width: 36px;
 		height: 36px;
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -224,27 +223,27 @@
 	}
 
 	.header-icon {
-		font-size: 2.5rem;
+		font-size: var(--titulo-l);
 		background: var(--bg-card);
 		width: 64px;
 		height: 64px;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		border-radius: 18px;
+		border-radius: var(--radio-l);
 		border: 1px solid var(--border-subtle);
 	}
 
 	.header-text h2 {
 		margin: 0;
-		font-size: 1.5rem;
+		font-size: var(--titulo-s);
 		font-weight: 800;
 		letter-spacing: -0.02em;
 	}
 
 	.header-text p {
 		margin: 0.25rem 0 0;
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		color: var(--text-muted);
 		line-height: 1.4;
 	}
@@ -262,7 +261,7 @@
 	}
 
 	.form-group label {
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--text-faint);
 		text-transform: uppercase;
@@ -273,11 +272,11 @@
 	input, textarea {
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
-		border-radius: 14px;
+		border-radius: var(--radio-m);
 		padding: 0.85rem 1rem;
 		color: var(--text-primary);
 		font-family: inherit;
-		font-size: 1rem;
+		font-size: var(--texto-base);
 		transition: all 0.2s;
 	}
 
@@ -293,9 +292,9 @@
 		background: var(--accent-blue);
 		color: var(--text-on-accent);
 		border: none;
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		padding: 1rem;
-		font-size: 1rem;
+		font-size: var(--texto-base);
 		font-weight: 800;
 		cursor: pointer;
 		transition: all 0.2s;
@@ -307,7 +306,6 @@
 
 	.btn-submit:hover:not(:disabled) {
 		background: var(--accent-blue);
-		transform: translateY(-2px);
 		box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
 	}
 
@@ -327,7 +325,7 @@
 	}
 
 	.success-view h3 {
-		font-size: 1.75rem;
+		font-size: var(--titulo-s);
 		font-weight: 800;
 		margin-bottom: 0.75rem;
 	}
@@ -358,7 +356,7 @@
 		.header-icon {
 			width: 48px;
 			height: 48px;
-			font-size: 1.75rem;
+			font-size: var(--titulo-s);
 		}
 	}
 </style>

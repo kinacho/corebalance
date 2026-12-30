@@ -15,7 +15,6 @@
 		"indexnow": "node scripts/indexnow.mjs",
 		"seo:audit": "node scripts/seo-audit.mjs",
 		"smoke:prod": "node scripts/prod-smoke.mjs",
-		"measure:filters": "node scripts/measure-filters.mjs",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",

@@ -46,6 +46,8 @@
 	});
 </script>
 
+<!-- Sin ninguna aportación que comparar no hay panel: explicaba por qué estaba vacío. -->
+{#if isComparable}
 <div class="timing-card">
 	<div class="card-head">
 		<h4 class="title">{$LL.db.timing_title()}</h4>
@@ -56,9 +58,6 @@
 	     cuatro paneles que no tenían ni un `title` de ayuda. -->
 	<LeccionDelPanel panel="timing" />
 
-	{#if !isComparable}
-		<p class="explainer muted">{$LL.db.timing_unavailable()}</p>
-	{:else}
 		<div class="figures">
 			<div class="figure">
 				<span class="figure-label">{$LL.db.timing_assets()}</span>
@@ -98,8 +97,8 @@
 			{/if}
 		</p>
 		<p class="footnote">{$LL.db.timing_period_note({ days: series.measuredDays })}</p>
-	{/if}
 </div>
+{/if}
 
 <style>
 	.timing-card {
@@ -116,7 +115,7 @@
 
 	.title {
 		margin: 0;
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		font-weight: 800;
 		color: var(--text-primary);
 	}
@@ -132,7 +131,7 @@
 		flex-direction: column;
 		gap: 0.2rem;
 		padding: 0.65rem 0.75rem;
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
 	}
@@ -148,7 +147,7 @@
 	}
 
 	.figure-label {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
@@ -156,7 +155,7 @@
 	}
 
 	.figure-value {
-		font-size: 1.05rem;
+		font-size: var(--texto-base);
 		font-weight: 800;
 		color: var(--text-primary);
 	}
@@ -166,18 +165,15 @@
 
 	.explainer {
 		margin: 0;
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		line-height: 1.5;
 		color: var(--text-primary);
 	}
 
-	.explainer.muted {
-		color: var(--text-muted);
-	}
 
 	.footnote {
 		margin: 0;
-		font-size: 0.68rem;
+		font-size: var(--texto-xs);
 		color: var(--text-muted);
 	}
 

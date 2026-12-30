@@ -86,7 +86,7 @@
 		   alfa calibrada para fondo oscuro. El blanco al 2 % del segundo plano no era
 		   superficie ninguna sobre una página clara. */
 		border: 1px solid var(--tint-info-line);
-		border-radius: 28px;
+		border-radius: var(--radio-l);
 		background:
 			radial-gradient(120% 90% at 0% 0%, var(--tint-info), transparent 60%),
 			var(--bg-card);
@@ -98,14 +98,14 @@
 		position: absolute;
 		inset: 0 0 auto 0;
 		height: 2px;
-		background: linear-gradient(90deg, var(--accent-blue), var(--accent-green), transparent);
+		background: var(--accent-blue);
 	}
 	.eyebrow {
 		display: flex;
 		align-items: center;
 		gap: 0.6rem;
 		margin: 0 0 0.9rem;
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		font-weight: 800;
 		letter-spacing: 0.1em;
 		text-transform: uppercase;
@@ -113,10 +113,10 @@
 	}
 	.badge {
 		padding: 0.2rem 0.55rem;
-		border-radius: 9999px;
+		border-radius: var(--radio-full);
 		background: var(--accent-blue);
 		color: var(--text-on-accent);
-		font-size: 0.62rem;
+		font-size: var(--text-micro);
 		letter-spacing: 0.09em;
 	}
 	h2 {
@@ -130,7 +130,7 @@
 	.intro {
 		margin: 0 0 3rem;
 		max-width: 58ch;
-		font-size: 1.05rem;
+		font-size: var(--texto-base);
 		line-height: 1.65;
 		color: var(--text-muted);
 	}
@@ -147,7 +147,7 @@
 		height: 100%;
 		padding: 1.5rem;
 		border: 1px solid var(--border-subtle);
-		border-radius: 18px;
+		border-radius: var(--radio-l);
 		background: var(--bg-card);
 		text-decoration: none;
 		transition:
@@ -156,7 +156,6 @@
 	}
 	.grid a:hover {
 		border-color: var(--border-strong);
-		transform: translateY(-2px);
 	}
 	.grid li.destacado {
 		grid-column: span 2;
@@ -166,12 +165,12 @@
 		background: var(--tint-info);
 	}
 	.destacado h3 {
-		font-size: 1.35rem;
+		font-size: var(--texto-xl);
 	}
 	.empezar {
 		display: inline-block;
 		margin-top: 0.9rem;
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--accent-blue-ink);
 	}
@@ -182,14 +181,14 @@
 		gap: 0.8rem;
 	}
 	.num {
-		font-size: 0.72rem;
+		font-size: var(--texto-xs);
 		font-weight: 800;
 		letter-spacing: 0.08em;
 		color: var(--text-faint);
 		font-variant-numeric: tabular-nums;
 	}
 	.lecciones {
-		font-size: 0.66rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
@@ -199,7 +198,7 @@
 	.nivel {
 		display: block;
 		margin-top: 0.35rem;
-		font-size: 0.66rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
@@ -207,13 +206,13 @@
 	}
 	.grid h3 {
 		margin: 0.55rem 0 0.6rem;
-		font-size: 1.12rem;
+		font-size: var(--texto-l);
 		line-height: 1.3;
 		color: var(--text-primary);
 	}
 	.grid p {
 		margin: 0;
-		font-size: 0.88rem;
+		font-size: var(--texto-m);
 		line-height: 1.6;
 		color: var(--text-muted);
 	}
@@ -229,7 +228,7 @@
 	.gratis {
 		margin: 0;
 		max-width: 62ch;
-		font-size: 0.82rem;
+		font-size: var(--texto-s);
 		line-height: 1.65;
 		color: var(--text-muted);
 	}
@@ -237,7 +236,7 @@
 		color: var(--text-secondary);
 	}
 	.todos {
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--accent-blue-ink);
 		text-decoration: none;
@@ -260,7 +259,7 @@
 		}
 		.wrap {
 			padding: 2.25rem 1.35rem 1.75rem;
-			border-radius: 22px;
+			border-radius: var(--radio-l);
 		}
 	}
 </style>

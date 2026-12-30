@@ -168,7 +168,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    font-size: 0.8rem;
+    font-size: var(--texto-s);
     margin-bottom: 1rem;
     display: block;
   }
@@ -180,30 +180,27 @@
   }
 
   h2 { font-size: clamp(1.75rem, 5vw, 2.5rem); letter-spacing: -0.02em; line-height: 1.2; }
-  h3 { font-size: 1.5rem; }
+  h3 { font-size: var(--titulo-s); }
 
   @media (min-width: 768px) {
     h2, h3 { margin-bottom: 2rem; }
-    h3 { font-size: 1.75rem; }
+    h3 { font-size: var(--titulo-s); }
   }
 
   .text-gradient {
-    background: linear-gradient(135deg, var(--accent-blue) 0%, #1d4ed8 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--accent-blue-ink);
   }
 
   .edu-body p {
     color: var(--text-secondary);
-    font-size: 1rem;
+    font-size: var(--texto-base);
     line-height: 1.7;
     margin-bottom: 2rem;
   }
 
   @media (min-width: 768px) {
     .edu-body p {
-      font-size: 1.1rem;
+      font-size: var(--texto-l);
       margin-bottom: 2.5rem;
     }
   }
@@ -215,7 +212,7 @@
     margin-bottom: 1.25rem;
     background: var(--bg-card);
     padding: 1.25rem;
-    border-radius: 16px;
+    border-radius: var(--radio-l);
     border: 1px solid var(--border-subtle);
     transition: transform 0.2s ease;
   }
@@ -228,28 +225,27 @@
   }
 
   .edu-card:hover {
-    transform: translateX(5px);
     background: var(--bg-card);
   }
 
   .edu-card-icon {
-    font-size: 1.25rem;
+    font-size: var(--texto-xl);
     background: rgba(59, 130, 246, 0.1);
     width: 40px;
     height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 10px;
+    border-radius: var(--radio-m);
     flex-shrink: 0;
   }
 
   @media (min-width: 480px) {
     .edu-card-icon {
-      font-size: 1.5rem;
+      font-size: var(--titulo-s);
       width: 48px;
       height: 48px;
-      border-radius: 12px;
+      border-radius: var(--radio-m);
     }
   }
 
@@ -257,19 +253,19 @@
     color: var(--text-primary);
     font-weight: 700;
     margin: 0 0 0.25rem 0;
-    font-size: 1rem;
+    font-size: var(--texto-base);
   }
 
   .edu-card-text p {
     color: var(--text-muted);
-    font-size: 0.85rem;
+    font-size: var(--texto-m);
     line-height: 1.5;
     margin: 0;
   }
 
   @media (min-width: 480px) {
     .edu-card-text p {
-      font-size: 0.9rem;
+      font-size: var(--texto-m);
     }
   }
 
@@ -283,7 +279,7 @@
   .faq-item {
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    border-radius: 16px;
+    border-radius: var(--radio-l);
     overflow: hidden;
     transition: all 0.3s ease;
   }
@@ -303,7 +299,7 @@
     align-items: center;
     color: var(--text-primary);
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: var(--texto-base);
     text-align: left;
     cursor: pointer;
     gap: 1rem;
@@ -312,7 +308,7 @@
   @media (min-width: 480px) {
     .faq-question {
       padding: 1.25rem 1.5rem;
-      font-size: 1rem;
+      font-size: var(--texto-base);
     }
   }
 
@@ -365,14 +361,14 @@
 
   .faq-answer p {
     color: var(--text-muted);
-    font-size: 0.9rem;
+    font-size: var(--texto-m);
     line-height: 1.6;
     margin: 0;
   }
 
   @media (min-width: 480px) {
     .faq-answer p {
-      font-size: 0.95rem;
+      font-size: var(--texto-base);
     }
   }
 

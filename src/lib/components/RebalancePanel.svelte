@@ -217,12 +217,12 @@
 	.input-section {
 		padding: 1rem;
 		background: var(--bg-card-hover);
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		border: 1px solid var(--border-subtle);
 	}
 
 	.input-label {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		color: var(--text-faint);
 		text-transform: uppercase;
@@ -241,9 +241,9 @@
 		width: 100%;
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		padding: 0.75rem 1rem;
-		font-size: 1.5rem;
+		font-size: var(--titulo-s);
 		font-weight: 700;
 		color: var(--text-primary);
 		transition: all 0.2s ease;
@@ -258,13 +258,13 @@
 	.currency {
 		position: absolute;
 		right: 1rem;
-		font-size: 1.25rem;
+		font-size: var(--texto-xl);
 		font-weight: 700;
 		color: var(--text-faint);
 	}
 
 	.hint {
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		color: var(--text-faint);
 		text-align: center;
 		margin-top: 0.75rem;
@@ -277,7 +277,7 @@
 	}
 
 	.section-heading {
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		color: var(--text-faint);
 		text-transform: uppercase;
@@ -297,13 +297,12 @@
 		justify-content: space-between;
 		padding: 0.75rem;
 		background: var(--bg-card);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		border-left: 3px solid var(--accent);
 		transition: transform 0.2s ease;
 	}
 
 	.alloc-row:hover {
-		transform: translateX(4px);
 		background: var(--bg-card);
 	}
 
@@ -314,7 +313,7 @@
 	}
 
 	.alloc-emoji {
-		font-size: 1.25rem;
+		font-size: var(--texto-xl);
 	}
 
 	.alloc-meta {
@@ -323,13 +322,13 @@
 	}
 
 	.alloc-name {
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-weight: 600;
 		color: var(--text-primary);
 	}
 
 	.alloc-shares {
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		color: var(--text-muted);
 	}
 
@@ -340,13 +339,13 @@
 	}
 
 	.alloc-value {
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--state-positive);
 	}
 
 	.alloc-percent {
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		font-weight: 600;
 		color: var(--text-faint);
 	}
@@ -356,11 +355,11 @@
 		min-height: 44px;
 		padding: 0.6rem 1.25rem;
 		border: 1px solid var(--border-subtle);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		background: var(--bg-card);
 		color: var(--text-primary);
 		font: inherit;
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		cursor: pointer;
 	}
@@ -370,20 +369,20 @@
 		padding: 1rem;
 		background: var(--bg-card);
 		border: 1px dashed rgba(255, 255, 255, 0.1);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
 	}
 
 	.total-label {
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		color: var(--text-faint);
 	}
 
 	.total-value {
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--text-primary);
 	}
@@ -405,14 +404,14 @@
 		padding: 1rem;
 		background: var(--bg-card-hover);
 		border: 1px solid var(--border-subtle);
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		display: flex;
 		flex-direction: column;
 		gap: 0.6rem;
 	}
 
 	.comparison-heading {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		color: var(--text-faint);
 		text-transform: uppercase;
@@ -443,7 +442,7 @@
 	}
 
 	.comparison-name {
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		font-weight: 600;
 		color: var(--text-secondary);
 		overflow: hidden;
@@ -459,7 +458,7 @@
 		position: relative;
 		height: 14px;
 		background: var(--bg-card);
-		border-radius: 4px;
+		border-radius: var(--radio-s);
 		overflow: visible;
 	}
 
@@ -510,7 +509,7 @@
 	}
 
 	.convergence-label {
-		font-size: 0.62rem;
+		font-size: var(--text-micro);
 		font-weight: 700;
 		color: var(--text-faint);
 		white-space: nowrap;
@@ -537,7 +536,7 @@
 		display: flex;
 		align-items: center;
 		gap: 0.3rem;
-		font-size: 0.58rem;
+		font-size: var(--text-micro);
 		font-weight: 600;
 		color: var(--text-faint);
 	}
@@ -571,7 +570,7 @@
 		}
 
 		.comparison-name {
-			font-size: 0.62rem;
+			font-size: var(--text-micro);
 		}
 	}
 </style>

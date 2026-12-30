@@ -119,7 +119,6 @@ Los valores sólo hacen falta para funcionalidades concretas: `KV_REST_API_URL` 
 | `npm run indexnow` | Avisa a IndexNow de las URLs modificadas |
 | `npm run preview` | Sirve el build de producción en local (necesario para `seo:audit`) |
 | `npm run backtest` | Regenera el dataset histórico 80/20 desde datos reales de Yahoo |
-| `npm run measure:filters` | Mide en móvil throttleado lo que cuestan el degradado, el ruido y los `backdrop-filter`. Imprime su propio suelo de ruido: léelo antes de creerte cualquier diferencia |
 
 ## Contribuir
 

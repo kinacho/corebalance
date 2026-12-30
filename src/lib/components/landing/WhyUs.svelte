@@ -79,7 +79,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    font-size: 0.8rem;
+    font-size: var(--texto-s);
     margin-bottom: 1rem;
     display: block;
   }
@@ -100,10 +100,7 @@
   }
 
   .text-gradient {
-    background: linear-gradient(135deg, var(--accent-blue) 0%, #1d4ed8 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--accent-blue-ink);
   }
 
   :global(.text-highlight) {
@@ -113,14 +110,14 @@
 
   .story p {
     color: var(--text-secondary);
-    font-size: 1rem;
+    font-size: var(--texto-base);
     line-height: 1.7;
     margin-bottom: 1.25rem;
   }
 
   @media (min-width: 768px) {
     .story p {
-      font-size: 1.1rem;
+      font-size: var(--texto-l);
       margin-bottom: 1.5rem;
     }
   }
@@ -148,37 +145,37 @@
     justify-content: center;
     font-weight: 800;
     color: var(--text-on-accent);
-    font-size: 0.85rem;
+    font-size: var(--texto-m);
   }
 
   @media (min-width: 768px) {
     .avatar {
       width: 48px;
       height: 48px;
-      font-size: 0.9rem;
+      font-size: var(--texto-m);
     }
   }
 
   .author strong {
     display: block;
     color: var(--text-primary);
-    font-size: 0.95rem;
+    font-size: var(--texto-base);
   }
 
   @media (min-width: 768px) {
     .author strong {
-      font-size: 1rem;
+      font-size: var(--texto-base);
     }
   }
 
   .author span {
     color: var(--text-muted);
-    font-size: 0.8rem;
+    font-size: var(--texto-s);
   }
 
   @media (min-width: 768px) {
     .author span {
-      font-size: 0.85rem;
+      font-size: var(--texto-m);
     }
   }
 
@@ -198,7 +195,7 @@
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
     padding: 1.5rem;
-    border-radius: 20px;
+    border-radius: var(--radio-l);
     transition: all 0.3s ease;
   }
 
@@ -210,7 +207,6 @@
 
   .experience-card:hover {
     background: var(--bg-card-hover);
-    transform: translateX(5px);
   }
 
   .exp-header {
@@ -227,12 +223,12 @@
   }
 
   .exp-icon {
-    font-size: 1.25rem;
+    font-size: var(--texto-xl);
   }
 
   @media (min-width: 768px) {
     .exp-icon {
-      font-size: 1.5rem;
+      font-size: var(--titulo-s);
     }
   }
 
@@ -240,25 +236,25 @@
     margin: 0;
     color: var(--text-primary);
     font-weight: 700;
-    font-size: 1.1rem;
+    font-size: var(--texto-l);
   }
 
   @media (min-width: 768px) {
     h3 {
-      font-size: 1.2rem;
+      font-size: var(--texto-l);
     }
   }
 
   .experience-card p {
     color: var(--text-muted);
-    font-size: 0.9rem;
+    font-size: var(--texto-m);
     line-height: 1.5;
     margin: 0;
   }
 
   @media (min-width: 768px) {
     .experience-card p {
-      font-size: 0.95rem;
+      font-size: var(--texto-base);
     }
   }
 </style>

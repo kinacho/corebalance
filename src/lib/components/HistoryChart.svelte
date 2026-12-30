@@ -908,14 +908,14 @@
 		display: flex;
 		background: var(--bg-card);
 		padding: 3px;
-		border-radius: 10px;
+		border-radius: var(--radio-m);
 		border: 1px solid var(--border-subtle);
 	}
 
 	.toggle-btn,
 	.range-btn {
-		border-radius: 8px;
-		font-size: 0.72rem;
+		border-radius: var(--radio-m);
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		color: var(--text-faint);
 		transition:
@@ -982,7 +982,7 @@
 		border: none;
 		cursor: pointer;
 		padding: 0.2rem 0.4rem;
-		border-radius: 6px;
+		border-radius: var(--radio-s);
 		transition: background 0.18s ease;
 	}
 
@@ -1027,7 +1027,7 @@
 	}
 
 	.label {
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		font-weight: 600;
 		color: var(--text-muted);
 		text-transform: uppercase;
@@ -1054,7 +1054,7 @@
 		border: none;
 		border-bottom: 1px solid var(--border-subtle);
 		padding: 0.15rem 0;
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		color: var(--text-muted);
 		cursor: pointer;
@@ -1083,7 +1083,7 @@
 	}
 
 	.note {
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		line-height: 1.4;
 		color: var(--text-muted);
 		margin: 0;
@@ -1094,7 +1094,7 @@
 	}
 
 	.note.comparado {
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		color: var(--text-primary);
 		font-variant-numeric: tabular-nums;

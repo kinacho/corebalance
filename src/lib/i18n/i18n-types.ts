@@ -779,10 +779,6 @@ type RootTranslation = {
 		 */
 		returns_label: string
 		/**
-		 * C​a​m​b​i​o​ ​H​o​y
-		 */
-		daily_change_label: string
-		/**
 		 * E​f​i​c​i​e​n​c​i​a​ ​(​T​E​R​)
 		 */
 		efficiency_label: string
@@ -795,17 +791,9 @@ type RootTranslation = {
 		 */
 		breakdown_returns_title: string
 		/**
-		 * E​l​ ​c​a​m​b​i​o​ ​d​e​ ​h​o​y​,​ ​p​o​r​ ​c​a​r​t​e​r​a
-		 */
-		breakdown_today_title: string
-		/**
 		 * A​p​o​r​t​a​d​o
 		 */
 		breakdown_invested: string
-		/**
-		 * L​o​ ​q​u​e​ ​m​á​s​ ​l​o​ ​m​u​e​v​e​ ​h​o​y
-		 */
-		movers_title: string
 		/**
 		 * E​l​ ​p​r​e​c​i​o​ ​q​u​e​ ​t​e​n​e​m​o​s​ ​d​e​ ​{​n​a​m​e​}​ ​s​e​ ​s​e​p​a​r​a​ ​u​n​ ​{​d​i​f​f​}​ ​d​e​l​ ​d​e​ ​t​u​s​ ​o​p​e​r​a​c​i​o​n​e​s​.​ ​C​o​m​p​r​u​e​b​a​ ​q​u​e​ ​e​l​ ​I​S​I​N​ ​s​e​a​ ​e​l​ ​d​e​ ​l​a​ ​c​l​a​s​e​ ​q​u​e​ ​c​o​m​p​r​a​s​t​e​.
 		 * @param {string} diff
@@ -908,11 +896,6 @@ type RootTranslation = {
 		 * @param {unknown} value
 		 */
 		total_value: RequiredParams<'value|currency'>
-		/**
-		 * V​a​r​i​a​c​i​ó​n​ ​h​o​y​:​ ​{​v​a​l​u​e​|​p​e​r​c​e​n​t​}
-		 * @param {unknown} value
-		 */
-		daily_change: RequiredParams<'value|percent'>
 		/**
 		 * {​0​|​c​u​r​r​e​n​c​y​}
 		 * @param {unknown} 0
@@ -3013,13 +2996,13 @@ type RootTranslation = {
 		 */
 		swipe_hint: string
 		/**
+		 * T​u​s​ ​g​r​á​f​i​c​o​s​ ​a​p​a​r​e​c​e​r​á​n​ ​a​q​u​í​ ​e​n​ ​c​u​a​n​t​o​ ​p​o​n​g​a​s​ ​c​u​á​n​t​a​s​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​t​i​e​n​e​s​.
+		 */
+		charts_empty: string
+		/**
 		 * E​s​t​r​a​t​e​g​i​a​ ​a​c​t​u​a​l
 		 */
 		chart_actual_strategy: string
-		/**
-		 * P​e​s​o​ ​G​l​o​b​a​l​ ​(​C​a​t​e​g​o​r​í​a​s​)
-		 */
-		chart_global_weight: string
 		/**
 		 * D​e​t​a​l​l​e​ ​G​l​o​b​a​l
 		 */
@@ -3170,10 +3153,6 @@ type RootTranslation = {
 		 */
 		drift_subtitle: string
 		/**
-		 * P​o​n​l​e​ ​u​n​ ​p​e​s​o​ ​o​b​j​e​t​i​v​o​ ​a​ ​l​o​s​ ​a​c​t​i​v​o​s​ ​d​e​ ​t​u​ ​c​a​r​t​e​r​a​ ​p​r​i​n​c​i​p​a​l​ ​y​ ​a​q​u​í​ ​v​e​r​á​s​ ​c​ó​m​o​ ​s​e​ ​s​e​p​a​r​a​ ​c​a​d​a​ ​u​n​o​.
-		 */
-		drift_empty_no_targets: string
-		/**
 		 * A​ú​n​ ​n​o​ ​h​a​y​ ​h​i​s​t​o​r​i​a​l​ ​c​o​n​ ​d​e​s​g​l​o​s​e​ ​p​o​r​ ​a​c​t​i​v​o​.​ ​E​s​t​e​ ​g​r​á​f​i​c​o​ ​s​e​ ​i​r​á​ ​l​l​e​n​a​n​d​o​ ​s​e​g​ú​n​ ​l​a​ ​a​p​p​ ​r​e​g​i​s​t​r​e​ ​d​í​a​s​.
 		 */
 		drift_empty_no_history: string
@@ -3309,10 +3288,6 @@ type RootTranslation = {
 		 * T​u​s​ ​a​p​o​r​t​a​c​i​o​n​e​s​ ​n​o​ ​h​a​n​ ​c​a​m​b​i​a​d​o​ ​t​u​ ​r​e​n​t​a​b​i​l​i​d​a​d​ ​d​e​ ​f​o​r​m​a​ ​a​p​r​e​c​i​a​b​l​e​ ​e​n​ ​e​s​t​e​ ​p​e​r​i​o​d​o​.
 		 */
 		timing_neutral: string
-		/**
-		 * H​a​c​e​ ​f​a​l​t​a​ ​a​l​ ​m​e​n​o​s​ ​u​n​a​ ​a​p​o​r​t​a​c​i​ó​n​ ​o​ ​u​n​a​ ​v​e​n​t​a​ ​e​n​ ​e​l​ ​p​e​r​i​o​d​o​ ​p​a​r​a​ ​p​o​d​e​r​ ​c​o​m​p​a​r​a​r​.
-		 */
-		timing_unavailable: string
 		/**
 		 * M​e​d​i​d​o​ ​s​o​b​r​e​ ​l​o​s​ ​{​d​a​y​s​}​ ​d​í​a​s​ ​c​o​n​ ​d​a​t​o​s​ ​r​e​a​l​e​s​,​ ​s​i​n​ ​a​n​u​a​l​i​z​a​r​.
 		 * @param {number} days
@@ -3928,10 +3903,6 @@ type RootTranslation = {
 		 * T​o​d​a​ ​t​u​ ​c​a​r​t​e​r​a​ ​j​u​n​t​a​,​ ​e​m​p​r​e​s​a​ ​p​o​r​ ​e​m​p​r​e​s​a
 		 */
 		subtitle: string
-		/**
-		 * A​ñ​a​d​e​ ​f​o​n​d​o​s​ ​i​n​d​e​x​a​d​o​s​ ​o​ ​a​c​c​i​o​n​e​s​ ​p​a​r​a​ ​v​e​r​ ​t​u​ ​c​o​n​c​e​n​t​r​a​c​i​ó​n​ ​r​e​a​l​.
-		 */
-		empty: string
 		/**
 		 * A​l​ ​m​e​n​o​s​ ​{​a​m​o​u​n​t​}​ ​d​e​ ​t​u​ ​c​a​r​t​e​r​a​,​ ​u​n​ ​{​p​c​t​}​,​ ​l​l​e​g​a​ ​a​ ​l​a​ ​m​i​s​m​a​ ​e​m​p​r​e​s​a​ ​p​o​r​ ​m​á​s​ ​d​e​ ​u​n​ ​c​a​m​i​n​o​.
 		 * @param {string} amount
@@ -6549,10 +6520,6 @@ export type TranslationFunctions = {
 		 */
 		returns_label: () => LocalizedString
 		/**
-		 * Cambio Hoy
-		 */
-		daily_change_label: () => LocalizedString
-		/**
 		 * Eficiencia (TER)
 		 */
 		efficiency_label: () => LocalizedString
@@ -6565,17 +6532,9 @@ export type TranslationFunctions = {
 		 */
 		breakdown_returns_title: () => LocalizedString
 		/**
-		 * El cambio de hoy, por cartera
-		 */
-		breakdown_today_title: () => LocalizedString
-		/**
 		 * Aportado
 		 */
 		breakdown_invested: () => LocalizedString
-		/**
-		 * Lo que más lo mueve hoy
-		 */
-		movers_title: () => LocalizedString
 		/**
 		 * El precio que tenemos de {name} se separa un {diff} del de tus operaciones. Comprueba que el ISIN sea el de la clase que compraste.
 		 */
@@ -6672,10 +6631,6 @@ export type TranslationFunctions = {
 		 * Valor total: {value|currency}
 		 */
 		total_value: (arg: { value: unknown }) => LocalizedString
-		/**
-		 * Variación hoy: {value|percent}
-		 */
-		daily_change: (arg: { value: unknown }) => LocalizedString
 		/**
 		 * {0|currency}
 		 */
@@ -8671,13 +8626,13 @@ export type TranslationFunctions = {
 		 */
 		swipe_hint: () => LocalizedString
 		/**
+		 * Tus gráficos aparecerán aquí en cuanto pongas cuántas participaciones tienes.
+		 */
+		charts_empty: () => LocalizedString
+		/**
 		 * Estrategia actual
 		 */
 		chart_actual_strategy: () => LocalizedString
-		/**
-		 * Peso Global (Categorías)
-		 */
-		chart_global_weight: () => LocalizedString
 		/**
 		 * Detalle Global
 		 */
@@ -8819,10 +8774,6 @@ export type TranslationFunctions = {
 		 */
 		drift_subtitle: () => LocalizedString
 		/**
-		 * Ponle un peso objetivo a los activos de tu cartera principal y aquí verás cómo se separa cada uno.
-		 */
-		drift_empty_no_targets: () => LocalizedString
-		/**
 		 * Aún no hay historial con desglose por activo. Este gráfico se irá llenando según la app registre días.
 		 */
 		drift_empty_no_history: () => LocalizedString
@@ -8946,10 +8897,6 @@ export type TranslationFunctions = {
 		 * Tus aportaciones no han cambiado tu rentabilidad de forma apreciable en este periodo.
 		 */
 		timing_neutral: () => LocalizedString
-		/**
-		 * Hace falta al menos una aportación o una venta en el periodo para poder comparar.
-		 */
-		timing_unavailable: () => LocalizedString
 		/**
 		 * Medido sobre los {days} días con datos reales, sin anualizar.
 		 */
@@ -9530,10 +9477,6 @@ export type TranslationFunctions = {
 		 * Toda tu cartera junta, empresa por empresa
 		 */
 		subtitle: () => LocalizedString
-		/**
-		 * Añade fondos indexados o acciones para ver tu concentración real.
-		 */
-		empty: () => LocalizedString
 		/**
 		 * Al menos {amount} de tu cartera, un {pct}, llega a la misma empresa por más de un camino.
 		 */

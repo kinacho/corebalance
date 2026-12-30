@@ -27,7 +27,7 @@
 import { spawn } from 'node:child_process';
 // Desde `@playwright/test`, que es la dependencia declarada. `playwright-core`
 // resuelve por izado de node_modules, pero es transitiva: cambia el aplanado y
-// el script deja de encontrarla. Mismo criterio que `measure-filters.mjs`.
+// el script deja de encontrarla.
 import { chromium } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';

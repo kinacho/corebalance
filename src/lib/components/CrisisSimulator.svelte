@@ -393,7 +393,7 @@
 		gap: 1.5rem;
 		padding: 1.25rem;
 		background: var(--bg-card-hover);
-		border-radius: 20px;
+		border-radius: var(--radio-l);
 		border: 1px solid var(--border-subtle);
 	}
 
@@ -410,7 +410,7 @@
 	}
 
 	.control-label {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		color: var(--text-faint);
 		text-transform: uppercase;
@@ -418,7 +418,7 @@
 	}
 
 	.control-value {
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--accent-blue-ink);
 	}
@@ -433,7 +433,7 @@
 		width: 100%;
 		height: 4px;
 		background: var(--track);
-		border-radius: 10px;
+		border-radius: var(--radio-m);
 		outline: none;
 		touch-action: pan-y pinch-zoom;
 	}
@@ -459,10 +459,10 @@
 	.preset-btn {
 		background: var(--bg-card-hover);
 		border: 1px solid var(--border-subtle);
-		border-radius: 8px;
+		border-radius: var(--radio-m);
 		padding: 0.45rem 0.2rem;
 		color: var(--text-muted);
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		cursor: pointer;
 		transition: all 0.2s;
@@ -482,7 +482,7 @@
 	.crisis-edu-card {
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		padding: 0.75rem 1rem;
 		margin-bottom: 1.25rem;
 	}
@@ -516,7 +516,7 @@
 		display: flex;
 		align-items: center;
 		gap: 0.4rem;
-		font-size: 0.68rem;
+		font-size: var(--texto-xs);
 		font-weight: 600;
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
@@ -555,14 +555,14 @@
 	}
 
 	.edu-title {
-		font-size: 0.82rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		color: var(--text-primary);
 		margin: 0;
 	}
 
 	.edu-text {
-		font-size: 0.72rem;
+		font-size: var(--texto-xs);
 		line-height: 1.4;
 		color: var(--text-muted);
 		margin: 0;
@@ -572,7 +572,7 @@
 	.crisis-detail-toast {
 		background: rgba(59, 130, 246, 0.06);
 		border: 1px solid rgba(59, 130, 246, 0.15);
-		border-radius: 10px;
+		border-radius: var(--radio-m);
 		padding: 0.75rem;
 		margin-top: 0.75rem;
 		display: flex;
@@ -589,23 +589,23 @@
 	}
 
 	.detail-title {
-		font-size: 0.76rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		color: var(--accent-blue-ink);
 	}
 
 	.recovery-badge {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		background: rgba(52, 211, 153, 0.1);
 		color: var(--state-positive);
 		padding: 0.15rem 0.4rem;
-		border-radius: 6px;
+		border-radius: var(--radio-s);
 		border: 1px solid rgba(52, 211, 153, 0.15);
 	}
 
 	.detail-desc {
-		font-size: 0.68rem;
+		font-size: var(--texto-xs);
 		line-height: 1.4;
 		color: var(--text-secondary);
 		margin: 0;
@@ -625,7 +625,7 @@
 	.stat-card {
 		padding: 1rem;
 		background: var(--bg-card);
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		border: 1px solid var(--border-subtle);
 		display: flex;
 		flex-direction: column;
@@ -633,7 +633,7 @@
 	}
 
 	.stat-label {
-		font-size: 0.6rem;
+		font-size: var(--text-micro);
 		font-weight: 700;
 		color: var(--text-faint);
 		text-transform: uppercase;
@@ -641,18 +641,18 @@
 	}
 
 	.stat-value {
-		font-size: 1.1rem;
+		font-size: var(--texto-l);
 		font-weight: 800;
 		color: var(--text-primary);
 	}
 
 	.stat-value small {
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		color: var(--text-faint);
 	}
 
 	.stat-sub {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		color: var(--text-muted);
 	}
 
@@ -661,7 +661,7 @@
 	.text-green { color: var(--state-positive); }
 
 	.legal-footer {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		color: var(--text-faint);
 		text-align: center;
 	}

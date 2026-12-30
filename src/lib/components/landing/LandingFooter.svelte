@@ -148,7 +148,7 @@
   }
 
   .brand-name {
-    font-size: 1.25rem;
+    font-size: var(--texto-xl);
     font-weight: 800;
     color: var(--text-primary);
   }
@@ -164,7 +164,7 @@
     color: var(--text-primary);
     font-weight: 700;
     margin-bottom: 1.5rem;
-    font-size: 1rem;
+    font-size: var(--texto-base);
   }
 
   ul {
@@ -180,7 +180,7 @@
   li a, .footer-btn {
     color: var(--text-muted);
     text-decoration: none;
-    font-size: 0.9rem;
+    font-size: var(--texto-m);
     transition: color 0.2s ease;
     background: transparent;
     border: none;
@@ -217,12 +217,12 @@
 
   .footer-bottom p {
     color: var(--text-faint);
-    font-size: 0.85rem;
+    font-size: var(--texto-m);
     margin: 0;
   }
 
   .legal-notice {
     color: var(--text-faint);
-    font-size: 0.75rem;
+    font-size: var(--texto-s);
   }
 </style>

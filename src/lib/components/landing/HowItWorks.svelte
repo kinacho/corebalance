@@ -60,7 +60,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    font-size: 0.8rem;
+    font-size: var(--texto-s);
     margin-bottom: 1rem;
     display: block;
   }
@@ -73,15 +73,12 @@
   }
 
   .text-gradient {
-    background: linear-gradient(135deg, var(--accent-blue) 0%, #1d4ed8 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--accent-blue-ink);
   }
 
   .section-header p {
     color: var(--text-muted);
-    font-size: 1.1rem;
+    font-size: var(--texto-l);
     max-width: 600px;
     margin: 0 auto;
   }
@@ -122,7 +119,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.5rem;
+    font-size: var(--titulo-s);
     font-weight: 800;
     color: var(--accent-blue-ink);
     margin: 0 auto 2rem;
@@ -130,7 +127,7 @@
   }
 
   h3 {
-    font-size: 1.5rem;
+    font-size: var(--titulo-s);
     font-weight: 700;
     margin-bottom: 1.25rem;
     color: var(--text-primary);
@@ -139,6 +136,6 @@
   .step-card p {
     color: var(--text-muted);
     line-height: 1.6;
-    font-size: 1.05rem;
+    font-size: var(--texto-base);
   }
 </style>

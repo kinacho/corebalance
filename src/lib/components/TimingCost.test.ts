@@ -11,7 +11,7 @@ setLocale('es');
 /**
  * Mismo motivo que `TaxAwareRebalance.test.ts`, que es el precedente: **en un navegador
  * este panel nunca se ve poblado**. La cartera de la demo no tiene aportaciones ni ventas,
- * así que siempre muestra «hace falta al menos una aportación o una venta para poder
+ * así que el panel no se dibuja («hace falta al menos una aportación o una venta para poder
  * comparar» — verificado en `vite preview` el 10-ago-2026 — y el camino con cifras no se
  * ejercitaba en ninguna parte.
  *
@@ -86,8 +86,8 @@ describe('TimingCost.svelte', () => {
 		store.performanceSeries = buildPerformanceSeries(CON_FLUJO_SOLO_ESTIMADO, CON_FLUJO_SOLO_ESTIMADO.map(() => 9800));
 		const { container } = await renderPanel();
 
-		expect(container.textContent).toContain('Hace falta al menos una aportación');
-		expect(container.querySelector('.figures')).toBeNull();
+		// Sin nada que comparar no hay panel, en vez de uno explicando por qué está vacío.
+		expect(container.querySelector('.timing-card')).toBeNull();
 	});
 
 	it('con cifras medidas enseña las tres casillas y la diferencia', async () => {

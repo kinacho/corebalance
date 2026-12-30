@@ -79,7 +79,7 @@
 
 		--bg-elevated: #0f0f14;
 		--bg-scrim: rgba(5, 5, 10, 0.75);
-		--bg-overlay: rgba(15, 15, 20, 0.95);
+		--bg-overlay: #0f0f14;
 
 		/*
 		 * ⚠️ **La placa: la única superficie que se aleja de la página en la MISMA
@@ -247,6 +247,27 @@
 		--text-micro: 0.6rem;
 
 		/*
+		 * La escala de letra y la de esquinas. Había 110 tamaños y 34 radios escritos a mano, que es
+		 * lo que hacía que cada panel pareciera de una web distinta. Un tamaño nuevo sale de aquí.
+		 */
+		--texto-xs: 0.7rem;
+		--texto-s: 0.78rem;
+		--texto-m: 0.875rem;
+		--texto-base: 1rem;
+		--texto-l: 1.15rem;
+		--texto-xl: 1.35rem;
+		--titulo-s: 1.6rem;
+		--titulo-m: 2rem;
+		--titulo-l: 2.5rem;
+		--titulo-xl: 3.2rem;
+
+		/* Etiqueta, control, tarjeta y píldora. */
+		--radio-s: 4px;
+		--radio-m: 8px;
+		--radio-l: 12px;
+		--radio-full: 999px;
+
+		/*
 		 * Los acentos son ahora los mismos tonos que `CATEGORY_COLORS` en
 		 * `src/lib/constants.ts`, que están validados contra la superficie de
 		 * tarjeta `#0d0d12`. Antes eran `#3b82f6`, `#10b981` y `#f59e0b`: los tres
@@ -409,10 +430,7 @@
 		--bg-primary: #f4f4f9;
 
 		/*
-		 * Sólido, no translúcido como en oscuro. En oscuro la tarjeta deja pasar la
-		 * malla a propósito; en claro eso deja la superficie a merced del P&L del
-		 * día (ver `.background-mesh`) y con ella el contraste de todo lo que lleva
-		 * encima. `#ffffff` es además la superficie contra la que se validan las
+		 * Sólido, no translúcido como en oscuro: `#ffffff` es además la superficie contra la que se validan las
 		 * paletas de datos en claro, y para eso tiene que ser un valor y no un rango.
 		 */
 		--bg-card: #ffffff;
@@ -431,7 +449,7 @@
 		   separa de una tarjeta blanca en una página casi blanca. */
 		--surface-quiet: #e8eaf2;
 		--bg-scrim: rgba(244, 244, 249, 0.8);
-		--bg-overlay: rgba(255, 255, 255, 0.96);
+		--bg-overlay: #ffffff;
 
 		--card-shadow: 0 6px 20px rgba(17, 17, 24, 0.08);
 		--pill-shadow: 0 8px 20px rgba(17, 17, 24, 0.1), 0 0 0 1px rgba(17, 17, 24, 0.04) inset;
@@ -528,18 +546,6 @@
 		padding-right: env(safe-area-inset-right);
 	}
 
-	.noise-overlay {
-		position: fixed;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		pointer-events: none;
-		opacity: 0.04;
-		z-index: 9999;
-		filter: url(#noiseFilter);
-	}
-
 	button, .asset-card, .tab-btn {
 		transition: 
 			background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
@@ -587,7 +593,7 @@
 	:focus-visible {
 		outline: 2px solid var(--border-strong) !important;
 		outline-offset: 2px !important;
-		border-radius: 4px;
+		border-radius: var(--radio-s);
 	}
 
 	/* Los controles que ya tienen su propio radio no deben perderlo al enfocarse. */
@@ -632,66 +638,6 @@
 		color: var(--text-primary);
 	}
 
-	.background-mesh {
-		position: fixed;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		background: 
-			radial-gradient(at 0% 0%, var(--bg-mesh-1, rgba(59, 130, 246, 0.22)) 0, transparent 50%), 
-			radial-gradient(at 50% 0%, var(--bg-mesh-2, rgba(139, 92, 246, 0.18)) 0, transparent 50%), 
-			radial-gradient(at 100% 0%, var(--bg-mesh-3, rgba(16, 185, 129, 0.15)) 0, transparent 50%), 
-			radial-gradient(at 0% 100%, var(--bg-mesh-4, rgba(59, 130, 246, 0.15)) 0, transparent 50%), 
-			radial-gradient(at 50% 100%, var(--bg-mesh-5, rgba(139, 92, 246, 0.18)) 0, transparent 50%), 
-			radial-gradient(at 100% 100%, var(--bg-mesh-6, rgba(245, 158, 11, 0.15)) 0, transparent 50%);
-		filter: blur(80px);
-		z-index: -1;
-		animation: meshFlow 25s ease-in-out infinite alternate;
-		pointer-events: none;
-		transition: --bg-mesh-1 2s ease, --bg-mesh-2 2s ease, --bg-mesh-3 2s ease, --bg-mesh-4 2s ease, --bg-mesh-5 2s ease, --bg-mesh-6 2s ease;
-		will-change: transform;
-	}
-
-	@media (max-width: 768px) {
-		.background-mesh {
-			filter: blur(40px);
-			opacity: 0.8;
-			animation-duration: 40s; /* Más lenta en móvil */
-		}
-	}
-
-	/*
-	 * ⚠️ **La malla y el ruido están calibrados para pintar sobre negro, y en claro
-	 * los mismos valores hacen otra cosa.** Los seis gradientes se mezclan sobre
-	 * `#05050a` a alfas de 0,15–0,22, que sobre blanco salen como tintes saturados
-	 * en vez de como una luz de fondo; y el grano del `feTurbulence`, que en oscuro
-	 * aclara, en claro oscurece y se come el contraste que acabamos de ganar.
-	 *
-	 * Se bajan los dos en lugar de reelegir seis colores: la malla es decoración y
-	 * el trabajo de esta tanda es el contraste, no el rediseño.
-	 */
-	:root[data-theme='light'] .background-mesh {
-		opacity: 0.4;
-	}
-
-	:root[data-theme='light'] .noise-overlay {
-		opacity: 0.02;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.background-mesh {
-			animation: none;
-		}
-	}
-
-	@keyframes meshFlow {
-		0% { transform: scale(1) translate(0, 0); }
-		33% { transform: scale(1.15) translate(3%, 5%); }
-		66% { transform: scale(1.1) translate(-3%, 3%); }
-		100% { transform: scale(1.15) translate(0, 0); }
-	}
-
 	/* Shimmer Pro Effect */
 	.shimmer {
 		position: relative;
@@ -734,24 +680,6 @@
 
 	.market-dot.open {
 		background: var(--accent-green);
-		box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
-	}
-
-	.market-dot.open::after {
-		content: '';
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		border-radius: 50%;
-		background: var(--accent-green);
-		animation: pulse-dot 2.5s infinite;
-	}
-
-	@keyframes pulse-dot {
-		0% { transform: scale(1); opacity: 0.8; }
-		100% { transform: scale(3.5); opacity: 0; }
 	}
 
 	.market-dot.closed {
@@ -815,6 +743,7 @@
 	@media (max-width: 640px) {
 		:root {
 			--text-micro: 0.7rem;
+			--texto-xs: 0.75rem;
 		}
 	}
 
@@ -834,10 +763,10 @@
 	 * `a11y:contrast` pone rojo.
 	 */
 	.cifra {
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		padding: 0.25rem 0.6rem;
-		border-radius: 999px;
+		border-radius: var(--radio-full);
 		background: var(--tint-warn);
 		color: var(--accent-orange-ink);
 		white-space: nowrap;

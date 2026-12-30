@@ -40,12 +40,8 @@
 		class="splash-screen" 
 		transition:fade={{ duration: 600 }}
 	>
-		<!-- Background mesh for style consistency -->
-		<div class="splash-mesh"></div>
-		
 		<div class="splash-content">
 			<div class="logo-container">
-				<div class="logo-glow"></div>
 				<Logo size={80} clase="logo-img" />
 			</div>
 			
@@ -89,22 +85,6 @@
 		overscroll-behavior: none;
 	}
 
-	.splash-mesh {
-		position: absolute;
-		inset: 0;
-		background: 
-			radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.25) 0, transparent 50%), 
-			radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.15) 0, transparent 50%),
-			radial-gradient(at 50% 50%, rgba(139, 92, 246, 0.1) 0, transparent 70%);
-		filter: blur(60px);
-		opacity: 0.8;
-		animation: mesh-pulse 10s ease-in-out infinite alternate;
-	}
-
-	@keyframes mesh-pulse {
-		0% { transform: scale(1); opacity: 0.6; }
-		100% { transform: scale(1.2); opacity: 0.9; }
-	}
 
 	.splash-content {
 		position: relative;
@@ -133,15 +113,6 @@
 		50% { transform: translateY(-10px); }
 	}
 
-	.logo-glow {
-		position: absolute;
-		width: 140%;
-		height: 140%;
-		background: radial-gradient(circle, rgba(59, 130, 246, 0.3) 0%, transparent 70%);
-		border-radius: 50%;
-		animation: pulse-glow 3s ease-in-out infinite;
-	}
-
 	@keyframes pulse-glow {
 		0%, 100% { transform: scale(1); opacity: 0.3; }
 		50% { transform: scale(1.3); opacity: 0.6; }
@@ -159,19 +130,16 @@
 	}
 
 	.splash-title {
-		font-size: 2.25rem;
+		font-size: var(--titulo-l);
 		font-weight: 900;
 		color: var(--text-primary);
 		margin: 0;
 		letter-spacing: -0.04em;
-		background: linear-gradient(135deg, var(--text-primary) 30%, rgba(255,255,255,0.4) 100%);
-		-webkit-background-clip: text;
-		background-clip: text;
-		-webkit-text-fill-color: transparent;
+		color: var(--text-primary);
 	}
 
 	.splash-subtitle {
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-weight: 500;
 		color: var(--text-faint);
 		margin: 0.5rem 0 0 0;
@@ -191,21 +159,21 @@
 		width: 100%;
 		height: 4px;
 		background: var(--bg-card-hover);
-		border-radius: 10px;
+		border-radius: var(--radio-m);
 		overflow: hidden;
 		border: 1px solid var(--border-subtle);
 	}
 
 	.loading-bar {
 		height: 100%;
-		background: linear-gradient(90deg, var(--accent-blue), #60a5fa, var(--accent-green));
-		border-radius: 10px;
+		background: var(--accent-blue);
+		border-radius: var(--radio-m);
 		transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 		box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
 	}
 
 	.loading-text {
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		color: var(--text-faint);
 		text-transform: uppercase;
@@ -220,7 +188,7 @@
 	}
 
 	.splash-footer p {
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		font-weight: 600;
 		color: var(--text-primary);
 		letter-spacing: 0.05em;
