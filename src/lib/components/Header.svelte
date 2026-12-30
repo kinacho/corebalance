@@ -417,7 +417,7 @@
 		-webkit-backdrop-filter: blur(24px) saturate(200%);
 		border-bottom: 1px solid var(--border-subtle);
 		position: sticky;
-		top: 0;
+		top: var(--alto-cinta);
 		z-index: 100;
 		transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 	}
@@ -427,7 +427,7 @@
 		padding-top: 0.75rem;
 		padding-bottom: 0.75rem;
 		border-bottom-color: color-mix(in srgb, var(--text-primary) 15%, transparent);
-		box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+		box-shadow: var(--card-shadow);
 	}
 
 	.header-left {

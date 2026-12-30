@@ -602,7 +602,16 @@
   .markdown-body :global(p) { margin-bottom: 1.5rem; }
   .markdown-body :global(h2) { font-size: 1.6rem; font-weight: 700; margin: 2.5rem 0 1rem; color: var(--text-primary); }
   .markdown-body :global(h3) { font-size: 1.3rem; font-weight: 700; margin: 2rem 0 1rem; color: var(--text-primary); }
-  .markdown-body :global(ul) { padding-left: 1.5rem; margin-bottom: 1.5rem; }
+  /* El reinicio de Tailwind quita viñetas y números: los pasos de una guía salían sin numerar. */
+  .markdown-body :global(ul), .markdown-body :global(ol) { padding-left: 1.5rem; margin-bottom: 1.5rem; }
+  .markdown-body :global(ul) { list-style: disc; }
+  .markdown-body :global(ol) { list-style: decimal; }
+  .markdown-body :global(li) { margin-bottom: 0.4rem; }
+  .markdown-body :global(li)::marker { color: var(--text-muted); }
+  /* Solo las tablas escritas en Markdown: las de los componentes traen clase y estilo propios. */
+  .markdown-body :global(table:not([class])) { display: block; overflow-x: auto; border-collapse: collapse; margin-bottom: 1.5rem; font-size: 0.95rem; line-height: 1.5; }
+  .markdown-body :global(table:not([class]) th), .markdown-body :global(table:not([class]) td) { padding: 0.65rem 0.9rem; min-width: 7.5rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border-subtle); }
+  .markdown-body :global(table:not([class]) th) { color: var(--text-primary); font-weight: 700; }
   .markdown-body :global(a) { color: var(--accent-blue-ink); text-decoration: underline; font-weight: 600; }
 
   .post-cta {

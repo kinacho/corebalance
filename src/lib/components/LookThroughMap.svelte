@@ -245,7 +245,7 @@
 							width={cell.rect.w}
 							height={cell.rect.h}
 							fill={cell.fill}
-							stroke="rgba(5, 5, 10, 0.9)"
+							stroke="var(--chart-surface)"
 							stroke-width={unitsFor(2)}
 							rx={unitsFor(3)}
 						/>

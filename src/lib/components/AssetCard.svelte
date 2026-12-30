@@ -416,7 +416,7 @@
 
 	.asset-card:hover {
 		border-color: color-mix(in srgb, var(--text-primary) 15%, transparent);
-		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+		box-shadow: var(--card-shadow);
 		background: var(--bg-card);
 	}
 
@@ -436,7 +436,7 @@
 		background: var(--bg-card-hover);
 		border-color: color-mix(in srgb, var(--text-primary) 20%, transparent);
 		transform: translateY(-4px);
-		box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+		box-shadow: var(--card-shadow);
 	}
 
 	.asset-card::before {

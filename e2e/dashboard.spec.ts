@@ -147,3 +147,23 @@ test.describe('Dashboard', () => {
 		expect(estado.entradas).toBeLessThan(200);
 	});
 });
+
+for (const viewport of [
+	{ width: 1440, height: 900 },
+	{ width: 390, height: 844 }
+]) {
+	test(`⚠️ la cinta de la demo no tapa la cabecera al bajar, a ${viewport.width} px`, async ({ page }) => {
+		await page.setViewportSize(viewport);
+		await page.addInitScript(() => localStorage.setItem('corebalance_tour_seen', 'true'));
+		await page.goto('/');
+		await page.locator('.hero .btn-demo').click();
+		await expect(page.locator('.demo-ribbon')).toBeVisible();
+		await page.evaluate(() => window.scrollTo(0, 900));
+		const borde = (sel: string, lado: 'top' | 'bottom') =>
+			page.locator(sel).evaluate((e, l) => e.getBoundingClientRect()[l], lado);
+		await expect
+			.poll(async () => (await borde('.dashboard-header', 'top')) - (await borde('.demo-ribbon', 'bottom')))
+			.toBeGreaterThanOrEqual(-1);
+		expect(await borde('.dashboard-header', 'top')).toBeLessThan(120);
+	});
+}

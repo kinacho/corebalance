@@ -2,10 +2,20 @@
   import { portfolio } from '$lib/stores/portfolio.svelte';
   import { goto } from '$app/navigation';
   import { LL } from '$lib/i18n/i18n-svelte';
+
+  /**
+   * La cinta y la cabecera se pegan las dos arriba, así que la cinta tapaba el logo y los
+   * botones en cuanto se bajaba un poco. Lo pegajoso de debajo se coloca a partir de aquí.
+   */
+  let alto = $state(0);
+  $effect(() => {
+    document.documentElement.style.setProperty('--alto-cinta', `${alto}px`);
+    return () => document.documentElement.style.removeProperty('--alto-cinta');
+  });
 </script>
 
 {#if portfolio.isDemo}
-  <div class="demo-ribbon">
+  <div class="demo-ribbon" bind:offsetHeight={alto}>
     <div class="demo-content">
       <span class="demo-badge">{$LL.demo_ribbon.badge()}</span>
       <p>{@html $LL.demo_ribbon.text({ bold: `<strong>${$LL.demo_ribbon.text_bold()}</strong>` })}</p>
@@ -60,7 +70,7 @@
 
   .exit-demo-btn {
     background: white;
-    color: var(--accent-blue-ink);
+    color: var(--accent-blue);
     border: none;
     padding: 0.35rem 0.75rem;
     border-radius: 8px;

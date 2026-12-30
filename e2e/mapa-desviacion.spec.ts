@@ -138,3 +138,33 @@ test.describe('Los dos mapas', () => {
 		expect(subyacente).toBeGreaterThan(460);
 	});
 });
+
+test('⚠️ el rótulo de cada bloque se lee en los dos temas', async ({ page }) => {
+	// Es texto SVG con `fill`, así que ni el barrido de `tema.spec.ts` ni el análisis de CSS lo miran.
+	await sembrarCartera(page, CON_OBJETIVOS);
+	for (const tema of ['light', 'dark']) {
+		await page.addInitScript((t) => localStorage.setItem('corebalance_theme', t), tema);
+		await abrirDashboard(page);
+		await expect(page.locator('html')).toHaveAttribute('data-theme', tema);
+		await abrirMapas(page);
+		const rotulo = page.locator('svg.treemap .block-label').first();
+		await rotulo.waitFor();
+		const contraste = await rotulo.evaluate((nodo) => {
+			const luz = (css: string) => {
+				const lienzo = document.createElement('canvas').getContext('2d')!;
+				lienzo.fillStyle = getComputedStyle(nodo).getPropertyValue('--bg-primary').trim();
+				lienzo.fillRect(0, 0, 1, 1);
+				lienzo.fillStyle = css;
+				lienzo.fillRect(0, 0, 1, 1);
+				const [r, g, b] = [...lienzo.getImageData(0, 0, 1, 1).data].map((v) => {
+					const c = v / 255;
+					return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+				});
+				return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+			};
+			const [a, b] = [luz(getComputedStyle(nodo).fill), luz('transparent')].sort((x, y) => y - x);
+			return (a + 0.05) / (b + 0.05);
+		});
+		expect(contraste, `rótulo de bloque en ${tema}`).toBeGreaterThanOrEqual(4.5);
+	}
+});

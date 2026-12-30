@@ -30,3 +30,19 @@ test('el botón dice lo que hace, y debajo que no hay nada que pagar', async ({ 
 	await grupo.locator('.btn-primary').click();
 	await expect.poll(() => page.evaluate(() => location.pathname)).toBe('/dashboard');
 });
+
+test('⚠️ los pasos de una guía van numerados, y las listas con viñeta', async ({ page }) => {
+	await page.goto('/blog/importar-movimientos-myinvestor');
+	await expect(page.locator('.markdown-body ol').first()).toHaveCSS('list-style-type', 'decimal');
+	await expect(page.locator('.markdown-body ul').first()).toHaveCSS('list-style-type', 'disc');
+	await expect(page.locator('.related-grid')).toHaveCSS('list-style-type', 'none');
+});
+
+test('⚠️ una tabla ancha del blog se desplaza ella, no la página', async ({ page }) => {
+	await page.setViewportSize({ width: 360, height: 800 });
+	await page.goto('/blog/importar-movimientos-myinvestor');
+	const tabla = page.locator('.markdown-body table').first();
+	await expect(tabla.locator('td').first()).not.toHaveCSS('padding-left', '0px');
+	expect(await tabla.evaluate((t) => t.scrollWidth - t.clientWidth)).toBeGreaterThan(0);
+	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+});

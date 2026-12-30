@@ -785,7 +785,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
   /* --- Navigation (Mobile) --- */
   .tabs-sticky-nav {
     position: sticky;
-    top: 4rem; /* Debajo del header */
+    top: calc(4rem + var(--alto-cinta)); /* Debajo del header */
     z-index: 90;
     /*
      * ⚠️ **Era `#05050a` a fuego, que es el valor de `--bg-primary` del tema
@@ -1461,7 +1461,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
      */
     .sidebar {
       position: sticky;
-      top: 6rem;
+      top: calc(6rem + var(--alto-cinta));
       display: flex;
       flex-direction: column;
       gap: 2.5rem;

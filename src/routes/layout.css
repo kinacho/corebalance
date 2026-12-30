@@ -21,6 +21,8 @@
 	:root {
 		color-scheme: dark;
 
+		/* Lo que ocupa la cinta de la demo, que la pone `DemoRibbon.svelte`. */
+		--alto-cinta: 0px;
 		--bg-primary: #05050a;
 
 		/*
