@@ -601,7 +601,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
         </div>
 
         <div class="footer-copyright">
-          <p>© {new Date().getFullYear()} CoreBalance · {$LL.db.footer_made_with()} · <button class="changelog-badge-btn" onclick={() => ui.showChangelog = true} title="Ver historial de cambios">{$LL.db.changelog_trigger()}</button> · <button class="tour-repeat-btn" onclick={restartTour} title="Repetir tutorial de bienvenida">{$LL.db.tutorial_trigger()}</button></p>
+          <p>© {new Date().getFullYear()} CoreBalance · {$LL.db.footer_made_with()} · <button class="changelog-badge-btn" onclick={() => ui.showChangelog = true}>{$LL.db.changelog_trigger()}</button> · <button class="tour-repeat-btn" onclick={restartTour}>{$LL.db.tutorial_trigger()}</button></p>
         </div>
       </footer>
     </main>

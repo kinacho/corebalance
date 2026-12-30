@@ -229,18 +229,6 @@ export const STATE_NEGATIVE = '#f43f5e';
 /** Cuántas porciones se muestran antes de agrupar el resto en «Otros». */
 export const MAX_CHART_SLICES = 6;
 
-/** Iconos predefinidos para asignar a nuevos activos según tipo */
-export const ASSET_ICONS: Record<string, string> = {
-	'ETF': '📊',
-	'Acción': '📈',
-	'Fondo': '🛡️',
-	'Crypto': '₿',
-	'Futuro': '⚡',
-	'Índice': '🌐',
-	'Divisa': '💱',
-	'Otro': '💎'
-};
-
 /** Los activos por defecto de la cartera Core */
 export const DEFAULT_CORE_ASSETS: Asset[] = [];
 

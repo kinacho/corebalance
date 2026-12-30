@@ -276,7 +276,7 @@
 
   <main class="avg-container">
     <nav class="breadcrumb" aria-label="breadcrumb">
-      <a href={$link('/')}>🏠 {t.breadcrumb.home}</a>
+      <a href={$link('/')}>{t.breadcrumb.home}</a>
       <span class="breadcrumb-sep">›</span>
       <a href={$link('/herramientas')}>{t.breadcrumb.tools}</a>
       <span class="breadcrumb-sep">›</span>

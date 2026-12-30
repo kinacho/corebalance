@@ -31,7 +31,7 @@
     subtitle: 'Answer these 4 quick questions and get a personalized recommendation on the health of your asset allocation.',
     stepIndicator: (n: number) => `Question ${n} of 4`,
     back: 'Back',
-    tipLabel: '💡 Key tip:',
+    tipLabel: 'Key tip:',
     goToCalc: 'Open the portfolio manager',
     restart: 'Restart Quiz',
     otherToolsTitle: 'Other tools',
@@ -115,7 +115,7 @@
     subtitle: 'Responde a estas 4 preguntas rápidas y obtén una recomendación personalizada sobre la salud de tu asignación de activos.',
     stepIndicator: (n: number) => `Pregunta ${n} de 4`,
     back: 'Atrás',
-    tipLabel: '💡 Consejo clave:',
+    tipLabel: 'Consejo clave:',
     goToCalc: 'Abrir la calculadora de cartera',
     restart: 'Reiniciar Cuestionario',
     otherToolsTitle: 'Otras herramientas',
@@ -261,7 +261,7 @@
 
   <main class="checklist-container">
     <nav class="breadcrumb" aria-label="breadcrumb">
-      <a href={$link('/')}>🏠 {t.breadcrumb.home}</a>
+      <a href={$link('/')}>{t.breadcrumb.home}</a>
       <span class="breadcrumb-sep">›</span>
       <a href={$link('/herramientas')}>{t.breadcrumb.tools}</a>
       <span class="breadcrumb-sep">›</span>

@@ -88,7 +88,7 @@
 			{#if r.conRecompra}
 				<p class="veredicto">
 					{#if r.bloqueada}
-						⚠️ Con esa recompra, la pérdida <strong>queda bloqueada</strong> en este ejercicio.
+						Con esa recompra, la pérdida <strong>queda bloqueada</strong> en este ejercicio.
 					{:else}
 						Con esa recompra, la pérdida <strong>sí se puede compensar</strong>.
 					{/if}

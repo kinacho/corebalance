@@ -69,7 +69,6 @@
         <div class="tools-grid">
           {#each tools as tool}
             <a href={localeLink(tool.url, lang)} class="tool-card">
-              <div class="tool-icon">{tool.icon}</div>
               <div class="tool-body">
                 <span class="tool-badge">{tool.badge[lang]}</span>
                 <h2 class="tool-title">{tool.title[lang]}</h2>
@@ -215,19 +214,6 @@
 
   .tool-card:hover::before {
     opacity: 1;
-  }
-
-  .tool-icon {
-    font-size: var(--titulo-m);
-    line-height: 1;
-    flex-shrink: 0;
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(139, 92, 246, 0.1);
-    border-radius: var(--radio-m);
   }
 
   .tool-body {

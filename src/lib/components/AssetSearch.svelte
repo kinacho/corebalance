@@ -6,7 +6,6 @@
 	import { ui } from '$lib/stores/ui.svelte';
 	import { focusTrap } from '$lib/actions/focusTrap';
 	import { LL } from '$lib/i18n/i18n-svelte';
-	import { ASSET_ICONS } from '$lib/constants';
 	import { nextAssetColor } from '$lib/asset-colors';
 	import type { Asset, AssetCategory, SearchResult } from '$lib/types';
 	import { resolveAssetIcon } from '$lib/asset-icon';

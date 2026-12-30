@@ -24,7 +24,6 @@
 		type ParejaSugerida
 	} from '$lib/importers/direccion';
 	import { formatCurrency, formatNumber, formatShares } from '$lib/utils';
-	import { ASSET_ICONS } from '$lib/constants';
 	import { nextAssetColor } from '$lib/asset-colors';
 	import { resolveInstrumentType, canBeTransferred } from '$lib/instrument-type';
 	import type { Asset, AssetCategory, HoldingData, Transaction } from '$lib/types';

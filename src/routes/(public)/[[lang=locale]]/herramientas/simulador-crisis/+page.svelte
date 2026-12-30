@@ -38,9 +38,9 @@
     scenariosTitle: 'Historic scenarios',
     customLabel: 'Or set a custom drop',
     scenarios: [
-      { name: 'DotCom (2000)', drop: 49, emoji: '💻', desc: 'The tech bubble deflated slowly: the fall stretched over more than two years instead of arriving as a single shock.' },
-      { name: 'Lehman (2008)', drop: 56, emoji: '🏦', desc: 'The global financial crisis. The deepest drawdown of the modern era for a diversified equity portfolio.' },
-      { name: 'COVID-19 (2020)', drop: 34, emoji: '🦠', desc: 'The fastest crash in history: roughly a third of the market\'s value gone in a few weeks.' }
+      { name: 'DotCom (2000)', drop: 49, desc: 'The tech bubble deflated slowly: the fall stretched over more than two years instead of arriving as a single shock.' },
+      { name: 'Lehman (2008)', drop: 56, desc: 'The global financial crisis. The deepest drawdown of the modern era for a diversified equity portfolio.' },
+      { name: 'COVID-19 (2020)', drop: 34, desc: 'The fastest crash in history: roughly a third of the market\'s value gone in a few weeks.' }
     ],
     resultTitle: 'Value After the Drop',
     resultDesc: (loss: string) => `Unrealized loss: −${loss} €`,
@@ -92,9 +92,9 @@
     scenariosTitle: 'Escenarios históricos',
     customLabel: 'O ajusta una caída personalizada',
     scenarios: [
-      { name: 'DotCom (2000)', drop: 49, emoji: '💻', desc: 'La burbuja tecnológica se desinfló despacio: la caída se prolongó más de dos años en lugar de llegar como un shock único.' },
-      { name: 'Lehman (2008)', drop: 56, emoji: '🏦', desc: 'La crisis financiera global. El drawdown más profundo de la era moderna para una cartera de acciones diversificada.' },
-      { name: 'COVID-19 (2020)', drop: 34, emoji: '🦠', desc: 'El crash más rápido de la historia: aproximadamente un tercio del valor del mercado desapareció en unas semanas.' }
+      { name: 'DotCom (2000)', drop: 49, desc: 'La burbuja tecnológica se desinfló despacio: la caída se prolongó más de dos años en lugar de llegar como un shock único.' },
+      { name: 'Lehman (2008)', drop: 56, desc: 'La crisis financiera global. El drawdown más profundo de la era moderna para una cartera de acciones diversificada.' },
+      { name: 'COVID-19 (2020)', drop: 34, desc: 'El crash más rápido de la historia: aproximadamente un tercio del valor del mercado desapareció en unas semanas.' }
     ],
     resultTitle: 'Valor Tras la Caída',
     resultDesc: (loss: string) => `Pérdida latente: −${loss} €`,
@@ -198,7 +198,7 @@
 
   <main class="crisis-container">
     <nav class="breadcrumb" aria-label="breadcrumb">
-      <a href={$link('/')}>🏠 {t.breadcrumb.home}</a>
+      <a href={$link('/')}>{t.breadcrumb.home}</a>
       <span class="breadcrumb-sep">›</span>
       <a href={$link('/herramientas')}>{t.breadcrumb.tools}</a>
       <span class="breadcrumb-sep">›</span>
@@ -241,7 +241,7 @@
                 class:active={dropPercent === scenario.drop}
                 onclick={() => dropPercent = scenario.drop}
               >
-                {scenario.emoji} {scenario.name} (−{scenario.drop}%)
+                {scenario.name} (−{scenario.drop}%)
               </button>
             {/each}
           </div>
@@ -249,7 +249,7 @@
           {#each t.scenarios as scenario}
             {#if dropPercent === scenario.drop}
               <div class="scenario-detail">
-                <span class="detail-title">{scenario.emoji} {scenario.name}</span>
+                <span class="detail-title">{scenario.name}</span>
                 <p class="detail-desc">{scenario.desc}</p>
               </div>
             {/if}

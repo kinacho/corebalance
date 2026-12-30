@@ -176,7 +176,7 @@
 				</div>
 				<div class="asset-meta">
 					{#if isCash}
-						<span class="asset-ter" title="Interés Anual Remunerado">{$LL.dashboard.percent(position.asset.manualInterestRate ?? 0)} TIN</span>
+						<span class="asset-ter" title={$LL.db.interest_tooltip()}>{$LL.dashboard.percent(position.asset.manualInterestRate ?? 0)} TIN</span>
 					{:else}
 						<span class="asset-isin">{position.asset.isin}</span>
 						<span class="asset-divider">•</span>
