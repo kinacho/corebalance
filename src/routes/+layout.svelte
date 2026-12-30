@@ -74,6 +74,19 @@
 	let seguirPagina = $state.raw<ReturnType<typeof iniciarMetricas> | null>(null);
 	$effect(() => seguirPagina?.(page.route.id, page.url.pathname));
 
+	/** Cumple el toque que llegó antes que el JavaScript. Lo apunta un guion de `app.html`. */
+	onMount(() => {
+		const w = window as any;
+		document.removeEventListener('click', w.__toquePendiente, true);
+		const boton: HTMLButtonElement | undefined = w.__botonTocado;
+		if (!boton) return;
+		// En otra vuelta: aquí el router de SvelteKit todavía no ha arrancado.
+		setTimeout(() => {
+			boton.removeAttribute('aria-busy');
+			if (boton.isConnected) boton.click();
+		});
+	});
+
 	onMount(() => {
 		/**
 		 * Las visitas propias no cuentan, si este navegador lo ha pedido con `?notrack=1`.

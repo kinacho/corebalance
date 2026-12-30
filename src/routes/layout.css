@@ -591,6 +591,12 @@
 		contain: layout style;
 	}
 
+	/* Tocado antes de que la página responda: se ha oído y se está en ello. */
+	button[aria-busy='true'] {
+		cursor: progress;
+		opacity: 0.6;
+	}
+
 	button:active:not(:disabled), .asset-card:active {
 		transform: scale(0.97);
 	}

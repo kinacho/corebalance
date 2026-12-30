@@ -85,6 +85,17 @@
 				window.__deferredPrompt = null;
 				console.log('✅ PWA instalada');
 			});
+
+			// La portada se ve segundos antes de que sus botones hagan nada. Lo que se toque entretanto
+			// se guarda aquí, y `+layout.svelte` lo cumple en cuanto la página está viva.
+			window.__toquePendiente = (e) => {
+				const boton = e.target.closest?.('button');
+				if (!boton) return;
+				window.__botonTocado?.removeAttribute('aria-busy');
+				window.__botonTocado = boton;
+				boton.setAttribute('aria-busy', 'true');
+			};
+			document.addEventListener('click', window.__toquePendiente, true);
 		</script>
 		%sveltekit.head%
 	</head>

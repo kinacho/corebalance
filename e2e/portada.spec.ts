@@ -94,3 +94,30 @@ test('⚠️ una tabla ancha del blog se desplaza ella, no la página', async ({
 	expect(await tabla.evaluate((t) => t.scrollWidth - t.clientWidth)).toBeGreaterThan(0);
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
+
+/**
+ * En un móvil medio la portada se ve dos segundos antes de que cargue el JavaScript, y en uno
+ * modesto cinco. Lo que se tocaba en ese rato se perdía sin ninguna señal.
+ */
+for (const [boton, llega] of [
+	['.hero .btn-demo', '.demo-ribbon'],
+	['.hero .btn-primary', '.dashboard-header']
+]) {
+	test(`⚠️ un toque antes de que cargue el JavaScript no se pierde: ${boton}`, async ({ page }) => {
+		await page.addInitScript(() => localStorage.setItem('corebalance_tour_seen', 'true'));
+		let soltar = () => {};
+		const retenido = new Promise<void>((r) => (soltar = r));
+		await page.route('**/_app/**/*.js', async (ruta) => {
+			await retenido;
+			await ruta.continue();
+		});
+		await page.goto('/', { waitUntil: 'commit' });
+		await page.locator(boton).click();
+		await expect(page.locator(boton)).toHaveAttribute('aria-busy', 'true');
+		expect(new URL(page.url()).pathname).toBe('/');
+
+		soltar();
+		await expect(page.locator(llega)).toBeVisible();
+		expect(new URL(page.url()).pathname).toBe('/dashboard');
+	});
+}
