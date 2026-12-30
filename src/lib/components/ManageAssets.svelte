@@ -12,9 +12,10 @@
 	import { indexKeyOf, INDICES } from '$lib/lookthrough';
 	import { focusTrap } from '$lib/actions/focusTrap';
 	import { LL } from '$lib/i18n/i18n-svelte';
-	import { onMount, onDestroy } from 'svelte';
+	import { onMount, onDestroy, tick } from 'svelte';
 	import { bloquearScroll, desbloquearScroll } from '$lib/modal-lock';
 	import AssetSearch from './AssetSearch.svelte';
+	import CamposDelFondo from './CamposDelFondo.svelte';
 	import ImportModal from './ImportModal.svelte';
 	import LedgerModal from './LedgerModal.svelte';
 	import PosicionesCerradas from './PosicionesCerradas.svelte';
@@ -30,6 +31,7 @@
 	let showImport = $state(false);
 	let showLedger = $state(false);
 	let ledgerAsset = $state<Asset | null>(null);
+	let proponerAlLibro = $state<Partial<Transaction> | undefined>();
 	let searchCategory = $state<AssetCategory>('core');
 	let editingAsset = $state<string | null>(null);
 	let editName = $state('');
@@ -43,13 +45,36 @@
 		.map(([key, definition]) => ({ key, name: definition.name }))
 		.sort((a, b) => a.name.localeCompare(b.name));
 
-	let originalState: {
-		core: Asset[];
-		satellite: Asset[];
-		stock: Asset[];
-		holdings: HoldingsMap;
-		transactions: Transaction[];
-	};
+	/** Cómo estaba todo al abrir. Los cambios se aplican al momento; esto es para poder descartarlos. */
+	let originalState = $state.raw(fotografiar());
+
+	function fotografiar() {
+		return {
+			core: $state.snapshot(portfolio.coreAssets) as Asset[],
+			satellite: $state.snapshot(portfolio.satelliteAssets) as Asset[],
+			stock: $state.snapshot(portfolio.stockAssets) as Asset[],
+			holdings: $state.snapshot(portfolio.holdings) as HoldingsMap,
+			transactions: $state.snapshot(portfolio.transactions) as Transaction[]
+		};
+	}
+
+	/** Solo lo que se toca aquí: el sondeo de precios también reescribe activos, y no es un cambio. */
+	const huella = (e: Pick<typeof originalState, 'core' | 'satellite' | 'stock' | 'holdings'>) =>
+		JSON.stringify([
+			[e.core, e.satellite, e.stock].map((lista) =>
+				lista.map((a) => [a.ticker, a.targetWeight, a.name, a.instrumentType, a.indexKey, a.manualInterestRate])
+			),
+			Object.entries(e.holdings).map(([t, h]) => [t, h.shares, h.avgCost])
+		]);
+	const hayCambios = $derived(
+		huella(originalState) !==
+			huella({
+				core: portfolio.coreAssets,
+				satellite: portfolio.satelliteAssets,
+				stock: portfolio.stockAssets,
+				holdings: portfolio.holdings
+			})
+	);
 
 	/**
 	 * El reparto de pesos vive en `$lib/weights`, no aquí. No es interfaz: decide los
@@ -68,27 +93,18 @@
 
 	onMount(() => {
 		bloquearScroll();
-		originalState = {
-			core: JSON.parse(JSON.stringify(portfolio.coreAssets)),
-			satellite: JSON.parse(JSON.stringify(portfolio.satelliteAssets)),
-			stock: JSON.parse(JSON.stringify(portfolio.stockAssets)),
-			holdings: JSON.parse(JSON.stringify(portfolio.holdings)),
-			transactions: $state.snapshot(portfolio.transactions) as Transaction[]
-		};
 	});
 
 	/**
-	 * Lo que se escribe desde el libro o el importador está confirmado allí, y «Cancelar» solo
+	 * Lo que se escribe desde el libro o el importador está confirmado allí, y «Descartar» solo
 	 * deshace lo de este panel.
-	 *
-	 * ⚠️ **Cerrar el panel con la X deshacía la importación entera.** La X es cancelar, y cancelar
-	 * vuelve a la foto de cuando se abrió: importabas, leías «completado», cerrabas y no había nada.
 	 *
 	 * `ticker` limita qué activo recién añadido se da por bueno; sin él, todos.
 	 */
 	function consolidar(ticker?: string) {
+		registrarAjustes();
 		const borrados = Object.entries(originalState.holdings).filter(([t]) => !portfolio.hasAsset(t));
-		originalState.holdings = {
+		const holdings = {
 			...Object.fromEntries(borrados),
 			...($state.snapshot(portfolio.holdings) as HoldingsMap)
 		};
@@ -97,9 +113,24 @@
 		);
 		const nuevos = (lista: Asset[]) =>
 			$state.snapshot(lista).filter((a) => !previos.has(a.ticker) && (!ticker || a.ticker === ticker)) as Asset[];
-		originalState.core.push(...nuevos(portfolio.coreAssets));
-		originalState.satellite.push(...nuevos(portfolio.satelliteAssets));
-		originalState.stock.push(...nuevos(portfolio.stockAssets));
+		originalState = {
+			core: [...originalState.core, ...nuevos(portfolio.coreAssets)],
+			satellite: [...originalState.satellite, ...nuevos(portfolio.satelliteAssets)],
+			stock: [...originalState.stock, ...nuevos(portfolio.stockAssets)],
+			holdings,
+			transactions: originalState.transactions
+		};
+	}
+
+	/**
+	 * El histórico necesita saber que las participaciones cambiaron, una vez por fondo y con el
+	 * resultado. Se apunta al cerrar y no al salir de cada casilla porque aquí se puede descartar.
+	 */
+	function registrarAjustes() {
+		for (const [ticker, antes] of Object.entries(originalState.holdings)) {
+			const ahora = portfolio.holdings[ticker];
+			if (ahora && portfolio.hasAsset(ticker)) portfolio.commitHoldingEdit(ticker, antes.shares, ahora.shares);
+		}
 	}
 
 	onDestroy(() => {
@@ -107,24 +138,39 @@
 		dnd.cleanup();
 	});
 
-	function handleCancel() {
-		if (originalState) {
-			/*
-			 * ⚠️ Solo vuelven las operaciones de lo que se borró aquí: sin ellas el activo regresaba
-			 * con el libro vacío, o sea a cero. Restaurar el libro entero borraría lo que otro
-			 * dispositivo haya apuntado mientras el panel estaba abierto.
-			 */
-			const borradas = originalState.transactions.filter((t) => !portfolio.hasAsset(t.ticker));
-			const { transactions: _, ...resto } = originalState;
-			portfolio.restoreState({ ...resto, transactions: [...portfolio.transactions, ...borradas] });
+	function descartar() {
+		/*
+		 * ⚠️ Solo vuelven las operaciones de lo que se borró aquí: sin ellas el activo regresaba
+		 * con el libro vacío, o sea a cero. Restaurar el libro entero borraría lo que otro
+		 * dispositivo haya apuntado mientras el panel estaba abierto.
+		 */
+		const borradas = originalState.transactions.filter((t) => !portfolio.hasAsset(t.ticker));
+		const { transactions: _, ...resto } = originalState;
+		portfolio.restoreState({ ...resto, transactions: [...portfolio.transactions, ...borradas] });
+		originalState = fotografiar();
+		ui.addToast($LL.manage.discarded(), 'info');
+	}
+
+	/**
+	 * ⚠️ **Cerrar conserva, se cierre como se cierre.** La X, Escape y tocar fuera deshacían: se
+	 * perdía una importación entera después de leer «completado», y desde que las participaciones
+	 * se teclean aquí se habría perdido el alta. Para deshacer está «Descartar cambios».
+	 */
+	function cerrar() {
+		if (hayCambios) {
+			registrarAjustes();
+			ui.addToast($LL.toasts.portfolio_saved(), 'success');
+			ui.hapticFeedback('heavy');
 		}
 		onClose();
 	}
 
-	function handleSave() {
-		ui.addToast($LL.toasts.portfolio_saved(), 'success');
-		ui.hapticFeedback('heavy');
-		onClose();
+	/** De vuelta del buscador, el cursor va al primer fondo que está sin rellenar. */
+	async function cerrarBuscador() {
+		showSearch = false;
+		await tick();
+		const casillas = document.querySelectorAll<HTMLInputElement>('.manage-panel [data-participaciones]');
+		[...casillas].find((c) => c.value === '')?.focus();
 	}
 
 	const sections = $derived([
@@ -248,38 +294,25 @@
 		ui.hapticFeedback('medium');
 	}
 
-	function openLedger(asset: Asset) {
+	function openLedger(asset: Asset, proponer?: Partial<Transaction>) {
 		ledgerAsset = asset;
+		proponerAlLibro = proponer;
 		showLedger = true;
 	}
 
 	/**
-	 * ⚠️ **Faltaba `showImport`, y eso descartaba el trabajo del usuario sin
-	 * avisar.** Este panel monta tres hijos, y los handlers de `window` no se
-	 * consumen entre sí: con el importador abierto, un Escape disparaba el suyo
-	 * (`ImportModal` también escucha en `window`) **y además** este, que llama a
-	 * `handleCancel()` → `portfolio.restoreState(originalState)`. O sea que salir
-	 * del importador con Escape revertía todos los cambios pendientes de la
-	 * sesión de gestión.
-	 *
-	 * `!showLedger` era hasta ahora una guarda inerte —`LedgerModal` no tenía
-	 * Escape, así que mientras estaba abierto Escape simplemente no hacía nada— y
-	 * pasa a ser imprescindible ahora que sí lo tiene.
-	 *
-	 * El patrón de guardas a mano no escala más allá de esto; con tres hijos
-	 * sigue siendo legible. La salida buena el día que haya un cuarto es contar,
-	 * como hace `modal-lock.ts`: responde al Escape quien tomó el bloqueo más
-	 * reciente, y ningún modal tiene que saber qué hay encima de él.
+	 * Los handlers de `window` no se consumen entre sí: sin estas guardas, el Escape que cierra un
+	 * hijo cerraría también el panel. Si llega un cuarto, contar como `modal-lock.ts`.
 	 */
 	function handleKeydown(e: KeyboardEvent) {
-		if (e.key === 'Escape' && !showSearch && !showLedger && !showImport) handleCancel();
+		if (e.key === 'Escape' && !showSearch && !showLedger && !showImport) cerrar();
 	}
 </script>
 
 <svelte:window onkeydown={handleKeydown} />
 
 {#if showSearch}
-	<AssetSearch category={searchCategory} onClose={() => showSearch = false} />
+	<AssetSearch category={searchCategory} onClose={cerrarBuscador} />
 {/if}
 
 {#if showImport}
@@ -287,18 +320,18 @@
 {/if}
 
 {#if showLedger && ledgerAsset}
-	<LedgerModal asset={ledgerAsset} onClose={() => { consolidar(ledgerAsset?.ticker); showLedger = false; ledgerAsset = null; }} />
+	<LedgerModal asset={ledgerAsset} proponer={proponerAlLibro} onClose={() => { consolidar(ledgerAsset?.ticker); showLedger = false; ledgerAsset = null; }} />
 {/if}
 
 <div class="manage-overlay" role="dialog" aria-modal="true" aria-label={$LL.manage.title()}>
-	<button class="manage-backdrop" onclick={handleCancel} aria-label={$LL.common.cancel()}></button>
+	<button class="manage-backdrop" onclick={cerrar} aria-label={$LL.common.close()}></button>
 	<div class="manage-panel" use:focusTrap>
 		<div class="manage-header">
 			<div>
-				<h2 class="manage-title">⚙️ {$LL.manage.title()}</h2>
+				<h2 class="manage-title">{$LL.manage.title()}</h2>
 				<p class="manage-subtitle">{$LL.manage.subtitle()}</p>
 			</div>
-			<button class="close-btn" onclick={handleCancel} aria-label={$LL.common.cancel()}>
+			<button class="close-btn" onclick={cerrar} aria-label={$LL.common.close()}>
 				<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5">
 					<path d="M18 6L6 18M6 6l12 12" />
 				</svg>
@@ -557,15 +590,18 @@
 									</div>
 								</div>
 
+								<CamposDelFondo {asset} onAbrirLibro={(proponer = {}) => openLedger(asset, proponer)} />
+
 								<!-- Weight slider (only for Core) -->
 								{#if section.showWeights}
 									<div class="weight-slider-row">
-										<div class="slider-color-dot" style="background: {asset.color};"></div>
+										<label class="rotulo-objetivo" for="objetivo-{asset.ticker}">{$LL.manage.label_target()}</label>
 										<button 
 											class="lock-btn" 
 											class:is-locked={lockedAssets[asset.ticker]}
 											onclick={() => toggleLock(asset.ticker)}
 											title={lockedAssets[asset.ticker] ? $LL.manage.unlock_weight() : $LL.manage.lock_weight()}
+											aria-label={lockedAssets[asset.ticker] ? $LL.manage.unlock_weight() : $LL.manage.lock_weight()}
 										>
 											{#if lockedAssets[asset.ticker]}
 												<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
@@ -581,6 +617,7 @@
 										<input
 											type="range"
 											class="weight-slider"
+											aria-label={$LL.manage.label_target()}
 											style="--slider-color: {asset.color};"
 											min="0"
 											max="100"
@@ -592,6 +629,7 @@
 										<div class="weight-value-box">
 											<input
 												type="number"
+												id="objetivo-{asset.ticker}"
 												class="weight-number-input"
 												min="0"
 												max="100"
@@ -619,7 +657,7 @@
 			{/each}
 
 			{#if portfolio.activosCerrados.length > 0}
-				<PosicionesCerradas onLibro={openLedger} onBorrar={confirmRemove} />
+				<PosicionesCerradas onLibro={(asset) => openLedger(asset)} onBorrar={confirmRemove} />
 			{/if}
 
 			<!-- Import CSV Button -->
@@ -635,14 +673,10 @@
 		</div>
 
 		<div class="manage-footer">
-			<button class="btn-save" onclick={handleSave}>
-				<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
-					<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
-					<polyline points="17 21 17 13 7 13 7 21"></polyline>
-					<polyline points="7 3 7 8 15 8"></polyline>
-				</svg>
-				{$LL.manage.btn_save()}
-			</button>
+			<button class="btn-save" onclick={cerrar}>{$LL.manage.btn_save()}</button>
+			{#if hayCambios}
+				<button class="btn-descartar" onclick={descartar}>{$LL.manage.btn_discard()}</button>
+			{/if}
 		</div>
 	</div>
 </div>
@@ -1159,12 +1193,10 @@
 		padding: 0;
 	}
 
-	.slider-color-dot {
-		width: 8px;
-		height: 8px;
-		border-radius: 50%;
-		flex-shrink: 0;
-		box-shadow: 0 0 6px currentColor;
+	.rotulo-objetivo {
+		font-size: var(--texto-xs);
+		font-weight: 600;
+		color: var(--text-muted);
 	}
 
 	.lock-btn {
@@ -1305,47 +1337,37 @@
 	}
 
 	.manage-footer {
-		padding: 1.25rem 1.5rem;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem 1.25rem;
+		padding: 1rem 1.5rem;
 		border-top: 1px solid var(--border-subtle);
 		background: var(--bg-overlay);
-		display: flex;
-		justify-content: center;
+	}
+
+	.manage-footer button {
+		min-height: 2.75rem;
+		border: 0;
+		border-radius: var(--radio-m);
+		font: inherit;
+		font-size: var(--texto-m);
+		font-weight: 700;
+		cursor: pointer;
 	}
 
 	.btn-save {
-		width: 100%;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 0.6rem;
-		padding: 0.9rem;
-		background: var(--surface-green);
-		border: none;
-		border-radius: var(--radio-m);
+		flex: 1;
+		background: var(--accent-blue);
 		color: var(--text-on-accent);
-		font-size: var(--texto-base);
-		font-weight: 700;
-		cursor: pointer;
-		transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-		box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 	}
 
-	.btn-save:hover {
-		box-shadow: 0 12px 25px rgba(16, 185, 129, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-		/*
-		 * ⚠️ El reposo usa `--surface-green` y el hover se había quedado en
-		 * `--accent-green`: al pasar por encima, el blanco de encima caía de 5,48 a
-		 * **3,77:1**. Es exactamente la forma que no se ve leyendo una regla — el
-		 * color está en el bloque de reposo y el fondo que lo rompe, en el de hover.
-		 * Lo cazó el barrido en vivo con la pasada de `:hover`, no el estático.
-		 */
-		background: var(--surface-green);
-		filter: brightness(1.1);
-	}
-
-	.btn-save:active {
-		transform: translateY(0);
-		box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+	.btn-descartar {
+		background: none;
+		color: var(--text-secondary);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
 	}
 
 	/* Scrollbar */
@@ -1398,6 +1420,14 @@
 	}
 
 	@media (max-width: 480px) {
+		.manage-body {
+			padding: 0.75rem;
+		}
+
+		.section-block {
+			padding: 0.75rem 0.6rem;
+		}
+
 		.asset-view {
 			flex-direction: column;
 			align-items: stretch;

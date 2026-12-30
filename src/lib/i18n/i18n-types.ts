@@ -2218,9 +2218,21 @@ type RootTranslation = {
 		 */
 		desc_satellite: string
 		/**
-		 * G​u​a​r​d​a​r​ ​C​a​r​t​e​r​a​ ​y​ ​V​o​l​v​e​r
+		 * G​u​a​r​d​a​r​ ​y​ ​v​o​l​v​e​r
 		 */
 		btn_save: string
+		/**
+		 * O​b​j​e​t​i​v​o
+		 */
+		label_target: string
+		/**
+		 * D​e​s​c​a​r​t​a​r​ ​c​a​m​b​i​o​s
+		 */
+		btn_discard: string
+		/**
+		 * C​a​m​b​i​o​s​ ​d​e​s​c​a​r​t​a​d​o​s​.
+		 */
+		discarded: string
 		/**
 		 * ¿​E​l​i​m​i​n​a​r​ ​"​{​n​a​m​e​}​"​ ​(​{​t​i​c​k​e​r​}​)​ ​d​e​ ​t​u​ ​c​a​r​t​e​r​a​?
 		 * @param {string} name
@@ -3633,6 +3645,78 @@ type RootTranslation = {
 		 * N​o​ ​h​a​c​e​ ​f​a​l​t​a​,​ ​p​e​r​o​ ​p​u​e​d​e​s​ ​c​u​a​d​r​a​r​l​a​ ​d​e​l​ ​t​o​d​o
 		 */
 		cuadrar: string
+	}
+	cuadrar: {
+		/**
+		 * {​s​h​a​r​e​s​}​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​a​ ​{​c​o​s​t​e​}
+		 * @param {string} coste
+		 * @param {string} shares
+		 */
+		resumen: RequiredParams<'coste' | 'shares'>
+		/**
+		 * s​e​g​ú​n​ ​s​u​ ​l​i​b​r​o
+		 */
+		del_libro: string
+		/**
+		 * C​o​s​t​e​ ​m​e​d​i​o​ ​(​{​d​i​v​i​s​a​}​)
+		 * @param {string} divisa
+		 */
+		coste: RequiredParams<'divisa'>
+		/**
+		 * C​u​a​d​r​a​r​ ​c​o​n​ ​m​i​ ​b​a​n​c​o
+		 */
+		abrir: string
+		/**
+		 * ¿​C​u​á​n​t​a​s​ ​d​i​c​e​ ​t​u​ ​b​a​n​c​o​?
+		 */
+		pregunta: string
+		/**
+		 * C​u​a​d​r​a​.​ ​E​l​ ​l​i​b​r​o​ ​y​ ​t​u​ ​b​a​n​c​o​ ​d​i​c​e​n​ ​l​o​ ​m​i​s​m​o​.
+		 */
+		cuadra: string
+		/**
+		 * A​q​u​í​ ​h​a​y​ ​{​n​}​ ​d​e​ ​d​i​f​e​r​e​n​c​i​a​,​ ​j​u​s​t​o​ ​e​l​ ​d​o​b​l​e​ ​d​e​ ​l​a​s​ ​{​s​u​y​a​s​}​ ​d​e​l​ ​{​f​e​c​h​a​}​.​ ​E​s​a​ ​o​p​e​r​a​c​i​ó​n​ ​p​a​r​e​c​e​ ​a​p​u​n​t​a​d​a​ ​a​l​ ​r​e​v​é​s​:​ ​u​n​a​ ​s​a​l​i​d​a​ ​c​o​m​o​ ​c​o​m​p​r​a​,​ ​o​ ​u​n​a​ ​c​o​m​p​r​a​ ​c​o​m​o​ ​s​a​l​i​d​a​.
+		 * @param {string} fecha
+		 * @param {string} n
+		 * @param {string} suyas
+		 */
+		al_reves: RequiredParams<'fecha' | 'n' | 'suyas'>
+		/**
+		 * A​q​u​í​ ​h​a​y​ ​{​n​}​ ​d​e​ ​m​á​s​:​ ​l​a​ ​o​p​e​r​a​c​i​ó​n​ ​d​e​l​ ​{​f​e​c​h​a​}​ ​e​s​t​á​ ​d​o​s​ ​v​e​c​e​s​.
+		 * @param {string} fecha
+		 * @param {string} n
+		 */
+		repetida: RequiredParams<'fecha' | 'n'>
+		/**
+		 * L​a​ ​d​i​f​e​r​e​n​c​i​a​ ​s​o​n​ ​{​n​}​,​ ​l​a​s​ ​m​i​s​m​a​s​ ​q​u​e​ ​l​a​ ​o​p​e​r​a​c​i​ó​n​ ​d​e​l​ ​{​f​e​c​h​a​}​.​ ​M​i​r​a​ ​s​i​ ​t​u​ ​b​a​n​c​o​ ​l​a​ ​t​i​e​n​e​.
+		 * @param {string} fecha
+		 * @param {string} n
+		 */
+		de_mas: RequiredParams<'fecha' | 'n'>
+		/**
+		 * A​q​u​í​ ​h​a​y​ ​{​n​}​ ​d​e​ ​m​á​s​.​ ​F​a​l​t​a​ ​a​p​u​n​t​a​r​ ​u​n​a​ ​v​e​n​t​a​ ​o​ ​u​n​ ​t​r​a​s​p​a​s​o​ ​q​u​e​ ​s​a​l​i​ó​ ​d​e​ ​e​s​t​e​ ​f​o​n​d​o​.
+		 * @param {string} n
+		 */
+		falta_salida: RequiredParams<'n'>
+		/**
+		 * A​q​u​í​ ​f​a​l​t​a​n​ ​{​n​}​.​ ​L​o​ ​n​o​r​m​a​l​ ​e​s​ ​u​n​a​ ​c​o​m​p​r​a​ ​s​i​n​ ​a​p​u​n​t​a​r​.
+		 * @param {string} n
+		 */
+		falta_entrada: RequiredParams<'n'>
+		/**
+		 * A​q​u​í​ ​f​a​l​t​a​n​ ​{​n​}​,​ ​u​n​o​s​ ​{​i​m​p​o​r​t​e​}​ ​a​l​ ​p​r​e​c​i​o​ ​d​e​ ​h​o​y​.​ ​L​o​ ​n​o​r​m​a​l​ ​e​s​ ​u​n​a​ ​c​o​m​p​r​a​ ​s​i​n​ ​a​p​u​n​t​a​r​.
+		 * @param {string} importe
+		 * @param {string} n
+		 */
+		falta_entrada_importe: RequiredParams<'importe' | 'n'>
+		/**
+		 * A​p​u​n​t​a​r​l​a​ ​e​n​ ​e​l​ ​l​i​b​r​o
+		 */
+		apuntar: string
+		/**
+		 * V​e​r​ ​e​l​ ​l​i​b​r​o
+		 */
+		ver_libro: string
 	}
 	novedades: {
 		/**
@@ -8193,9 +8277,21 @@ export type TranslationFunctions = {
 		 */
 		desc_satellite: () => LocalizedString
 		/**
-		 * Guardar Cartera y Volver
+		 * Guardar y volver
 		 */
 		btn_save: () => LocalizedString
+		/**
+		 * Objetivo
+		 */
+		label_target: () => LocalizedString
+		/**
+		 * Descartar cambios
+		 */
+		btn_discard: () => LocalizedString
+		/**
+		 * Cambios descartados.
+		 */
+		discarded: () => LocalizedString
 		/**
 		 * ¿Eliminar "{name}" ({ticker}) de tu cartera?
 		 */
@@ -9496,6 +9592,64 @@ export type TranslationFunctions = {
 		 * No hace falta, pero puedes cuadrarla del todo
 		 */
 		cuadrar: () => LocalizedString
+	}
+	cuadrar: {
+		/**
+		 * {shares} participaciones a {coste}
+		 */
+		resumen: (arg: { coste: string, shares: string }) => LocalizedString
+		/**
+		 * según su libro
+		 */
+		del_libro: () => LocalizedString
+		/**
+		 * Coste medio ({divisa})
+		 */
+		coste: (arg: { divisa: string }) => LocalizedString
+		/**
+		 * Cuadrar con mi banco
+		 */
+		abrir: () => LocalizedString
+		/**
+		 * ¿Cuántas dice tu banco?
+		 */
+		pregunta: () => LocalizedString
+		/**
+		 * Cuadra. El libro y tu banco dicen lo mismo.
+		 */
+		cuadra: () => LocalizedString
+		/**
+		 * Aquí hay {n} de diferencia, justo el doble de las {suyas} del {fecha}. Esa operación parece apuntada al revés: una salida como compra, o una compra como salida.
+		 */
+		al_reves: (arg: { fecha: string, n: string, suyas: string }) => LocalizedString
+		/**
+		 * Aquí hay {n} de más: la operación del {fecha} está dos veces.
+		 */
+		repetida: (arg: { fecha: string, n: string }) => LocalizedString
+		/**
+		 * La diferencia son {n}, las mismas que la operación del {fecha}. Mira si tu banco la tiene.
+		 */
+		de_mas: (arg: { fecha: string, n: string }) => LocalizedString
+		/**
+		 * Aquí hay {n} de más. Falta apuntar una venta o un traspaso que salió de este fondo.
+		 */
+		falta_salida: (arg: { n: string }) => LocalizedString
+		/**
+		 * Aquí faltan {n}. Lo normal es una compra sin apuntar.
+		 */
+		falta_entrada: (arg: { n: string }) => LocalizedString
+		/**
+		 * Aquí faltan {n}, unos {importe} al precio de hoy. Lo normal es una compra sin apuntar.
+		 */
+		falta_entrada_importe: (arg: { importe: string, n: string }) => LocalizedString
+		/**
+		 * Apuntarla en el libro
+		 */
+		apuntar: () => LocalizedString
+		/**
+		 * Ver el libro
+		 */
+		ver_libro: () => LocalizedString
 	}
 	novedades: {
 		/**

@@ -54,6 +54,7 @@ export default defineConfig({
 				// La frase de arriba del dashboard y lo que escribe en el libro.
 				'src/lib/respuesta-del-mes.ts',
 				'src/lib/aportacion-libro.ts',
+				'src/lib/cuadrar.ts',
 				// Sacado de `ManageAssets.svelte` el 7-ago-2026: decide los `targetWeight`,
 				// que son la entrada de `calculateRebalance()`.
 				'src/lib/weights.ts',
@@ -232,6 +233,7 @@ export default defineConfig({
 				'src/lib/history/comparacion.ts': { statements: 100, branches: 100, functions: 100 },
 				'src/lib/crisis.ts': { statements: 100, branches: 100, functions: 100 },
 				'src/lib/respuesta-del-mes.ts': { statements: 100, branches: 100, functions: 100 },
+				'src/lib/cuadrar.ts': { statements: 100, branches: 100, functions: 100 },
 				'src/lib/aportacion-libro.ts': { statements: 100, branches: 100, functions: 100 },
 				'src/lib/importers/orden.ts': { statements: 100, branches: 100, functions: 100 },
 				'src/lib/importers/fusion.ts': { statements: 100, branches: 97, functions: 100 },

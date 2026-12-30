@@ -23,9 +23,11 @@
 	interface Props {
 		asset: Asset;
 		onClose: () => void;
+		/** Se abre por el libro, con esto ya puesto en el formulario si trae algo. */
+		proponer?: Partial<Transaction>;
 	}
 
-	let { asset, onClose }: Props = $props();
+	let { asset, onClose, proponer }: Props = $props();
 
 	/**
 	 * ⚠️ Aquí había un `onDestroy` **vacío**, con un comentario explicando que no
@@ -48,7 +50,7 @@
 
 	let transactions = $derived(portfolio.transactions.filter(t => t.ticker === asset.ticker).sort((a, b) => b.date - a.date));
 	
-	let showAddForm = $state(false);
+	let showAddForm = $state(untrack(() => !!proponer?.type));
 	
 	let showDatePicker = $state(false);
 	let pickerStep = $state<'day' | 'month' | 'year'>('day');
@@ -150,7 +152,8 @@
 		currency: '',
 		fees: 0,
 		fxRate: untrack(() => defaultFxRate),
-		notes: ''
+		notes: '',
+		...untrack(() => proponer)
 	});
 
 	/**
@@ -188,7 +191,7 @@
 	 * interruptor de modo libro, que para la mayoría no significa nada.
 	 */
 	type Pestana = 'ficha' | 'libro';
-	let pestana = $state<Pestana>('ficha');
+	let pestana = $state<Pestana>(untrack(() => (proponer ? 'libro' : 'ficha')));
 
 	$effect(() => {
 		const ticker = asset.ticker;

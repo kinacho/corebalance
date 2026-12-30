@@ -137,6 +137,15 @@ La primera pantalla enseñaba cuánto tienes y dejaba «qué hago» repartido en
 - ⚠️ **El formulario lee la sugerencia una sola vez, al abrirse.** Si la siguiera, el sondeo de 30 segundos borraría lo tecleado: el mismo defecto que cerraba solo el formulario del libro.
 - **La superficie invertida (`--papel`, `--tinta`, `--tinta-suave`) es solo de la respuesta.** Si otra caja la usa, deja de haber una respuesta.
 
+#### El alta, en una sola fila (30-dic-2026)
+
+Dar de alta dos fondos eran unas dieciséis acciones: añadirlos en un panel, teclear las participaciones en otra pantalla y volver para los objetivos. `CamposDelFondo.svelte` pone participaciones y coste medio en la fila de `ManageAssets.svelte`, al lado del objetivo, y al volver del buscador el cursor ya está en la primera casilla vacía.
+
+- ⚠️ **Cerrar conserva.** La X, Escape y tocar fuera deshacían, y con las participaciones ahí se habría perdido el alta entera. Deshacer es «Descartar cambios», que solo aparece si hay algo que descartar.
+- ⚠️ **El ajuste llega al histórico al cerrar, uno por fondo**, no al salir de cada casilla como en la tarjeta: aquí se puede descartar, y un ajuste ya anotado no se iría con el resto.
+- ⚠️ **«Hay cambios» no compara el TER**: el sondeo de precios lo reescribe, y el botón de descartar aparecía solo.
+- **Con libro las casillas no se teclean**: salen de las operaciones. En su sitio está «Cuadrar con mi banco» (`.claude/rules/importadores-csv.md`).
+
 #### Las novedades al volver (30-dic-2026)
 
 `Novedades.svelte` sale centrado la primera vez que alguien entra tras una versión con algo que contar. `src/lib/novedades.ts` decide y sus textos son `novedades`, uno solo por idioma: se reescriben, no se acumulan.

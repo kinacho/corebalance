@@ -296,9 +296,9 @@ test.describe('Libro de operaciones', () => {
 	 * ⚠️ **Esto no es del libro, pero es el mismo descuido y hacía daño de verdad.**
 	 * La guarda de Escape de `ManageAssets` enumeraba a mano sus hijos y se dejaba
 	 * el importador. Los handlers de `window` no se consumen entre sí, así que un
-	 * Escape con el importador abierto cerraba el importador **y además** llamaba a
-	 * `handleCancel()` del panel, que hace `restoreState`: salir del importador con
-	 * Escape revertía todos los cambios pendientes de la sesión de gestión.
+	 * Escape con el importador abierto cerraba el importador **y además** el panel
+	 * de debajo, que entonces deshacía los cambios. Cerrar ya no deshace nada; lo
+	 * que sigue vigilando es que un Escape cierre una capa y no dos.
 	 *
 	 * Se mide por lo que le pasa al usuario —el panel sigue abierto y su cambio
 	 * sigue puesto—, no por la llamada interna.
@@ -311,7 +311,7 @@ test.describe('Libro de operaciones', () => {
 		const panel = page.locator('.manage-panel');
 		await expect(panel).toBeVisible();
 
-		// Un cambio pendiente que `restoreState` desharía: el peso objetivo de un
+		// Un cambio pendiente: el peso objetivo de un
 		// activo, que es lo primero que se toca en este panel.
 		const peso = panel.locator('input.weight-number-input').first();
 		await peso.fill('42');
