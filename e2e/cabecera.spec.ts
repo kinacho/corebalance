@@ -56,3 +56,14 @@ test('el móvil baja del lado del fondo que pesa de más', async ({ page }) => {
 		})
 		.toBeGreaterThan(30);
 });
+
+for (const ancho of [390, 1440]) {
+	test(`⚠️ sin un solo precio ni dice cero ni enseña gráficos vacíos, a ${ancho} px`, async ({ page }) => {
+		await page.setViewportSize({ width: ancho, height: 900 });
+		await sembrarCartera(page, { ...structuredClone(FONDOS_DESVIADOS), prices: {} });
+		await abrirDashboard(page);
+		await expect(page.locator('.hero-summary .summary-value')).toHaveText('—');
+		await expect(page.locator('.desktop-charts-section')).toBeHidden();
+		await expect(page.locator('.history-section')).toBeHidden();
+	});
+}

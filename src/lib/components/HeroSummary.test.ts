@@ -442,6 +442,36 @@ describe('HeroSummary — el cajón por cartera', () => {
 		await rerender({});
 	});
 
+	it('⚠️ sin un solo precio no dice 0,00 €: no se sabe', async () => {
+		const { portfolio } = (await import('$lib/stores/portfolio.svelte')) as any;
+		const antes = { ...portfolio };
+		Object.assign(portfolio, {
+			globalCapital: 0,
+			globalInvested: 0,
+			globalProfit: 0,
+			globalProfitPercent: 0,
+			globalAnnualCost: 0,
+			globalWeightedAverageTer: 0,
+			globalUnpriced: { count: 2, cost: 9500 }
+		});
+		const { container } = render(HeroSummary);
+		expect(container.querySelector('.summary-value')).toHaveTextContent('—');
+		expect(
+			[...container.querySelectorAll('.metric-value')].map((e) => e.textContent?.trim())
+		).toEqual(['—', '—', '—']);
+		expect(container.querySelector('.hero-metrics')).not.toHaveTextContent('0,00');
+		Object.assign(portfolio, antes);
+	});
+
+	it('y una cartera vacía sí vale cero', async () => {
+		const { portfolio } = (await import('$lib/stores/portfolio.svelte')) as any;
+		const antes = portfolio.globalCapital;
+		portfolio.globalCapital = 0;
+		const { container } = render(HeroSummary);
+		expect(container.querySelector('.summary-value')).toHaveTextContent('0,00');
+		portfolio.globalCapital = antes;
+	});
+
 	it('unos gastos que no se conocen no son un 0,00 %', async () => {
 		const portfolio = await sembrarTresBloques();
 		const { positions } = portfolio.portfolioState;

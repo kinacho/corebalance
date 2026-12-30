@@ -1131,7 +1131,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
       transform: rotate(180deg);
     }
 
-    .desktop-charts-section {
+    .desktop-charts-section:not(.sin-datos) {
       display: block !important;
     }
   }

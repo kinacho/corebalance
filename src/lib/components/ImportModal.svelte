@@ -1016,7 +1016,7 @@
 	/* Upload Zone */
 	.upload-zone { position:relative; padding:3rem 2rem; border:2px dashed rgba(59,130,246,.25); border-radius:var(--radio-l); text-align:center; cursor:pointer; transition:all .2s; background:rgba(59,130,246,.03); }
 	.upload-zone:hover,.upload-zone.dragging { border-color:rgba(59,130,246,.5); background:rgba(59,130,246,.08); }
-	.upload-icon { font-size:var(--titulo-l); color:var(--text-muted); margin-bottom:.75rem; }
+	.upload-icon { display:flex; justify-content:center; font-size:var(--titulo-l); color:var(--text-muted); margin-bottom:.75rem; }
 	.upload-title { font-size:var(--texto-base); font-weight:700; color:var(--text-primary); margin:0 0 .25rem; }
 	.upload-hint { font-size:var(--texto-s); color:var(--text-faint); margin:0; }
 	.file-input { position:absolute; inset:0; opacity:0; cursor:pointer; }

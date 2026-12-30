@@ -172,6 +172,13 @@
 	function signo(valor: number): string {
 		return valor > 0 ? '+' : '';
 	}
+
+	/**
+	 * Hay posiciones y ninguna tiene precio: la primera carga en un aparato nuevo, o sin conexión.
+	 * ⚠️ No se sabe cuánto vale, que no es lo mismo que «0,00 €».
+	 */
+	const sinCotizar = $derived(!(portfolio.globalCapital > 0) && !!portfolio.globalUnpriced);
+	const cifra = (valor: number) => (sinCotizar ? '—' : $LL.dashboard.currency(valor));
 </script>
 
 <!--
@@ -192,7 +199,7 @@
 		<div class="hero-primary">
 
 			<span class="summary-label">{$LL.dashboard.total_value_label()}</span>
-			<div class="summary-value privacy-blur">{$LL.dashboard.currency(portfolio.globalCapital)}</div>
+			<div class="summary-value privacy-blur">{cifra(portfolio.globalCapital)}</div>
 			{#if portfolio.satelliteState.totalCapital > 0 || portfolio.stockState.totalCapital > 0}
 				<div class="capital-breakdown">
 					<div class="breakdown-item">
@@ -254,7 +261,7 @@
 			<div class="hero-metrics">
 				<div class="metric-card">
 					<span class="metric-label">{$LL.dashboard.invested_label()}</span>
-					<span class="metric-value privacy-blur">{$LL.dashboard.currency(portfolio.globalInvested)}</span>
+					<span class="metric-value privacy-blur">{cifra(portfolio.globalInvested)}</span>
 					{#if worthDrawing(investedSpark)}
 						<div class="metric-spark privacy-blur" aria-hidden="true">
 							<!--
@@ -301,8 +308,10 @@
 				>
 					<span class="metric-label">{$LL.dashboard.returns_label()}</span>
 					<div class="metric-row">
-						<span class="metric-value privacy-blur">{$LL.dashboard.currency(portfolio.globalProfit)}</span>
-						<span class="metric-badge">{$LL.dashboard.percent(portfolio.globalProfitPercent)}</span>
+						<span class="metric-value privacy-blur">{cifra(portfolio.globalProfit)}</span>
+						{#if !sinCotizar}
+							<span class="metric-badge">{$LL.dashboard.percent(portfolio.globalProfitPercent)}</span>
+						{/if}
 						{#if abribleRentabilidad}
 							<span
 								class="metric-chevron"
@@ -325,8 +334,8 @@
 				<div class="metric-card efficiency">
 					<span class="metric-label">{$LL.dashboard.efficiency_label()}</span>
 					<div class="metric-row">
-						{#if faltaTer && !(portfolio.globalAnnualCost > 0)}
-							<span class="metric-value" title={$LL.dashboard.ter_unknown()}>—</span>
+						{#if sinCotizar || (faltaTer && !(portfolio.globalAnnualCost > 0))}
+							<span class="metric-value" title={sinCotizar ? undefined : $LL.dashboard.ter_unknown()}>—</span>
 						{:else}
 							<span class="metric-value" title={faltaTer ? $LL.dashboard.ter_unknown() : undefined}
 								>{faltaTer ? '≥ ' : ''}{$LL.dashboard.percent(portfolio.globalWeightedAverageTer)}</span
@@ -358,18 +367,18 @@
 
 						<div class="cajon-bloques">
 							{#each bloques as bloque (bloque.key)}
-								{@const cifra = bloque.estado.totalProfit}
+								{@const ganancia = bloque.estado.totalProfit}
 								{@const pct = bloque.estado.totalProfitPercent}
 								<div class="cajon-bloque">
 									<span class="bloque-titulo">{bloque.titulo}</span>
 									<div class="bloque-fila">
 										<span
 											class="bloque-cifra privacy-blur"
-											class:positive={cifra > 0}
-											class:negative={cifra < 0}>{signo(cifra)}{$LL.dashboard.currency(cifra)}</span
+											class:positive={ganancia > 0}
+											class:negative={ganancia < 0}>{signo(ganancia)}{$LL.dashboard.currency(ganancia)}</span
 										>
-										<span class="bloque-pct" class:positive={cifra > 0} class:negative={cifra < 0}
-											>{signo(cifra)}{$LL.dashboard.percent(pct)}</span
+										<span class="bloque-pct" class:positive={ganancia > 0} class:negative={ganancia < 0}
+											>{signo(ganancia)}{$LL.dashboard.percent(pct)}</span
 										>
 									</div>
 										<span class="bloque-aportado">

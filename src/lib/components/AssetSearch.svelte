@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Icono from './Icono.svelte';
+	import IconoActivo from './IconoActivo.svelte';
 	import { onMount, onDestroy } from 'svelte';
 	import { bloquearScroll, desbloquearScroll } from '$lib/modal-lock';
 	import { portfolio } from '$lib/stores/portfolio.svelte';
@@ -193,7 +194,19 @@
 						disabled={alreadyAdded}
 					>
 						<div class="result-icon">
-							{resolveAssetIcon(result.ticker, result.name, result.type)}
+							<IconoActivo
+								asset={{
+									ticker: result.ticker,
+									name: result.name,
+									icon: resolveAssetIcon(result.ticker, result.name, result.type),
+									color: 'var(--text-muted)',
+									instrumentType: resolveInstrumentType(
+										result.ticker,
+										result.name,
+										result.quoteType ?? result.type
+									)
+								}}
+							/>
 						</div>
 						<div class="result-info">
 							<span class="result-name">{result.name}</span>
@@ -433,16 +446,8 @@
 	}
 
 	.result-icon {
-		width: 40px;
-		height: 40px;
-		background: var(--bg-card-hover);
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-m);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		font-size: var(--texto-xl);
 		flex-shrink: 0;
+		font-size: var(--texto-l);
 	}
 
 	.result-info {

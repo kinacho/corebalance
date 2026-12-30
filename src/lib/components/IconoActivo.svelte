@@ -4,7 +4,8 @@
 	import Icono from './Icono.svelte';
 
 	/** La ficha del activo: su color de fondo y su dibujo. El tamaño lo pone `font-size`. */
-	let { asset }: { asset: Asset } = $props();
+	let { asset }: { asset: Pick<Asset, 'ticker' | 'name' | 'icon' | 'color' | 'instrumentType'> } =
+		$props();
 	const icono = $derived(iconoDelActivo(asset));
 </script>
 

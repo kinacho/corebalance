@@ -247,14 +247,16 @@ export function montar(piezas: PiezaDelMovil[], renglones = 1): Montaje | null {
 		for (let intento = 0; intento < 60 && !libre(); intento++) hilos[i] += 8;
 	}
 
-	const cajas = poses.flatMap((pose) =>
-		componer(conObjetivo, hilos, pose, radio).piezas.map((p) => ocupa(p, renglones))
-	);
+	const dibujos = poses.map((pose) => componer(conObjetivo, hilos, pose, radio));
+	const cajas = dibujos.flatMap((d) => d.piezas.map((p) => ocupa(p, renglones)));
 	const x1 = Math.min(...cajas.map((c) => c.x1));
 	const x2 = Math.max(...cajas.map((c) => c.x2));
 	const y2 = Math.max(...cajas.map((c) => c.y2));
+	// ⚠️ Con un reparto muy desigual, el brazo largo sube por encima de donde cuelga todo.
+	const barras = dibujos.flatMap((d) => d.barras);
+	const y1 = Math.min(0, ...barras.flatMap((b) => [b.izquierda.y, b.derecha.y]).map((y) => y - AIRE));
 
-	return { piezas: conObjetivo, hilos, caja: { x: x1, y: 0, ancho: x2 - x1, alto: y2 } };
+	return { piezas: conObjetivo, hilos, caja: { x: x1, y: y1, ancho: x2 - x1, alto: y2 - y1 } };
 }
 
 /**

@@ -89,7 +89,7 @@ describe('montar', () => {
 			for (const pose of posturas(reparto.length - 1)) {
 				const c = componer(m.piezas, m.hilos, pose, radios(m.piezas));
 				expect(choques(c, 0, renglones), `${pose}`).toBe(0);
-				for (const p of c.piezas) expect(ocupa(p, renglones).y2).toBeLessThanOrEqual(m.caja.alto);
+				for (const p of c.piezas) expect(ocupa(p, renglones).y2).toBeLessThan(m.caja.y + m.caja.alto + 1e-6);
 			}
 		});
 	});
@@ -100,17 +100,25 @@ describe('montar', () => {
 		expect(alto(1)).toBeLessThan(alto(2));
 	});
 
-
-	it('la caja contiene el móvil en cualquier postura', () => {
-		const m = montar(cartera([60, 20, 10, 10]))!;
-		for (const pose of posturas(3)) {
-			for (const p of componer(m.piezas, m.hilos, pose, radios(m.piezas)).piezas) {
-				expect(p.x - p.radio).toBeGreaterThanOrEqual(m.caja.x);
-				expect(p.x + p.radio).toBeLessThanOrEqual(m.caja.x + m.caja.ancho);
-				expect(p.y + p.radio).toBeLessThanOrEqual(m.caja.alto);
+	it.each([[[60, 20, 10, 10]], [[80, 20]], [[95, 5]]])(
+		'⚠️ la caja contiene el móvil entero en cualquier postura, barras incluidas · %j',
+		(reparto) => {
+			const m = montar(cartera(reparto))!;
+			const { x, y, ancho, alto } = m.caja;
+			for (const pose of posturas(reparto.length - 1)) {
+				const c = componer(m.piezas, m.hilos, pose, radios(m.piezas));
+				for (const p of c.piezas) {
+					expect(p.x - p.radio).toBeGreaterThanOrEqual(x);
+					expect(p.x + p.radio).toBeLessThanOrEqual(x + ancho);
+					expect(p.y - p.radio).toBeGreaterThanOrEqual(y);
+					expect(p.y + p.radio).toBeLessThanOrEqual(y + alto);
+				}
+				for (const punta of c.barras.flatMap((b) => [b.izquierda, b.derecha])) {
+					expect(punta.y, `${pose}`).toBeGreaterThan(y);
+				}
 			}
 		}
-	});
+	);
 
 	it('la más grande cuelga arriba, venga en el orden que venga', () => {
 		expect(montar(cartera([10, 70, 20]))!.piezas.map((p) => p.objetivo)).toEqual([70, 20, 10]);
