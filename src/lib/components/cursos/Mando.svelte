@@ -61,7 +61,7 @@
 	<label>
 		<span class="cabeza">
 			<span class="etiqueta">{etiqueta}</span>
-			<span class="actual">{valor.toLocaleString('es-ES')}{unidad}</span>
+			<span class="actual">{valor.toLocaleString('es-ES', { useGrouping: 'always' })}{unidad}</span>
 		</span>
 		<input type="range" {min} {max} step={paso} bind:value={valor} />
 	</label>
@@ -75,13 +75,10 @@
 
 <style>
 	.mando {
-		margin: 2rem 0;
-		padding: 1.3rem 1.4rem;
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-l);
-		background: var(--bg-card);
-		/* Nivel objeto; ver `Cifra`. */
-		box-shadow: var(--card-shadow);
+		margin: 2.5rem 0;
+		padding: 1rem 0 1.25rem;
+		border-top: 2px solid var(--text-primary);
+		border-bottom: 1px solid var(--border-subtle);
 	}
 	label {
 		display: block;
@@ -94,11 +91,9 @@
 		margin-bottom: 0.6rem;
 	}
 	.etiqueta {
-		font-size: var(--texto-s);
+		font-size: var(--texto-base);
 		font-weight: 700;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--text-muted);
+		color: var(--text-primary);
 	}
 	.actual {
 		font-size: var(--texto-base);
@@ -126,12 +121,12 @@
 	}
 	input[type='range']::-webkit-slider-runnable-track {
 		height: 6px;
-		border-radius: 3px;
+		border-radius: var(--radio-full);
 		background: var(--track);
 	}
 	input[type='range']::-moz-range-track {
 		height: 6px;
-		border-radius: 3px;
+		border-radius: var(--radio-full);
 		background: var(--track);
 	}
 	/* 22 px de pulgar: por debajo no se agarra con el dedo. */
@@ -161,7 +156,6 @@
 		margin-top: 1.1rem;
 		padding-top: 1rem;
 		border-top: 1px solid var(--border-subtle);
-		text-align: center;
 	}
 	.etiqueta-resultado {
 		margin: 0 0 0.3rem;

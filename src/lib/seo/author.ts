@@ -52,6 +52,16 @@ export const AUTHOR = {
 			'I am not a financial adviser and nothing published here is investment advice. Whenever I cite regulation or cost data I link the primary source so you can check it yourself.'
 		]
 	},
+	/** Los mismos temas de `knowsAbout`, como se leen en la página en español. */
+	temas: [
+		'Inversión indexada',
+		'Rebalanceo de carteras',
+		'Reparto de activos',
+		'ETFs',
+		'Fondos indexados',
+		'La cartera Bogleheads de tres fondos',
+		'Fiscalidad del inversor en España'
+	],
 	/** Temas sobre los que escribe — alimenta `knowsAbout` del schema Person. */
 	knowsAbout: [
 		'Index investing',

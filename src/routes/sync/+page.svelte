@@ -137,38 +137,40 @@
 
 <style>
 	.pantalla {
-		min-height: 100dvh;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		padding: 1.25rem;
+		min-height: 100dvh;
+		padding: 1.5rem;
 	}
 
 	.tarjeta {
-		width: 100%;
-		max-width: 460px;
-		padding: 1.75rem;
-		background: var(--bg-card);
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-l);
 		display: flex;
 		flex-direction: column;
-		gap: 1.25rem;
+		gap: 1.5rem;
+		width: 100%;
+		max-width: 30rem;
+		padding-top: 1.5rem;
+		border-top: 3px solid var(--text-primary);
 	}
 
 	h1 {
 		margin: 0;
-		font-size: var(--texto-l);
-		font-weight: 800;
-		letter-spacing: -0.01em;
+		font-family: var(--fuente-titular);
+		font-stretch: 75%;
+		font-size: var(--titulo-l);
+		font-weight: 700;
+		line-height: 1;
+		letter-spacing: -0.02em;
+		text-wrap: balance;
 		color: var(--text-primary);
 	}
 
 	.estado {
 		margin: 0;
-		font-size: var(--texto-m);
-		line-height: 1.5;
-		color: var(--text-muted);
+		font-size: var(--texto-base);
+		line-height: 1.55;
+		color: var(--text-secondary);
 	}
 
 	.estado.error {
@@ -180,12 +182,9 @@
 	}
 
 	.resumen {
-		list-style: none;
 		margin: 0;
 		padding: 0;
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
+		list-style: none;
 	}
 
 	.resumen li {
@@ -193,29 +192,26 @@
 		align-items: baseline;
 		justify-content: space-between;
 		gap: 1rem;
-		padding-bottom: 0.5rem;
+		padding: 0.6rem 0;
 		border-bottom: 1px solid var(--border-subtle);
-		font-size: var(--texto-m);
-		color: var(--text-muted);
+		font-size: var(--texto-base);
+		color: var(--text-secondary);
 	}
 
 	.resumen strong {
-		font-size: var(--texto-base);
-		font-weight: 800;
+		font-size: var(--texto-l);
+		font-weight: 700;
 		color: var(--text-primary);
 		font-variant-numeric: tabular-nums;
 	}
 
-	/* El aviso es lo único irreversible de esta pantalla, así que lleva color de
-	   estado y no el gris de los textos de apoyo. */
+	/* Lo único irreversible de esta pantalla. */
 	.aviso {
 		margin: 0;
-		padding: 0.85rem 1rem;
-		background: rgba(239, 68, 68, 0.08);
-		border: 1px solid rgba(239, 68, 68, 0.2);
-		border-radius: var(--radio-m);
-		font-size: var(--texto-s);
-		line-height: 1.5;
+		padding-left: 1rem;
+		border-left: 3px solid var(--state-negative);
+		font-size: var(--texto-m);
+		line-height: 1.55;
 		color: var(--state-negative);
 	}
 
@@ -229,28 +225,26 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		min-height: 44px;
-		padding: 0.7rem 1rem;
-		border-radius: var(--radio-m);
-		border: 1px solid transparent;
+		min-height: 48px;
+		padding: 0.7rem 1.5rem;
+		border: 1px solid var(--accent-blue);
+		border-radius: var(--radio-full);
 		background: var(--accent-blue);
-		/*
-		 * Blanco y no `#05050a`: sobre el azul del acento el texto oscuro da 3,93:1
-		 * y el blanco 5,17, y en tema claro 6,70 sobre `#1d4ed8`. Un botón de acción
-		 * principal no puede ser lo peor contrastado de la pantalla.
-		 */
-		color: #ffffff;
+		color: var(--text-on-accent);
 		font: inherit;
 		font-weight: 700;
-		font-size: var(--texto-m);
 		text-align: center;
 		text-decoration: none;
 		cursor: pointer;
 	}
 
 	.boton.secundario {
-		background: transparent;
-		border-color: var(--border-subtle);
-		color: var(--text-muted);
+		border-color: var(--border-strong);
+		background: none;
+		color: var(--text-primary);
+	}
+
+	.boton.secundario:hover {
+		background: var(--bg-card-hover);
 	}
 </style>

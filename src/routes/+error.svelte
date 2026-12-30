@@ -1,13 +1,28 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import LandingNavBar from '$lib/components/landing/LandingNavBar.svelte';
+	import Movil from '$lib/components/Movil.svelte';
 	import LandingFooter from '$lib/components/landing/LandingFooter.svelte';
 
 	let isEs = $derived(page.data.locale === 'es');
+
+	/** El móvil de la portada con casi todo colgado de un lado. */
+	const piezas = [
+		{ clave: 'a', nombre: '', cifra: '', peso: 88, objetivo: 34, color: 'var(--movil-1)' },
+		{ clave: 'b', nombre: '', cifra: '', peso: 8, objetivo: 33, color: 'var(--movil-2)' },
+		{ clave: 'c', nombre: '', cifra: '', peso: 4, objetivo: 33, color: 'var(--movil-3)' }
+	];
 </script>
 
 <svelte:head>
 	<title>{page.status === 404 ? (isEs ? 'Página no encontrada' : 'Page not found') : (isEs ? 'Error' : 'Error')} — CoreBalance</title>
+	<link
+		rel="preload"
+		href="/fonts/instrument-sans-latin-wdth-normal.woff2"
+		as="font"
+		type="font/woff2"
+		crossorigin="anonymous"
+	/>
 	<!--
 		El status ya es autoritativo para un 404, así que esto es cinturón y tirantes:
 		cubre los errores que se sirven con otro código y sigue la doctrina que el
@@ -23,20 +38,19 @@
 	<LandingNavBar onStart={() => window.location.href = '/'} />
 
 	<main class="error-content">
-		<div class="container text-center">
+		<div>
 			<div class="error-badge">{page.status}</div>
 			{#if page.status === 404}
-				<h1>{isEs ? 'Página no encontrada' : 'Page not found'}</h1>
-				<p>{isEs ? 'Lo sentimos, la página que buscas no existe o ha sido movida.' : 'Sorry, the page you are looking for does not exist or has been moved.'}</p>
+				<h1 class="pub-seccion">{isEs ? 'Página no encontrada' : 'Page not found'}</h1>
+				<p class="pub-entradilla">{isEs ? 'Lo sentimos, la página que buscas no existe o ha sido movida.' : 'Sorry, the page you are looking for does not exist or has been moved.'}</p>
 			{:else}
-				<h1>{isEs ? 'Ha ocurrido un error' : 'An error occurred'}</h1>
-				<p>{page.error?.message || (isEs ? 'Ha ocurrido un error inesperado.' : 'An unexpected error occurred.')}</p>
+				<h1 class="pub-seccion">{isEs ? 'Ha ocurrido un error' : 'An error occurred'}</h1>
+				<p class="pub-entradilla">{page.error?.message || (isEs ? 'Ha ocurrido un error inesperado.' : 'An unexpected error occurred.')}</p>
 			{/if}
-			
-			<div class="actions">
-				<a href="/" class="btn btn-primary">{isEs ? 'Volver al inicio' : 'Back to home'}</a>
-			</div>
+
+			<a href="/" class="pub-boton se-invierte">{isEs ? 'Volver al inicio' : 'Back to home'}</a>
 		</div>
+		<div class="colgado"><Movil {piezas} conNombres={false} saludar /></div>
 	</main>
 
 	<LandingFooter />
@@ -44,72 +58,59 @@
 
 <style>
 	.error-page {
-		background: var(--bg-primary);
-		color: var(--text-primary);
-		min-height: 100vh;
 		display: flex;
 		flex-direction: column;
+		min-height: 100vh;
+		background: var(--bg-primary);
+		color: var(--text-primary);
 	}
 
 	.error-content {
+		display: grid;
 		flex: 1;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		padding: 120px 1.5rem 80px;
-		text-align: center;
-	}
-
-	.container {
-		max-width: 600px;
+		gap: 3rem;
+		width: 100%;
+		max-width: 1320px;
 		margin: 0 auto;
+		padding: 7.5rem 1.5rem 4rem;
+		/* El hilo del móvil sube sin fin: se corta en el borde de la página. */
+		overflow-y: clip;
 	}
 
 	.error-badge {
-		font-size: 6rem;
-		font-weight: 900;
-		line-height: 1;
-		margin-bottom: 1.5rem;
-		letter-spacing: -0.05em;
-		color: var(--accent-blue-ink);
+		margin-left: -0.04em;
+		font-family: var(--fuente-titular);
+		font-stretch: 75%;
+		font-size: clamp(9rem, 25vw, 21rem);
+		font-weight: 700;
+		line-height: 0.8;
+		letter-spacing: -0.04em;
+		font-variant-numeric: normal;
 	}
 
 	h1 {
-		font-size: var(--titulo-m);
-		font-weight: 800;
-		margin-bottom: 1rem;
-		letter-spacing: -0.02em;
+		margin-top: 2.5rem;
 	}
 
 	p {
-		color: var(--text-secondary);
-		font-size: var(--texto-l);
-		margin-bottom: 2rem;
-		line-height: 1.5;
+		margin: 0.75rem 0 2rem;
 	}
 
-	.actions {
-		display: flex;
-		justify-content: center;
+	/* En un teléfono el hilo cruzaría el texto. */
+	@media (max-width: 1023px) {
+		.colgado {
+			max-width: 420px;
+			border-top: 2px solid var(--text-primary);
+			overflow-y: clip;
+		}
 	}
 
-	.btn {
-		display: inline-block;
-		padding: 0.8rem 2rem;
-		border-radius: var(--radio-m);
-		font-weight: 700;
-		text-decoration: none;
-		transition: all 0.2s ease;
-	}
-
-	.btn-primary {
-		background: var(--accent-blue);
-		color: var(--text-on-accent);
-		box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
-	}
-
-	.btn-primary:hover {
-		background: #60a5fa;
-		box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+	@media (min-width: 1024px) {
+		.error-content {
+			grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+			align-items: center;
+			margin-top: 76px;
+			padding: 3rem 2.5rem;
+		}
 	}
 </style>

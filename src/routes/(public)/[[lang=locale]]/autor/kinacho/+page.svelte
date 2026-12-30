@@ -1,6 +1,7 @@
 <script lang="ts">
 	import LandingNavBar from '$lib/components/landing/LandingNavBar.svelte';
 	import LandingFooter from '$lib/components/landing/LandingFooter.svelte';
+	import CabeceraPagina from '$lib/components/publico/CabeceraPagina.svelte';
 	import SeoHead from '$lib/components/seo/SeoHead.svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
@@ -23,7 +24,6 @@
 	const t = $derived(
 		isEs
 			? {
-					eyebrow: 'Autor',
 					title: AUTHOR.headline.es,
 					postsTitle: 'Artículos publicados',
 					postsSubtitle: (n: number) => `${n} artículos en español sobre inversión indexada`,
@@ -36,7 +36,6 @@
 					topics: 'Sobre lo que escribo'
 				}
 			: {
-					eyebrow: 'Author',
 					title: AUTHOR.headline.en,
 					postsTitle: 'Published articles',
 					postsSubtitle: (n: number) => `${n} articles in English on index investing`,
@@ -104,56 +103,57 @@
 />
 
 <div class="author-page">
-
 	<LandingNavBar onStart={() => goto($link('/'))} />
 
 	<main class="author-container">
-		<nav class="breadcrumb" aria-label="Breadcrumb">
-			<a href={$link('/')}>{isEs ? 'Inicio' : 'Home'}</a>
-			<span class="separator">/</span>
-			<a href={$link('/blog')}>Blog</a>
-			<span class="separator">/</span>
-			<span class="current" aria-current="page">{AUTHOR.displayName}</span>
-		</nav>
+		<CabeceraPagina
+			titulo={t.title}
+			entradilla={AUTHOR.jobTitle[lang]}
+			migas={[
+				{ texto: isEs ? 'Inicio' : 'Home', href: $link('/') },
+				{ texto: 'Blog', href: $link('/blog') },
+				{ texto: AUTHOR.displayName }
+			]}
+		/>
 
-		<header class="author-header">
-			<span class="eyebrow">{t.eyebrow}</span>
-			<h1>{t.title}</h1>
-			<p class="job-title">{AUTHOR.jobTitle[lang]}</p>
-			<div class="author-links">
-				<a href={AUTHOR.github} target="_blank" rel="me noopener noreferrer">{t.github}</a>
-				<a href={GITHUB_REPO} target="_blank" rel="noopener noreferrer">{t.project}</a>
+		<section>
+			<ul class="author-links">
+				<li>
+					<a href={AUTHOR.github} target="_blank" rel="me noopener noreferrer">{t.github}</a>
+				</li>
+				<li><a href={GITHUB_REPO} target="_blank" rel="noopener noreferrer">{t.project}</a></li>
+			</ul>
+			<div class="bio">
+				{#each bio as paragraph}
+					<p>{paragraph}</p>
+				{/each}
 			</div>
-		</header>
-
-		<section class="bio">
-			{#each bio as paragraph}
-				<p>{paragraph}</p>
-			{/each}
 		</section>
 
-		<section class="topics">
-			<h2>{t.topics}</h2>
-			<ul class="topic-list">
-				{#each AUTHOR.knowsAbout as topic}
-					<li>{topic}</li>
+		<section>
+			<h2 class="pub-seccion">{t.topics}</h2>
+			<ul>
+				{#each isEs ? AUTHOR.temas : AUTHOR.knowsAbout as topic}
+					<li class="tema">{topic}</li>
 				{/each}
 			</ul>
 		</section>
 
-		<aside class="disclaimer">
-			<h2>{t.disclaimerTitle}</h2>
+		<section>
+			<h2 class="pub-seccion">{t.disclaimerTitle}</h2>
 			<p>{t.disclaimer}</p>
-		</aside>
+		</section>
 
 		{#if data.posts.length > 0}
-			<section class="posts">
-				<h2>{t.postsTitle}</h2>
-				<p class="posts-subtitle">{t.postsSubtitle(data.posts.length)}</p>
-				<ul class="post-list">
-					{#each data.posts as post}
+			<section>
+				<div>
+					<h2 class="pub-seccion">{t.postsTitle}</h2>
+					<p class="posts-subtitle">{t.postsSubtitle(data.posts.length)}</p>
+				</div>
+				<ul>
+					{#each data.posts as post (post.slug)}
 						<li>
-							<a href={`/blog/${post.slug}`}>
+							<a class="post" href={`/blog/${post.slug}`}>
 								<span class="post-title">{post.title}</span>
 								<span class="post-meta">
 									<time datetime={post.publishDate}>{formatDate(post.publishDate)}</time>
@@ -172,195 +172,111 @@
 
 <style>
 	.author-page {
-		background: var(--bg-primary);
-		color: var(--text-primary);
-		min-height: 100vh;
 		display: flex;
 		flex-direction: column;
-		position: relative;
-		overflow-x: hidden;
+		min-height: 100vh;
+		background: var(--bg-primary);
+		color: var(--text-primary);
 	}
 
 	.author-container {
-		max-width: 820px;
-		width: 100%;
-		margin: 0 auto;
-		padding: 130px 1.5rem 80px;
 		flex-grow: 1;
-		z-index: 10;
+		width: 100%;
+		max-width: 1320px;
+		margin: 0 auto;
+		padding: 7.5rem 1.5rem 5rem;
 	}
 
-	.breadcrumb {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.5rem;
-		font-size: var(--texto-m);
-		color: var(--text-muted);
-		margin-bottom: 2.5rem;
+	section {
+		display: grid;
+		gap: 1.5rem;
+		align-items: start;
+		padding: 1.5rem 0 3rem;
+		border-top: 3px solid var(--text-primary);
 	}
 
-	.breadcrumb a {
-		color: inherit;
-		text-decoration: none;
-	}
-
-	.breadcrumb a:hover {
-		color: var(--text-primary);
-	}
-
-	.breadcrumb .separator {
-		color: var(--text-faint);
-	}
-
-	.breadcrumb .current {
-		color: var(--text-primary);
-		font-weight: 500;
-	}
-
-	.eyebrow {
-		color: var(--accent-blue-ink);
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.1em;
-		font-size: var(--texto-s);
-		display: block;
-		margin-bottom: 0.75rem;
-	}
-
-	h1 {
-		font-size: clamp(1.85rem, 5vw, 2.5rem);
-		font-weight: 800;
-		letter-spacing: -0.02em;
-		line-height: 1.2;
-		margin: 0 0 0.5rem;
-		color: var(--text-primary);
-	}
-
-	.job-title {
-		color: var(--text-secondary);
-		font-size: var(--texto-base);
-		margin: 0 0 1.25rem;
-	}
-
-	.author-links {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-		margin-bottom: 3rem;
-	}
-
-	.author-links a {
-		font-size: var(--texto-m);
-		font-weight: 600;
-		color: var(--accent-blue-ink);
-		background: rgba(59, 130, 246, 0.1);
-		border: 1px solid rgba(59, 130, 246, 0.2);
-		padding: 0.45rem 0.9rem;
-		border-radius: var(--radio-full);
-		text-decoration: none;
-		transition: all 0.2s ease;
-	}
-
-	.author-links a:hover {
-		background: rgba(59, 130, 246, 0.18);
-		color: var(--accent-blue-ink);
-	}
-
-	.bio p {
-		font-size: var(--texto-base);
-		line-height: 1.8;
-		color: var(--text-secondary);
-		margin: 0 0 1.25rem;
-	}
-
-	h2 {
-		font-size: var(--texto-xl);
-		font-weight: 800;
-		color: var(--text-primary);
-		letter-spacing: -0.01em;
-		margin: 3rem 0 1rem;
-	}
-
-	.topic-list {
-		list-style: none;
-		padding: 0;
+	section p {
 		margin: 0;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-	}
-
-	.topic-list li {
-		font-size: var(--texto-s);
-		font-weight: 600;
-		color: var(--accent-violet-ink);
-		background: rgba(139, 92, 246, 0.1);
-		padding: 0.3rem 0.75rem;
-		border-radius: var(--radio-full);
-	}
-
-	.disclaimer {
-		margin-top: 3rem;
-		padding: 1.5rem;
-		border-radius: var(--radio-l);
-		border: 1px solid var(--border-subtle);
-		background: var(--bg-card);
-	}
-
-	.disclaimer h2 {
-		margin: 0 0 0.5rem;
-		font-size: var(--texto-base);
-	}
-
-	.disclaimer p {
-		margin: 0;
-		font-size: var(--texto-m);
 		line-height: 1.65;
 		color: var(--text-secondary);
 	}
 
-	.posts-subtitle {
-		color: var(--text-muted);
-		font-size: var(--texto-m);
-		margin: -0.5rem 0 1.25rem;
+	.bio {
+		display: grid;
+		gap: 1.25rem;
 	}
 
-	.post-list {
+	.bio p {
+		font-size: var(--texto-l);
+	}
+
+	ul {
 		list-style: none;
-		padding: 0;
 		margin: 0;
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
+		padding: 0;
 	}
 
-	.post-list a {
-		display: flex;
-		flex-direction: column;
-		gap: 0.25rem;
-		padding: 1rem 1.25rem;
-		border-radius: var(--radio-m);
-		border: 1px solid var(--border-subtle);
-		background: var(--bg-card);
-		text-decoration: none;
-		transition: all 0.2s ease;
+	li {
+		border-bottom: 1px solid var(--border-subtle);
 	}
 
-	.post-list a:hover {
-		border-color: rgba(139, 92, 246, 0.25);
-		background: var(--bg-card);
+	.tema {
+		padding: 0.7rem 0;
 	}
 
-	.post-title {
+	li:first-child > a,
+	.tema:first-child {
+		padding-top: 0;
+	}
+
+	a {
+		display: block;
+		padding: 0.9rem 0;
 		font-weight: 700;
 		color: var(--text-primary);
-		font-size: var(--texto-base);
+		text-decoration: underline;
+		text-underline-offset: 0.25em;
+	}
+
+	a:hover {
+		color: var(--accent-blue-ink);
+	}
+
+	.post {
+		text-decoration: none;
+	}
+
+	.post:hover .post-title {
+		text-decoration: underline;
+	}
+
+	.post-title,
+	.post-meta {
+		display: block;
 		line-height: 1.4;
 	}
 
 	.post-meta {
-		font-size: var(--texto-s);
+		margin-top: 0.2rem;
+		font-size: var(--texto-m);
+		font-weight: 400;
 		color: var(--text-muted);
+	}
+
+	section .posts-subtitle {
+		margin-top: 0.75rem;
+		color: var(--text-muted);
+	}
+
+	@media (min-width: 1024px) {
+		.author-container {
+			padding: 9rem 2.5rem 7rem;
+		}
+
+		section {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 46rem);
+			gap: 4rem;
+			padding-bottom: 5rem;
+		}
 	}
 </style>

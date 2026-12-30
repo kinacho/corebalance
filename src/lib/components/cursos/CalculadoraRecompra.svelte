@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { consultarAntiaplicacion, type TipoAntiaplicacion } from '$lib/antiaplicacion';
+	import Respuesta from './Respuesta.svelte';
 
 	/**
 	 * La regla de antiaplicación, embebible dentro de una lección.
@@ -52,10 +53,11 @@
 	{#if !r}
 		<p class="espera">Pon la fecha de la venta para ver la respuesta.</p>
 	{:else}
-		<div class="salida" class:mal={r.bloqueada}>
-			<p class="etiqueta">Ventana de {r.ventanaMeses} meses · puedes recomprar desde</p>
-			<p class="cifra">{fecha(r.seguroDesde)}</p>
-			<p class="pie">{r.diasDeEspera} días desde la venta.</p>
+		<Respuesta
+			etiqueta={`Ventana de ${r.ventanaMeses} meses · puedes recomprar desde`}
+			valor={fecha(r.seguroDesde)}
+		>
+			<p>{r.diasDeEspera} días desde la venta.</p>
 			{#if r.conRecompra}
 				<p class="veredicto">
 					{#if r.bloqueada}
@@ -65,107 +67,70 @@
 					{/if}
 				</p>
 			{/if}
-		</div>
+		</Respuesta>
 	{/if}
 </div>
 
 <style>
 	.calc {
-		margin: 2rem 0;
-		padding: 1.35rem;
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-l);
-		/* Ver `CalculadoraAccDist`: blanco al 2,5 % no es superficie en tema claro. */
-		background: var(--bg-card);
-	}
-	.tipos {
-		display: flex;
-		gap: 0.5rem;
-		margin-bottom: 1rem;
-		flex-wrap: wrap;
-	}
-	.tipos button {
-		flex: 1;
-		min-width: 140px;
-		padding: 0.6rem 0.8rem;
-		border-radius: var(--radio-m);
-		border: 1px solid var(--border-subtle);
-		background: transparent;
-		color: var(--text-muted);
-		font-size: var(--texto-m);
-		font-weight: 600;
-		cursor: pointer;
-		font-family: inherit;
-	}
-	.tipos button.activo {
-		background: var(--accent-blue);
-		border-color: var(--accent-blue);
-		color: var(--text-on-accent);
+		margin: 2.5rem 0;
+		padding-top: 1.25rem;
+		border-top: 2px solid var(--text-primary);
 	}
 	.campos {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 		gap: 0.8rem;
-		margin-bottom: 1.1rem;
+		margin-bottom: 1.25rem;
 	}
 	label {
 		display: flex;
 		flex-direction: column;
-		gap: 0.3rem;
+		gap: 0.4rem;
 	}
-	label span {
-		font-size: var(--texto-xs);
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
-		color: var(--text-muted);
+	label > span {
+		font-size: var(--texto-m);
+		color: var(--text-secondary);
 	}
 	input {
-		padding: 0.55rem 0.7rem;
+		width: 100%;
+		padding: 0.6rem 0.75rem;
+		border: 1px solid var(--border-strong);
 		border-radius: var(--radio-m);
-		border: 1px solid var(--border-subtle);
-		/* Un peldaño por debajo de la tarjeta; ver `CalculadoraAccDist`. */
-		background: var(--bg-card-hover);
+		background: var(--bg-card);
 		color: var(--text-primary);
 		font-size: var(--texto-base);
-		width: 100%;
+		font-variant-numeric: tabular-nums;
+	}
+	.tipos {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-bottom: 1rem;
+	}
+	.tipos button {
+		flex: 1;
+		min-width: 140px;
+		padding: 0.6rem 0.8rem;
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radio-m);
+		background: none;
+		color: var(--text-secondary);
+		font-family: inherit;
+		font-size: var(--texto-m);
+		font-weight: 600;
+		cursor: pointer;
+	}
+	.tipos button:hover {
+		background: var(--bg-card-hover);
+	}
+	.tipos button.activo {
+		border-color: var(--accent-blue-ink);
+		background: var(--tint-info);
+		color: var(--text-primary);
 	}
 	.espera {
 		margin: 0;
-		font-size: var(--texto-m);
 		color: var(--text-muted);
-	}
-	.salida {
-		text-align: center;
-		padding-top: 1rem;
-		border-top: 1px solid var(--border-subtle);
-	}
-	.etiqueta {
-		margin: 0 0 0.3rem;
-		font-size: var(--texto-xs);
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
-		color: var(--text-muted);
-	}
-	.cifra {
-		margin: 0 0 0.3rem;
-		font-size: clamp(1.35rem, 4.5vw, 1.9rem);
-		font-weight: 800;
-		color: var(--accent-green-ink);
-		line-height: 1.15;
-	}
-	.salida.mal .cifra {
-		color: var(--accent-orange-ink);
-	}
-	.pie {
-		margin: 0;
-		font-size: var(--texto-s);
-		color: var(--text-muted);
-	}
-	.veredicto {
-		margin: 0.9rem 0 0;
-		padding-top: 0.9rem;
-		border-top: 1px solid var(--border-subtle);
-		font-size: var(--texto-m);
-		color: var(--text-primary);
 	}
 </style>

@@ -1,6 +1,9 @@
 <script lang="ts">
 	import LandingNavBar from '$lib/components/landing/LandingNavBar.svelte';
 	import LandingFooter from '$lib/components/landing/LandingFooter.svelte';
+	import CabeceraPagina from '$lib/components/publico/CabeceraPagina.svelte';
+	import Cierre from '$lib/components/publico/Cierre.svelte';
+	import Respuesta from '$lib/components/cursos/Respuesta.svelte';
 	import SeoHead from '$lib/components/seo/SeoHead.svelte';
 	import { absoluteUrl } from '$lib/i18n/routing';
 	import { consultarAntiaplicacion, type TipoAntiaplicacion } from '$lib/antiaplicacion';
@@ -41,156 +44,132 @@
 <LandingNavBar />
 
 <main class="tool">
-	<header>
-		<p class="eyebrow">Herramienta gratuita</p>
-		<h1>Vendiste con pérdidas. ¿Cuándo puedes recomprar?</h1>
-		<p class="intro">
+	<CabeceraPagina
+		titulo="Vendiste con pérdidas. ¿Cuándo puedes recomprar?"
+		migas={[
+			{ texto: 'Inicio', href: '/' },
+			{ texto: 'Herramientas', href: '/herramientas' },
+			{ texto: 'Cuándo puedo recomprar' }
+		]}
+	>
+		<p class="pub-entradilla">
 			Si recompras algo homogéneo demasiado pronto, esa pérdida <strong>no se integra</strong> en la
 			base de este ejercicio. La ventana no es la misma para un fondo que para un ETF, y ahí está
 			el error más repetido de internet.
 		</p>
-	</header>
+	</CabeceraPagina>
 
-	<section class="campos">
-		<fieldset>
-			<legend>Qué vendiste</legend>
-			<label class="radio">
-				<input type="radio" bind:group={tipo} value="fondo" />
-				<span>Participaciones de un fondo de inversión</span>
+	<div class="calculadora">
+		<section class="campos">
+			<fieldset>
+				<legend>Qué vendiste</legend>
+				<label class="radio">
+					<input type="radio" bind:group={tipo} value="fondo" />
+					<span>Participaciones de un fondo de inversión</span>
+				</label>
+				<label class="radio">
+					<input type="radio" bind:group={tipo} value="etf" />
+					<span>Un ETF o acciones</span>
+				</label>
+			</fieldset>
+
+			<label>
+				<span>Fecha de la venta con pérdidas</span>
+				<input type="date" bind:value={fechaVenta} />
 			</label>
-			<label class="radio">
-				<input type="radio" bind:group={tipo} value="etf" />
-				<span>Un ETF o acciones</span>
+			<label>
+				<span>Recompra que estás considerando (opcional)</span>
+				<input type="date" bind:value={fechaRecompra} />
 			</label>
-		</fieldset>
-
-		<label>
-			<span>Fecha de la venta con pérdidas</span>
-			<input type="date" bind:value={fechaVenta} />
-		</label>
-		<label>
-			<span>Recompra que estás considerando (opcional)</span>
-			<input type="date" bind:value={fechaRecompra} />
-		</label>
-	</section>
-
-	{#if !r}
-		<p class="espera">Pon la fecha de la venta para ver la respuesta.</p>
-	{:else}
-		<section class="resultado" class:mal={r.bloqueada}>
-			<p class="etiqueta">Ventana de antiaplicación: {r.ventanaMeses} meses</p>
-			<p class="cifra">{fecha(r.seguroDesde)}</p>
-			<p class="pie">
-				A partir de esa fecha puedes recomprar sin que la pérdida quede bloqueada. Son
-				{r.diasDeEspera} días desde la venta.
-			</p>
-
-			{#if r.conRecompra}
-				<p class="veredicto">
-					{#if r.bloqueada}
-						Con esa recompra, la pérdida <strong>queda bloqueada</strong> en este ejercicio.
-					{:else}
-						Con esa recompra, la pérdida <strong>sí se puede compensar</strong>.
-					{/if}
-				</p>
-			{/if}
 		</section>
-	{/if}
+
+		<Respuesta
+			etiqueta={r ? `Ventana de antiaplicación: ${r.ventanaMeses} meses` : ''}
+			valor={r ? fecha(r.seguroDesde) : ''}
+		>
+			{#if !r}
+				<p>Pon la fecha de la venta para ver la respuesta.</p>
+			{:else}
+				<p>
+					A partir de esa fecha puedes recomprar sin que la pérdida quede bloqueada. Son
+					{r.diasDeEspera} días desde la venta.
+				</p>
+				{#if r.conRecompra}
+					<p class="veredicto">
+						{#if r.bloqueada}
+							Con esa recompra, la pérdida <strong>queda bloqueada</strong> en este ejercicio.
+						{:else}
+							Con esa recompra, la pérdida <strong>sí se puede compensar</strong>.
+						{/if}
+					</p>
+				{/if}
+			{/if}
+		</Respuesta>
+	</div>
 
 	<section class="letra">
-		<h2>Las tres cosas que casi nadie dice</h2>
-		<ul>
-			<li>
-				<strong>Un fondo son 12 meses, no 2.</strong> Los dos meses son para valores admitidos a
-				negociación (art. 33.5.f LIRPF). Las participaciones de un fondo no cotizan: se
-				suscriben y reembolsan con la gestora, así que caen en la letra g) y la ventana es de un
-				año. Hay guías que aplican dos meses a todo, y es el error cómodo.
-			</li>
-			<li>
-				<strong>La pérdida no se pierde: se difiere.</strong> Se declara igual en el ejercicio en
-				que se generó; lo que no hace es integrarse en la base de ese año. Se integrará cuando
-				transmitas definitivamente lo recomprado.
-			</li>
-			<li>
-				<strong>La ventana mira hacia los dos lados.</strong> Comprar <em>antes</em> de vender
-				bloquea exactamente igual que comprar después. Es el caso que se da al rebalancear, y el
-				que nadie contempla.
-			</li>
-			<li>Es una estimación, no asesoramiento fiscal. Los artículos citados son comprobables.</li>
-		</ul>
-	</section>
-
-	<section class="siguiente">
-		<p>
-			Esta calculadora es el ejercicio de la lección 5 del curso gratuito
-			<a href="/cursos/mueve-tu-dinero-sin-pagar-de-mas">Mueve tu dinero sin pagar de más</a>. Y si
-			lo que quieres es no llegar a vender, mira
-			<a href="/blog/rebalancear-sin-pagar-impuestos-espana">
-				cómo rebalancear sin pagar impuestos en España</a
-			>.
-		</p>
+		<h2 class="pub-seccion">Las tres cosas que casi nadie dice</h2>
+		<div>
+			<ul>
+				<li>
+					<strong>Un fondo son 12 meses, no 2.</strong> Los dos meses son para valores admitidos a
+					negociación (art. 33.5.f LIRPF). Las participaciones de un fondo no cotizan: se
+					suscriben y reembolsan con la gestora, así que caen en la letra g) y la ventana es de un
+					año. Hay guías que aplican dos meses a todo, y es el error cómodo.
+				</li>
+				<li>
+					<strong>La pérdida no se pierde: se difiere.</strong> Se declara igual en el ejercicio en
+					que se generó; lo que no hace es integrarse en la base de ese año. Se integrará cuando
+					transmitas definitivamente lo recomprado.
+				</li>
+				<li>
+					<strong>La ventana mira hacia los dos lados.</strong> Comprar <em>antes</em> de vender
+					bloquea exactamente igual que comprar después. Es el caso que se da al rebalancear, y el
+					que nadie contempla.
+				</li>
+				<li>Es una estimación, no asesoramiento fiscal. Los artículos citados son comprobables.</li>
+			</ul>
+			<p class="siguiente">
+				Esta calculadora es el ejercicio de la lección 5 del curso gratuito
+				<a href="/cursos/mueve-tu-dinero-sin-pagar-de-mas">Mueve tu dinero sin pagar de más</a>. Y si
+				lo que quieres es no llegar a vender, mira
+				<a href="/blog/rebalancear-sin-pagar-impuestos-espana">
+					cómo rebalancear sin pagar impuestos en España</a
+				>.
+			</p>
+		</div>
 	</section>
 </main>
+
+<Cierre
+	titulo="Mejor aún: rebalancea sin llegar a vender"
+	texto="La calculadora te dice qué comprar este mes y qué puedes traspasar entre fondos sin pasar por Hacienda."
+	boton="Abrir la calculadora"
+	href="/dashboard"
+/>
+
 
 <LandingFooter />
 
 <style>
 	.tool {
-		max-width: 800px;
+		max-width: 1320px;
 		margin: 0 auto;
-		padding: 5.5rem 1.25rem 4rem;
+		padding: 7.5rem 1.5rem 5rem;
 	}
-	.eyebrow {
-		margin: 0 0 0.8rem;
-		font-size: var(--text-micro);
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--accent-green-ink);
+	.calculadora,
+	.letra {
+		display: grid;
+		gap: 2rem;
+		padding-top: 1.5rem;
+		border-top: 3px solid var(--text-primary);
 	}
-	h1 {
-		margin: 0 0 1rem;
-		font-size: clamp(1.9rem, 5vw, 2.7rem);
-		line-height: 1.12;
-		color: var(--text-primary);
-	}
-	.intro {
-		margin: 0 0 2.5rem;
-		max-width: 62ch;
-		line-height: 1.65;
-		color: var(--text-muted);
+	.letra {
+		margin-top: 4rem;
 	}
 	.campos {
 		display: grid;
 		gap: 1.25rem;
-		margin-bottom: 2rem;
-	}
-	fieldset {
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-m);
-		padding: 1rem 1.15rem;
-		display: grid;
-		gap: 0.6rem;
-	}
-	legend {
-		font-size: var(--text-micro);
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
-		color: var(--text-muted);
-		padding: 0 0.4rem;
-	}
-	.radio {
-		display: flex;
-		flex-direction: row;
-		align-items: center;
-		gap: 0.6rem;
-		cursor: pointer;
-	}
-	.radio span {
-		font-size: var(--texto-m);
-		color: var(--text-primary);
-		text-transform: none;
-		letter-spacing: 0;
 	}
 	label {
 		display: flex;
@@ -198,80 +177,82 @@
 		gap: 0.4rem;
 	}
 	label > span {
-		font-size: var(--text-micro);
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
-		color: var(--text-muted);
+		font-size: var(--texto-m);
+		color: var(--text-secondary);
 	}
 	input[type='date'] {
+		width: 100%;
 		padding: 0.7rem 0.85rem;
+		border: 1px solid var(--border-strong);
 		border-radius: var(--radio-m);
-		border: 1px solid rgba(255, 255, 255, 0.14);
 		background: var(--bg-card);
 		color: var(--text-primary);
 		font-size: var(--texto-base);
-		max-width: 260px;
+		font-variant-numeric: tabular-nums;
 	}
-	.espera {
-		color: var(--text-muted);
-		font-size: var(--texto-m);
-	}
-	.resultado {
-		padding: 1.5rem;
-		border-radius: var(--radio-l);
-		border: 1px solid var(--border-subtle);
-		background: var(--bg-card);
-	}
-	.etiqueta {
-		margin: 0 0 0.4rem;
-		font-size: var(--text-micro);
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
-		color: var(--text-muted);
-	}
-	.cifra {
-		margin: 0 0 0.5rem;
-		font-size: clamp(1.6rem, 4.5vw, 2.2rem);
-		font-weight: 800;
-		color: var(--accent-green-ink);
-	}
-	.resultado.mal .cifra {
-		color: var(--accent-orange-ink);
-	}
-	.pie {
+	fieldset {
+		display: grid;
+		gap: 0.25rem;
 		margin: 0;
-		color: var(--text-muted);
-		font-size: var(--texto-m);
-		line-height: 1.6;
+		padding: 0;
+		border: 0;
 	}
-	.veredicto {
-		margin: 1rem 0 0;
-		padding-top: 1rem;
-		border-top: 1px solid var(--border-subtle);
+	legend {
+		margin-bottom: 0.4rem;
+		padding: 0;
+		font-weight: 700;
 		color: var(--text-primary);
-		font-size: var(--texto-base);
 	}
-	.letra,
-	.siguiente {
-		margin-top: 2.5rem;
-		font-size: var(--texto-m);
-		color: var(--text-muted);
-		line-height: 1.75;
+	.radio {
+		flex-direction: row;
+		align-items: center;
+		gap: 0.6rem;
+		min-height: 44px;
+		cursor: pointer;
 	}
-	.letra h2 {
+	.radio span {
 		font-size: var(--texto-base);
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
-		margin: 0 0 0.75rem;
+		color: var(--text-primary);
+	}
+	.radio input {
+		width: 1.15rem;
+		height: 1.15rem;
+		accent-color: var(--accent-blue);
 	}
 	.letra ul {
+		max-width: 42rem;
 		margin: 0;
-		padding-left: 1.1rem;
+		padding-left: 1.15rem;
+		list-style: disc;
+		line-height: 1.65;
+		color: var(--text-secondary);
 	}
 	.letra li + li {
-		margin-top: 0.6rem;
+		margin-top: 0.75rem;
 	}
-	a {
+	.siguiente {
+		max-width: 42rem;
+		margin: 2rem 0 0;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--border-subtle);
+		line-height: 1.65;
+		color: var(--text-secondary);
+	}
+	.siguiente a {
 		color: var(--accent-blue-ink);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	@media (min-width: 1024px) {
+		.tool {
+			padding: 9rem 2.5rem 7rem;
+		}
+		.calculadora,
+		.letra {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+			column-gap: 4rem;
+			align-items: start;
+		}
 	}
 </style>

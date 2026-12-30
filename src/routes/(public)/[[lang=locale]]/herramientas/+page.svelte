@@ -1,6 +1,8 @@
 <script lang="ts">
   import LandingNavBar from '$lib/components/landing/LandingNavBar.svelte';
   import LandingFooter from '$lib/components/landing/LandingFooter.svelte';
+  import CabeceraPagina from '$lib/components/publico/CabeceraPagina.svelte';
+  import Cierre from '$lib/components/publico/Cierre.svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import SeoHead from '$lib/components/seo/SeoHead.svelte';
@@ -47,8 +49,7 @@
       question: isEs ? '¿Cuánto me cuestan mis fondos de verdad?' : 'What do my funds really cost me?',
       body: isEs
         ? 'Calcula el TER medio ponderado de tu cartera y proyecta a 40 años cuántos euros se llevan las comisiones. Sirve para decidir entre dos fondos que se diferencian en un 0,10% aparentemente inocente.'
-        : 'Works out the weighted average TER of your portfolio and projects, over 40 years, how many euros fees take away. Useful for choosing between two funds separated by a seemingly innocent 0.10%.',
-      accent: 'var(--accent-blue)'
+        : 'Works out the weighted average TER of your portfolio and projects, over 40 years, how many euros fees take away. Useful for choosing between two funds separated by a seemingly innocent 0.10%.'
     },
     {
       path: '/herramientas/checklist-rebalanceo',
@@ -57,8 +58,7 @@
       question: isEs ? '¿Muevo ficha ahora o espero?' : 'Do I act now or wait?',
       body: isEs
         ? 'Cuatro preguntas —desviación, tiempo desde el último ajuste, coste fiscal y comisiones— y un veredicto. Pensada para el momento en que ves la cartera torcida y no sabes si el arreglo cuesta más que el problema.'
-        : 'Four questions — drift, time since your last adjustment, tax cost and fees — and a verdict. Built for the moment you see your portfolio skewed and cannot tell whether the fix costs more than the problem.',
-      accent: 'var(--accent-green)'
+        : 'Four questions — drift, time since your last adjustment, tax cost and fees — and a verdict. Built for the moment you see your portfolio skewed and cannot tell whether the fix costs more than the problem.'
     },
     {
       path: '/herramientas/simulador-crisis',
@@ -67,8 +67,7 @@
       question: isEs ? '¿Cuánto aguantaría yo una caída así?' : 'Could I actually sit through a drop like that?',
       body: isEs
         ? 'Aplica caídas históricas reales sobre tu capital —la burbuja de 2000 (−49%), Lehman en 2008 (−56%), el COVID de 2020 (−34%)— y estima cuánto tardarías en recuperarte, con y sin aportaciones. Es una herramienta de comportamiento, no de predicción.'
-        : 'Applies real historical crashes to your capital — the 2000 bubble (−49%), Lehman in 2008 (−56%), COVID in 2020 (−34%) — and estimates how long recovery would take, with and without contributions. It is a behavioural tool, not a forecast.',
-      accent: 'var(--accent-orange)'
+        : 'Applies real historical crashes to your capital — the 2000 bubble (−49%), Lehman in 2008 (−56%), COVID in 2020 (−34%) — and estimates how long recovery would take, with and without contributions. It is a behavioural tool, not a forecast.'
     },
     {
       path: '/herramientas/calculadora-precio-medio',
@@ -77,21 +76,16 @@
       question: isEs ? '¿A qué precio tengo esto realmente?' : 'What did I really pay for this?',
       body: isEs
         ? 'Precio medio ponderado de compra a partir de tus operaciones, contando ventas, dividendos y comisiones. Para quien lleva años aportando a plazos y ya perdió la cuenta de su coste real.'
-        : 'Weighted average purchase price from your own transactions, counting sells, dividends and fees. For anyone who has been contributing for years and lost track of their real cost basis.',
-      accent: 'var(--accent-blue)'
+        : 'Weighted average purchase price from your own transactions, counting sells, dividends and fees. For anyone who has been contributing for years and lost track of their real cost basis.'
     },
     {
       path: '/herramientas/acumulacion-vs-distribucion',
       soloEs: true,
-      // Las insignias nombran un tema y son distintas entre sí, como las otras cuatro
-      // (Costes, Decisión, Riesgo, Contabilidad). Las dos decían «Fiscalidad» y quedaban
-      // una al lado de otra con dos acentos distintos: misma etiqueta, dos colores.
       badge: 'Dividendos',
       name: 'Acumulación vs distribución',
       question: '¿Cuánto me cuesta cobrar los dividendos?',
       body:
-        'Compara un fondo de acumulación con uno de distribución sobre tu horizonte, aplicando la escala del ahorro española a cada dividendo cobrado. Sirve para ver en euros lo que cuesta esa comodidad.',
-      accent: 'var(--accent-green)'
+        'Compara un fondo de acumulación con uno de distribución sobre tu horizonte, aplicando la escala del ahorro española a cada dividendo cobrado. Sirve para ver en euros lo que cuesta esa comodidad.'
     },
     {
       path: '/herramientas/cuando-puedo-recomprar',
@@ -100,8 +94,7 @@
       name: '¿Cuándo puedo recomprar?',
       question: 'Vendí con pérdidas. ¿Cuánto tengo que esperar?',
       body:
-        'La regla de antiaplicación del IRPF con la fecha exacta a partir de la cual puedes recomprar: dos meses para ETFs y acciones, doce para participaciones de fondos. Recomprar antes no pierde la pérdida, la aplaza.',
-      accent: 'var(--accent-orange)'
+        'La regla de antiaplicación del IRPF con la fecha exacta a partir de la cual puedes recomprar: dos meses para ETFs y acciones, doce para participaciones de fondos. Recomprar antes no pierde la pérdida, la aplaza.'
     }
   ]);
 
@@ -168,8 +161,8 @@
     {
       q: isEs ? '¿Sirven si mi cartera no es una 80/20?' : 'Do they work if my portfolio is not an 80/20?',
       a: isEs
-        ? 'Sí. Los pesos los pones tú: pueden ser dos fondos o nueve, con los porcentajes que hayas decidido. Ninguna de las cuatro asume una distribución concreta ni te propone otra.'
-        : 'Yes. You set the weights: two funds or nine, with whatever percentages you decided. None of the four assumes a particular allocation or suggests a different one.'
+        ? 'Sí. Los pesos los pones tú: pueden ser dos fondos o nueve, con los porcentajes que hayas decidido. Ninguna asume una distribución concreta ni te propone otra.'
+        : 'Yes. You set the weights: two funds or nine, with whatever percentages you decided. None of them assumes a particular allocation or suggests a different one.'
     },
     {
       q: isEs ? '¿Valen para fondos indexados y para ETF?' : 'Do they cover index funds and ETFs?',
@@ -261,375 +254,212 @@
   jsonLd={schemaData}
 />
 
-<div class="hub-page">
-
+<div class="indice">
   <LandingNavBar onStart={() => goto($link('/'))} />
 
-  <main class="hub-container">
-    <header class="hub-header">
-      <span class="category-badge">{isEs ? 'Herramientas interactivas' : 'Interactive tools'}</span>
-      <h1 class="gradient-text">
-        {isEs ? 'Herramientas gratis para el inversor indexado' : 'Free tools for index investors'}
-      </h1>
-      <p class="hub-lead">
-        {isEs
+  <main>
+    <CabeceraPagina
+      titulo={isEs ? 'Herramientas gratis para el inversor indexado' : 'Free tools for index investors'}
+      entradilla={isEs
           ? 'Invertir en indexados es sencillo de explicar y difícil de sostener. Lo que se lleva la rentabilidad a largo plazo casi nunca es la elección del índice: son las comisiones que no miraste, el peaje fiscal de un rebalanceo mal cronometrado y la venta en el peor mes de una caída.'
           : 'Index investing is simple to explain and hard to sustain. What eats long-term returns is almost never the choice of index: it is the fees you never checked, the tax toll of a badly timed rebalance, and selling in the worst month of a drawdown.'}
-      </p>
-      <p class="hub-lead">
+    >
+      <p class="pub-entradilla">
         {isEs
           ? 'Estas herramientas atacan cada una de esas decisiones y responden a una sola pregunta. Son gratuitas, no piden registro y calculan en tu navegador: ningún dato que escribas sale de tu dispositivo.'
           : 'These tools take on one of those decisions each, and answer a single question. They are free, ask for no sign-up, and run in your browser: nothing you type leaves your device.'}
       </p>
-    </header>
+    </CabeceraPagina>
 
-    <div class="tools-grid">
-      {#each visibles as tool}
-        <a class="tool-card" href={$link(tool.path)} style="--card-accent: {tool.accent}">
-          <span class="tool-badge">{tool.badge}</span>
-          <h2 class="tool-name">{tool.name}</h2>
-          <p class="tool-question">{tool.question}</p>
-          <p class="tool-body">{tool.body}</p>
-          <span class="tool-cta">{isEs ? 'Abrir herramienta →' : 'Open tool →'}</span>
-        </a>
+    <ul class="herramientas">
+      {#each visibles as tool (tool.path)}
+        <li>
+          <a href={$link(tool.path)}>
+            <span class="tema">{tool.badge}</span>
+            <h2>{tool.name}</h2>
+            <p class="pregunta">{tool.question}</p>
+            <p>{tool.body}</p>
+            <span class="abrir">{isEs ? 'Abrir herramienta →' : 'Open tool →'}</span>
+          </a>
+        </li>
       {/each}
-    </div>
+    </ul>
 
-    <section class="hub-steps">
-      <h2>{isEs ? 'En qué orden usarlas' : 'What order to use them in'}</h2>
-      <p class="steps-lead">
-        {isEs
+    <section class="orden">
+      <div>
+        <h2 class="pub-seccion">{isEs ? 'En qué orden usarlas' : 'What order to use them in'}</h2>
+        <p class="pub-entradilla">
+          {isEs
           ? 'No hace falta usarlas todas, ni en este orden. Pero si estás montando la cartera ahora, éste es el recorrido que evita el error más caro de cada etapa.'
           : 'You do not need them all, nor in this order. But if you are building the portfolio now, this is the path that avoids the most expensive mistake at each stage.'}
-      </p>
-      <ol class="steps-list">
+        </p>
+      </div>
+      <ol>
         {#each steps as step (step.n)}
-          <li class="step">
-            <span class="step-n" aria-hidden="true">{step.n}</span>
+          <li>
+            <span class="numero" aria-hidden="true">{step.n}</span>
             <div>
-              <h3 class="step-title">{step.title}</h3>
-              <p class="step-body">{step.body}</p>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
             </div>
           </li>
         {/each}
       </ol>
     </section>
 
-    <section class="hub-faq">
-      <h2>{isEs ? 'Preguntas frecuentes' : 'Frequently asked questions'}</h2>
-      <dl class="faq-list">
+    <section class="preguntas">
+      <h2 class="pub-seccion">{isEs ? 'Preguntas frecuentes' : 'Frequently asked questions'}</h2>
+      <dl>
         {#each faqs as faq (faq.q)}
-          <div class="faq-item">
-            <dt class="faq-q">{faq.q}</dt>
-            <dd class="faq-a">{faq.a}</dd>
+          <div>
+            <dt>{faq.q}</dt>
+            <dd>{faq.a}</dd>
           </div>
         {/each}
       </dl>
     </section>
-
-    <section class="hub-note">
-      <h2>{isEs ? '¿Por qué gratis y sin registro?' : 'Why free and with no sign-up?'}</h2>
-      <p>
-        {isEs
-          ? 'Porque una calculadora que te pide el correo antes de darte un número no es una calculadora, es un formulario. Ninguna de estas herramientas guarda lo que escribes ni lo envía a un servidor, y no hay versión de pago detrás. Si quieres llevar el seguimiento completo de tu cartera —con tu libro de operaciones, precios en vivo y el reparto exacto de cada aportación— eso es la app, y también es gratis.'
-          : 'Because a calculator that asks for your email before giving you a number is not a calculator, it is a form. None of these tools store what you type or send it to a server, and there is no paid tier behind them. If you want full portfolio tracking — your transaction ledger, live prices and the exact split of every contribution — that is the app, and it is free too.'}
-      </p>
-      <!--
-        ⚠️ Dos defectos en tres líneas, y los dos invisibles para el compilador.
-
-        Era un `<button class="btn-primary">` y **`.btn-primary` no es una clase global**:
-        está definida por separado dentro de diez componentes, y esta página la usaba sin
-        declararla. Svelte aísla los estilos por componente, así que el botón se servía como
-        texto plano sin ningún aviso en ninguna parte.
-
-        Y llevaba a `/` teniendo escrito «ver la calculadora de rebalanceo». La calculadora
-        es `/dashboard`; la portada es otra cosa. Ahora es un enlace de verdad y no un
-        `goto()`, que además se puede abrir en otra pestaña y lo ve un rastreador.
-      -->
-      <a class="cta-app" href="/dashboard">
-        {isEs ? 'Ver la calculadora de rebalanceo' : 'See the rebalancing calculator'}
-      </a>
-    </section>
   </main>
 
+  <Cierre
+    titulo={isEs ? '¿Por qué gratis y sin registro?' : 'Why free and with no sign-up?'}
+    texto={isEs
+          ? 'Porque una calculadora que te pide el correo antes de darte un número no es una calculadora, es un formulario. Ninguna de estas herramientas guarda lo que escribes ni lo envía a un servidor, y no hay versión de pago detrás. Si quieres llevar el seguimiento completo de tu cartera —con tu libro de operaciones, precios en vivo y el reparto exacto de cada aportación— eso es la app, y también es gratis.'
+          : 'Because a calculator that asks for your email before giving you a number is not a calculator, it is a form. None of these tools store what you type or send it to a server, and there is no paid tier behind them. If you want full portfolio tracking — your transaction ledger, live prices and the exact split of every contribution — that is the app, and it is free too.'}
+    boton={isEs ? 'Ver la calculadora de rebalanceo' : 'See the rebalancing calculator'}
+    href="/dashboard"
+  />
   <LandingFooter />
 </div>
 
 <style>
-  .hub-page {
-    position: relative;
+  .indice {
     min-height: 100vh;
+    overflow-x: clip;
     background: var(--bg-primary);
     color: var(--text-primary);
-    overflow-x: hidden;
   }
 
-  .hub-container {
-    position: relative;
-    z-index: 1;
-    max-width: 1100px;
+  main {
+    max-width: 1320px;
     margin: 0 auto;
-    /*
-     * ⚠️ Eran 2rem —32 px— contra una barra de navegación **fija de 76 px de alto**, así
-     * que lo primero de la página quedaba debajo de ella: la miga de pan se comía la marca
-     * «CoreBalance» por arriba y el rótulo «Herramientas interactivas» por abajo. Quitar la
-     * miga sin tocar esto solo habría movido el problema al rótulo, que pasaba a ser el
-     * primer elemento. `/comparativas` tenía exactamente el mismo defecto; las páginas de
-     * detalle no, porque ya empezaban a 130 px.
-     */
     padding: 7.5rem 1.5rem 5rem;
   }
 
-  /* Mismo aspecto que el botón principal de la landing, declarado aquí porque los
-     estilos de Svelte no cruzan de un componente a otro. */
-  .cta-app {
-    display: inline-block;
-    margin-top: 1.5rem;
-    padding: 0.9rem 1.6rem;
-    border-radius: var(--radio-l);
-    background: var(--accent-blue);
-    color: var(--text-on-accent);
-    font-size: var(--texto-base);
-    font-weight: 700;
-    text-decoration: none;
-    transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease;
-  }
-  .cta-app:hover {
-    box-shadow: 0 12px 32px rgba(37, 99, 235, 0.4);
-  }
-
-  .hub-header {
-    max-width: 760px;
-    margin-bottom: 3.5rem;
-  }
-
-  .category-badge {
-    display: inline-block;
-    padding: 0.35rem 0.85rem;
-    border-radius: var(--radio-full);
-    background: rgba(59, 130, 246, 0.1);
-    border: 1px solid rgba(59, 130, 246, 0.25);
-    color: var(--accent-blue-ink);
-    font-size: var(--texto-s);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 1.25rem;
-  }
-
-  h1 {
-    font-size: clamp(2rem, 5vw, 3rem);
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    margin: 0 0 1.5rem;
-  }
-
-  .hub-lead {
-    font-size: var(--texto-base);
-    line-height: 1.7;
-    color: var(--text-muted);
-    margin: 0 0 1rem;
-  }
-
-  .tools-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 1.25rem;
-    margin-bottom: 4rem;
-  }
-
-  .tool-card {
-    display: flex;
-    flex-direction: column;
-    padding: 1.75rem;
-    border-radius: var(--radio-l);
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    text-decoration: none;
-    color: inherit;
-    transition:
-      transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
-      border-color 0.2s ease,
-      box-shadow 0.2s ease;
-  }
-
-  .tool-card:hover {
-    border-color: var(--card-accent);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
-  }
-
-  /*
-   * ⚠️ **`--card-accent` vale de marca y NO de tinta**, que es la misma distinción
-   * que `layout.css` documenta para `--accent-blue` y `--accent-blue-ink`. Aquí el
-   * acento llega en línea desde el array de herramientas, así que no puede haber un
-   * token `-ink` por tarjeta: se deriva mezclándolo con la tinta del tema.
-   *
-   * Medido antes: 3,93:1 en oscuro sobre el fondo de página y 3,13:1 en claro sobre
-   * su propio tinte al 12 %. Al mezclar contra `--text-primary`, en oscuro aclara y
-   * en claro oscurece, que es exactamente lo que hace falta en cada uno.
-   */
-  .tool-card {
-    --card-ink: color-mix(in srgb, var(--card-accent) 62%, var(--text-primary));
-  }
-
-  .tool-badge {
-    align-self: flex-start;
-    padding: 0.25rem 0.6rem;
-    border-radius: var(--radio-m);
-    background: color-mix(in srgb, var(--card-accent) 12%, transparent);
-    color: var(--card-ink);
-    font-size: var(--texto-xs);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 1rem;
-  }
-
-  .tool-name {
-    font-size: var(--texto-xl);
-    font-weight: 700;
-    margin: 0 0 0.4rem;
-    letter-spacing: -0.01em;
-  }
-
-  .tool-question {
-    font-size: var(--texto-base);
-    font-weight: 600;
-    color: var(--card-ink);
-    margin: 0 0 0.9rem;
-  }
-
-  .tool-body {
-    font-size: var(--texto-m);
-    line-height: 1.65;
-    color: var(--text-muted);
-    margin: 0 0 1.5rem;
-    flex-grow: 1;
-  }
-
-  .tool-cta {
-    font-size: var(--texto-m);
-    font-weight: 700;
-    color: var(--card-ink);
-  }
-
-  /* Las dos secciones nuevas no llevan tarjeta: son texto corrido, y encerrarlas en una
-     caja de cristal más dentro de otra es el apilamiento que este proyecto ya corrigió en
-     la pestaña de gráficos. La jerarquía la dan el ancho de línea y el aire. */
-  .hub-steps,
-  .hub-faq {
-    max-width: 760px;
-    margin: 3.5rem 0 0;
-  }
-
-  .hub-steps h2,
-  .hub-faq h2 {
-    font-size: var(--texto-xl);
-    font-weight: 700;
-    margin: 0 0 0.75rem;
-    letter-spacing: -0.01em;
-  }
-
-  .steps-lead {
-    margin: 0 0 1.75rem;
-    color: var(--text-muted);
-    line-height: 1.7;
-  }
-
-  .steps-list {
-    list-style: none;
+  ul,
+  ol,
+  dl {
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
+    list-style: none;
   }
 
-  .step {
-    display: flex;
-    gap: 1rem;
-    align-items: flex-start;
-  }
-
-  .step-n {
-    flex: 0 0 auto;
-    display: grid;
-    place-items: center;
-    width: 1.85rem;
-    height: 1.85rem;
-    border-radius: 50%;
-    background: var(--bg-card-hover);
-    border: 1px solid var(--border-subtle);
-    font-size: var(--texto-s);
-    font-weight: 800;
-    color: var(--text-primary);
-  }
-
-  .step-title {
-    font-size: var(--texto-base);
-    font-weight: 700;
-    margin: 0.15rem 0 0.4rem;
-    color: var(--text-primary);
-  }
-
-  .step-body {
+  p,
+  dd {
     margin: 0;
-    line-height: 1.75;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .herramientas a {
+    display: block;
+    height: 100%;
+    padding: 1.4rem 0 2.25rem;
+    border-top: 2px solid var(--text-primary);
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .tema {
+    font-size: var(--texto-m);
     color: var(--text-muted);
   }
 
-  .faq-list {
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 1.35rem;
-  }
-
-  .faq-q {
+  .herramientas h2 {
+    margin: 0.2rem 0 0.6rem;
+    font-family: var(--fuente-titular);
+    font-stretch: 75%;
+    font-size: var(--titulo-m);
     font-weight: 700;
-    color: var(--text-primary);
-    margin: 0 0 0.35rem;
-  }
-
-  .faq-a {
-    margin: 0;
-    line-height: 1.75;
-    color: var(--text-muted);
-  }
-
-  .hub-note {
-    max-width: 760px;
-    margin-top: 3.5rem;
-    padding: 2rem;
-    border-radius: var(--radio-l);
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-  }
-
-  .hub-note h2 {
-    font-size: var(--texto-xl);
-    font-weight: 700;
-    margin: 0 0 1rem;
+    line-height: 1.05;
     letter-spacing: -0.01em;
   }
 
-  .hub-note p {
-    font-size: var(--texto-base);
-    line-height: 1.7;
-    color: var(--text-muted);
-    margin: 0 0 1.5rem;
+  .herramientas .pregunta {
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+    color: var(--text-primary);
   }
 
-  @media (max-width: 640px) {
-    .hub-container {
-      padding: 1.5rem 1rem 4rem;
+  .abrir {
+    display: inline-block;
+    margin-top: 0.9rem;
+    font-weight: 700;
+    text-decoration: underline transparent;
+    text-underline-offset: 0.25em;
+  }
+
+  a:hover .abrir {
+    text-decoration-color: currentColor;
+  }
+
+  .orden,
+  .preguntas {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 5rem;
+  }
+
+  .orden .pub-entradilla {
+    margin-top: 1rem;
+  }
+
+  ol li {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    padding: 1.5rem 0;
+    border-top: 2px solid var(--text-primary);
+  }
+
+  .numero {
+    font-family: var(--fuente-titular);
+    font-stretch: 75%;
+    font-size: var(--titulo-l);
+    font-weight: 700;
+    line-height: 0.9;
+  }
+
+  h3,
+  dt {
+    margin: 0 0 0.4rem;
+    font-size: var(--texto-l);
+    font-weight: 700;
+  }
+
+  dl div {
+    padding: 1.4rem 0;
+    border-top: 2px solid var(--text-primary);
+  }
+
+  dd {
+    max-width: 42rem;
+  }
+
+  @media (min-width: 1024px) {
+    main {
+      padding: 9rem 2.5rem 7rem;
     }
 
-    .tool-card {
-      padding: 1.5rem;
+    .herramientas {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 4rem;
+    }
+
+    .orden,
+    .preguntas {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: 4rem;
+      margin-top: 7rem;
     }
   }
 </style>

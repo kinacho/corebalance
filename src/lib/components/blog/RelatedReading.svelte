@@ -3,12 +3,18 @@
 	import type { Locales } from '$lib/i18n/i18n-types';
 
 	/**
-	 * Bloque de lectura relacionada para las comparativas y las herramientas.
+	 * Bloque de lectura relacionada: al final de las comparativas, las herramientas y los
+	 * artículos, que le ponen su propio título.
 	 *
 	 * Enlaza hacia los artículos, que es la dirección que faltaba: estas páginas son
 	 * las que concentran autoridad y no repartían nada hacia el blog.
 	 */
-	let { items = [], lang = 'es' }: { items?: ReadingItem[]; lang?: Locales } = $props();
+	let {
+		items = [],
+		lang = 'es',
+		titulo,
+		subtitulo
+	}: { items?: ReadingItem[]; lang?: Locales; titulo?: string; subtitulo?: string } = $props();
 
 	const isEs = $derived(lang === 'es');
 	const t = $derived(
@@ -23,13 +29,15 @@
 
 {#if items.length > 0}
 	<section class="related-reading" aria-labelledby="related-reading-heading">
-		<h2 id="related-reading-heading">{t.title}</h2>
-		<p class="subtitle">{t.subtitle}</p>
-		<ul>
-			{#each items as item}
+		<div>
+			<h2 id="related-reading-heading" class="pub-seccion">{titulo ?? t.title}</h2>
+			<p class="subtitle">{subtitulo ?? t.subtitle}</p>
+		</div>
+		<ul class="related-grid">
+			{#each items as item (item.slug)}
 				<li>
 					<a href={`/blog/${item.slug}`}>
-						<span class="item-title">{item.title}</span>
+						<h3>{item.title}</h3>
 						<span class="item-desc">{item.description}</span>
 						<span class="item-meta">{readTime(item.readingMinutes)}</span>
 					</a>
@@ -41,69 +49,68 @@
 
 <style>
 	.related-reading {
-		max-width: 900px;
-		margin: 0 auto 4rem;
-		padding: 0 1.5rem;
-	}
-
-	h2 {
-		font-size: var(--texto-xl);
-		font-weight: 800;
-		color: var(--text-primary);
-		letter-spacing: -0.02em;
-		margin: 0 0 0.35rem;
+		display: grid;
+		gap: 2rem;
+		width: 100%;
+		max-width: 1320px;
+		margin: 0 auto;
+		padding: 0 1.5rem 5rem;
 	}
 
 	.subtitle {
+		margin: 0.75rem 0 0;
 		color: var(--text-muted);
-		font-size: var(--texto-m);
-		margin: 0 0 1.5rem;
 	}
 
 	ul {
 		list-style: none;
-		padding: 0;
 		margin: 0;
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-		gap: 1rem;
+		padding: 0;
 	}
 
 	a {
-		display: flex;
-		flex-direction: column;
-		gap: 0.4rem;
-		height: 100%;
-		padding: 1.25rem;
-		border-radius: var(--radio-l);
-		border: 1px solid var(--border-subtle);
-		background: var(--bg-card);
+		display: block;
+		padding: 1.25rem 0 1.5rem;
+		border-top: 2px solid var(--text-primary);
 		text-decoration: none;
-		transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 	}
 
-	a:hover {
-		border-color: rgba(59, 130, 246, 0.28);
-		background: var(--bg-card);
-	}
-
-	.item-title {
-		font-size: var(--texto-base);
+	h3 {
+		margin: 0 0 0.4rem;
+		font-family: var(--fuente-titular);
+		font-stretch: 75%;
+		font-size: var(--titulo-s);
 		font-weight: 700;
+		line-height: 1.1;
+		letter-spacing: -0.01em;
 		color: var(--text-primary);
-		line-height: 1.4;
+		text-decoration: underline transparent;
+		text-underline-offset: 0.2em;
+	}
+
+	a:hover h3 {
+		text-decoration-color: currentColor;
 	}
 
 	.item-desc {
-		font-size: var(--texto-m);
+		display: block;
+		max-width: 42rem;
 		line-height: 1.55;
-		color: var(--text-muted);
-		flex-grow: 1;
+		color: var(--text-secondary);
 	}
 
 	.item-meta {
-		font-size: var(--texto-s);
-		font-weight: 600;
-		color: var(--accent-blue-ink);
+		display: block;
+		margin-top: 0.5rem;
+		font-size: var(--texto-m);
+		color: var(--text-muted);
+	}
+
+	@media (min-width: 1024px) {
+		.related-reading {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 46rem);
+			gap: 4rem;
+			padding: 0 2.5rem 7rem;
+		}
 	}
 </style>

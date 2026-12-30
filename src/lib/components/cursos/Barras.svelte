@@ -125,22 +125,15 @@
 
 <style>
 	.barras {
-		margin: 2rem 0;
-		padding: 1.3rem 1.4rem 1.1rem;
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-l);
-		background: var(--bg-card);
-		/* Nivel objeto; ver `Cifra`. El relleno sigue siendo `--bg-card`, que es la
-		   superficie contra la que `dataviz` validó estas paletas: la sombra no la toca. */
-		box-shadow: var(--card-shadow);
+		margin: 2.5rem 0;
+		padding-top: 1rem;
+		border-top: 2px solid var(--text-primary);
 	}
 	.titulo {
 		margin: 0 0 1.1rem;
-		font-size: var(--texto-s);
+		font-size: var(--texto-base);
 		font-weight: 700;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--text-muted);
+		color: var(--text-primary);
 	}
 	.lista {
 		display: flex;
@@ -190,9 +183,7 @@
 	}
 	.procedencia {
 		margin: 0.7rem 0 0;
-		font-size: var(--text-micro);
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		font-size: var(--texto-s);
 		color: var(--text-muted);
 	}
 </style>

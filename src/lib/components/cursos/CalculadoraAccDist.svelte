@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { compararAcumulacionDistribucion } from '$lib/acumulacion-vs-distribucion';
+	import { formatPercent } from '$lib/utils';
+	import Respuesta from './Respuesta.svelte';
 
 	/**
 	 * La calculadora de acumulación vs distribución, embebible.
@@ -31,10 +33,15 @@
 	);
 
 	const eur = (n: number) =>
-		n.toLocaleString('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+		n.toLocaleString('es-ES', {
+			style: 'currency',
+			currency: 'EUR',
+			maximumFractionDigits: 0,
+			useGrouping: 'always'
+		});
 </script>
 
-<div class="calc" class:compacta>
+<div class="calc">
 	<div class="campos">
 		<label>
 			<span>Capital</span>
@@ -60,14 +67,12 @@
 		</label>
 	</div>
 
-	<div class="salida">
-		<p class="etiqueta">Ventaja de acumular</p>
-		<p class="cifra">{eur(r.diferencia)}</p>
-		<p class="pie">
-			{(r.diferenciaPct * 100).toFixed(1)} % más en el bolsillo, tras vender y pagar. Escala del
+	<Respuesta etiqueta="Ventaja de acumular" valor={eur(r.diferencia)}>
+		<p>
+			{formatPercent(r.diferenciaPct, 1)} más en el bolsillo, tras vender y pagar. Escala del
 			ahorro vigente desde {r.escalaDesde}.
 		</p>
-	</div>
+	</Respuesta>
 
 	{#if !compacta}
 		<table>
@@ -102,13 +107,9 @@
 
 <style>
 	.calc {
-		margin: 2rem 0;
-		padding: 1.35rem;
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-l);
-		/* Blanco al 2,5 % es superficie solo sobre negro: medido en claro daba 1,00, o
-		   sea la tarjeta se quedaba sin fondo y solo con su borde. */
-		background: var(--bg-card);
+		margin: 2.5rem 0;
+		padding-top: 1.25rem;
+		border-top: 2px solid var(--text-primary);
 	}
 	.campos {
 		display: grid;
@@ -119,80 +120,47 @@
 	label {
 		display: flex;
 		flex-direction: column;
-		gap: 0.3rem;
+		gap: 0.4rem;
 	}
-	label span {
-		font-size: var(--texto-xs);
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
-		color: var(--text-muted);
+	label > span {
+		font-size: var(--texto-m);
+		color: var(--text-secondary);
 	}
 	input {
-		padding: 0.55rem 0.7rem;
+		width: 100%;
+		padding: 0.6rem 0.75rem;
+		border: 1px solid var(--border-strong);
 		border-radius: var(--radio-m);
-		border: 1px solid var(--border-subtle);
-		/* Un peldaño por debajo de la tarjeta, no el mismo: con los dos en `--bg-card`
-		   el campo desaparece dentro de la caja en tema claro, que es blanco sobre
-		   blanco otra vez. */
-		background: var(--bg-card-hover);
+		background: var(--bg-card);
 		color: var(--text-primary);
 		font-size: var(--texto-base);
 		font-variant-numeric: tabular-nums;
-		width: 100%;
-	}
-	.salida {
-		text-align: center;
-		padding: 1rem 0 0.4rem;
-		border-top: 1px solid var(--border-subtle);
-	}
-	.etiqueta {
-		margin: 0 0 0.25rem;
-		font-size: var(--texto-xs);
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
-		color: var(--text-muted);
-	}
-	.cifra {
-		margin: 0 0 0.35rem;
-		font-size: clamp(1.9rem, 6vw, 2.6rem);
-		font-weight: 800;
-		color: var(--accent-green-ink);
-		font-variant-numeric: tabular-nums;
-		line-height: 1;
-	}
-	.pie {
-		margin: 0;
-		font-size: var(--texto-s);
-		color: var(--text-muted);
 	}
 	table {
 		width: 100%;
 		border-collapse: collapse;
-		margin-top: 1.25rem;
+		margin-top: 1.5rem;
 		font-variant-numeric: tabular-nums;
 	}
 	th,
 	td {
-		padding: 0.6rem 0.4rem;
-		text-align: right;
+		padding: 0.7rem 0 0.7rem 0.5rem;
 		border-bottom: 1px solid var(--border-subtle);
 		font-size: var(--texto-m);
-	}
-	thead th,
-	tbody th {
-		text-align: left;
-		color: var(--text-muted);
-		font-weight: 600;
-	}
-	thead th:not(:first-child) {
 		text-align: right;
-		color: var(--text-primary);
-		font-weight: 700;
 	}
-	tr.total th,
-	tr.total td {
-		font-weight: 800;
-		color: var(--text-primary);
+	tbody th {
+		padding-left: 0;
+		font-weight: 400;
+		text-align: left;
+		color: var(--text-secondary);
+	}
+	thead th {
+		border-bottom: 2px solid var(--text-primary);
+	}
+	tr.total > * {
 		border-bottom: none;
+		font-weight: 700;
+		color: var(--text-primary);
 	}
 </style>

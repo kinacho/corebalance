@@ -21,13 +21,13 @@ fuentes:
   import Comprueba from '$lib/components/cursos/Comprueba.svelte';
   import Barras from '$lib/components/cursos/Barras.svelte';
   import Mando from '$lib/components/cursos/Mando.svelte';
-  import { TRAMOS_AHORRO, ESCALA_AHORRO } from '$lib/cursos-datos';
+  import { TRAMOS_AHORRO, ESCALA_AHORRO, eur } from '$lib/cursos-datos';
   import { calculateSavingsTax } from '$lib/fiscal';
 
   const tramos = TRAMOS_AHORRO.map((t) => ({
     etiqueta: t.hasta
-      ? `Hasta ${t.hasta.toLocaleString('es-ES')} €`
-      : `A partir de ${t.desde.toLocaleString('es-ES')} €`,
+      ? `Hasta ${eur(t.hasta)} €`
+      : `A partir de ${eur(t.desde)} €`,
     valor: t.tipo
   }));
 </script>

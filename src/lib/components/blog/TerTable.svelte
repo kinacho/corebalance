@@ -163,7 +163,7 @@
 	{@html `<script type="application/ld+json">${datasetSchemaString}</script>`}
 </svelte:head>
 
-<figure class="ter-table">
+<figure>
 	<figcaption>{t.caption}</figcaption>
 
 	<div class="table-scroll">
@@ -186,9 +186,9 @@
 						<tr>
 							<th scope="row">{fullName(fund)}</th>
 							<td>{fund.shareClass}</td>
-							<td><code>{fund.isin}</code></td>
+							<td>{fund.isin}</td>
 							<td class="numeric charges">{pct(fund.ongoingCharges)}</td>
-							<td class="numeric muted">{fmtDate(fund.kidDate)}</td>
+							<td class="numeric">{fmtDate(fund.kidDate)}</td>
 						</tr>
 					{/each}
 				</tbody>
@@ -219,72 +219,59 @@
 </figure>
 
 <style>
-	.ter-table {
-		margin: 2.5rem 0;
-		padding: 1.5rem;
-		border-radius: var(--radio-l);
-		border: 1px solid rgba(52, 211, 153, 0.22);
-		background: rgba(52, 211, 153, 0.06);
+	figure {
+		margin: 3rem 0;
+		padding-top: 1.25rem;
+		border-top: 3px solid var(--text-primary);
 	}
 
 	figcaption {
-		font-size: var(--texto-s);
+		margin-bottom: 1rem;
+		font-family: var(--fuente-titular);
+		font-stretch: 75%;
+		font-size: var(--titulo-s);
 		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
-		color: var(--state-positive);
-		margin-bottom: 1.25rem;
+		line-height: 1.1;
+		letter-spacing: -0.01em;
+		text-wrap: balance;
+		color: var(--text-primary);
 	}
 
 	.table-scroll {
 		overflow-x: auto;
-		-webkit-overflow-scrolling: touch;
 	}
 
 	table {
 		width: 100%;
+		min-width: 620px;
 		border-collapse: collapse;
 		font-size: var(--texto-m);
-		min-width: 620px;
+		line-height: 1.45;
+		color: var(--text-secondary);
+	}
+
+	th,
+	td {
+		padding: 0.7rem 0.75rem;
+		border-bottom: 1px solid var(--border-subtle);
+		text-align: left;
+		vertical-align: top;
+		font-weight: 400;
+	}
+
+	:is(th, td):first-child {
+		padding-left: 0;
+	}
+
+	:is(th, td):last-child {
+		padding-right: 0;
 	}
 
 	thead th {
-		text-align: left;
-		font-size: var(--texto-s);
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
-		color: var(--text-secondary);
-		padding: 0 0.75rem 0.6rem;
-		border-bottom: 1px solid var(--border-subtle);
+		border-bottom: 2px solid var(--text-primary);
+		vertical-align: bottom;
 		font-weight: 700;
-	}
-
-	.group th {
-		text-align: left;
-		padding: 1rem 0.75rem 0.4rem;
-		font-size: var(--texto-xs);
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
-		color: var(--state-positive);
-		border-bottom: none;
-	}
-
-	tbody th[scope='row'] {
-		text-align: left;
-		font-weight: 500;
-		color: var(--text-secondary);
-	}
-
-	tbody th,
-	tbody td {
-		padding: 0.6rem 0.75rem;
-		border-bottom: 1px solid var(--border-subtle);
-	}
-
-	tbody td {
 		color: var(--text-primary);
-		font-weight: 600;
 	}
 
 	.numeric {
@@ -292,73 +279,51 @@
 		font-variant-numeric: tabular-nums;
 	}
 
+	.group th {
+		padding-top: 1.5rem;
+		font-weight: 700;
+		color: var(--text-primary);
+	}
+
 	.charges {
-		color: var(--state-positive);
+		font-weight: 700;
+		color: var(--text-primary);
 	}
 
-	.muted {
-		color: var(--text-secondary);
-		font-weight: 500;
-	}
-
-	code {
-		font-size: var(--texto-s);
-		letter-spacing: 0.01em;
-		color: var(--text-secondary);
-		background: var(--bg-card-hover);
-		padding: 0.1rem 0.4rem;
-		border-radius: var(--radio-s);
-	}
-
-	tbody:last-child tr:last-child th,
-	tbody:last-child tr:last-child td {
-		border-bottom: none;
-	}
-
-	.reading {
-		margin-top: 1.5rem;
-		padding-top: 1.25rem;
-		border-top: 1px solid var(--border-subtle);
-	}
-
-	.reading h4 {
+	h4 {
+		margin: 1.75rem 0 0.4rem;
 		font-size: var(--texto-base);
 		font-weight: 700;
 		color: var(--text-primary);
-		margin: 0 0 0.5rem;
 	}
 
 	.reading p {
 		margin: 0;
 		font-size: var(--texto-base);
-		line-height: 1.7;
-		color: var(--text-secondary);
+		line-height: 1.65;
 	}
 
 	.method {
 		margin-top: 1.25rem;
 		font-size: var(--texto-m);
-	}
-
-	.method summary {
-		cursor: pointer;
-		color: var(--accent-violet-ink);
-		font-weight: 600;
-	}
-
-	.method ul {
-		margin: 0.75rem 0 0;
-		padding-left: 1.25rem;
-		display: flex;
-		flex-direction: column;
-		gap: 0.4rem;
-		color: var(--text-secondary);
 		line-height: 1.6;
 	}
 
-	@media (max-width: 640px) {
-		.ter-table {
-			padding: 1.15rem;
-		}
+	.method summary {
+		padding: 0.5rem 0;
+		font-weight: 700;
+		color: var(--text-primary);
+		cursor: pointer;
+	}
+
+	.method summary:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.25em;
+	}
+
+	.method ul {
+		margin: 0.5rem 0 0;
+		padding-left: 1.25rem;
+		overflow-wrap: anywhere;
 	}
 </style>
