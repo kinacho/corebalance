@@ -38,6 +38,7 @@
 	</div>
 	<input
 		type="range"
+		class="de-dinero"
 		aria-label={etiqueta}
 		min="0"
 		{max}

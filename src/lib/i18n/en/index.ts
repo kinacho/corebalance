@@ -1256,6 +1256,7 @@ const en: Translation = {
           '**Your portfolio, hanging in the header.** On a computer, if it tilts, something weighs too much.',
           '**A monthly reminder in your calendar**, so you do not have to remember.',
           '**Closing the manage panel keeps what you did.** To undo it, there is “Discard changes”.',
+          '**Private mode now hides everything.** The simulators, the ledger and the manage panel still showed amounts with it on.',
           '**The home page answers your first tap.** On slow phones the buttons took a few seconds to work.',
           '**Fewer things on screen.** The daily change, the donuts and the ornaments that moved on hover are gone.'
         ]

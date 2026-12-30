@@ -718,15 +718,15 @@
 				<div class="stats-grid" in:slide>
 					<div class="stat-card">
 						<span class="stat-label">{$LL.ledger.label_shares()}</span>
-						<span class="stat-value">{ledgerSummary.shares.toLocaleString()}</span>
+						<span class="stat-value privacy-blur">{ledgerSummary.shares.toLocaleString()}</span>
 					</div>
 					<div class="stat-card">
 						<span class="stat-label">{$LL.dashboard.avg_cost()}</span>
-						<span class="stat-value">{formatCurrency(ledgerSummary.avgCost, defaultCurrency)}</span>
+						<span class="stat-value privacy-blur">{formatCurrency(ledgerSummary.avgCost, defaultCurrency)}</span>
 					</div>
 					<div class="stat-card">
 						<span class="stat-label">{$LL.dashboard.value_total()}</span>
-						<span class="stat-value">{formatCurrency(ledgerSummary.shares * defaultPrice, defaultCurrency)}</span>
+						<span class="stat-value privacy-blur">{formatCurrency(ledgerSummary.shares * defaultPrice, defaultCurrency)}</span>
 					</div>
 				</div>
 
@@ -1189,8 +1189,8 @@
 											crudo, o sea con punto decimal: `334.922` participaciones se leen como
 											trescientas mil en español, un factor mil en una app de dinero.
 										-->
-										<span class="tx-shares">{esSalida ? '−' : '+'}{tx.shares.toLocaleString($locale === 'es' ? 'es-ES' : 'en-US', { maximumFractionDigits: 3 })}</span>
-										<span class="tx-price">{formatCurrency(tx.price, tx.currency)}</span>
+										<span class="tx-shares privacy-blur">{esSalida ? '−' : '+'}{tx.shares.toLocaleString($locale === 'es' ? 'es-ES' : 'en-US', { maximumFractionDigits: 3 })}</span>
+										<span class="tx-price privacy-blur">{formatCurrency(tx.price, tx.currency)}</span>
 									</div>
 									<button class="tx-delete" onclick={(e) => { e.stopPropagation(); removeTx(tx.id); }}>✕</button>
 								</div>

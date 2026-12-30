@@ -127,6 +127,8 @@
 		if (!chartCanvas || !isOpen) return;
 		
 		const { pointsWithoutDca, pointsWithDca } = projectionData;
+		// Lo leen los rótulos del eje y del tooltip, que solo se rehacen si el gráfico se actualiza.
+		void portfolio.isPrivate;
 		
 		/**
 		 * ⚠️ **Las etiquetas y los nombres de serie estaban en español a fuego**
@@ -198,7 +200,7 @@
 							callbacks: {
 								label: (context) => {
 									const val = context.parsed.y;
-									return ` ${context.dataset.label}: ${formatEUR(val ?? 0)}`;
+									return ` ${context.dataset.label}: ${portfolio.isPrivate ? '****' : formatEUR(val ?? 0)}`;
 								}
 							}
 						}
@@ -211,7 +213,7 @@
 							ticks: {
 								...valueAxis.ticks,
 								callback: (val, _i, ticks) =>
-									formatCompactCurrency(Number(val), ui.baseCurrency, stepFromTicks(ticks))
+									portfolio.isPrivate ? '****' : formatCompactCurrency(Number(val), ui.baseCurrency, stepFromTicks(ticks))
 							}
 						},
 						x: { ...categoryAxis }
@@ -358,7 +360,7 @@
 				<div class="stats-grid">
 					<div class="stat-card highlight-red">
 						<span class="stat-label">{$LL.crisis_simulator.after_drop()}</span>
-						<span class="stat-value">{formatEUR(valorTrasCaida(supuesto, 0))}</span>
+						<span class="stat-value privacy-blur">{formatEUR(valorTrasCaida(supuesto, 0))}</span>
 					</div>
 
 					<div class="stat-card">
@@ -381,7 +383,7 @@
 
 
 				<footer class="legal-footer">
-					<p>{$LL.crisis_simulator.total_dca({ total: formatEUR((mesesCon ?? 0) * supuesto.aportacion) })}</p>
+					<p class="privacy-blur">{$LL.crisis_simulator.total_dca({ total: formatEUR((mesesCon ?? 0) * supuesto.aportacion) })}</p>
 				</footer>
 </PanelHerramienta>
 

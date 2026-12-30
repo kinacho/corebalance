@@ -733,7 +733,8 @@
 		pointer-events: none;
 	}
 
-	.privacy-mode input:not(:focus):not(.no-privacy-blur) {
+	/* Solo las casillas con cifras: un nombre, un buscador o un deslizador de años no delatan nada. */
+	.privacy-mode input:is([type='number'], [inputmode='decimal'], .de-dinero):not(:focus):not(.no-privacy-blur) {
 		filter: blur(18px) grayscale(0.5);
 		transition: filter 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 		opacity: 0.6;

@@ -285,7 +285,10 @@ import { formatCompactCurrency } from "$lib/chart-format";
 {#if portfolio.isInitialized}
 
   {#if showManageAssets && ManageAssets}
-    <ManageAssets onClose={() => (showManageAssets = false)} />
+    <!-- Cuelga fuera de .app-container: sin esto, el modo privado no llega al panel ni a lo que abre. -->
+    <div class:privacy-mode={portfolio.isPrivate}>
+      <ManageAssets onClose={() => (showManageAssets = false)} />
+    </div>
   {/if}
 
   <div class="app-container" class:privacy-mode={portfolio.isPrivate}>

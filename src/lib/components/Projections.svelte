@@ -205,7 +205,7 @@
 					<div class="control-item full-width-capital">
 						<div class="control-header">
 							<span class="control-label">{$LL.projections.simulation_base()}</span>
-							<span class="control-value highlight"
+							<span class="control-value highlight privacy-blur"
 								>{formatEUR(useCustomBase ? customBase : portfolio.globalCapital)}</span
 							>
 						</div>

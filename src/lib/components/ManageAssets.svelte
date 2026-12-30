@@ -497,7 +497,7 @@
 															<input
 																id="ter-{asset.ticker}"
 																type="number"
-																class="ter-input"
+																class="ter-input no-privacy-blur"
 																bind:value={editTer}
 																onwheel={(e) => e.preventDefault()}
 																min="0"
@@ -512,7 +512,7 @@
 															<input
 																id="int-{asset.ticker}"
 																type="number"
-																class="ter-input"
+																class="ter-input no-privacy-blur"
 																bind:value={editInterest}
 																onwheel={(e) => e.preventDefault()}
 																min="0"
@@ -632,7 +632,7 @@
 											<input
 												type="number"
 												id="objetivo-{asset.ticker}"
-												class="weight-number-input"
+												class="weight-number-input no-privacy-blur"
 												min="0"
 												max="100"
 												step="0.1"

@@ -1294,6 +1294,7 @@ const es = {
           '**Tu cartera, colgada en la cabecera.** En el ordenador, si se inclina es que algo pesa de más.',
           '**Un aviso al mes en tu calendario**, para no tener que acordarte.',
           '**Cerrar el panel de gestión guarda lo que has hecho.** Para deshacerlo está «Descartar cambios».',
+          '**El modo privado lo tapa todo.** Los simuladores, el libro y el panel de gestión enseñaban importes con el ojo cerrado.',
           '**La portada responde al primer toque.** En móviles lentos, los botones tardaban unos segundos en funcionar.',
           '**Menos cosas en pantalla.** Fuera el cambio del día, los donuts y los adornos que se movían al pasar por encima.'
         ]

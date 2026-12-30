@@ -4768,13 +4768,17 @@ type RootTranslation = {
 					 */
 					'9': string
 					/**
-					 * *​*​L​a​ ​p​o​r​t​a​d​a​ ​r​e​s​p​o​n​d​e​ ​a​l​ ​p​r​i​m​e​r​ ​t​o​q​u​e​.​*​*​ ​E​n​ ​m​ó​v​i​l​e​s​ ​l​e​n​t​o​s​,​ ​l​o​s​ ​b​o​t​o​n​e​s​ ​t​a​r​d​a​b​a​n​ ​u​n​o​s​ ​s​e​g​u​n​d​o​s​ ​e​n​ ​f​u​n​c​i​o​n​a​r​.
+					 * *​*​E​l​ ​m​o​d​o​ ​p​r​i​v​a​d​o​ ​l​o​ ​t​a​p​a​ ​t​o​d​o​.​*​*​ ​L​o​s​ ​s​i​m​u​l​a​d​o​r​e​s​,​ ​e​l​ ​l​i​b​r​o​ ​y​ ​e​l​ ​p​a​n​e​l​ ​d​e​ ​g​e​s​t​i​ó​n​ ​e​n​s​e​ñ​a​b​a​n​ ​i​m​p​o​r​t​e​s​ ​c​o​n​ ​e​l​ ​o​j​o​ ​c​e​r​r​a​d​o​.
 					 */
 					'10': string
 					/**
-					 * *​*​M​e​n​o​s​ ​c​o​s​a​s​ ​e​n​ ​p​a​n​t​a​l​l​a​.​*​*​ ​F​u​e​r​a​ ​e​l​ ​c​a​m​b​i​o​ ​d​e​l​ ​d​í​a​,​ ​l​o​s​ ​d​o​n​u​t​s​ ​y​ ​l​o​s​ ​a​d​o​r​n​o​s​ ​q​u​e​ ​s​e​ ​m​o​v​í​a​n​ ​a​l​ ​p​a​s​a​r​ ​p​o​r​ ​e​n​c​i​m​a​.
+					 * *​*​L​a​ ​p​o​r​t​a​d​a​ ​r​e​s​p​o​n​d​e​ ​a​l​ ​p​r​i​m​e​r​ ​t​o​q​u​e​.​*​*​ ​E​n​ ​m​ó​v​i​l​e​s​ ​l​e​n​t​o​s​,​ ​l​o​s​ ​b​o​t​o​n​e​s​ ​t​a​r​d​a​b​a​n​ ​u​n​o​s​ ​s​e​g​u​n​d​o​s​ ​e​n​ ​f​u​n​c​i​o​n​a​r​.
 					 */
 					'11': string
+					/**
+					 * *​*​M​e​n​o​s​ ​c​o​s​a​s​ ​e​n​ ​p​a​n​t​a​l​l​a​.​*​*​ ​F​u​e​r​a​ ​e​l​ ​c​a​m​b​i​o​ ​d​e​l​ ​d​í​a​,​ ​l​o​s​ ​d​o​n​u​t​s​ ​y​ ​l​o​s​ ​a​d​o​r​n​o​s​ ​q​u​e​ ​s​e​ ​m​o​v​í​a​n​ ​a​l​ ​p​a​s​a​r​ ​p​o​r​ ​e​n​c​i​m​a​.
+					 */
+					'12': string
 				}
 			}
 			v1_25_0: {
@@ -10607,13 +10611,17 @@ export type TranslationFunctions = {
 					 */
 					'9': () => LocalizedString
 					/**
-					 * **La portada responde al primer toque.** En móviles lentos, los botones tardaban unos segundos en funcionar.
+					 * **El modo privado lo tapa todo.** Los simuladores, el libro y el panel de gestión enseñaban importes con el ojo cerrado.
 					 */
 					'10': () => LocalizedString
 					/**
-					 * **Menos cosas en pantalla.** Fuera el cambio del día, los donuts y los adornos que se movían al pasar por encima.
+					 * **La portada responde al primer toque.** En móviles lentos, los botones tardaban unos segundos en funcionar.
 					 */
 					'11': () => LocalizedString
+					/**
+					 * **Menos cosas en pantalla.** Fuera el cambio del día, los donuts y los adornos que se movían al pasar por encima.
+					 */
+					'12': () => LocalizedString
 				}
 			}
 			v1_25_0: {
