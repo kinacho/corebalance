@@ -4203,14 +4203,14 @@ type RootTranslation = {
 		 */
 		time_saved: string
 		/**
-		 * {​m​o​n​t​h​s​}​ ​m​e​s​e​s
+		 * {​m​o​n​t​h​s​}​ ​{​{​m​e​s​|​m​e​s​e​s​}​}
 		 * @param {number} months
 		 */
 		months: RequiredParams<'months'>
 		/**
-		 * M​e​n​o​s​ ​d​e​ ​e​s​p​e​r​a
+		 * M​á​s​ ​d​e​ ​1​0​0​ ​a​ñ​o​s
 		 */
-		less_wait: string
+		over_century: string
 		/**
 		 * N​u​n​c​a
 		 */
@@ -4473,9 +4473,13 @@ type RootTranslation = {
 					 */
 					'5': string
 					/**
-					 * �​�​ ​*​*​E​n​ ​e​l​ ​m​ó​v​i​l​,​ ​l​a​ ​h​e​r​r​a​m​i​e​n​t​a​ ​q​u​e​ ​t​o​c​a​s​ ​y​a​ ​n​o​ ​s​e​ ​v​a​ ​d​e​ ​l​a​ ​p​a​n​t​a​l​l​a​*​*​ ​a​l​ ​c​e​r​r​a​r​s​e​ ​l​a​ ​d​e​ ​e​n​c​i​m​a​.
+					 * �​�​ ​*​*​E​n​ ​e​l​ ​S​i​m​u​l​a​d​o​r​ ​d​e​ ​C​r​i​s​i​s​ ​p​u​e​d​e​s​ ​t​e​c​l​e​a​r​ ​l​a​ ​a​p​o​r​t​a​c​i​ó​n​.​*​*​ ​C​o​n​ ​c​a​n​t​i​d​a​d​e​s​ ​p​e​q​u​e​ñ​a​s​ ​s​a​l​í​a​ ​«​-​1​ ​m​e​s​e​s​»​ ​y​ ​«​N​u​n​c​a​»​ ​e​n​ ​c​a​r​t​e​r​a​s​ ​q​u​e​ ​s​í​ ​s​e​ ​r​e​c​u​p​e​r​a​b​a​n​.
 					 */
 					'6': string
+					/**
+					 * �​�​ ​*​*​E​n​ ​e​l​ ​m​ó​v​i​l​,​ ​l​a​ ​h​e​r​r​a​m​i​e​n​t​a​ ​q​u​e​ ​t​o​c​a​s​ ​y​a​ ​n​o​ ​s​e​ ​v​a​ ​d​e​ ​l​a​ ​p​a​n​t​a​l​l​a​*​*​ ​a​l​ ​c​e​r​r​a​r​s​e​ ​l​a​ ​d​e​ ​e​n​c​i​m​a​.
+					 */
+					'7': string
 				}
 			}
 			v1_24_2: {
@@ -9767,13 +9771,13 @@ export type TranslationFunctions = {
 		 */
 		time_saved: () => LocalizedString
 		/**
-		 * {months} meses
+		 * {months} {{mes|meses}}
 		 */
 		months: (arg: { months: number }) => LocalizedString
 		/**
-		 * Menos de espera
+		 * Más de 100 años
 		 */
-		less_wait: () => LocalizedString
+		over_century: () => LocalizedString
 		/**
 		 * Nunca
 		 */
@@ -10032,9 +10036,13 @@ export type TranslationFunctions = {
 					 */
 					'5': () => LocalizedString
 					/**
-					 * 📱 **En el móvil, la herramienta que tocas ya no se va de la pantalla** al cerrarse la de encima.
+					 * 🧯 **En el Simulador de Crisis puedes teclear la aportación.** Con cantidades pequeñas salía «-1 meses» y «Nunca» en carteras que sí se recuperaban.
 					 */
 					'6': () => LocalizedString
+					/**
+					 * 📱 **En el móvil, la herramienta que tocas ya no se va de la pantalla** al cerrarse la de encima.
+					 */
+					'7': () => LocalizedString
 				}
 			}
 			v1_24_2: {

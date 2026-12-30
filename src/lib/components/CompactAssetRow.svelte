@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { portfolio } from '$lib/stores/portfolio.svelte';
 	import type { PortfolioPosition, HoldingData } from '$lib/types';
-	import { formatCurrency, formatPrice, formatPercent, isMarketOpen } from '$lib/utils';
+	import { formatCurrency, formatPrice, formatPercent, isMarketOpen, simboloDivisa } from '$lib/utils';
 	import { tickerLabel } from '$lib/asset-label';
 	import LedgerModal from './LedgerModal.svelte';
 	import EditReasonPrompt from './EditReasonPrompt.svelte';
@@ -34,7 +34,7 @@
 	const displayAvgCost = $derived((Math.round(position.avgCost * 1000) / 1000).toString());
 
 	const assetCurrency = $derived(portfolio.prices[position.asset.ticker]?.currency || 'EUR');
-	const currencySymbol = $derived(assetCurrency === 'USD' ? '$' : '€');
+	const currencySymbol = $derived(simboloDivisa(assetCurrency));
 
 	function handleHoldingsInput(e: Event) {
 		if (useLedger) return;

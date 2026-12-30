@@ -6,6 +6,7 @@
 	import { ui } from '$lib/stores/ui.svelte';
 	import { LL, locale } from '$lib/i18n/i18n-svelte';
 	import PanelHerramienta from './PanelHerramienta.svelte';
+	import MandoDinero from './MandoDinero.svelte';
 
 	/**
 	 * ⚠️ **Esto era un gráfico de 21 barras apiladas hechas con `div`s, y estaba
@@ -35,7 +36,7 @@
 	 */
 	let volatility = $state(15);
 	let years = $state(20);
-	let monthlySavings = $state(500); // Aportación mensual proyectada
+	let monthlySavings = $state<number | null>(500); // Aportación mensual proyectada
 	/** Abierto/cerrado lo decide el padre: una herramienta abierta a la vez. */
 	const { abierto, onAlternar }: { abierto: boolean; onAlternar: (abrir: boolean) => void } =
 		$props();
@@ -72,7 +73,7 @@
 	const bands = $derived(
 		simulateScenarios({
 			initial: useCustomBase ? customBase : portfolio.globalCapital,
-			monthlyContribution: monthlySavings,
+			monthlyContribution: Math.max(0, monthlySavings ?? 0),
 			years,
 			annualReturn: expectedReturn / 100,
 			annualVolatility: volatility / 100,
@@ -232,13 +233,7 @@
 						</div>
 					</div>
 
-					<div class="control-item">
-						<div class="control-header">
-							<label class="control-label" for="savings-range">{$LL.projections.savings()}</label>
-							<span class="control-value">{formatEUR(monthlySavings)}</span>
-						</div>
-						<input id="savings-range" type="range" min="0" max="5000" step="50" bind:value={monthlySavings} />
-					</div>
+					<MandoDinero id="savings" etiqueta={$LL.projections.savings()} bind:valor={monthlySavings} max={5000} paso={25} />
 					<div class="control-item">
 						<div class="control-header">
 							<label class="control-label" for="return-range">{$LL.projections.annual_interest()}</label>

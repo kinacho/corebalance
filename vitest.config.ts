@@ -102,6 +102,7 @@ export default defineConfig({
 				'src/lib/history/serie.ts',
 				'src/lib/history/timeline.ts',
 				'src/lib/history/comparacion.ts',
+				'src/lib/crisis.ts',
 				'src/lib/importers/orden.ts',
 				'src/lib/importers/fusion.ts',
 				'src/lib/importers/fichero.ts',
@@ -226,6 +227,7 @@ export default defineConfig({
 				'src/lib/history/serie.ts': { statements: 99, branches: 95, functions: 95 },
 				'src/lib/history/timeline.ts': { statements: 95, branches: 93, functions: 100 },
 				'src/lib/history/comparacion.ts': { statements: 100, branches: 100, functions: 100 },
+				'src/lib/crisis.ts': { statements: 100, branches: 100, functions: 100 },
 				'src/lib/importers/orden.ts': { statements: 100, branches: 100, functions: 100 },
 				'src/lib/importers/fusion.ts': { statements: 100, branches: 97, functions: 100 },
 				'src/lib/importers/fichero.ts': { statements: 96, branches: 85, functions: 95 }
