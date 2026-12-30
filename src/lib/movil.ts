@@ -63,7 +63,7 @@ const RADIO = 74;
 const HILO_DE_BARRA = 46;
 const HILO_MINIMO = 26;
 /** Sitio para el nombre y la cifra, debajo de cada pieza. */
-const ROTULO = { ancho: 112, alto: 58 };
+const ROTULO = { ancho: 112, alto: 58, renglon: 18 };
 const AIRE = 8;
 
 const suma = (valores: number[]) => valores.reduce((a, b) => a + b, 0);
@@ -158,10 +158,11 @@ interface Rect {
 	y2: number;
 }
 
-/** Lo que ocupa una pieza con su rótulo. */
-export function ocupa(p: PiezaColgada): Rect {
+/** Lo que ocupa una pieza con su rótulo: la cifra y los renglones de nombre que lleve, o ninguno. */
+export function ocupa(p: PiezaColgada, renglones = 1): Rect {
 	const medio = Math.max(p.radio * 1.15, ROTULO.ancho / 2);
-	return { x1: p.x - medio, x2: p.x + medio, y1: p.y - p.radio, y2: p.y + p.radio + ROTULO.alto };
+	const rotulo = ROTULO.alto + ROTULO.renglon * (renglones - 1);
+	return { x1: p.x - medio, x2: p.x + medio, y1: p.y - p.radio, y2: p.y + p.radio + rotulo };
 }
 
 const seTocan = (a: Rect, b: Rect, aire: number) =>
@@ -186,8 +187,8 @@ function cruza(a: Punto, b: Punto, r: Rect): boolean {
 }
 
 /** Pares de piezas que se pisan, y piezas atravesadas por una barra o por el hilo de otra. */
-export function choques({ barras, piezas }: Composicion, aire = 0): number {
-	const cajas = piezas.map(ocupa);
+export function choques({ barras, piezas }: Composicion, aire = 0, renglones = 1): number {
+	const cajas = piezas.map((p) => ocupa(p, renglones));
 	let n = 0;
 	cajas.forEach((caja, i) => {
 		for (let j = i + 1; j < cajas.length; j++) if (seTocan(caja, cajas[j], aire)) n++;
@@ -220,7 +221,7 @@ export function posturas(barras: number): number[][] {
  * Los hilos se alargan de abajo arriba hasta que nada se toca en ninguna postura, y no solo
  * en la de ahora: al moverse no puede chocar.
  */
-export function montar(piezas: PiezaDelMovil[]): Montaje | null {
+export function montar(piezas: PiezaDelMovil[], renglones = 1): Montaje | null {
 	const validas = piezas.filter((p) => p.objetivo > 0);
 	if (validas.length < 2 || validas.length > MAX_PIEZAS) return null;
 	const total = suma(validas.map((p) => p.peso));
@@ -241,13 +242,13 @@ export function montar(piezas: PiezaDelMovil[]): Montaje | null {
 		const libre = () =>
 			poses.every((pose) => {
 				const c = componer(conObjetivo, hilos, pose, radio);
-				return choques({ barras: c.barras, piezas: c.piezas.slice(i) }, AIRE) === 0;
+				return choques({ barras: c.barras, piezas: c.piezas.slice(i) }, AIRE, renglones) === 0;
 			});
 		for (let intento = 0; intento < 60 && !libre(); intento++) hilos[i] += 8;
 	}
 
 	const cajas = poses.flatMap((pose) =>
-		componer(conObjetivo, hilos, pose, radio).piezas.map(ocupa)
+		componer(conObjetivo, hilos, pose, radio).piezas.map((p) => ocupa(p, renglones))
 	);
 	const x1 = Math.min(...cajas.map((c) => c.x1));
 	const x2 = Math.max(...cajas.map((c) => c.x2));

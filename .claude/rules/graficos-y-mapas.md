@@ -169,6 +169,8 @@ La portada tenía la estructura de cualquier portada: héroe, ventajas en tarjet
 - ⚠️ **Las piezas se ordenan por su tamaño mayor (peso u objetivo), no por el objetivo.** Con el objetivo, una pieza que crecía hasta el suyo pisaba a la de al lado a mitad del movimiento.
 - **`montar()` devuelve `null` con menos de dos piezas o más de cinco.** Quien lo use necesita algo que poner en su sitio.
 - ⚠️ **El hilo de arriba sube 900 unidades para salirse siempre de la caja**, así que el contenedor lleva `overflow-y: clip`.
+- **En la cabecera del dashboard ocupa el sitio de las píldoras de peso** (`HeroSummary.svelte`), solo en escritorio: en el teléfono la primera pantalla es de la respuesta. ⚠️ Con un fondo sin precio no se dibuja, porque los demás pesarían de más. Con cuatro o cinco fondos va sin nombres y más pequeño, para no empujar la respuesta fuera de la pantalla.
+- ⚠️ **Se vuelve a montar con `{#key}` cuando cambian los objetivos o el orden de las piezas**, y no con cada precio: remontarlo quita la animación de nivelarse, que es lo que se quiere ver al apuntar una aportación.
 - **El ejemplo de la portada usa `calculateRebalance()`**, el mismo motor que la app: si el motor cambia, el ejemplo lo cuenta.
 - ⚠️ **Los paneles que enseña la portada son fotos de la app de verdad**, en `static/portada/`, y las hace `scripts/capturar-portada.mjs`. Al tocar uno de esos tres paneles hay que repetirlas: nada se pone rojo si se quedan viejas.
 - **Los titulares van en `--fuente-titular`**, estrecha y negra. Los bloques de color son `--bloque-azul` y `--bloque-rojo`, iguales en los dos temas y con su tinta `--bloque-tinta`. ⚠️ `contraste.mjs` mide esas tintas contra su bloque, no contra la página: están en su lista `TINTAS`.

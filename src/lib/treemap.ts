@@ -111,6 +111,24 @@ export function truncateToWidth(
 	return kept + '…';
 }
 
+/**
+ * Parte un texto en dos renglones que quepan en ese ancho, o `null` si no caben sin cortar.
+ * El primero se lleva todas las palabras que puede.
+ */
+export function enDosRenglones(
+	texto: string,
+	fontSize: number,
+	ancho: number
+): string[] | null {
+	const cabe = (t: string) => approximateTextWidth(t, fontSize) <= ancho;
+	if (cabe(texto)) return [texto];
+	const palabras = texto.split(' ');
+	let n = palabras.length - 1;
+	while (n > 0 && !cabe(palabras.slice(0, n).join(' '))) n--;
+	const resto = palabras.slice(n).join(' ');
+	return n > 0 && cabe(resto) ? [palabras.slice(0, n).join(' '), resto] : null;
+}
+
 export function squarify(items: TreemapItem[], width: number, height: number): TreemapRect[] {
 	const usable = items.filter((item) => item.value > 0).sort((a, b) => b.value - a.value);
 	const out: TreemapRect[] = [];

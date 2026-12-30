@@ -476,4 +476,50 @@ describe('HeroSummary — el cajón por cartera', () => {
 			expect(cifra.classList.contains('privacy-blur')).toBe(true);
 		}
 	});
+
+	describe('el móvil de la cabecera', () => {
+		const pos = (ticker: string, name: string, totalValue: number, targetWeight: number) => ({
+			asset: { ticker, name, color: '#2563eb', targetWeight, category: 'core' as const, icon: '' },
+			totalValue,
+			currentWeight: totalValue / 1000,
+			priceMissing: false
+		});
+		const TRES = [
+			pos('IWDA.AS', 'iShares Core MSCI World UCITS ETF', 780, 0.7),
+			pos('EMIM.AS', 'iShares Core MSCI EM IMI UCITS ETF', 150, 0.2),
+			pos('AGGH.AS', 'iShares Global Aggregate Bond UCITS ETF', 70, 0.1)
+		];
+		const con = async (positions: unknown[]) => {
+			const portfolio = await sembrarTresBloques();
+			const antes = portfolio.portfolioState.positions;
+			portfolio.portfolioState.positions = positions as typeof antes;
+			const { container } = render(HeroSummary);
+			portfolio.portfolioState.positions = antes;
+			return container;
+		};
+
+		it('cuelga los fondos con objetivo y se los cuenta a quien no lo ve', async () => {
+			const container = await con(TRES);
+			const svg = container.querySelector('svg.movil')!;
+			expect(container.querySelectorAll('.cifra-pieza')).toHaveLength(3);
+			expect(container.querySelectorAll('.asset-pill')).toHaveLength(0);
+			// Entero, no el rótulo recortado que se dibuja.
+			expect(svg.getAttribute('aria-label')).toContain(
+				'iShares Core MSCI World: pesa el 78 % y tu objetivo es el 70 %'.replace(/ %/g, '\u00a0%')
+			);
+		});
+
+		it('⚠️ con un fondo sin precio no lo dibuja: los demás pesarían de más', async () => {
+			const container = await con([TRES[0], TRES[1], { ...TRES[2], priceMissing: true }]);
+			expect(container.querySelector('svg.movil')).toBeNull();
+			expect(container.querySelectorAll('.asset-pill')).toHaveLength(2);
+		});
+
+		it('con más fondos de los que caben colgados vuelve a las píldoras', async () => {
+			const seis = Array.from({ length: 6 }, (_, i) => pos(`F${i}`, `Fondo ${i}`, 100, 1 / 6));
+			const container = await con(seis);
+			expect(container.querySelector('svg.movil')).toBeNull();
+			expect(container.querySelectorAll('.asset-pill')).toHaveLength(6);
+		});
+	});
 });

@@ -6,6 +6,7 @@ import {
 	INCLINACION_MAXIMA,
 	MAX_PIEZAS,
 	montar,
+	ocupa,
 	posturas,
 	radios,
 	silueta,
@@ -81,6 +82,24 @@ describe('montar', () => {
 			expect(choques(componer(m.piezas, m.hilos, pose, radios(m.piezas)))).toBe(0);
 		}
 	});
+
+	describe.each([0, 2])('con %i renglones de nombre', (renglones) => {
+		it.each(REPARTOS.map((r) => [r]))('tampoco se toca nada · %j', (reparto) => {
+			const m = montar(cartera(reparto), renglones)!;
+			for (const pose of posturas(reparto.length - 1)) {
+				const c = componer(m.piezas, m.hilos, pose, radios(m.piezas));
+				expect(choques(c, 0, renglones), `${pose}`).toBe(0);
+				for (const p of c.piezas) expect(ocupa(p, renglones).y2).toBeLessThanOrEqual(m.caja.alto);
+			}
+		});
+	});
+
+	it('cuantos menos renglones, más bajo', () => {
+		const alto = (n: number) => montar(cartera([40, 30, 15, 10, 5]), n)!.caja.alto;
+		expect(alto(0)).toBeLessThan(alto(1));
+		expect(alto(1)).toBeLessThan(alto(2));
+	});
+
 
 	it('la caja contiene el móvil en cualquier postura', () => {
 		const m = montar(cartera([60, 20, 10, 10]))!;

@@ -4,7 +4,11 @@
 	import { formatPercent } from '$lib/utils';
 	import { instrumentTypeOf } from '$lib/instrument-type';
 	import { LL } from '$lib/i18n/i18n-svelte';
+	import { assetLabelCandidates, descriptiveAssetLabel } from '$lib/asset-label';
+	import { enDosRenglones, truncateToWidth } from '$lib/treemap';
+	import { montar } from '$lib/movil';
 	import Sparkline from './Sparkline.svelte';
+	import Movil from './Movil.svelte';
 	import type { PortfolioState } from '$lib/types';
 
 	/**
@@ -119,6 +123,44 @@
 	 */
 	const pildoras = $derived(portfolio.portfolioState.positions.filter((p) => !p.priceMissing));
 
+	/** El nombre más largo que cabe debajo de una pieza en dos renglones, con la letra del móvil. */
+	function rotulo(asset: { name?: string; ticker: string }): string {
+		const opciones = assetLabelCandidates(asset);
+		for (const opcion of opciones) {
+			const renglones = enDosRenglones(opcion, 17, 118);
+			if (renglones) return renglones.join('\n');
+		}
+		return truncateToWidth(opciones[opciones.length - 1], 17, 118, 0);
+	}
+
+	/**
+	 * La cartera principal colgada en equilibrio. Con una posición sin precio no se dibuja:
+	 * las demás pesarían de más y la inclinación sería mentira.
+	 */
+	const piezas = $derived(
+		portfolio.portfolioState.positions.some((p) => p.priceMissing)
+			? []
+			: portfolio.portfolioState.positions
+					.filter((p) => p.asset.targetWeight > 0)
+					.map((p) => ({
+						clave: p.asset.ticker,
+						peso: p.totalValue,
+						objetivo: p.asset.targetWeight,
+						nombre: rotulo(p.asset),
+						entero: descriptiveAssetLabel(p.asset),
+						color: p.asset.color,
+						cifra: formatPercent(p.currentWeight, 0)
+					}))
+	);
+
+	/**
+	 * Vacía si no hay móvil que hacer. Cambia, y lo vuelve a montar, cuando cambian los
+	 * objetivos o el orden en que cuelgan; un cambio de peso solo lo mueve.
+	 */
+	const montura = $derived(
+		(montar(piezas)?.piezas ?? []).map((p) => `${p.clave}:${p.objetivo}`).join('|')
+	);
+
 	/** Un fondo o un ETF sin gastos apuntados: no es que no los tenga, es que no los sabemos. */
 	const faltaTer = $derived(
 		bloques
@@ -141,6 +183,7 @@
 	<section
 		id="tour-global-summary"
 		class="hero-summary"
+		class:con-movil={montura}
 		aria-label={$LL.dashboard.summary_aria()}
 		onkeydown={(e) => {
 			if (e.key === 'Escape') cajonAbierto = false;
@@ -344,7 +387,29 @@
 		</div>
 
 		<div class="hero-actions">
-			{#if portfolio.hasAnyHoldings}
+			{#if montura}
+				<!-- Con cuatro o cinco, sin nombres y más pequeño: la respuesta de debajo se iba de la pantalla. -->
+				<div class="movil-caja" class:pequena={piezas.length > 3}>
+					{#key montura}
+						<Movil
+							{piezas}
+							conNombres={piezas.length < 4}
+							descripcion={$LL.dashboard.movil_aria({
+								lista: piezas
+									.map((p) =>
+										$LL.dashboard.movil_pieza({
+											nombre: p.entero,
+											peso: p.cifra,
+											objetivo: formatPercent(p.objetivo, 0)
+										})
+									)
+									.join('. ')
+							})}
+						/>
+					{/key}
+				</div>
+				<p class="movil-pie">{$LL.dashboard.movil_pie()}</p>
+			{:else if portfolio.hasAnyHoldings}
 				<div class="asset-pills">
 					{#each pildoras as pos}
 						<div class="asset-pill" style="--accent: {pos.asset.color}">
@@ -668,6 +733,19 @@
 		border-top: 1px solid var(--border-subtle);
 	}
 
+	.movil-caja.pequena {
+		width: 100%;
+		max-width: 19rem;
+		margin-inline: auto;
+	}
+
+	.movil-pie {
+		margin: 0;
+		font-size: var(--texto-xs);
+		color: var(--text-muted);
+		text-align: center;
+	}
+
 	.asset-pills {
 		display: flex;
 		flex-wrap: wrap;
@@ -824,12 +902,17 @@
 	/* Large Desktop */
 	@media (min-width: 1024px) {
 		.hero-summary {
-			/* Transform to a robust grid on desktop */
+			/*
+			 * Las cifras apiladas a la izquierda y los pesos a la derecha, a todo el alto. En una
+			 * sola fila, por debajo de 1200 px las tres cajas se quedaban sin sitio y se pisaban.
+			 */
 			display: grid;
-			grid-template-columns: auto minmax(0, 1fr) auto;
-			align-items: center;
-			gap: 3rem;
-			padding: 3rem 3.5rem;
+			grid-template-columns: minmax(0, 1fr) auto;
+			/* Las dos filas de los extremos son aire: centran las cifras si la derecha es más alta. */
+			grid-template-rows: 1fr auto auto 1fr;
+			column-gap: 3rem;
+			row-gap: 0;
+			padding: 2.25rem 3.5rem;
 			border-radius: var(--radio-l);
 		}
 
@@ -837,6 +920,12 @@
 			align-items: flex-start;
 			padding: 0;
 			min-width: 280px;
+			grid-row: 2;
+		}
+
+		.hero-metrics-col {
+			grid-row: 3;
+			margin-top: 1.5rem;
 		}
 
 		.summary-value {
@@ -851,6 +940,8 @@
 
 		.hero-actions {
 			display: flex;
+			grid-area: 1 / 2 / -1;
+			align-self: stretch;
 			flex-direction: column;
 			gap: 1.25rem;
 			border-top: none;
@@ -858,7 +949,23 @@
 			padding-top: 0;
 			padding-left: 3rem;
 			justify-content: center;
-			min-width: max-content;
+		}
+
+		.hero-summary.con-movil {
+			grid-template-columns: minmax(0, 1fr) clamp(20rem, 32vw, 27rem);
+			column-gap: 2rem;
+			padding-right: 1.5rem;
+		}
+
+		/* El móvil cuelga del borde de arriba de la tarjeta, que es quien corta el hilo. */
+		.con-movil .hero-actions {
+			align-self: stretch;
+			align-items: stretch;
+			justify-content: flex-start;
+			gap: 0.75rem;
+			margin-block: -2.25rem;
+			padding-left: 1.5rem;
+			padding-block: 0 1.25rem;
 		}
 
 		.asset-pills {

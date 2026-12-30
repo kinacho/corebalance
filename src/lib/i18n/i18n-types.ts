@@ -639,6 +639,22 @@ type RootTranslation = {
 		 */
 		breakdown_returns_title: string
 		/**
+		 * T​u​ ​c​a​r​t​e​r​a​ ​c​o​l​g​a​d​a​ ​e​n​ ​e​q​u​i​l​i​b​r​i​o​.​ ​{​l​i​s​t​a​}
+		 * @param {string} lista
+		 */
+		movil_aria: RequiredParams<'lista'>
+		/**
+		 * {​n​o​m​b​r​e​}​:​ ​p​e​s​a​ ​e​l​ ​{​p​e​s​o​}​ ​y​ ​t​u​ ​o​b​j​e​t​i​v​o​ ​e​s​ ​e​l​ ​{​o​b​j​e​t​i​v​o​}
+		 * @param {string} nombre
+		 * @param {string} objetivo
+		 * @param {string} peso
+		 */
+		movil_pieza: RequiredParams<'nombre' | 'objetivo' | 'peso'>
+		/**
+		 * S​e​ ​i​n​c​l​i​n​a​ ​h​a​c​i​a​ ​l​o​ ​q​u​e​ ​p​e​s​a​ ​d​e​ ​m​á​s
+		 */
+		movil_pie: string
+		/**
 		 * A​p​o​r​t​a​d​o
 		 */
 		breakdown_invested: string
@@ -6646,6 +6662,18 @@ export type TranslationFunctions = {
 		 * Rentabilidad por cartera
 		 */
 		breakdown_returns_title: () => LocalizedString
+		/**
+		 * Tu cartera colgada en equilibrio. {lista}
+		 */
+		movil_aria: (arg: { lista: string }) => LocalizedString
+		/**
+		 * {nombre}: pesa el {peso} y tu objetivo es el {objetivo}
+		 */
+		movil_pieza: (arg: { nombre: string, objetivo: string, peso: string }) => LocalizedString
+		/**
+		 * Se inclina hacia lo que pesa de más
+		 */
+		movil_pie: () => LocalizedString
 		/**
 		 * Aportado
 		 */

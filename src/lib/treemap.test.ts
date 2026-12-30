@@ -3,6 +3,7 @@ import {
 	squarify,
 	labelFits,
 	truncateToWidth,
+	enDosRenglones,
 	approximateTextWidth,
 	type TreemapItem,
 	type TreemapRect
@@ -351,5 +352,33 @@ describe('el reparto en sí, no sólo sus invariantes', () => {
 		 */
 		expect(out[0].w).toBeCloseTo(150, 1);
 		expect(out[0].h).toBeCloseTo(66.7, 1);
+	});
+});
+
+describe('enDosRenglones', () => {
+	const ANCHO = 118;
+	const partido = (t: string) => enDosRenglones(t, 17, ANCHO);
+
+	it('deja en uno lo que cabe en uno', () => {
+		expect(partido('World')).toEqual(['World']);
+	});
+
+	it('llena el primer renglón y pasa el resto al segundo', () => {
+		expect(partido('Developed World')).toEqual(['Developed', 'World']);
+		expect(partido('MSCI EM IMI Small')).toEqual(['MSCI EM IMI', 'Small']);
+	});
+
+	it('todo lo que devuelve cabe', () => {
+		for (const t of ['Emerging Markets', 'Euro Government Bond', 'A Bb Ccc Dddd Eeeee']) {
+			for (const r of partido(t) ?? []) {
+				expect(approximateTextWidth(r, 17)).toBeLessThanOrEqual(ANCHO);
+			}
+		}
+	});
+
+	it('⚠️ dice que no antes que cortar una palabra', () => {
+		expect(partido('Supercalifragilístico')).toBeNull();
+		expect(partido('World Supercalifragilístico')).toBeNull();
+		expect(partido('Vanguard Global Stock Index Fund')).toBeNull();
 	});
 });

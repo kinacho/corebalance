@@ -14,6 +14,7 @@
 	 * `{#key}`: el muelle guarda una posición por barra.
 	 */
 	interface Pieza extends PiezaDelMovil {
+		/** Con saltos de línea si ocupa más de un renglón. */
 		nombre: string;
 		color: string;
 		/** Lo que se escribe debajo. */
@@ -32,7 +33,12 @@
 
 	let { piezas, descripcion = '', conNombres = true, saludar = false }: Props = $props();
 
-	const montaje = untrack(() => montar(piezas));
+	const montaje = untrack(() =>
+		montar(
+			piezas,
+			conNombres ? Math.max(1, ...piezas.map((p) => p.nombre.split('\n').length)) : 0
+		)
+	);
 	const formas = montaje?.piezas.map((_, i) => silueta(i)) ?? [];
 
 	/** Las piezas de ahora, en el orden en que quedaron colgadas. */
@@ -117,9 +123,15 @@
 					{vivas[i].cifra}
 				</text>
 				{#if conNombres}
-					<text class="nombre-pieza" x={pieza.x} y={pieza.y + pieza.radio * formas[i].abajo + 46}>
-						{vivas[i].nombre}
-					</text>
+					{#each vivas[i].nombre.split('\n') as renglon, j (j)}
+						<text
+							class="nombre-pieza"
+							x={pieza.x}
+							y={pieza.y + pieza.radio * formas[i].abajo + 46 + 18 * j}>{renglon}</text
+						>
+					{/each}
+				{:else}
+					<title>{vivas[i].nombre.replace('\n', ' ')}</title>
 				{/if}
 			</g>
 		{/each}
