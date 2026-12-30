@@ -2827,6 +2827,11 @@ type RootTranslation = {
 		 */
 		col_auto_buy: string
 		/**
+		 * C​o​l​u​m​n​a​ ​{​n​}
+		 * @param {number} n
+		 */
+		col_unnamed: RequiredParams<'n'>
+		/**
 		 * I​S​I​N
 		 */
 		col_isin: string
@@ -9091,6 +9096,10 @@ export type TranslationFunctions = {
 		 * Auto (Signo / Compra)
 		 */
 		col_auto_buy: () => LocalizedString
+		/**
+		 * Columna {n}
+		 */
+		col_unnamed: (arg: { n: number }) => LocalizedString
 		/**
 		 * ISIN
 		 */

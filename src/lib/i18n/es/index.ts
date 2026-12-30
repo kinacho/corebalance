@@ -756,6 +756,7 @@ const es = {
     col_auto_eur: 'Auto (EUR)',
     col_not_available_simple: 'No disponible (Posición simple)',
     col_auto_buy: 'Auto (Signo / Compra)',
+    col_unnamed: 'Columna {n:number}',
     col_isin: 'ISIN',
     col_ticker: 'Ticker / Símbolo',
     col_shares: 'Cantidad (Acciones)',

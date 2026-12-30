@@ -742,6 +742,7 @@ const en: Translation = {
     col_auto_eur: 'Auto (EUR)',
     col_not_available_simple: 'Not available (Simple position)',
     col_auto_buy: 'Auto (Sign / Buy)',
+    col_unnamed: 'Column {n}',
     col_isin: 'ISIN',
     col_ticker: 'Ticker / Symbol',
     col_shares: 'Quantity (Shares)',

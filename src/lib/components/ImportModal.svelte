@@ -663,7 +663,6 @@
 						{/each}
 					</div>
 				{/if}
-				<p class="broker-badge">CSV Universal ({$LL.import.subtitle_mapping()})</p>
 
 				<div class="import-guide">
 					<h3 class="guide-title">{$LL.import.guide_title()}</h3>
@@ -1207,7 +1206,6 @@
 		cursor: pointer;
 	}
 
-	.broker-badge,
 	.privacy-note {
 		margin: 0;
 		font-size: var(--texto-s);

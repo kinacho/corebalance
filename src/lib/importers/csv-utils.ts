@@ -186,7 +186,7 @@ export function parseCSVBlocks(text: string): CSVBlock[] {
 			rows = parsedRows.slice(headerRowIndex + 1);
 		} else {
 			const numCols = Math.max(...parsedRows.map(r => r.length));
-			headers = Array.from({ length: numCols }, (_, i) => `Columna ${i + 1}`);
+			headers = Array.from({ length: numCols }, (_, i) => cabeceraInventada(i));
 			rows = parsedRows;
 		}
 		
@@ -199,6 +199,12 @@ export function parseCSVBlocks(text: string): CSVBlock[] {
 	
 	return blocks;
 }
+
+/**
+ * El nombre de una columna que no trae el suyo. De él sale la huella con la que se recuerda un mapeo
+ * guardado, así que no se traduce aquí: lo hace `ColumnMapper.svelte` al pintarlo.
+ */
+export const cabeceraInventada = (indice: number) => `Columna ${indice + 1}`;
 
 /** Parsea el contenido completo del CSV a un array de filas detectando cabeceras de forma inteligente */
 export function parseCSV(text: string): { headers: string[]; rows: string[][]; delimiter: string } {

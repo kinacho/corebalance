@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { render, fireEvent } from '@testing-library/svelte';
 import { loadLocale } from '$lib/i18n/i18n-util.sync';
 import { setLocale } from '$lib/i18n/i18n-svelte';
-import { analyzeColumns, suggestMappingFromAnalysis } from '$lib/importers/csv-utils';
+import { analyzeColumns, parseCSV, suggestMappingFromAnalysis } from '$lib/importers/csv-utils';
 import ColumnMapper from './ColumnMapper.svelte';
 
 loadLocale('es');
@@ -67,5 +67,19 @@ describe('ColumnMapper.svelte', () => {
 		});
 
 		expect((container.querySelector('#col-isin') as HTMLSelectElement).value).toBe('3');
+	});
+
+	it('⚠️ una columna sin título se nombra en el idioma de la pantalla', () => {
+		const { headers, rows } = parseCSV('nada;hola\nnada;hola');
+		loadLocale('en');
+		setLocale('en');
+		try {
+			const { container } = render(ColumnMapper, { props: { ...PROPS, headers: [...headers, ' ', 'Notas'], rows } });
+			const opciones = [...container.querySelectorAll('#col-isin option')].map((o) => o.textContent);
+			expect(opciones.slice(1)).toEqual(['Column 1', 'Column 2', 'Column 3', 'Notas']);
+			expect([...container.querySelectorAll('th')].map((c) => c.textContent)).toEqual(opciones.slice(1));
+		} finally {
+			setLocale('es');
+		}
 	});
 });
