@@ -21,6 +21,7 @@ import DriftChart from "$lib/components/DriftChart.svelte";
   import CrisisSimulator from "$lib/components/CrisisSimulator.svelte";
   import PaypalDonation from "$lib/components/PaypalDonation.svelte";
 
+  import { hayCuentas } from "$lib/respuesta-del-mes";
   import { portfolio } from "$lib/stores/portfolio.svelte";
   import { ui } from "$lib/stores/ui.svelte";
 import { formatCompactCurrency } from "$lib/chart-format";
@@ -183,13 +184,8 @@ import { formatCompactCurrency } from "$lib/chart-format";
     import("$lib/components/DemoRibbon.svelte").then(m => DemoRibbon = m.default);
 
     /**
-     * El tour pide que se prepare un destino: pestaña, panel o plegado.
-     *
-     * ⚠️ **`abrir-mapas` no es un adorno.** Los mapas del detalle nacen plegados en
-     * escritorio y plegado es `display: none`, así que el paso que los explica medía
-     * una caja de **0×0** y el globo señalaba a la esquina. Medido paso a paso antes
-     * de arreglarlo. En móvil el plegado no existe —son carriles del carrusel— y esta
-     * línea no hace nada, que es lo correcto.
+     * El tutorial, la respuesta del mes y los arneses piden aquí que se abra algo: una
+     * pestaña o el panel de gestión.
      */
     const handleTourStep = (e: Event) => {
       const customEvent = e as CustomEvent;
@@ -203,11 +199,6 @@ import { formatCompactCurrency } from "$lib/chart-format";
 
       if (target === 'close-all') {
         showManageAssets = false;
-        return;
-      }
-
-      if (target === 'abrir-mapas') {
-        mapsOpen = true;
         return;
       }
 
@@ -463,7 +454,6 @@ import { formatCompactCurrency } from "$lib/chart-format";
                    ampliar uno reduce el otro. -->
               <div class="maps-row" id="maps-row">
                 <div
-                  id="tour-maps"
                   class="chart-box map-box"
                   class:is-wide={deviationExpanded}
                 >
@@ -600,7 +590,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
 
         <div class="footer-copyright">
           <p>© {new Date().getFullYear()} CoreBalance · {$LL.db.footer_made_with()}</p>
-          <p><button class="footer-link-btn" onclick={() => ui.showChangelog = true}>{$LL.db.changelog_trigger()}</button> · <button class="footer-link-btn" onclick={restartTour}>{$LL.db.tutorial_trigger()}</button></p>
+          <p><button class="footer-link-btn" onclick={() => ui.showChangelog = true}>{$LL.db.changelog_trigger()}</button>{#if hayCuentas(portfolio.respuestaDelMes)} · <button class="footer-link-btn" onclick={restartTour}>{$LL.db.tutorial_trigger()}</button>{/if}</p>
         </div>
       </footer>
     </main>

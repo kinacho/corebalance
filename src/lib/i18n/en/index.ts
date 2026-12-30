@@ -897,7 +897,7 @@ const en: Translation = {
     timing_period_note: 'Measured over the {days} days with real data, not annualised.',
     legal_disclaimer: '<strong>Legal Disclaimer:</strong> CoreBalance is a purely informative and educational tool. It does not constitute financial, investment, or tax advice. The data displayed may be subject to delays or inaccuracies. The developer is not responsible for any financial losses resulting from the use of this application. Always invest at your own risk.',
     footer_tagline: 'Your control center for smart and balanced asset management.',
-    changelog_trigger: 'v1.26.2',
+    changelog_trigger: 'v1.26.3',
     tutorial_trigger: 'Tutorial',
     footer_made_with: 'Made by and for index investors',
     reclassify_stocks: 'Individual Stocks',
@@ -1235,45 +1235,24 @@ const en: Translation = {
     btn_next: 'Next',
     btn_prev: 'Prev',
     btn_done: 'Done',
-    btn_done_startup: 'Let\'s go',
+    btn_start_mine: 'Start mine',
+    btn_keep_looking: 'Keep looking',
     steps: {
-      // Startup run: empty portfolio, the only goal is getting data in.
-      start_welcome: {
-        title: 'Your portfolio is empty',
-        description: 'Nothing you see has any data yet. Here is the short way to get it in: two steps.',
-      },
-      start_manage: {
-        title: 'It all starts here',
-        description: 'This button opens your portfolio settings: add assets, set how much each one should weigh, and import from your broker.',
-      },
-      start_import: {
-        title: 'Fastest route: your broker statement',
-        description: 'Upload the CSV from MyInvestor, DEGIRO, Trading 212 or Interactive Brokers and it fills itself in, average cost included. If you would rather do it by hand, "Search asset" is just above.',
-      },
-      // Full run: only when the panels have figures worth looking at.
-      summary: {
-        title: 'Your wealth, at a glance',
-        description: 'What you hold, what you have put in, and the difference between the two. Prices refresh on their own every 30 seconds.',
-      },
-      categories: {
-        title: 'Three portfolios, one strategy',
-        description: 'Core, conservative and individual shares. Each one carries its own target weights and its own drift, and rebalancing is worked out inside each one separately.',
-      },
-      rebalance: {
+      answer: {
         title: 'What to do this month',
-        description: 'The answer is at the top, in one sentence. Below are the two ways to get there: spreading what you put in, or moving what you already have. In Spain, moving money between investment funds is not taxed.',
+        description: 'Your portfolio, summed up in one sentence. The working is below, with a button to record it once you have done it.',
       },
-      maps: {
-        title: 'What you actually own',
-        description: 'This map colours each asset by how far it sits from its target. In the next panel, "What you actually own" opens your funds up: which regions and sectors you are really in, and whether two of them point at the same companies.',
+      why: {
+        title: 'Where that answer comes from',
+        description: 'Each bar is what an asset weighs today, and the line is what you wanted it to weigh. As long as the bar ends inside the band, there is nothing to do.',
+      },
+      yours: {
+        title: 'Now, with yours',
+        description: 'These are sample figures. To see your own, upload your broker statement as CSV or Excel, or add your funds by hand. Everything stays on this device, with no sign-up.',
       },
       manage: {
         title: 'When you want to change something',
-        description: 'From here you adjust target weights, add assets, switch on the transaction ledger or import from your broker. You can relaunch this tutorial any time from the footer.',
-      },
-      demo_exit: {
-        title: 'This is a sample portfolio',
-        description: 'The numbers you have seen are made up, so the dashboard has something to show. Leave the demo and build your own: it stays on this device, no account and no sign-up. You can relaunch this tutorial any time from the footer.',
+        description: 'This is where you add funds, decide how much each one should weigh and import your broker statement.',
       },
     },
   },
@@ -1297,6 +1276,15 @@ const en: Translation = {
     close_aria: 'Close modal',
     btn_understand: 'Got it',
     releases: {
+      v1_26_3: {
+        date: 'December 30, 2026',
+        badge: 'A three-step tutorial',
+        changes: [
+          '**The tutorial gets to the point.** What to do this month, where that answer comes from and how to start with your own portfolio. It opens by itself in the sample portfolio; in yours, it is in the footer.',
+          '**Leaving the sample portfolio puts the header back in place.** It stayed too low and cut off the first card.',
+          '**In English, the percentages in "Composition" use a decimal point.**'
+        ]
+      },
       v1_26_2: {
         date: 'December 30, 2026',
         badge: 'The importer, all in English',

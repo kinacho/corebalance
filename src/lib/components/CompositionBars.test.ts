@@ -129,4 +129,17 @@ describe('CompositionBars.svelte', () => {
 		expect(titles.some((t) => /\d/.test(t))).toBe(false);
 		(portfolio as { isPrivate: boolean }).isPrivate = false;
 	});
+
+	it('⚠️ en inglés los decimales van con punto', () => {
+		loadLocale('en');
+		setLocale('en');
+		try {
+			const { container } = render(CompositionBars, { props: { bandPp: 1 } });
+			const texto = container.textContent ?? '';
+			expect(texto).toContain('4.0 pp');
+			expect(texto.match(/\d,\d+\s*(%|pp)/g)).toBeNull();
+		} finally {
+			setLocale('es');
+		}
+	});
 });

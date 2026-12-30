@@ -3453,7 +3453,7 @@ type RootTranslation = {
 		 */
 		footer_tagline: string
 		/**
-		 * v​1​.​2​6​.​2
+		 * v​1​.​2​6​.​3
 		 */
 		changelog_trigger: string
 		/**
@@ -4802,77 +4802,41 @@ type RootTranslation = {
 		 */
 		btn_done: string
 		/**
-		 * V​a​m​o​s​ ​a​l​l​á
+		 * E​m​p​e​z​a​r​ ​l​a​ ​m​í​a
 		 */
-		btn_done_startup: string
+		btn_start_mine: string
+		/**
+		 * S​e​g​u​i​r​ ​m​i​r​a​n​d​o
+		 */
+		btn_keep_looking: string
 		steps: {
-			start_welcome: {
-				/**
-				 * T​u​ ​c​a​r​t​e​r​a​ ​e​s​t​á​ ​v​a​c​í​a
-				 */
-				title: string
-				/**
-				 * N​a​d​a​ ​d​e​ ​l​o​ ​q​u​e​ ​v​e​s​ ​t​i​e​n​e​ ​d​a​t​o​s​ ​t​o​d​a​v​í​a​.​ ​T​e​ ​e​n​s​e​ñ​o​ ​e​l​ ​c​a​m​i​n​o​ ​c​o​r​t​o​ ​p​a​r​a​ ​m​e​t​e​r​l​a​:​ ​s​o​n​ ​d​o​s​ ​p​a​s​o​s​.
-				 */
-				description: string
-			}
-			start_manage: {
-				/**
-				 * T​o​d​o​ ​e​m​p​i​e​z​a​ ​a​q​u​í
-				 */
-				title: string
-				/**
-				 * E​s​t​e​ ​b​o​t​ó​n​ ​a​b​r​e​ ​l​a​ ​g​e​s​t​i​ó​n​ ​d​e​ ​t​u​ ​c​a​r​t​e​r​a​:​ ​a​ñ​a​d​i​r​ ​a​c​t​i​v​o​s​,​ ​f​i​j​a​r​ ​c​u​á​n​t​o​ ​q​u​i​e​r​e​s​ ​q​u​e​ ​p​e​s​e​ ​c​a​d​a​ ​u​n​o​ ​e​ ​i​m​p​o​r​t​a​r​ ​d​e​s​d​e​ ​t​u​ ​b​r​ó​k​e​r​.
-				 */
-				description: string
-			}
-			start_import: {
-				/**
-				 * L​o​ ​m​á​s​ ​r​á​p​i​d​o​:​ ​t​u​ ​e​x​t​r​a​c​t​o​ ​d​e​l​ ​b​r​ó​k​e​r
-				 */
-				title: string
-				/**
-				 * S​u​b​e​ ​e​l​ ​C​S​V​ ​d​e​ ​M​y​I​n​v​e​s​t​o​r​,​ ​D​E​G​I​R​O​,​ ​T​r​a​d​i​n​g​ ​2​1​2​ ​o​ ​I​n​t​e​r​a​c​t​i​v​e​ ​B​r​o​k​e​r​s​ ​y​ ​s​e​ ​r​e​l​l​e​n​a​ ​s​o​l​o​,​ ​c​o​n​ ​e​l​ ​p​r​e​c​i​o​ ​m​e​d​i​o​ ​y​a​ ​c​a​l​c​u​l​a​d​o​.​ ​S​i​ ​p​r​e​f​i​e​r​e​s​ ​i​r​ ​a​ ​m​a​n​o​,​ ​«​B​u​s​c​a​r​ ​a​c​t​i​v​o​»​ ​e​s​t​á​ ​j​u​s​t​o​ ​e​n​c​i​m​a​.
-				 */
-				description: string
-			}
-			summary: {
-				/**
-				 * T​u​ ​p​a​t​r​i​m​o​n​i​o​,​ ​d​e​ ​u​n​ ​v​i​s​t​a​z​o
-				 */
-				title: string
-				/**
-				 * L​o​ ​q​u​e​ ​t​i​e​n​e​s​,​ ​l​o​ ​q​u​e​ ​h​a​s​ ​a​p​o​r​t​a​d​o​ ​y​ ​l​a​ ​d​i​f​e​r​e​n​c​i​a​ ​e​n​t​r​e​ ​l​a​s​ ​d​o​s​ ​c​o​s​a​s​.​ ​L​o​s​ ​p​r​e​c​i​o​s​ ​s​e​ ​a​c​t​u​a​l​i​z​a​n​ ​s​o​l​o​s​ ​c​a​d​a​ ​3​0​ ​s​e​g​u​n​d​o​s​.
-				 */
-				description: string
-			}
-			categories: {
-				/**
-				 * T​r​e​s​ ​c​a​r​t​e​r​a​s​,​ ​u​n​a​ ​e​s​t​r​a​t​e​g​i​a
-				 */
-				title: string
-				/**
-				 * P​r​i​n​c​i​p​a​l​,​ ​c​o​n​s​e​r​v​a​d​o​r​a​ ​y​ ​a​c​c​i​o​n​e​s​ ​i​n​d​i​v​i​d​u​a​l​e​s​.​ ​C​a​d​a​ ​u​n​a​ ​l​l​e​v​a​ ​s​u​s​ ​p​r​o​p​i​o​s​ ​p​e​s​o​s​ ​o​b​j​e​t​i​v​o​ ​y​ ​s​u​ ​d​e​s​v​i​a​c​i​ó​n​,​ ​y​ ​e​l​ ​r​e​b​a​l​a​n​c​e​o​ ​s​e​ ​c​a​l​c​u​l​a​ ​d​e​n​t​r​o​ ​d​e​ ​c​a​d​a​ ​u​n​a​ ​p​o​r​ ​s​e​p​a​r​a​d​o​.
-				 */
-				description: string
-			}
-			rebalance: {
+			answer: {
 				/**
 				 * L​o​ ​q​u​e​ ​t​o​c​a​ ​h​a​c​e​r​ ​e​s​t​e​ ​m​e​s
 				 */
 				title: string
 				/**
-				 * L​a​ ​r​e​s​p​u​e​s​t​a​ ​v​a​ ​a​r​r​i​b​a​,​ ​e​n​ ​u​n​a​ ​f​r​a​s​e​.​ ​D​e​b​a​j​o​ ​t​i​e​n​e​s​ ​l​o​s​ ​d​o​s​ ​c​a​m​i​n​o​s​:​ ​r​e​p​a​r​t​i​r​ ​l​o​ ​q​u​e​ ​a​p​o​r​t​a​s​,​ ​o​ ​m​o​v​e​r​ ​l​o​ ​q​u​e​ ​y​a​ ​t​i​e​n​e​s​.​ ​E​n​t​r​e​ ​f​o​n​d​o​s​ ​d​e​ ​i​n​v​e​r​s​i​ó​n​,​ ​m​o​v​e​r​l​o​ ​n​o​ ​t​r​i​b​u​t​a​ ​e​n​ ​E​s​p​a​ñ​a​.
+				 * T​u​ ​c​a​r​t​e​r​a​,​ ​r​e​s​u​m​i​d​a​ ​e​n​ ​u​n​a​ ​f​r​a​s​e​.​ ​D​e​b​a​j​o​ ​e​s​t​á​n​ ​l​a​s​ ​c​u​e​n​t​a​s​ ​y​ ​e​l​ ​b​o​t​ó​n​ ​p​a​r​a​ ​a​p​u​n​t​a​r​l​o​ ​c​u​a​n​d​o​ ​l​o​ ​h​a​y​a​s​ ​h​e​c​h​o​.
 				 */
 				description: string
 			}
-			maps: {
+			why: {
 				/**
-				 * Q​u​é​ ​t​i​e​n​e​s​ ​d​e​ ​v​e​r​d​a​d
+				 * D​e​ ​d​ó​n​d​e​ ​s​a​l​e​ ​e​s​a​ ​r​e​s​p​u​e​s​t​a
 				 */
 				title: string
 				/**
-				 * E​s​t​e​ ​m​a​p​a​ ​c​o​l​o​r​e​a​ ​c​a​d​a​ ​a​c​t​i​v​o​ ​s​e​g​ú​n​ ​l​o​ ​l​e​j​o​s​ ​q​u​e​ ​e​s​t​á​ ​d​e​ ​s​u​ ​o​b​j​e​t​i​v​o​.​ ​E​n​ ​e​l​ ​p​a​n​e​l​ ​s​i​g​u​i​e​n​t​e​,​ ​«​Q​u​é​ ​t​i​e​n​e​s​ ​d​e​ ​v​e​r​d​a​d​»​ ​a​b​r​e​ ​t​u​s​ ​f​o​n​d​o​s​ ​p​o​r​ ​d​e​n​t​r​o​:​ ​e​n​ ​q​u​é​ ​r​e​g​i​o​n​e​s​ ​y​ ​s​e​c​t​o​r​e​s​ ​e​s​t​á​s​ ​e​n​ ​r​e​a​l​i​d​a​d​,​ ​y​ ​s​i​ ​d​o​s​ ​d​e​ ​e​l​l​o​s​ ​a​p​u​n​t​a​n​ ​a​ ​l​a​s​ ​m​i​s​m​a​s​ ​e​m​p​r​e​s​a​s​.
+				 * C​a​d​a​ ​b​a​r​r​a​ ​e​s​ ​l​o​ ​q​u​e​ ​p​e​s​a​ ​h​o​y​ ​u​n​ ​a​c​t​i​v​o​,​ ​y​ ​l​a​ ​r​a​y​a​,​ ​l​o​ ​q​u​e​ ​t​ú​ ​q​u​e​r​í​a​s​ ​q​u​e​ ​p​e​s​a​r​a​.​ ​M​i​e​n​t​r​a​s​ ​l​a​ ​b​a​r​r​a​ ​a​c​a​b​e​ ​d​e​n​t​r​o​ ​d​e​ ​l​a​ ​f​r​a​n​j​a​,​ ​n​o​ ​h​a​c​e​ ​f​a​l​t​a​ ​t​o​c​a​r​ ​n​a​d​a​.
+				 */
+				description: string
+			}
+			yours: {
+				/**
+				 * A​h​o​r​a​,​ ​c​o​n​ ​l​a​ ​t​u​y​a
+				 */
+				title: string
+				/**
+				 * E​s​t​o​s​ ​n​ú​m​e​r​o​s​ ​s​o​n​ ​d​e​ ​e​j​e​m​p​l​o​.​ ​P​a​r​a​ ​v​e​r​ ​l​o​s​ ​t​u​y​o​s​,​ ​s​u​b​e​ ​e​l​ ​e​x​t​r​a​c​t​o​ ​d​e​ ​t​u​ ​b​r​ó​k​e​r​ ​e​n​ ​C​S​V​ ​o​ ​E​x​c​e​l​,​ ​o​ ​a​ñ​a​d​e​ ​t​u​s​ ​f​o​n​d​o​s​ ​a​ ​m​a​n​o​.​ ​T​o​d​o​ ​s​e​ ​q​u​e​d​a​ ​e​n​ ​e​s​t​e​ ​d​i​s​p​o​s​i​t​i​v​o​,​ ​s​i​n​ ​r​e​g​i​s​t​r​o​.
 				 */
 				description: string
 			}
@@ -4882,17 +4846,7 @@ type RootTranslation = {
 				 */
 				title: string
 				/**
-				 * D​e​s​d​e​ ​a​q​u​í​ ​a​j​u​s​t​a​s​ ​l​o​s​ ​p​e​s​o​s​ ​o​b​j​e​t​i​v​o​,​ ​a​ñ​a​d​e​s​ ​a​c​t​i​v​o​s​,​ ​a​c​t​i​v​a​s​ ​e​l​ ​l​i​b​r​o​ ​d​e​ ​o​p​e​r​a​c​i​o​n​e​s​ ​o​ ​i​m​p​o​r​t​a​s​ ​d​e​ ​t​u​ ​b​r​ó​k​e​r​.​ ​E​s​t​e​ ​t​u​t​o​r​i​a​l​ ​p​u​e​d​e​s​ ​r​e​l​a​n​z​a​r​l​o​ ​c​u​a​n​d​o​ ​q​u​i​e​r​a​s​ ​d​e​s​d​e​ ​e​l​ ​p​i​e​ ​d​e​ ​p​á​g​i​n​a​.
-				 */
-				description: string
-			}
-			demo_exit: {
-				/**
-				 * E​s​t​o​ ​e​s​ ​u​n​a​ ​c​a​r​t​e​r​a​ ​d​e​ ​e​j​e​m​p​l​o
-				 */
-				title: string
-				/**
-				 * L​o​s​ ​n​ú​m​e​r​o​s​ ​q​u​e​ ​h​a​s​ ​v​i​s​t​o​ ​s​o​n​ ​i​n​v​e​n​t​a​d​o​s​,​ ​p​a​r​a​ ​q​u​e​ ​e​l​ ​p​a​n​e​l​ ​t​e​n​g​a​ ​a​l​g​o​ ​q​u​e​ ​e​n​s​e​ñ​a​r​.​ ​S​a​l​ ​d​e​ ​l​a​ ​d​e​m​o​s​t​r​a​c​i​ó​n​ ​y​ ​m​o​n​t​a​ ​l​a​ ​t​u​y​a​:​ ​s​e​ ​q​u​e​d​a​ ​e​n​ ​e​s​t​e​ ​d​i​s​p​o​s​i​t​i​v​o​,​ ​s​i​n​ ​c​u​e​n​t​a​ ​n​i​ ​r​e​g​i​s​t​r​o​.​ ​E​s​t​e​ ​t​u​t​o​r​i​a​l​ ​s​e​ ​r​e​l​a​n​z​a​ ​c​u​a​n​d​o​ ​q​u​i​e​r​a​s​ ​d​e​s​d​e​ ​e​l​ ​p​i​e​ ​d​e​ ​p​á​g​i​n​a​.
+				 * A​q​u​í​ ​a​ñ​a​d​e​s​ ​f​o​n​d​o​s​,​ ​d​e​c​i​d​e​s​ ​c​u​á​n​t​o​ ​q​u​i​e​r​e​s​ ​q​u​e​ ​p​e​s​e​ ​c​a​d​a​ ​u​n​o​ ​e​ ​i​m​p​o​r​t​a​s​ ​e​l​ ​e​x​t​r​a​c​t​o​ ​d​e​ ​t​u​ ​b​r​ó​k​e​r​.
 				 */
 				description: string
 			}
@@ -4950,6 +4904,30 @@ type RootTranslation = {
 		 */
 		btn_understand: string
 		releases: {
+			v1_26_3: {
+				/**
+				 * 3​0​ ​d​e​ ​D​i​c​i​e​m​b​r​e​,​ ​2​0​2​6
+				 */
+				date: string
+				/**
+				 * U​n​ ​t​u​t​o​r​i​a​l​ ​d​e​ ​t​r​e​s​ ​p​a​s​o​s
+				 */
+				badge: string
+				changes: {
+					/**
+					 * *​*​E​l​ ​t​u​t​o​r​i​a​l​ ​v​a​ ​a​l​ ​g​r​a​n​o​.​*​*​ ​Q​u​é​ ​t​o​c​a​ ​h​a​c​e​r​ ​e​s​t​e​ ​m​e​s​,​ ​d​e​ ​d​ó​n​d​e​ ​s​a​l​e​ ​e​s​a​ ​r​e​s​p​u​e​s​t​a​ ​y​ ​c​ó​m​o​ ​e​m​p​e​z​a​r​ ​c​o​n​ ​t​u​ ​c​a​r​t​e​r​a​.​ ​S​a​l​e​ ​s​o​l​o​ ​e​n​ ​l​a​ ​c​a​r​t​e​r​a​ ​d​e​ ​e​j​e​m​p​l​o​;​ ​e​n​ ​l​a​ ​t​u​y​a​ ​l​o​ ​t​i​e​n​e​s​ ​e​n​ ​e​l​ ​p​i​e​ ​d​e​ ​p​á​g​i​n​a​.
+					 */
+					'0': string
+					/**
+					 * *​*​A​l​ ​s​a​l​i​r​ ​d​e​ ​l​a​ ​c​a​r​t​e​r​a​ ​d​e​ ​e​j​e​m​p​l​o​ ​l​a​ ​c​a​b​e​c​e​r​a​ ​v​u​e​l​v​e​ ​a​ ​s​u​ ​s​i​t​i​o​.​*​*​ ​S​e​ ​q​u​e​d​a​b​a​ ​d​e​s​c​o​l​g​a​d​a​ ​y​ ​c​o​r​t​a​b​a​ ​l​a​ ​p​r​i​m​e​r​a​ ​t​a​r​j​e​t​a​.
+					 */
+					'1': string
+					/**
+					 * *​*​E​n​ ​i​n​g​l​é​s​,​ ​l​o​s​ ​p​o​r​c​e​n​t​a​j​e​s​ ​d​e​ ​«​C​o​m​p​o​s​i​c​i​ó​n​»​ ​l​l​e​v​a​n​ ​p​u​n​t​o​ ​d​e​c​i​m​a​l​.​*​*
+					 */
+					'2': string
+				}
+			}
 			v1_26_2: {
 				/**
 				 * 3​0​ ​d​e​ ​D​i​c​i​e​m​b​r​e​,​ ​2​0​2​6
@@ -9687,7 +9665,7 @@ export type TranslationFunctions = {
 		 */
 		footer_tagline: () => LocalizedString
 		/**
-		 * v1.26.2
+		 * v1.26.3
 		 */
 		changelog_trigger: () => LocalizedString
 		/**
@@ -10907,77 +10885,41 @@ export type TranslationFunctions = {
 		 */
 		btn_done: () => LocalizedString
 		/**
-		 * Vamos allá
+		 * Empezar la mía
 		 */
-		btn_done_startup: () => LocalizedString
+		btn_start_mine: () => LocalizedString
+		/**
+		 * Seguir mirando
+		 */
+		btn_keep_looking: () => LocalizedString
 		steps: {
-			start_welcome: {
-				/**
-				 * Tu cartera está vacía
-				 */
-				title: () => LocalizedString
-				/**
-				 * Nada de lo que ves tiene datos todavía. Te enseño el camino corto para meterla: son dos pasos.
-				 */
-				description: () => LocalizedString
-			}
-			start_manage: {
-				/**
-				 * Todo empieza aquí
-				 */
-				title: () => LocalizedString
-				/**
-				 * Este botón abre la gestión de tu cartera: añadir activos, fijar cuánto quieres que pese cada uno e importar desde tu bróker.
-				 */
-				description: () => LocalizedString
-			}
-			start_import: {
-				/**
-				 * Lo más rápido: tu extracto del bróker
-				 */
-				title: () => LocalizedString
-				/**
-				 * Sube el CSV de MyInvestor, DEGIRO, Trading 212 o Interactive Brokers y se rellena solo, con el precio medio ya calculado. Si prefieres ir a mano, «Buscar activo» está justo encima.
-				 */
-				description: () => LocalizedString
-			}
-			summary: {
-				/**
-				 * Tu patrimonio, de un vistazo
-				 */
-				title: () => LocalizedString
-				/**
-				 * Lo que tienes, lo que has aportado y la diferencia entre las dos cosas. Los precios se actualizan solos cada 30 segundos.
-				 */
-				description: () => LocalizedString
-			}
-			categories: {
-				/**
-				 * Tres carteras, una estrategia
-				 */
-				title: () => LocalizedString
-				/**
-				 * Principal, conservadora y acciones individuales. Cada una lleva sus propios pesos objetivo y su desviación, y el rebalanceo se calcula dentro de cada una por separado.
-				 */
-				description: () => LocalizedString
-			}
-			rebalance: {
+			answer: {
 				/**
 				 * Lo que toca hacer este mes
 				 */
 				title: () => LocalizedString
 				/**
-				 * La respuesta va arriba, en una frase. Debajo tienes los dos caminos: repartir lo que aportas, o mover lo que ya tienes. Entre fondos de inversión, moverlo no tributa en España.
+				 * Tu cartera, resumida en una frase. Debajo están las cuentas y el botón para apuntarlo cuando lo hayas hecho.
 				 */
 				description: () => LocalizedString
 			}
-			maps: {
+			why: {
 				/**
-				 * Qué tienes de verdad
+				 * De dónde sale esa respuesta
 				 */
 				title: () => LocalizedString
 				/**
-				 * Este mapa colorea cada activo según lo lejos que está de su objetivo. En el panel siguiente, «Qué tienes de verdad» abre tus fondos por dentro: en qué regiones y sectores estás en realidad, y si dos de ellos apuntan a las mismas empresas.
+				 * Cada barra es lo que pesa hoy un activo, y la raya, lo que tú querías que pesara. Mientras la barra acabe dentro de la franja, no hace falta tocar nada.
+				 */
+				description: () => LocalizedString
+			}
+			yours: {
+				/**
+				 * Ahora, con la tuya
+				 */
+				title: () => LocalizedString
+				/**
+				 * Estos números son de ejemplo. Para ver los tuyos, sube el extracto de tu bróker en CSV o Excel, o añade tus fondos a mano. Todo se queda en este dispositivo, sin registro.
 				 */
 				description: () => LocalizedString
 			}
@@ -10987,17 +10929,7 @@ export type TranslationFunctions = {
 				 */
 				title: () => LocalizedString
 				/**
-				 * Desde aquí ajustas los pesos objetivo, añades activos, activas el libro de operaciones o importas de tu bróker. Este tutorial puedes relanzarlo cuando quieras desde el pie de página.
-				 */
-				description: () => LocalizedString
-			}
-			demo_exit: {
-				/**
-				 * Esto es una cartera de ejemplo
-				 */
-				title: () => LocalizedString
-				/**
-				 * Los números que has visto son inventados, para que el panel tenga algo que enseñar. Sal de la demostración y monta la tuya: se queda en este dispositivo, sin cuenta ni registro. Este tutorial se relanza cuando quieras desde el pie de página.
+				 * Aquí añades fondos, decides cuánto quieres que pese cada uno e importas el extracto de tu bróker.
 				 */
 				description: () => LocalizedString
 			}
@@ -11053,6 +10985,30 @@ export type TranslationFunctions = {
 		 */
 		btn_understand: () => LocalizedString
 		releases: {
+			v1_26_3: {
+				/**
+				 * 30 de Diciembre, 2026
+				 */
+				date: () => LocalizedString
+				/**
+				 * Un tutorial de tres pasos
+				 */
+				badge: () => LocalizedString
+				changes: {
+					/**
+					 * **El tutorial va al grano.** Qué toca hacer este mes, de dónde sale esa respuesta y cómo empezar con tu cartera. Sale solo en la cartera de ejemplo; en la tuya lo tienes en el pie de página.
+					 */
+					'0': () => LocalizedString
+					/**
+					 * **Al salir de la cartera de ejemplo la cabecera vuelve a su sitio.** Se quedaba descolgada y cortaba la primera tarjeta.
+					 */
+					'1': () => LocalizedString
+					/**
+					 * **En inglés, los porcentajes de «Composición» llevan punto decimal.**
+					 */
+					'2': () => LocalizedString
+				}
+			}
 			v1_26_2: {
 				/**
 				 * 30 de Diciembre, 2026

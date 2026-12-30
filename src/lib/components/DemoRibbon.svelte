@@ -6,10 +6,13 @@
   /**
    * La cinta y la cabecera se pegan las dos arriba, así que la cinta tapaba el logo y los
    * botones en cuanto se bajaba un poco. Lo pegajoso de debajo se coloca a partir de aquí.
+   *
+   * ⚠️ Al salir de la demo la cinta se va y su alto medido se queda: sin mirar `isDemo`, la cabecera
+   * seguía descolgada y cortaba la primera tarjeta hasta recargar.
    */
   let alto = $state(0);
   $effect(() => {
-    document.documentElement.style.setProperty('--alto-cinta', `${alto}px`);
+    document.documentElement.style.setProperty('--alto-cinta', `${portfolio.isDemo ? alto : 0}px`);
     return () => document.documentElement.style.removeProperty('--alto-cinta');
   });
 </script>

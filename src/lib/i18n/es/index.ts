@@ -918,7 +918,7 @@ const es = {
     timing_period_note: 'Medido sobre los {days:number} días con datos reales, sin anualizar.',
     legal_disclaimer: '<strong>Aviso Legal:</strong> CoreBalance es una herramienta puramente informativa y educativa. No constituye asesoramiento financiero, de inversión ni fiscal. Los datos mostrados pueden sufrir retrasos o ser inexactos. El desarrollador no se hace responsable de posibles pérdidas financieras derivadas del uso de esta aplicación. Invierte siempre bajo tu propia responsabilidad.',
     footer_tagline: 'Tu centro de mandos para una gestión de activos inteligente y equilibrada.',
-    changelog_trigger: 'v1.26.2',
+    changelog_trigger: 'v1.26.3',
     tutorial_trigger: 'Tutorial',
     footer_made_with: 'Hecho por y para inversores indexados',
     reclassify_stocks: 'Acciones Individuales',
@@ -1270,48 +1270,24 @@ const es = {
     btn_next: 'Siguiente',
     btn_prev: 'Anterior',
     btn_done: 'Listo',
-    btn_done_startup: 'Vamos allá',
+    btn_start_mine: 'Empezar la mía',
+    btn_keep_looking: 'Seguir mirando',
     steps: {
-      // Recorrido de arranque: cartera vacía, el único objetivo es meter datos.
-      start_welcome: {
-        title: 'Tu cartera está vacía',
-        description: 'Nada de lo que ves tiene datos todavía. Te enseño el camino corto para meterla: son dos pasos.',
-      },
-      start_manage: {
-        title: 'Todo empieza aquí',
-        description: 'Este botón abre la gestión de tu cartera: añadir activos, fijar cuánto quieres que pese cada uno e importar desde tu bróker.',
-      },
-      start_import: {
-        title: 'Lo más rápido: tu extracto del bróker',
-        description: 'Sube el CSV de MyInvestor, DEGIRO, Trading 212 o Interactive Brokers y se rellena solo, con el precio medio ya calculado. Si prefieres ir a mano, «Buscar activo» está justo encima.',
-      },
-      // Recorrido completo: solo cuando los paneles tienen cifras que mirar.
-      summary: {
-        title: 'Tu patrimonio, de un vistazo',
-        description: 'Lo que tienes, lo que has aportado y la diferencia entre las dos cosas. Los precios se actualizan solos cada 30 segundos.',
-      },
-      categories: {
-        title: 'Tres carteras, una estrategia',
-        description: 'Principal, conservadora y acciones individuales. Cada una lleva sus propios pesos objetivo y su desviación, y el rebalanceo se calcula dentro de cada una por separado.',
-      },
-      rebalance: {
+      answer: {
         title: 'Lo que toca hacer este mes',
-        description: 'La respuesta va arriba, en una frase. Debajo tienes los dos caminos: repartir lo que aportas, o mover lo que ya tienes. Entre fondos de inversión, moverlo no tributa en España.',
+        description: 'Tu cartera, resumida en una frase. Debajo están las cuentas y el botón para apuntarlo cuando lo hayas hecho.',
       },
-      maps: {
-        title: 'Qué tienes de verdad',
-        description: 'Este mapa colorea cada activo según lo lejos que está de su objetivo. En el panel siguiente, «Qué tienes de verdad» abre tus fondos por dentro: en qué regiones y sectores estás en realidad, y si dos de ellos apuntan a las mismas empresas.',
+      why: {
+        title: 'De dónde sale esa respuesta',
+        description: 'Cada barra es lo que pesa hoy un activo, y la raya, lo que tú querías que pesara. Mientras la barra acabe dentro de la franja, no hace falta tocar nada.',
+      },
+      yours: {
+        title: 'Ahora, con la tuya',
+        description: 'Estos números son de ejemplo. Para ver los tuyos, sube el extracto de tu bróker en CSV o Excel, o añade tus fondos a mano. Todo se queda en este dispositivo, sin registro.',
       },
       manage: {
         title: 'Cuando quieras cambiar algo',
-        description: 'Desde aquí ajustas los pesos objetivo, añades activos, activas el libro de operaciones o importas de tu bróker. Este tutorial puedes relanzarlo cuando quieras desde el pie de página.',
-      },
-      // Cierre del recorrido cuando lo que se está viendo es la cartera de ejemplo.
-      // En demo no existe el botón de gestionar —el `Header` lo esconde— y además no
-      // habría nada que gestionar: lo siguiente de verdad es salir y montar la tuya.
-      demo_exit: {
-        title: 'Esto es una cartera de ejemplo',
-        description: 'Los números que has visto son inventados, para que el panel tenga algo que enseñar. Sal de la demostración y monta la tuya: se queda en este dispositivo, sin cuenta ni registro. Este tutorial se relanza cuando quieras desde el pie de página.',
+        description: 'Aquí añades fondos, decides cuánto quieres que pese cada uno e importas el extracto de tu bróker.',
       },
     },
   },
@@ -1335,6 +1311,15 @@ const es = {
     close_aria: 'Cerrar modal',
     btn_understand: 'Entendido',
     releases: {
+      v1_26_3: {
+        date: '30 de Diciembre, 2026',
+        badge: 'Un tutorial de tres pasos',
+        changes: [
+          '**El tutorial va al grano.** Qué toca hacer este mes, de dónde sale esa respuesta y cómo empezar con tu cartera. Sale solo en la cartera de ejemplo; en la tuya lo tienes en el pie de página.',
+          '**Al salir de la cartera de ejemplo la cabecera vuelve a su sitio.** Se quedaba descolgada y cortaba la primera tarjeta.',
+          '**En inglés, los porcentajes de «Composición» llevan punto decimal.**'
+        ]
+      },
       v1_26_2: {
         date: '30 de Diciembre, 2026',
         badge: 'El importador, entero en inglés',

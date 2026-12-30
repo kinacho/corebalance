@@ -1,5 +1,6 @@
 /** Las versiones del historial, de la más nueva a la más vieja. */
 export const VERSIONES = [
+	'v1_26_3',
 	'v1_26_2',
 	'v1_26_1',
 	'v1_26_0',
@@ -67,7 +68,7 @@ function esAnterior(a: string, b: string): boolean {
 /**
  * Si toca enseñar las novedades.
  *
- * A quien entra por primera vez no: para esa persona todo es nuevo, y ya la recibe el tutorial.
+ * A quien entra por primera vez no: para esa persona todo es nuevo.
  *
  * @param vista la última que se le contó; `null` si nunca, que es también quien usaba la app antes
  *   de que esto existiera.

@@ -1,157 +1,159 @@
 import { test, expect, type Page } from '@playwright/test';
-import { sembrarCartera, CON_OBJETIVOS } from './util/cartera';
+import { abrirDemo, sembrarCartera, CON_OBJETIVOS } from './util/cartera';
 
 /**
- * Que cada parada del tutorial señale a algo que existe y se ve.
+ * Que el tutorial salga donde sirve, que cada parada se vea entera y que al acabar no quede nada
+ * por medio.
  *
- * ⚠️ **Existe porque falló en cuatro paradas de seis y nada se puso rojo.** El tour
- * avisaba al panel de lo que tenía que preparar con `onHighlightStarted`, que corre
- * **mientras** driver.js calcula el recuadro: Svelte aún no había aplicado el cambio,
- * así que se medía lo anterior. Medido paso a paso antes de arreglarlo:
- *
- * - `#tour-maps` en escritorio, **0×0**: los mapas nacen plegados y plegado es
- *   `display: none`.
- * - `#tour-maps` en móvil, en **y=1093**: existía, pero fuera de la pantalla.
- * - `#tour-import-csv`: driver.js ni lo encontraba y caía a su elemento de relleno.
- * - `#tour-manage-btn` **en demo**: no existe, porque `Header.svelte` lo esconde con
- *   `{#if !portfolio.isDemo}`. El último paso del recorrido de la demo señalaba al
- *   vacío.
- *
- * Ninguna de esas cuatro rompe nada: el tutorial avanza, el globo se dibuja y el
- * texto se lee. Solo señala al sitio equivocado, que es la clase de defecto que este
- * repo persigue — se ve perfectamente y no falla nunca.
- *
- * ⚠️ **Los dos controles negativos se corrieron, y este spec solo caza UNA de las dos
- * mitades del arreglo. Conviene saber cuál.**
- *
- * - Quitando la preparación del destino (que se abra el plegado de los mapas, que se
- *   despliegue el panel, que se cambie de pestaña) **falla, y nombra lo suyo**:
- *   `#tour-maps` a 0 px en escritorio, y el paso
- *   del CSV sin su botón.
- * - Quitando la **espera** a que el destino tenga caja antes de avanzar, **sigue en
- *   verde**. Y es esperable: este spec mide 600 ms después de cada cambio de paso, y
- *   para entonces el DOM se ha asentado solo. Lo que la espera protege es la carrera
- *   —un dispositivo lento, un componente que se carga tarde—, y un test de una carrera
- *   es un test intermitente. Se deja fuera a propósito.
- *
- * O sea: quien quite la espera de `prepararDestino` no se va a enterar por aquí. Queda
- * escrito porque es justo lo que este repo no quiere descubrir dos veces.
+ * ⚠️ **Que el recuadro asome en pantalla no basta.** La versión anterior de este fichero pedía eso y
+ * estaba en verde con la frase que se explicaba cortada bajo la cabecera, que es pegajosa y driver.js
+ * no la tiene en cuenta. Aquí se mide contra ella, y que el globo no tape lo que señala.
  */
+const globo = (page: Page) => page.locator('.driver-popover');
+const siguiente = (page: Page) => page.locator('.driver-popover-next-btn');
+const boton = (page: Page) => page.locator('.footer-link-btn', { hasText: 'Tutorial' });
+
+/** Lo que tarda en salir solo es un segundo; con el doble y pico, si no ha salido es que no sale. */
+const LO_QUE_TARDARIA = 2500;
 
 interface Parada {
-	progreso: string;
-	titulo: string;
-	id: string | null;
-	alto: number;
-	enPantalla: boolean;
+	que: string;
+	/** Píxeles de lo señalado que quedan bajo la cabecera, las pestañas o fuera de la ventana. */
+	cortado: number;
+	/** Parte de lo señalado que tapa el globo, de 0 a 1. */
+	tapado: number;
+	globoFuera: number;
+	/** Botones cuyo rótulo no cabe y parte en dos líneas. No crecen: tienen un alto mínimo. */
+	partidos: string[];
 }
 
-/**
- * Recorre el tutorial entero anotando cada parada.
- *
- * ⚠️ Espera a que **cambie el contador** antes de volver a medir. El avance es
- * asíncrono a propósito —prepara el destino y aguarda a que tenga caja—, así que
- * pulsar a intervalo fijo adelanta dos pasos y lee estados a medio camino: la
- * primera versión de esta sonda «encontró» un desorden que era suyo.
- */
-async function recorrerTutorial(page: Page, maxPasos = 8): Promise<Parada[]> {
-	const paradas: Parada[] = [];
-
-	for (let i = 0; i < maxPasos; i++) {
-		await page.waitForTimeout(600);
-		const p = await page.evaluate(() => {
-			const pop = document.querySelector('.driver-popover');
-			if (!pop) return null;
-			const act = document.querySelector('.driver-active-element');
-			const r = act?.getBoundingClientRect();
-			return {
-				progreso: pop.querySelector('.driver-popover-progress-text')?.textContent?.trim() ?? '',
-				titulo: pop.querySelector('.driver-popover-title')?.textContent?.trim() ?? '',
-				// El paso de bienvenida no tiene `element` a propósito: driver.js lo
-				// centra como modal y marca un elemento de relleno propio suyo.
-				id: act && act.id ? act.id : null,
-				alto: r ? Math.round(r.height) : 0,
-				enPantalla: !!r && r.height > 0 && r.top < window.innerHeight && r.bottom > 0
-			};
-		});
-		if (!p) break;
-		paradas.push(p);
-
-		const siguiente = page.locator('.driver-popover-next-btn');
-		if (!(await siguiente.count())) break;
-		const antes = p.progreso;
-		await siguiente.click();
-		for (let k = 0; k < 30; k++) {
-			await page.waitForTimeout(120);
-			const ahora = await page.evaluate(
-				() => document.querySelector('.driver-popover-progress-text')?.textContent?.trim() ?? ''
-			);
-			if (ahora !== antes) break;
-		}
-	}
-
-	return paradas;
-}
-
-/** Lo que se exige de una parada que dice señalar a algo. */
-function revisar(paradas: Parada[], minimo: number) {
-	expect(paradas.length, 'el tutorial no llegó a abrirse').toBeGreaterThanOrEqual(minimo);
-
-	const conAncla = paradas.filter((p) => p.id !== null);
-	/**
-	 * ⚠️ Sin esto el test no puede fallar por lo que importa: si un cambio dejara todas
-	 * las paradas sin ancla, el bucle de abajo no comprobaría nada y saldría verde.
-	 */
-	expect(
-		conAncla.length,
-		`ninguna parada señala a un elemento: ${paradas.map((p) => p.titulo).join(' · ')}`
-	).toBeGreaterThanOrEqual(minimo - 1);
-
-	for (const p of conAncla) {
-		expect(p.alto, `«${p.titulo}» señala a #${p.id}, que mide ${p.alto} px de alto`).toBeGreaterThan(0);
-		expect(p.enPantalla, `«${p.titulo}» señala a #${p.id}, que está fuera de la pantalla`).toBe(true);
-	}
-}
-
-test.describe('El tutorial señala a donde dice', () => {
-	for (const [nombre, viewport] of [
-		['escritorio', { width: 1280, height: 900 }],
-		['móvil', { width: 390, height: 844 }]
-	] as const) {
-		test(`⚠️ con cartera, las cinco paradas existen y se ven · ${nombre}`, async ({ page }) => {
-			await page.setViewportSize(viewport);
-			await sembrarCartera(page, CON_OBJETIVOS);
-			// `sembrarCartera` marca el tour como visto para que no estorbe; aquí es
-			// justo lo que se quiere probar.
-			await page.addInitScript(() => localStorage.removeItem('corebalance_tour_seen'));
-			await page.goto('/dashboard', { waitUntil: 'load' });
-			await page.locator('.metric-card').first().waitFor({ state: 'visible' });
-			await page.waitForTimeout(2200);
-
-			revisar(await recorrerTutorial(page), 5);
-		});
-	}
-
-	test('⚠️ con la cartera vacía, el paso del CSV encuentra su botón', async ({ page }) => {
-		await page.addInitScript(() => {
-			sessionStorage.setItem('bypassLanding', 'true');
-			localStorage.removeItem('corebalance_tour_seen');
-		});
-		await page.route('**/api/prices**', (r) =>
-			r.fulfill({ json: { prices: {}, timestamp: '2026-08-16T00:00:00.000Z', errors: [] } })
+const medir = (page: Page): Promise<Parada> =>
+	page.evaluate(() => {
+		const el = document.querySelector('.driver-active-element')!;
+		const r = el.getBoundingClientRect();
+		const g = document.querySelector('.driver-popover')!.getBoundingClientRect();
+		const techo = Math.max(
+			0,
+			...[...document.querySelectorAll('.demo-ribbon, .dashboard-header, .tabs-sticky-nav')]
+				.filter((p) => !p.contains(el))
+				.map((p) => p.getBoundingClientRect())
+				// Las pestañas solo tapan cuando están pegadas; más abajo son una sección más.
+				.filter((p) => p.height > 0 && p.top < 160 && p.top < r.top)
+				.map((p) => p.bottom)
 		);
-		await page.goto('/dashboard', { waitUntil: 'load' });
-		await page.waitForTimeout(2600);
-
-		const paradas = await recorrerTutorial(page, 4);
-		expect(paradas.length, 'el recorrido de arranque no se abrió').toBe(3);
-
-		/**
-		 * El paso del CSV es el que fallaba: `#tour-import-csv` vive dentro del panel de
-		 * gestión, que el propio tutorial abre. Antes se medía antes de que existiera.
-		 */
-		const csv = paradas[2];
-		expect(csv.id, `la última parada señala a #${csv.id}`).toBe('tour-import-csv');
-		expect(csv.alto, 'el botón de importar CSV no tiene caja').toBeGreaterThan(0);
+		const pegajoso = !!el.closest('.demo-ribbon, .dashboard-header');
+		const ancho = Math.min(r.right, g.right) - Math.max(r.left, g.left);
+		const alto = Math.min(r.bottom, g.bottom) - Math.max(r.top, g.top);
+		return {
+			que: el.id || el.className,
+			cortado: Math.max(0, pegajoso ? 0 : techo - r.top, -r.top, r.bottom - innerHeight),
+			tapado: (Math.max(0, ancho) * Math.max(0, alto)) / (r.width * r.height),
+			globoFuera: Math.max(0, -g.top, -g.left, g.bottom - innerHeight, g.right - innerWidth),
+			partidos: [...document.querySelectorAll<HTMLElement>('.driver-popover-navigation-btns button')]
+				.filter((b) => {
+					const texto = document.createRange();
+					texto.selectNodeContents(b);
+					return new Set([...texto.getClientRects()].map((c) => Math.round(c.top))).size > 1;
+				})
+				.map((b) => b.textContent!)
+		};
 	});
+
+/** Recorre hasta la última parada, midiendo cada una con el globo ya quieto. */
+async function recorrer(page: Page, esperadas: RegExp[]) {
+	for (const [i, que] of esperadas.entries()) {
+		await expect
+			.poll(async () => (await globo(page).count()) && (await medir(page)).que, { message: `parada ${i + 1}` })
+			.toMatch(que);
+		await page.waitForTimeout(600);
+		const p = await medir(page);
+		const donde = `parada ${i + 1}: ${JSON.stringify(p)}`;
+		expect(p.cortado, donde).toBeLessThanOrEqual(1);
+		expect(p.tapado, donde).toBeLessThan(0.05);
+		expect(p.globoFuera, donde).toBeLessThanOrEqual(1);
+		expect(p.partidos, donde).toEqual([]);
+		if (i < esperadas.length - 1) await siguiente(page).click();
+	}
+}
+
+const sinHaberloVisto = (page: Page) => page.addInitScript(() => localStorage.removeItem('corebalance_tour_seen'));
+
+for (const [nombre, viewport] of [
+	['escritorio', { width: 1280, height: 860 }],
+	['móvil', { width: 390, height: 844 }],
+	// Aquí el globo ya no cabe debajo de la respuesta: tiene que irse encima.
+	['móvil pequeño', { width: 375, height: 667 }]
+] as const) {
+	test(`⚠️ en la cartera de ejemplo sale solo y sus tres paradas se ven enteras · ${nombre}`, async ({ page }) => {
+		await page.setViewportSize(viewport);
+		await abrirDemo(page);
+		await recorrer(page, [/respuesta/, /block/, /tour-demo-exit/]);
+		// Quien siga mirando la demo sigue desde arriba: en el móvil acababa en el pie.
+		expect(await page.evaluate(() => scrollY)).toBe(0);
+
+		// «Empezar la mía» deja en el panel vacío y no en la portada, que es donde acaba «Salir de Demo».
+		await siguiente(page).click();
+		await expect(page.locator('#respuesta-del-mes')).toHaveText('Empieza por tus fondos');
+		await expect(globo(page)).toHaveCount(0);
+		await expect(page.locator('.driver-overlay')).toHaveCount(0);
+		expect(await page.evaluate(() => location.pathname)).toBe('/dashboard');
+		// Sin cinta, la cabecera sube: se quedaba descolgada y cortaba la primera tarjeta.
+		await expect.poll(async () => (await page.locator('.dashboard-header').boundingBox())!.y).toBe(0);
+	});
+}
+
+test('⚠️ a quien ya ha bajado un poco no le enseña la respuesta cortada', async ({ page }) => {
+	await page.setViewportSize({ width: 1280, height: 860 });
+	await abrirDemo(page);
+	// Dentro de la ventana y debajo de la cabecera: driver.js lo da por visible y no lo mueve.
+	await page.locator('#tour-que-hago .respuesta').evaluate((el) =>
+		window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 20, behavior: 'instant' })
+	);
+	const caja = async (que: string) => (await page.locator(que).boundingBox())!;
+	const cabecera = await caja('.dashboard-header');
+	expect((await caja('#tour-que-hago .respuesta')).y, 'empieza tapada').toBeLessThan(cabecera.y + cabecera.height);
+
+	await recorrer(page, [/respuesta/, /block/, /tour-demo-exit/]);
+});
+
+test('⚠️ irse con el tutorial abierto no lo deja encima de la portada', async ({ page }) => {
+	await abrirDemo(page);
+	await expect(globo(page)).toBeVisible();
+	await page.goBack();
+	await expect.poll(() => page.evaluate(() => location.pathname)).toBe('/');
+	await expect(globo(page)).toHaveCount(0);
+	await expect(page.locator('.driver-overlay')).toHaveCount(0);
+});
+
+test('⚠️ sin precios no hay respuesta que explicar, y no se da por visto', async ({ page }) => {
+	await abrirDemo(page, { conPrecios: false });
+	await page.waitForTimeout(LO_QUE_TARDARIA);
+	await expect(globo(page)).toHaveCount(0);
+	expect(await page.evaluate(() => localStorage.getItem('corebalance_tour_seen'))).toBeNull();
+});
+
+test('⚠️ con la cartera propia no sale solo: se pide en el pie', async ({ page }) => {
+	await sembrarCartera(page, CON_OBJETIVOS);
+	await sinHaberloVisto(page);
+	await page.goto('/dashboard');
+	await expect(boton(page)).toBeVisible();
+	await page.waitForTimeout(LO_QUE_TARDARIA);
+	await expect(globo(page)).toHaveCount(0);
+
+	await boton(page).click();
+	await recorrer(page, [/respuesta/, /block/, /tour-manage-btn/]);
+
+	// Lo señalado es el botón de verdad: pulsarlo cierra el tutorial y abre el panel.
+	await page.locator('#tour-manage-btn').click();
+	await expect(globo(page)).toHaveCount(0);
+	await expect(page.locator('.manage-panel')).toBeVisible();
+});
+
+test('⚠️ con la cartera vacía ni sale ni se ofrece: la pantalla ya dice por dónde empezar', async ({ page }) => {
+	await page.addInitScript(() => sessionStorage.setItem('bypassLanding', 'true'));
+	await page.goto('/dashboard');
+	await expect(page.locator('#respuesta-del-mes')).toHaveText('Empieza por tus fondos');
+	await page.waitForTimeout(LO_QUE_TARDARIA);
+	await expect(globo(page)).toHaveCount(0);
+	await expect(boton(page)).toHaveCount(0);
 });

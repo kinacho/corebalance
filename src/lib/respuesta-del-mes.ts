@@ -39,6 +39,13 @@ export type RespuestaDelMes =
 	| { tipo: 'fuera'; peor: Desviacion }
 	| { tipo: 'en-su-sitio'; peor: Desviacion };
 
+/**
+ * Si hay una respuesta con sus cuentas debajo, o todavía falta algo por poner. Es también cuándo el
+ * tutorial tiene algo que explicar.
+ */
+export const hayCuentas = (r: RespuestaDelMes): boolean =>
+	!['sin-activos', 'sin-participaciones', 'sin-precios', 'falta-precio', 'sin-objetivos'].includes(r.tipo);
+
 export interface Desviacion {
 	asset: Asset;
 	/** Puntos porcentuales, con signo: positivo es que pesa de más. */

@@ -48,12 +48,11 @@ test.describe('columna de herramientas', () => {
 		expect(await abiertos(page)).toEqual([]);
 	});
 
-	test('el tutorial sigue pudiendo abrir un panel desde fuera', async ({ page }) => {
+	test('un panel se puede abrir desde fuera', async ({ page }) => {
 		/*
-		 * ⚠️ Este camino es el que usan `OnboardingTour`, `scripts/contraste-vivo.mjs` y
-		 * `e2e/tema.spec.ts`. Al mover el estado al padre había que traducir el evento a
-		 * «pídele al padre que me abra», y si eso se rompe el tutorial señala cabeceras
-		 * plegadas y los guards de contraste miden cero por no haber mirado.
+		 * ⚠️ Este camino es el que usan `scripts/contraste-vivo.mjs` y `e2e/tema.spec.ts`. Al mover
+		 * el estado al padre había que traducir el evento a «pídele al padre que me abra», y si eso
+		 * se rompe los guards de contraste miden cero por no haber mirado.
 		 */
 		await page.evaluate(() =>
 			window.dispatchEvent(new CustomEvent('tour-step', { detail: { target: 'abrir-concentracion' } }))

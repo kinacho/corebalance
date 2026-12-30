@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { calculatePortfolioState, calculateRebalance } from './rebalance';
 import { calculateTaxAwareRebalance } from './traspaso';
-import { respuestaDelMes, type RespuestaDelMes } from './respuesta-del-mes';
+import { hayCuentas, respuestaDelMes, type RespuestaDelMes } from './respuesta-del-mes';
 import type { Asset, HoldingData, InstrumentType, PriceData, Transaction } from './types';
 
 /**
@@ -185,6 +185,20 @@ describe('en su sitio', () => {
 		expect((r as { compras: { asset: Asset }[] }).compras.map((c) => c.asset.ticker)).toEqual(['B']);
 		const dos = montar(EN_BANDA, { aportacion: 5000 }) as { compras: { importe: number }[] };
 		expect(dos.compras.map((c) => Math.round(c.importe))).toEqual([3700, 1300]);
+	});
+});
+
+describe('cuándo hay cuentas que enseñar', () => {
+	it('las hay en cuanto se puede calcular, toque hacer algo o no', () => {
+		expect(hayCuentas(montar(DESVIADOS))).toBe(true);
+		expect(hayCuentas(montar(EN_BANDA))).toBe(true);
+	});
+
+	it('⚠️ no las hay mientras falte algo: el tutorial explicaría una pantalla a medias', () => {
+		expect(hayCuentas(montar([]))).toBe(false);
+		expect(hayCuentas(montar(DESVIADOS, { hayPrecios: false }))).toBe(false);
+		expect(hayCuentas(montar(DESVIADOS.map((f, i) => (i ? f : { ...f, precio: null }))))).toBe(false);
+		expect(hayCuentas(montar(DESVIADOS.map((f) => ({ ...f, objetivo: 0 }))))).toBe(false);
 	});
 });
 
