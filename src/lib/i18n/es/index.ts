@@ -1046,7 +1046,6 @@ const es = {
   // Gráficos, común
   charts: {
     other_slices: 'Otros ({count:number})',
-    donut_aria: 'Gráfico de anillo con {count:number} porciones. Los valores están en la lista contigua.',
     expand: 'Ampliar',
     collapse: 'Reducir',
   },
@@ -1288,6 +1287,14 @@ const es = {
           '**Una respuesta arriba del todo.** Qué comprar, qué traspasar o si no hay que tocar nada, con el importe y el motivo.',
           '**Apuntar la aportación o el traspaso con un botón.** Se escribe en el libro con lo que hizo tu banco, y el mes siguiente ya cuenta con ello.',
           '**Cuánto haría falta** al mes para tener la cartera cuadrada en medio año.',
+          '**Cuándo vuelves a tu objetivo.** «Tu desviación, día a día» sigue más allá de hoy, aportando cada mes o traspasando. Puedes compartirlo como imagen, sin ningún importe.',
+          '**Dar de alta un fondo es una sola fila**: participaciones, coste medio y objetivo juntos.',
+          '**Cuadra con tu banco.** Escribe cuántas participaciones te dice y te señalamos qué operación explica la diferencia.',
+          '**Señala un fondo o una región** y se ilumina en los demás gráficos.',
+          '**Tu cartera, colgada en la cabecera.** En el ordenador, si se inclina es que algo pesa de más.',
+          '**Un aviso al mes en tu calendario**, para no tener que acordarte.',
+          '**Cerrar el panel de gestión guarda lo que has hecho.** Para deshacerlo está «Descartar cambios».',
+          '**La portada responde al primer toque.** En móviles lentos, los botones tardaban unos segundos en funcionar.',
           '**Menos cosas en pantalla.** Fuera el cambio del día, los donuts y los adornos que se movían al pasar por encima.'
         ]
       },

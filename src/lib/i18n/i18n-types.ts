@@ -3986,11 +3986,6 @@ type RootTranslation = {
 		 */
 		other_slices: RequiredParams<'count'>
 		/**
-		 * G​r​á​f​i​c​o​ ​d​e​ ​a​n​i​l​l​o​ ​c​o​n​ ​{​c​o​u​n​t​}​ ​p​o​r​c​i​o​n​e​s​.​ ​L​o​s​ ​v​a​l​o​r​e​s​ ​e​s​t​á​n​ ​e​n​ ​l​a​ ​l​i​s​t​a​ ​c​o​n​t​i​g​u​a​.
-		 * @param {number} count
-		 */
-		donut_aria: RequiredParams<'count'>
-		/**
 		 * A​m​p​l​i​a​r
 		 */
 		expand: string
@@ -4745,9 +4740,41 @@ type RootTranslation = {
 					 */
 					'2': string
 					/**
-					 * *​*​M​e​n​o​s​ ​c​o​s​a​s​ ​e​n​ ​p​a​n​t​a​l​l​a​.​*​*​ ​F​u​e​r​a​ ​e​l​ ​c​a​m​b​i​o​ ​d​e​l​ ​d​í​a​,​ ​l​o​s​ ​d​o​n​u​t​s​ ​y​ ​l​o​s​ ​a​d​o​r​n​o​s​ ​q​u​e​ ​s​e​ ​m​o​v​í​a​n​ ​a​l​ ​p​a​s​a​r​ ​p​o​r​ ​e​n​c​i​m​a​.
+					 * *​*​C​u​á​n​d​o​ ​v​u​e​l​v​e​s​ ​a​ ​t​u​ ​o​b​j​e​t​i​v​o​.​*​*​ ​«​T​u​ ​d​e​s​v​i​a​c​i​ó​n​,​ ​d​í​a​ ​a​ ​d​í​a​»​ ​s​i​g​u​e​ ​m​á​s​ ​a​l​l​á​ ​d​e​ ​h​o​y​,​ ​a​p​o​r​t​a​n​d​o​ ​c​a​d​a​ ​m​e​s​ ​o​ ​t​r​a​s​p​a​s​a​n​d​o​.​ ​P​u​e​d​e​s​ ​c​o​m​p​a​r​t​i​r​l​o​ ​c​o​m​o​ ​i​m​a​g​e​n​,​ ​s​i​n​ ​n​i​n​g​ú​n​ ​i​m​p​o​r​t​e​.
 					 */
 					'3': string
+					/**
+					 * *​*​D​a​r​ ​d​e​ ​a​l​t​a​ ​u​n​ ​f​o​n​d​o​ ​e​s​ ​u​n​a​ ​s​o​l​a​ ​f​i​l​a​*​*​:​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​,​ ​c​o​s​t​e​ ​m​e​d​i​o​ ​y​ ​o​b​j​e​t​i​v​o​ ​j​u​n​t​o​s​.
+					 */
+					'4': string
+					/**
+					 * *​*​C​u​a​d​r​a​ ​c​o​n​ ​t​u​ ​b​a​n​c​o​.​*​*​ ​E​s​c​r​i​b​e​ ​c​u​á​n​t​a​s​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​t​e​ ​d​i​c​e​ ​y​ ​t​e​ ​s​e​ñ​a​l​a​m​o​s​ ​q​u​é​ ​o​p​e​r​a​c​i​ó​n​ ​e​x​p​l​i​c​a​ ​l​a​ ​d​i​f​e​r​e​n​c​i​a​.
+					 */
+					'5': string
+					/**
+					 * *​*​S​e​ñ​a​l​a​ ​u​n​ ​f​o​n​d​o​ ​o​ ​u​n​a​ ​r​e​g​i​ó​n​*​*​ ​y​ ​s​e​ ​i​l​u​m​i​n​a​ ​e​n​ ​l​o​s​ ​d​e​m​á​s​ ​g​r​á​f​i​c​o​s​.
+					 */
+					'6': string
+					/**
+					 * *​*​T​u​ ​c​a​r​t​e​r​a​,​ ​c​o​l​g​a​d​a​ ​e​n​ ​l​a​ ​c​a​b​e​c​e​r​a​.​*​*​ ​E​n​ ​e​l​ ​o​r​d​e​n​a​d​o​r​,​ ​s​i​ ​s​e​ ​i​n​c​l​i​n​a​ ​e​s​ ​q​u​e​ ​a​l​g​o​ ​p​e​s​a​ ​d​e​ ​m​á​s​.
+					 */
+					'7': string
+					/**
+					 * *​*​U​n​ ​a​v​i​s​o​ ​a​l​ ​m​e​s​ ​e​n​ ​t​u​ ​c​a​l​e​n​d​a​r​i​o​*​*​,​ ​p​a​r​a​ ​n​o​ ​t​e​n​e​r​ ​q​u​e​ ​a​c​o​r​d​a​r​t​e​.
+					 */
+					'8': string
+					/**
+					 * *​*​C​e​r​r​a​r​ ​e​l​ ​p​a​n​e​l​ ​d​e​ ​g​e​s​t​i​ó​n​ ​g​u​a​r​d​a​ ​l​o​ ​q​u​e​ ​h​a​s​ ​h​e​c​h​o​.​*​*​ ​P​a​r​a​ ​d​e​s​h​a​c​e​r​l​o​ ​e​s​t​á​ ​«​D​e​s​c​a​r​t​a​r​ ​c​a​m​b​i​o​s​»​.
+					 */
+					'9': string
+					/**
+					 * *​*​L​a​ ​p​o​r​t​a​d​a​ ​r​e​s​p​o​n​d​e​ ​a​l​ ​p​r​i​m​e​r​ ​t​o​q​u​e​.​*​*​ ​E​n​ ​m​ó​v​i​l​e​s​ ​l​e​n​t​o​s​,​ ​l​o​s​ ​b​o​t​o​n​e​s​ ​t​a​r​d​a​b​a​n​ ​u​n​o​s​ ​s​e​g​u​n​d​o​s​ ​e​n​ ​f​u​n​c​i​o​n​a​r​.
+					 */
+					'10': string
+					/**
+					 * *​*​M​e​n​o​s​ ​c​o​s​a​s​ ​e​n​ ​p​a​n​t​a​l​l​a​.​*​*​ ​F​u​e​r​a​ ​e​l​ ​c​a​m​b​i​o​ ​d​e​l​ ​d​í​a​,​ ​l​o​s​ ​d​o​n​u​t​s​ ​y​ ​l​o​s​ ​a​d​o​r​n​o​s​ ​q​u​e​ ​s​e​ ​m​o​v​í​a​n​ ​a​l​ ​p​a​s​a​r​ ​p​o​r​ ​e​n​c​i​m​a​.
+					 */
+					'11': string
 				}
 			}
 			v1_25_0: {
@@ -9853,10 +9880,6 @@ export type TranslationFunctions = {
 		 */
 		other_slices: (arg: { count: number }) => LocalizedString
 		/**
-		 * Gráfico de anillo con {count} porciones. Los valores están en la lista contigua.
-		 */
-		donut_aria: (arg: { count: number }) => LocalizedString
-		/**
 		 * Ampliar
 		 */
 		expand: () => LocalizedString
@@ -10556,9 +10579,41 @@ export type TranslationFunctions = {
 					 */
 					'2': () => LocalizedString
 					/**
-					 * **Menos cosas en pantalla.** Fuera el cambio del día, los donuts y los adornos que se movían al pasar por encima.
+					 * **Cuándo vuelves a tu objetivo.** «Tu desviación, día a día» sigue más allá de hoy, aportando cada mes o traspasando. Puedes compartirlo como imagen, sin ningún importe.
 					 */
 					'3': () => LocalizedString
+					/**
+					 * **Dar de alta un fondo es una sola fila**: participaciones, coste medio y objetivo juntos.
+					 */
+					'4': () => LocalizedString
+					/**
+					 * **Cuadra con tu banco.** Escribe cuántas participaciones te dice y te señalamos qué operación explica la diferencia.
+					 */
+					'5': () => LocalizedString
+					/**
+					 * **Señala un fondo o una región** y se ilumina en los demás gráficos.
+					 */
+					'6': () => LocalizedString
+					/**
+					 * **Tu cartera, colgada en la cabecera.** En el ordenador, si se inclina es que algo pesa de más.
+					 */
+					'7': () => LocalizedString
+					/**
+					 * **Un aviso al mes en tu calendario**, para no tener que acordarte.
+					 */
+					'8': () => LocalizedString
+					/**
+					 * **Cerrar el panel de gestión guarda lo que has hecho.** Para deshacerlo está «Descartar cambios».
+					 */
+					'9': () => LocalizedString
+					/**
+					 * **La portada responde al primer toque.** En móviles lentos, los botones tardaban unos segundos en funcionar.
+					 */
+					'10': () => LocalizedString
+					/**
+					 * **Menos cosas en pantalla.** Fuera el cambio del día, los donuts y los adornos que se movían al pasar por encima.
+					 */
+					'11': () => LocalizedString
 				}
 			}
 			v1_25_0: {

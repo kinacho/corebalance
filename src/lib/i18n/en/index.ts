@@ -1025,7 +1025,6 @@ const en: Translation = {
   // Charts, shared
   charts: {
     other_slices: 'Other ({count})',
-    donut_aria: 'Doughnut chart with {count} slices. The values are in the list next to it.',
     expand: 'Expand',
     collapse: 'Shrink',
   },
@@ -1250,6 +1249,14 @@ const en: Translation = {
           '**One answer at the very top.** What to buy, what to transfer or whether to leave everything alone, with the amount and the reason.',
           '**Record a contribution or a transfer with one button.** It goes into the ledger with what your bank actually did, and next month already counts on it.',
           '**How much it would take** each month to have the portfolio on target in half a year.',
+          '**When you get back to your target.** “Your deviation, day by day” now goes past today, contributing every month or transferring. You can share it as an image, with no amounts on it.',
+          '**Adding a fund takes a single row**: units, average cost and target together.',
+          '**Match your bank.** Type how many units it says you have and we point at the transaction that explains the difference.',
+          '**Point at a fund or a region** and it lights up in the other charts.',
+          '**Your portfolio, hanging in the header.** On a computer, if it tilts, something weighs too much.',
+          '**A monthly reminder in your calendar**, so you do not have to remember.',
+          '**Closing the manage panel keeps what you did.** To undo it, there is “Discard changes”.',
+          '**The home page answers your first tap.** On slow phones the buttons took a few seconds to work.',
           '**Fewer things on screen.** The daily change, the donuts and the ornaments that moved on hover are gone.'
         ]
       },
