@@ -70,14 +70,14 @@
         <LanguageSwitcher />
       </div>
       {#if portfolio.user && portfolio.hasAnyHoldings}
-        <button class="btn-primary" onclick={() => goto('/dashboard')} aria-label={$LL.nav.aria_dashboard()}>
+        <button class="se-invierte btn-primary" onclick={() => goto('/dashboard')} aria-label={$LL.nav.aria_dashboard()}>
           {$LL.nav.dashboard()}
         </button>
       {:else}
         <button class="btn-demo" onclick={() => startDemo()} aria-label={$LL.nav.aria_demo()}>
           {$LL.nav.demo()}
         </button>
-        <button class="btn-primary" onclick={() => onStart()} aria-label={$LL.nav.aria_start_free()}>
+        <button class="se-invierte btn-primary" onclick={() => onStart()} aria-label={$LL.nav.aria_start_free()}>
           {$LL.nav.start_free()}
         </button>
       {/if}
@@ -112,14 +112,14 @@
         <LanguageSwitcher />
       </div>
       {#if portfolio.user && portfolio.hasAnyHoldings}
-        <button class="btn-primary w-full" onclick={() => { isMobileMenuOpen = false; goto('/dashboard'); }} aria-label={$LL.nav.aria_dashboard()}>
+        <button class="se-invierte btn-primary w-full" onclick={() => { isMobileMenuOpen = false; goto('/dashboard'); }} aria-label={$LL.nav.aria_dashboard()}>
           {$LL.nav.dashboard()}
         </button>
       {:else}
         <button class="btn-demo w-full" onclick={() => { isMobileMenuOpen = false; startDemo(); }} aria-label={$LL.nav.aria_demo()}>
           {$LL.nav.demo()}
         </button>
-        <button class="btn-primary w-full" onclick={() => { isMobileMenuOpen = false; onStart(); }} aria-label={$LL.nav.aria_start_free()}>
+        <button class="se-invierte btn-primary w-full" onclick={() => { isMobileMenuOpen = false; onStart(); }} aria-label={$LL.nav.aria_start_free()}>
           {$LL.nav.start_free()}
         </button>
       {/if}
@@ -143,16 +143,12 @@
   }
 
   .navbar.scrolled {
-    background: var(--bg-scrim);
-    backdrop-filter: blur(20px) saturate(160%);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    background: var(--bg-elevated);
     border-bottom: 1px solid var(--border-subtle);
   }
 
   @media (max-width: 768px) {
     .navbar.scrolled {
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
       background: var(--bg-elevated);
     }
   }
@@ -197,7 +193,7 @@
   }
 
   .brand-name {
-    font-size: 1.25rem;
+    font-size: var(--texto-xl);
     font-weight: 800;
     letter-spacing: -0.02em;
     color: var(--text-primary);
@@ -230,7 +226,7 @@
   .nav-links a {
     color: var(--text-muted);
     text-decoration: none;
-    font-size: 0.9rem;
+    font-size: var(--texto-m);
     font-weight: 500;
     letter-spacing: 0.01em;
     white-space: nowrap; /* SOLUCIÓN AL BUG: Impide totalmente que los textos se rompan en 2 líneas */
@@ -291,45 +287,34 @@
     }
   }
 
-  /* COLOR ORIGINAL RESTAURADO (Azul) con acabados más pulidos */
-  .btn-primary {
-    background: var(--accent-blue);
-    color: var(--text-on-accent);
-    border: none;
+  .btn-primary,
+  .btn-demo {
     padding: 0.6rem 1.35rem;
-    border-radius: 12px;
-    font-weight: 600;
-    font-size: 0.9rem;
+    border: 2px solid var(--text-primary);
+    border-radius: var(--radio-full);
+    font-weight: 700;
+    font-size: var(--texto-m);
     cursor: pointer;
-    transition: all 0.2s ease;
-    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+  }
+
+  .btn-primary {
+    background: var(--text-primary);
+    color: var(--bg-primary);
   }
 
   .btn-primary:hover {
-    filter: brightness(1.1);
-    transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
+    border-color: var(--accent-blue);
+    background: var(--accent-blue);
+    color: var(--text-on-accent);
   }
 
-  /* COLOR ORIGINAL RESTAURADO (Violeta semi-transparente) */
   .btn-demo {
-    background: rgba(139, 92, 246, 0.1);
-    color: var(--accent-violet-ink);
-    border: 1px solid rgba(139, 92, 246, 0.25);
-    padding: 0.6rem 1.35rem;
-    border-radius: 12px;
-    font-weight: 600;
-    font-size: 0.9rem;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    background: none;
+    color: var(--text-primary);
   }
 
   .btn-demo:hover {
-    background: rgba(139, 92, 246, 0.18);
-    color: var(--accent-violet-ink);
-    border-color: rgba(139, 92, 246, 0.45);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.15);
+    background: var(--bg-card-hover);
   }
 
   /* Hamburguesa Menú */
@@ -341,7 +326,7 @@
     height: 44px;
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    border-radius: 12px;
+    border-radius: var(--radio-m);
     cursor: pointer;
     z-index: 1010;
     transition: all 0.2s ease;
@@ -402,8 +387,6 @@
     width: 100%;
     height: calc(100vh - 72px);
     background: var(--bg-overlay);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
     z-index: 999;
     display: flex;
     flex-direction: column;
@@ -421,7 +404,7 @@
   .mobile-menu-links a {
     color: var(--text-secondary);
     text-decoration: none;
-    font-size: 1.15rem;
+    font-size: var(--texto-l);
     font-weight: 600;
     transition: color 0.2s ease;
     padding: 0.5rem 0;

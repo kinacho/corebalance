@@ -134,6 +134,14 @@ Este fichero decía que una segunda importación reemplazaba. **Era falso desde 
 - ⚠️ **El orden dentro del mismo día lo decide `src/lib/importers/orden.ts`, y es el mismo para el libro y para la vista previa.** Con una venta delante de su compra la posición se quedaba a cero; y dos criterios distintos enseñaban un número y escribían otro.
 - **La vista previa dice lo que tienes y lo que quedará.** Si al fichero le faltan compras antiguas, la fila sale desmarcada y se conserva lo tuyo.
 - ⚠️ **Lo vendido o traspasado entero entra como posición cerrada**, porque sin ella el gráfico dice que aquellos meses no había nada. Ver `.claude/rules/historico-y-rentabilidad.md`.
-- ⚠️ **Cerrar el panel de gestión con la X deshacía la importación entera**, después de leer «completado». Lo escrito desde el importador o el libro ya está confirmado allí. `ManageAssets.test.ts` lo fija con el store y el importador de verdad: cada pieza estaba bien por separado.
+- ⚠️ **Cerrar el panel de gestión con la X deshacía la importación entera**, después de leer «completado». Desde la 1.26.0 cerrar conserva siempre, se cierre como se cierre, y para deshacer hay un «Descartar cambios» que respeta lo que ya se confirmó en el importador o en el libro. `ManageAssets.test.ts` lo fija con el store y el importador de verdad.
 - **`src/lib/importers/fichero.ts` lee CSV, `.xlsx` y las tablas HTML que Inversis llama `.xls`.** El Excel binario antiguo se rechaza con su motivo.
 - **Barrido con 44 ficheros de unos veinte brókers**: ninguno revienta ni deja una cantidad, un coste o una fecha imposibles. MyInvestor, Inversis, DEGIRO (español e inglés), Trading 212 e Interactive Brokers se reconocen solos; los demás pasan por el mapeo de columnas. **Pendiente**: DEGIRO en portugués no se reconoce.
+
+#### Cuadrar con el banco (30-dic-2026)
+
+El caso de las 1.141,23 participaciones se encontró mirando la app al lado del extracto. `src/lib/cuadrar.ts` hace ese gesto: tecleas cuántas dice tu banco en la fila del activo y te dice qué operación explica la diferencia.
+
+- **La diferencia delata el error.** Si es justo el doble de una operación, está apuntada al revés; si es justo una operación, sobra o está repetida; si no es ninguna, falta algo, y se dice hacia qué lado.
+- ⚠️ **No corrige nada.** Señala la operación y abre el libro, con la cantidad que falta ya puesta. Quien sabe si esa orden existió es quien tiene el extracto.
+- ⚠️ **La holgura sale de los decimales tecleados**, porque unos bancos redondean y otros cortan: con «41,51» se perdona una centésima; con «10», nada. Una holgura fija perdonaría una acción entera o rechazaría un redondeo.

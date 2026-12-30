@@ -30,6 +30,7 @@ const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, loc
 
 await page.addInitScript((tema) => {
 	localStorage.setItem('corebalance_tour_seen', 'true');
+	localStorage.setItem('corebalance_version_vista', '999.0.0');
 	if (tema) localStorage.setItem('corebalance_theme', tema);
 }, TEMA);
 

@@ -142,14 +142,14 @@
 	}
 
 	.title {
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--text-primary);
 		margin: 0;
 	}
 
 	.subtitle {
-		font-size: 0.72rem;
+		font-size: var(--texto-xs);
 		color: var(--text-muted);
 		margin: 0.15rem 0 0 0;
 		line-height: 1.4;
@@ -170,7 +170,7 @@
 		padding: 7px;
 		background: var(--bg-card-hover);
 		border: 1px solid var(--border-subtle);
-		border-radius: 9px;
+		border-radius: var(--radio-m);
 		color: var(--text-muted);
 		cursor: pointer;
 		transition: all 0.18s ease;

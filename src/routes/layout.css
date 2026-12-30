@@ -74,12 +74,11 @@
 		 * fondo oscuro apenas se ve y da profundidad; sobre fondo claro sería una
 		 * mancha sucia, así que en claro es mucho más suave y con menos alcance.
 		 */
-		--mockup-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 24px 48px rgba(0, 0, 0, 0.6),
-			0 8px 16px rgba(0, 0, 0, 0.3);
 
 		--bg-elevated: #0f0f14;
 		--bg-scrim: rgba(5, 5, 10, 0.75);
-		--bg-overlay: rgba(15, 15, 20, 0.95);
+		--bg-overlay: #0f0f14;
+		--velo: rgba(13, 13, 18, 0.72);
 
 		/*
 		 * ⚠️ **La placa: la única superficie que se aleja de la página en la MISMA
@@ -160,6 +159,24 @@
 		--text-faint: #8a8aa3;
 
 		--border-subtle: rgba(255, 255, 255, 0.08);
+
+		/* La respuesta del mes: la única superficie invertida, clara sobre oscuro y al revés. */
+		/* El móvil: colores planos de taller, uno por pieza. No son estado ni categoría. */
+		--movil-1: #f04a37;
+		--movil-2: #4f7df5;
+		--movil-3: #f2f1ec;
+
+		/* Bloques de color plano de la portada. Iguales en los dos temas: llevan su propia tinta. */
+		--bloque-azul: #1f4fd8;
+		--bloque-rojo: #c62a1b;
+		--bloque-negro: #14141a;
+		--bloque-tinta: #ffffff;
+
+		--fuente-titular: 'Instrument Sans', 'Plus Jakarta Sans', system-ui, sans-serif;
+
+		--papel: #f2f1ec;
+		--tinta: #101014;
+		--tinta-suave: #4b4b57;
 
 		/*
 		 * El borde que WCAG 1.4.11 exige a 3:1: límites de controles interactivos,
@@ -245,6 +262,27 @@
 		 * usa esta variable en lugar de un `rem` suelto, y hereda el suelo.
 		 */
 		--text-micro: 0.6rem;
+
+		/*
+		 * La escala de letra y la de esquinas. Había 110 tamaños y 34 radios escritos a mano, que es
+		 * lo que hacía que cada panel pareciera de una web distinta. Un tamaño nuevo sale de aquí.
+		 */
+		--texto-xs: 0.7rem;
+		--texto-s: 0.78rem;
+		--texto-m: 0.875rem;
+		--texto-base: 1rem;
+		--texto-l: 1.15rem;
+		--texto-xl: 1.35rem;
+		--titulo-s: 1.6rem;
+		--titulo-m: 2rem;
+		--titulo-l: 2.5rem;
+		--titulo-xl: 3.2rem;
+
+		/* Etiqueta, control, tarjeta y píldora. */
+		--radio-s: 4px;
+		--radio-m: 8px;
+		--radio-l: 12px;
+		--radio-full: 999px;
 
 		/*
 		 * Los acentos son ahora los mismos tonos que `CATEGORY_COLORS` en
@@ -409,10 +447,7 @@
 		--bg-primary: #f4f4f9;
 
 		/*
-		 * Sólido, no translúcido como en oscuro. En oscuro la tarjeta deja pasar la
-		 * malla a propósito; en claro eso deja la superficie a merced del P&L del
-		 * día (ver `.background-mesh`) y con ella el contraste de todo lo que lleva
-		 * encima. `#ffffff` es además la superficie contra la que se validan las
+		 * Sólido, no translúcido como en oscuro: `#ffffff` es además la superficie contra la que se validan las
 		 * paletas de datos en claro, y para eso tiene que ser un valor y no un rango.
 		 */
 		--bg-card: #ffffff;
@@ -423,15 +458,13 @@
 		 * claro» sino blanco puro, igual que la tarjeta.
 		 */
 		--bg-card-hover: rgba(17, 17, 24, 0.05);
-		--mockup-shadow: 0 0 0 1px rgba(17, 17, 24, 0.05), 0 20px 40px rgba(17, 17, 24, 0.12),
-			0 6px 12px rgba(17, 17, 24, 0.06);
 		--bg-elevated: #ffffff;
 
 		/* Ver el docblock del tema oscuro: aquí la placa **baja**, que es lo que la
 		   separa de una tarjeta blanca en una página casi blanca. */
 		--surface-quiet: #e8eaf2;
 		--bg-scrim: rgba(244, 244, 249, 0.8);
-		--bg-overlay: rgba(255, 255, 255, 0.96);
+		--bg-overlay: #ffffff;
 
 		--card-shadow: 0 6px 20px rgba(17, 17, 24, 0.08);
 		--pill-shadow: 0 8px 20px rgba(17, 17, 24, 0.1), 0 0 0 1px rgba(17, 17, 24, 0.04) inset;
@@ -453,6 +486,14 @@
 		 * no va de texto.
 		 */
 		--border-subtle: rgba(17, 17, 24, 0.16);
+
+		--movil-1: #d62f1f;
+		--movil-2: #1f4fd8;
+		--movil-3: #14141a;
+
+		--papel: #14141a;
+		--tinta: #ffffff;
+		--tinta-suave: #c4c4d2;
 		--border-strong: #8a8aa0;
 		--track: rgba(17, 17, 24, 0.18);
 
@@ -528,18 +569,6 @@
 		padding-right: env(safe-area-inset-right);
 	}
 
-	.noise-overlay {
-		position: fixed;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		pointer-events: none;
-		opacity: 0.04;
-		z-index: 9999;
-		filter: url(#noiseFilter);
-	}
-
 	button, .asset-card, .tab-btn {
 		transition: 
 			background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
@@ -550,8 +579,22 @@
 			filter 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 	}
 
+	/*
+	 * Un botón que cambia tinta y fondo a la vez los cambia de golpe. Con la transición de arriba
+	 * la letra saltaba y el fondo tardaba: dos décimas de blanco sobre blanco.
+	 */
+	button.se-invierte {
+		transition: none;
+	}
+
 	.asset-card {
 		contain: layout style;
+	}
+
+	/* Tocado antes de que la página responda: se ha oído y se está en ello. */
+	button[aria-busy='true'] {
+		cursor: progress;
+		opacity: 0.6;
 	}
 
 	button:active:not(:disabled), .asset-card:active {
@@ -587,7 +630,7 @@
 	:focus-visible {
 		outline: 2px solid var(--border-strong) !important;
 		outline-offset: 2px !important;
-		border-radius: 4px;
+		border-radius: var(--radio-s);
 	}
 
 	/* Los controles que ya tienen su propio radio no deben perderlo al enfocarse. */
@@ -632,66 +675,6 @@
 		color: var(--text-primary);
 	}
 
-	.background-mesh {
-		position: fixed;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		background: 
-			radial-gradient(at 0% 0%, var(--bg-mesh-1, rgba(59, 130, 246, 0.22)) 0, transparent 50%), 
-			radial-gradient(at 50% 0%, var(--bg-mesh-2, rgba(139, 92, 246, 0.18)) 0, transparent 50%), 
-			radial-gradient(at 100% 0%, var(--bg-mesh-3, rgba(16, 185, 129, 0.15)) 0, transparent 50%), 
-			radial-gradient(at 0% 100%, var(--bg-mesh-4, rgba(59, 130, 246, 0.15)) 0, transparent 50%), 
-			radial-gradient(at 50% 100%, var(--bg-mesh-5, rgba(139, 92, 246, 0.18)) 0, transparent 50%), 
-			radial-gradient(at 100% 100%, var(--bg-mesh-6, rgba(245, 158, 11, 0.15)) 0, transparent 50%);
-		filter: blur(80px);
-		z-index: -1;
-		animation: meshFlow 25s ease-in-out infinite alternate;
-		pointer-events: none;
-		transition: --bg-mesh-1 2s ease, --bg-mesh-2 2s ease, --bg-mesh-3 2s ease, --bg-mesh-4 2s ease, --bg-mesh-5 2s ease, --bg-mesh-6 2s ease;
-		will-change: transform;
-	}
-
-	@media (max-width: 768px) {
-		.background-mesh {
-			filter: blur(40px);
-			opacity: 0.8;
-			animation-duration: 40s; /* Más lenta en móvil */
-		}
-	}
-
-	/*
-	 * ⚠️ **La malla y el ruido están calibrados para pintar sobre negro, y en claro
-	 * los mismos valores hacen otra cosa.** Los seis gradientes se mezclan sobre
-	 * `#05050a` a alfas de 0,15–0,22, que sobre blanco salen como tintes saturados
-	 * en vez de como una luz de fondo; y el grano del `feTurbulence`, que en oscuro
-	 * aclara, en claro oscurece y se come el contraste que acabamos de ganar.
-	 *
-	 * Se bajan los dos en lugar de reelegir seis colores: la malla es decoración y
-	 * el trabajo de esta tanda es el contraste, no el rediseño.
-	 */
-	:root[data-theme='light'] .background-mesh {
-		opacity: 0.4;
-	}
-
-	:root[data-theme='light'] .noise-overlay {
-		opacity: 0.02;
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.background-mesh {
-			animation: none;
-		}
-	}
-
-	@keyframes meshFlow {
-		0% { transform: scale(1) translate(0, 0); }
-		33% { transform: scale(1.15) translate(3%, 5%); }
-		66% { transform: scale(1.1) translate(-3%, 3%); }
-		100% { transform: scale(1.15) translate(0, 0); }
-	}
-
 	/* Shimmer Pro Effect */
 	.shimmer {
 		position: relative;
@@ -734,24 +717,6 @@
 
 	.market-dot.open {
 		background: var(--accent-green);
-		box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
-	}
-
-	.market-dot.open::after {
-		content: '';
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		border-radius: 50%;
-		background: var(--accent-green);
-		animation: pulse-dot 2.5s infinite;
-	}
-
-	@keyframes pulse-dot {
-		0% { transform: scale(1); opacity: 0.8; }
-		100% { transform: scale(3.5); opacity: 0; }
 	}
 
 	.market-dot.closed {
@@ -768,7 +733,8 @@
 		pointer-events: none;
 	}
 
-	.privacy-mode input:not(:focus):not(.no-privacy-blur) {
+	/* Solo las casillas con cifras: un nombre, un buscador o un deslizador de años no delatan nada. */
+	.privacy-mode input:is([type='number'], [inputmode='decimal'], .de-dinero):not(:focus):not(.no-privacy-blur) {
 		filter: blur(18px) grayscale(0.5);
 		transition: filter 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 		opacity: 0.6;
@@ -815,6 +781,7 @@
 	@media (max-width: 640px) {
 		:root {
 			--text-micro: 0.7rem;
+			--texto-xs: 0.75rem;
 		}
 	}
 
@@ -834,10 +801,10 @@
 	 * `a11y:contrast` pone rojo.
 	 */
 	.cifra {
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		padding: 0.25rem 0.6rem;
-		border-radius: 999px;
+		border-radius: var(--radio-full);
 		background: var(--tint-warn);
 		color: var(--accent-orange-ink);
 		white-space: nowrap;
@@ -847,6 +814,25 @@
 	.cifra.libre {
 		background: var(--tint-ok);
 		color: var(--accent-green-ink);
+	}
+
+	/*
+	 * Lo que se queda a oscuras cuando se señala algo en los mapas. El mismo en los dos
+	 * temas: va debajo de los rótulos, que son blancos en los dos.
+	 */
+	.velo {
+		fill: var(--velo);
+		transition: height 0.18s ease-out;
+	}
+
+	.celda {
+		cursor: pointer;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.velo {
+			transition: none;
+		}
 	}
 
 	.supuesto {
@@ -886,8 +872,6 @@
 	.bloque-cifra,
 	.bloque-pct,
 	.bloque-aportado-valor,
-	.mover-valor,
-	.mover-pct,
 	.aviso-coste {
 		font-variant-numeric: tabular-nums;
 	}

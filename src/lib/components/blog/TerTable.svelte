@@ -222,13 +222,13 @@
 	.ter-table {
 		margin: 2.5rem 0;
 		padding: 1.5rem;
-		border-radius: 18px;
+		border-radius: var(--radio-l);
 		border: 1px solid rgba(52, 211, 153, 0.22);
-		background: linear-gradient(135deg, rgba(52, 211, 153, 0.06) 0%, rgba(59, 130, 246, 0.03) 100%);
+		background: rgba(52, 211, 153, 0.06);
 	}
 
 	figcaption {
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		text-transform: uppercase;
 		letter-spacing: 0.08em;
@@ -244,13 +244,13 @@
 	table {
 		width: 100%;
 		border-collapse: collapse;
-		font-size: 0.92rem;
+		font-size: var(--texto-m);
 		min-width: 620px;
 	}
 
 	thead th {
 		text-align: left;
-		font-size: 0.78rem;
+		font-size: var(--texto-s);
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
 		color: var(--text-secondary);
@@ -262,7 +262,7 @@
 	.group th {
 		text-align: left;
 		padding: 1rem 0.75rem 0.4rem;
-		font-size: 0.72rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		text-transform: uppercase;
 		letter-spacing: 0.06em;
@@ -302,12 +302,12 @@
 	}
 
 	code {
-		font-size: 0.82rem;
+		font-size: var(--texto-s);
 		letter-spacing: 0.01em;
 		color: var(--text-secondary);
 		background: var(--bg-card-hover);
 		padding: 0.1rem 0.4rem;
-		border-radius: 5px;
+		border-radius: var(--radio-s);
 	}
 
 	tbody:last-child tr:last-child th,
@@ -322,7 +322,7 @@
 	}
 
 	.reading h4 {
-		font-size: 0.95rem;
+		font-size: var(--texto-base);
 		font-weight: 700;
 		color: var(--text-primary);
 		margin: 0 0 0.5rem;
@@ -330,14 +330,14 @@
 
 	.reading p {
 		margin: 0;
-		font-size: 0.95rem;
+		font-size: var(--texto-base);
 		line-height: 1.7;
 		color: var(--text-secondary);
 	}
 
 	.method {
 		margin-top: 1.25rem;
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 	}
 
 	.method summary {

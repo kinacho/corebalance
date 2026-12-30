@@ -56,15 +56,15 @@
   .demo-badge {
     background: rgba(255, 255, 255, 0.2);
     padding: 0.2rem 0.6rem;
-    border-radius: 6px;
-    font-size: 0.7rem;
+    border-radius: var(--radio-s);
+    font-size: var(--texto-xs);
     font-weight: 800;
     letter-spacing: 0.05em;
   }
 
   p {
     margin: 0;
-    font-size: 0.85rem;
+    font-size: var(--texto-m);
     flex: 1;
   }
 
@@ -73,15 +73,14 @@
     color: var(--accent-blue);
     border: none;
     padding: 0.35rem 0.75rem;
-    border-radius: 8px;
-    font-size: 0.75rem;
+    border-radius: var(--radio-m);
+    font-size: var(--texto-s);
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s ease;
   }
 
   .exit-demo-btn:hover {
-    transform: translateY(-1px);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   }
 

@@ -15,7 +15,10 @@ fs.mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1600, height: 1100 }, locale: 'es-ES' });
 
-await page.addInitScript(() => localStorage.setItem('corebalance_tour_seen', 'true'));
+await page.addInitScript(() => {
+	localStorage.setItem('corebalance_tour_seen', 'true');
+	localStorage.setItem('corebalance_version_vista', '999.0.0');
+});
 await page.goto(ORIGIN, { waitUntil: 'load' });
 await page.waitForLoadState('networkidle');
 await page.waitForTimeout(2500);
@@ -71,8 +74,7 @@ await abrir('abrir-projections');
 await shot('04-proyecciones', '#tour-projections');
 await abrir('abrir-crisis');
 await shot('05-crisis', '#tour-crisis');
-await abrir('abrir-rebalance');
-await shot('06-rebalanceo', '.sidebar');
+await shot('06-que-hago-ahora', '#tour-que-hago');
 
 await browser.close();
 console.log('capturas en', OUT);

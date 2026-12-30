@@ -1,11 +1,12 @@
 <script lang="ts">
+	import Icono from './Icono.svelte';
+	import IconoActivo from './IconoActivo.svelte';
 	import { onMount, onDestroy } from 'svelte';
 	import { bloquearScroll, desbloquearScroll } from '$lib/modal-lock';
 	import { portfolio } from '$lib/stores/portfolio.svelte';
 	import { ui } from '$lib/stores/ui.svelte';
 	import { focusTrap } from '$lib/actions/focusTrap';
 	import { LL } from '$lib/i18n/i18n-svelte';
-	import { ASSET_ICONS } from '$lib/constants';
 	import { nextAssetColor } from '$lib/asset-colors';
 	import type { Asset, AssetCategory, SearchResult } from '$lib/types';
 	import { resolveAssetIcon } from '$lib/asset-icon';
@@ -137,7 +138,7 @@
 				exchange: 'Manual'
 			})}
 	>
-		<span class="plus">➕</span> {$LL.search.btn_manual({ query: nombre })}
+		{$LL.search.btn_manual({ query: nombre })}
 	</button>
 {/snippet}
 
@@ -148,7 +149,7 @@
 	<div class="search-panel" use:focusTrap>
 		<div class="search-header">
 			<div class="search-title-row">
-				<span class="search-icon">🔍</span>
+				<span class="search-icon"><Icono nombre="buscar" /></span>
 				<div>
 					<h2 class="search-title">{$LL.search.title()}</h2>
 					<p class="search-subtitle">{$LL.search.subtitle({ category: categoryLabels[category] })}</p>
@@ -181,7 +182,7 @@
 		<div class="search-results">
 			{#if searchError}
 				<div class="search-error">
-					<span>⚠️</span> {searchError}
+					<Icono nombre="aviso" /> {searchError}
 				</div>
 			{:else if results.length > 0}
 				{#each results as result (result.ticker)}
@@ -193,7 +194,19 @@
 						disabled={alreadyAdded}
 					>
 						<div class="result-icon">
-							{resolveAssetIcon(result.ticker, result.name, result.type)}
+							<IconoActivo
+								asset={{
+									ticker: result.ticker,
+									name: result.name,
+									icon: resolveAssetIcon(result.ticker, result.name, result.type),
+									color: 'var(--text-muted)',
+									instrumentType: resolveInstrumentType(
+										result.ticker,
+										result.name,
+										result.quoteType ?? result.type
+									)
+								}}
+							/>
 						</div>
 						<div class="result-info">
 							<span class="result-name">{result.name}</span>
@@ -224,14 +237,12 @@
 				{/each}
 			{:else if query.length >= 2 && !searching}
 				<div class="search-empty">
-					<span class="empty-icon">📭</span>
 					<p>{$LL.search.no_results({ query })}</p>
 					<p class="empty-hint">{$LL.search.no_results_hint()}</p>
 					{@render altaManual()}
 				</div>
 			{:else}
 				<div class="search-hint">
-					<span class="hint-icon">💡</span>
 					<p>{$LL.search.hint_chars()}</p>
 					<p class="hint-examples">{$LL.search.hint_examples()}</p>
 
@@ -272,8 +283,6 @@
 		position: fixed;
 		inset: 0;
 		background: var(--bg-scrim);
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
 		border: none;
 		cursor: default;
 	}
@@ -284,10 +293,8 @@
 		max-width: 560px;
 		max-height: 75vh;
 		background: var(--bg-overlay);
-		backdrop-filter: blur(40px) saturate(200%);
-		-webkit-backdrop-filter: blur(40px) saturate(200%);
 		border: 1px solid var(--border-subtle);
-		border-radius: 24px;
+		border-radius: var(--radio-l);
 		overflow: hidden;
 		display: flex;
 		flex-direction: column;
@@ -315,18 +322,18 @@
 	}
 
 	.search-icon {
-		font-size: 1.5rem;
+		font-size: var(--titulo-s);
 	}
 
 	.search-title {
-		font-size: 1.1rem;
+		font-size: var(--texto-l);
 		font-weight: 700;
 		color: var(--text-primary);
 		margin: 0;
 	}
 
 	.search-subtitle {
-		font-size: 0.72rem;
+		font-size: var(--texto-xs);
 		color: var(--text-muted);
 		margin: 0;
 	}
@@ -334,7 +341,7 @@
 	.close-btn {
 		width: 36px;
 		height: 36px;
-		border-radius: 10px;
+		border-radius: var(--radio-m);
 		border: 1px solid var(--border-subtle);
 		background: var(--bg-card);
 		color: var(--text-muted);
@@ -370,9 +377,9 @@
 		padding: 0.75rem 2.5rem 0.75rem 2.25rem;
 		background: var(--bg-card-hover);
 		border: 1.5px solid color-mix(in srgb, var(--text-primary) 8%, transparent);
-		border-radius: 14px;
+		border-radius: var(--radio-m);
 		color: var(--text-primary);
-		font-size: 1rem;
+		font-size: var(--texto-base);
 		font-weight: 500;
 		outline: none;
 		transition: all 0.2s;
@@ -417,7 +424,7 @@
 		padding: 0.85rem 1rem;
 		background: transparent;
 		border: 1px solid transparent;
-		border-radius: 14px;
+		border-radius: var(--radio-m);
 		cursor: pointer;
 		transition: all 0.15s ease;
 		text-align: left;
@@ -439,16 +446,8 @@
 	}
 
 	.result-icon {
-		width: 40px;
-		height: 40px;
-		background: var(--bg-card-hover);
-		border: 1px solid var(--border-subtle);
-		border-radius: 10px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		font-size: 1.25rem;
 		flex-shrink: 0;
+		font-size: var(--texto-l);
 	}
 
 	.result-info {
@@ -458,7 +457,7 @@
 
 	.result-name {
 		display: block;
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		font-weight: 600;
 		color: var(--text-primary);
 		white-space: nowrap;
@@ -470,7 +469,7 @@
 		display: flex;
 		align-items: center;
 		gap: 0.35rem;
-		font-size: 0.68rem;
+		font-size: var(--texto-xs);
 		color: var(--text-muted);
 		margin-top: 0.15rem;
 		flex-wrap: wrap;
@@ -489,7 +488,7 @@
 	.result-type {
 		padding: 0.1rem 0.35rem;
 		background: rgba(99, 102, 241, 0.15);
-		border-radius: 4px;
+		border-radius: var(--radio-s);
 		color: var(--accent-violet-ink);
 		font-weight: 600;
 	}
@@ -503,10 +502,10 @@
 		align-items: center;
 		gap: 0.3rem;
 		padding: 0.4rem 0.8rem;
-		background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(59, 130, 246, 0.05));
+		background: rgba(59, 130, 246, 0.15);
 		border: 1px solid rgba(59, 130, 246, 0.3);
-		border-radius: 10px;
-		font-size: 0.72rem;
+		border-radius: var(--radio-m);
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		color: var(--accent-blue-ink);
 		white-space: nowrap;
@@ -515,9 +514,8 @@
 	}
 
 	.result-row:hover:not(.disabled) .add-badge {
-		background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(59, 130, 246, 0.1));
+		background: rgba(59, 130, 246, 0.25);
 		border-color: rgba(59, 130, 246, 0.5);
-		transform: translateY(-1px);
 		box-shadow: 0 6px 16px rgba(59, 130, 246, 0.2);
 	}
 
@@ -526,10 +524,10 @@
 		align-items: center;
 		gap: 0.3rem;
 		padding: 0.4rem 0.8rem;
-		background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0.05));
+		background: rgba(16, 185, 129, 0.15);
 		border: 1px solid rgba(16, 185, 129, 0.3);
-		border-radius: 10px;
-		font-size: 0.72rem;
+		border-radius: var(--radio-m);
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		color: var(--accent-green-ink);
 		white-space: nowrap;
@@ -557,11 +555,11 @@
 		justify-content: center;
 		gap: 0.5rem;
 		padding: 0.85rem;
-		background: linear-gradient(135deg, var(--accent-blue), var(--accent-blue));
+		background: var(--accent-blue);
 		border: none;
-		border-radius: 14px;
+		border-radius: var(--radio-m);
 		color: var(--text-on-accent);
-		font-size: 0.95rem;
+		font-size: var(--texto-base);
 		font-weight: 700;
 		cursor: pointer;
 		transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -569,9 +567,8 @@
 	}
 
 	.btn-done:hover {
-		transform: translateY(-2px);
 		box-shadow: 0 12px 25px rgba(59, 130, 246, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-		background: linear-gradient(135deg, #4f46e5, var(--accent-blue));
+		background: #4f46e5;
 	}
 
 	.btn-done:active {
@@ -585,19 +582,13 @@
 		color: var(--text-muted);
 	}
 
-	.empty-icon, .hint-icon {
-		font-size: 2rem;
-		display: block;
-		margin-bottom: 0.75rem;
-	}
-
 	.search-empty p, .search-hint p {
 		margin: 0;
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 	}
 
 	.empty-hint, .hint-examples {
-		font-size: 0.72rem !important;
+		font-size: var(--texto-xs) !important;
 		margin-top: 0.35rem !important;
 		opacity: 0.6;
 	}
@@ -608,9 +599,9 @@
 		padding: 0.75rem;
 		background: rgba(59, 130, 246, 0.05);
 		border: 1px dashed rgba(59, 130, 246, 0.3);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		color: var(--accent-blue-ink);
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		cursor: pointer;
 		transition: all 0.2s;
@@ -626,15 +617,11 @@
 		color: var(--text-primary);
 	}
 
-	.btn-manual-add .plus {
-		font-size: 1rem;
-	}
-
 	.search-error {
 		text-align: center;
 		padding: 1.5rem;
 		color: var(--state-negative);
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 	}
 
 	/* Scrollbar */

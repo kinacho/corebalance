@@ -1,16 +1,16 @@
 <script lang="ts">
+	import Icono from '$lib/components/Icono.svelte';
 	import Logo from '$lib/components/Logo.svelte';
   import { onMount } from "svelte";
   import Header from "$lib/components/Header.svelte";
   import PortfolioSection from "$lib/components/PortfolioSection.svelte";
   import PosicionesCerradas from "$lib/components/PosicionesCerradas.svelte";
   import HeroSummary from "$lib/components/HeroSummary.svelte";
-  import DonutChart from "$lib/components/DonutChart.svelte";
   import HistoryChart from "$lib/components/HistoryChart.svelte";
   import PendingEditsPanel from "$lib/components/PendingEditsPanel.svelte";
   import TimingCost from "$lib/components/TimingCost.svelte";
-  import RebalancePanel from "$lib/components/RebalancePanel.svelte";
-  import TaxAwareRebalance from "$lib/components/TaxAwareRebalance.svelte";
+  import Novedades from "$lib/components/Novedades.svelte";
+  import QueHagoAhora from "$lib/components/QueHagoAhora.svelte";
   import DeviationTreemap from "$lib/components/DeviationTreemap.svelte";
 import CompositionBars from "$lib/components/CompositionBars.svelte";
 import DriftChart from "$lib/components/DriftChart.svelte";
@@ -67,20 +67,6 @@ import { formatCompactCurrency } from "$lib/chart-format";
     }
   });
 
-  // Efecto para el tema dinámico
-  $effect(() => {
-    const mood = portfolio.moodColor;
-    const root = document.documentElement;
-
-    // Generar variantes del color de humor para el degradado
-    root.style.setProperty("--bg-mesh-1", `${mood}33`); // 20% opacidad
-    root.style.setProperty("--bg-mesh-2", "#6366f122");
-    root.style.setProperty("--bg-mesh-3", `${mood}22`);
-    root.style.setProperty("--bg-mesh-4", "#3b82f622");
-    root.style.setProperty("--bg-mesh-5", `${mood}22`);
-    root.style.setProperty("--bg-mesh-6", "#f59e0b11");
-  });
-
   // --- State ---
   let activeTab = $state<TabId>("assets");
 
@@ -90,8 +76,8 @@ import { formatCompactCurrency } from "$lib/chart-format";
    * ⚠️ Vive aquí y no dentro de cada panel porque es una decisión entre hermanos, y
    * porque es lo que acota el alto de la columna: `.sidebar` es `position: sticky` desde
    * hace tiempo y era decorativo, porque un elemento pegajoso más alto que la ventana no
-   * tiene recorrido. Con cinco acordeones independientes el peor caso era la **suma** de
-   * los cinco; ahora es el **mayor** de los cinco.
+   * tiene recorrido. Con acordeones independientes el peor caso era la **suma** de
+   * todos; ahora es el **mayor**.
    *
    * Arranca en `null` —todas cerradas, como hasta ahora— a propósito: abrir una por
    * defecto sube la columna en reposo unos 250 px y cambia lo que fotografían
@@ -99,11 +85,11 @@ import { formatCompactCurrency } from "$lib/chart-format";
    * cerrada ya informa.
    */
   let herramientaAbierta = $state<
-    "rebalance" | "tax" | "concentracion" | "projections" | "crisis" | null
+    "concentracion" | "projections" | "crisis" | null
   >(null);
 
   function alternarHerramienta(
-    id: "rebalance" | "tax" | "concentracion" | "projections" | "crisis",
+    id: "concentracion" | "projections" | "crisis",
     abrir: boolean,
   ) {
     herramientaAbierta = abrir ? id : null;
@@ -176,49 +162,16 @@ import { formatCompactCurrency } from "$lib/chart-format";
     }
   }
 
-  // --- Derived Data for Charts ---
-  const categoryChartData = $derived.by(() => {
-    const categories = [
-      {
-        name: `Core (${portfolio.targetLabel})`,
-        value: portfolio.portfolioState.totalCapital,
-        color: CATEGORY_COLORS.core,
-      },
-      {
-        name: $LL.db.reclassify_stocks(),
-        value: portfolio.stockState.totalCapital,
-        color: CATEGORY_COLORS.stocks,
-      },
-      {
-        name: $LL.db.reclassify_satellite(),
-        value: portfolio.satelliteState.totalCapital,
-        color: CATEGORY_COLORS.satellite,
-      },
-    ];
-    const filtered = categories.filter((c) => c.value > 0);
-    return {
-      labels: filtered.map((c) => c.name),
-      values: filtered.map((c) =>
-        portfolio.globalCapital > 0
-          ? (c.value / portfolio.globalCapital) * 100
-          : 0,
-      ),
-      colors: filtered.map((c) => c.color),
-    };
-  });
-
-  const coreActualChartData = $derived.by(() => {
-    const positions = portfolio.portfolioState.positions;
-    const total = portfolio.portfolioState.totalCapital;
-    const filtered = positions.filter((p: PortfolioPosition) => p.totalValue > 0);
-    return {
-      labels: filtered.map((p: PortfolioPosition) => p.asset.name),
-      values: filtered.map((p: PortfolioPosition) =>
-        total > 0 ? (p.totalValue / total) * 100 : 0,
-      ),
-      colors: filtered.map((p: PortfolioPosition) => p.asset.color),
-    };
-  });
+  /**
+   * Los paneles que no tienen nada que contar no se dibujan. Una cartera a medio poner enseñaba
+   * cinco cajas explicando por qué estaban vacías.
+   */
+  const hayValor = $derived(portfolio.globalCapital > 0);
+  const hayObjetivos = $derived(
+    [portfolio.portfolioState, portfolio.stockState, portfolio.satelliteState].some((e) =>
+      e.positions.some((p) => p.asset.targetWeight > 0),
+    ),
+  );
 
   // --- Lifecycle ---
   onMount(() => {
@@ -258,8 +211,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
         return;
       }
 
-      // Los dos paneles plegables se abren solos: escuchan `abrir-rebalance` y
-      // `abrir-tax`, que es donde vive su estado.
+      // Los paneles plegables se abren solos: escuchan su propio `abrir-…`.
 
       /**
        * ⚠️ **Solo ids de pestaña reales.** Antes se asignaba `activeTab = target` con
@@ -267,7 +219,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
        * dejar `activeTab` en un valor que no casa con ninguna: las tres secciones se
        * comparan con `!==`, así que **se ocultan todas a la vez** y la página se queda
        * en blanco bajo la cabecera. Lo provocó al primer intento el propio arreglo del
-       * tutorial —mandando `abrir-rebalance`, que no es una pestaña— y se vio midiendo
+       * tutorial —mandando un `abrir-…`, que no es una pestaña— y se vio midiendo
        * el paso: caja 0×0 donde debía haber un panel.
        */
       if (window.innerWidth < 1024 && DASHBOARD_TABS.some((t) => t.id === target)) {
@@ -328,10 +280,15 @@ import { formatCompactCurrency } from "$lib/chart-format";
   {@html `<script type="application/ld+json">${dashboardSchemaString}</script>`}
 </svelte:head>
 
+<Novedades />
+
 {#if portfolio.isInitialized}
 
   {#if showManageAssets && ManageAssets}
-    <ManageAssets onClose={() => (showManageAssets = false)} />
+    <!-- Cuelga fuera de .app-container: sin esto, el modo privado no llega al panel ni a lo que abre. -->
+    <div class:privacy-mode={portfolio.isPrivate}>
+      <ManageAssets onClose={() => (showManageAssets = false)} />
+    </div>
   {/if}
 
   <div class="app-container" class:privacy-mode={portfolio.isPrivate}>
@@ -353,7 +310,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
       <!-- Notifications Area -->
       {#if portfolio.error}
         <div class="error-banner" role="alert">
-          <span class="error-icon">⚠️</span>
+          <span class="error-icon"><Icono nombre="aviso" /></span>
           <div class="error-text">
             <strong>{$LL.db.error_connection_title()}</strong>
             <p>{portfolio.error}</p>
@@ -367,6 +324,9 @@ import { formatCompactCurrency } from "$lib/chart-format";
       <!-- Hero Stats Section -->
       <HeroSummary />
 
+      <!-- La respuesta del mes, fuera de las pestañas: es a lo que se viene. -->
+      <QueHagoAhora />
+
       <!-- Navigation (Mobile Only) -->
       <div bind:this={scrollAnchor}></div>
       <div class="tabs-sticky-nav" bind:this={tabsEl}>
@@ -379,8 +339,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
             >
               <!-- Iconos de trazo, no emojis: un emoji lo dibuja la fuente del
                    sistema, cambia de estilo en cada plataforma y no hereda el
-                   color del estado activo. Los `icon` de `DASHBOARD_TABS` siguen
-                   ahí porque los usa el tour. -->
+                   color del estado activo. -->
               <span class="tab-icon" aria-hidden="true">
                 {#if tab.id === "assets"}
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -412,10 +371,15 @@ import { formatCompactCurrency } from "$lib/chart-format";
         </nav>
       </div>
 
+      {#if portfolio.respuestaDelMes.tipo === 'sin-participaciones'}
+        <p class="aun-nada" class:tab-hidden={activeTab !== "charts"}>{$LL.db.charts_empty()}</p>
+      {/if}
+
       <!-- History Chart Section -->
       <section
         class="history-section"
         class:tab-hidden={activeTab !== "charts"}
+        class:sin-datos={!hayValor}
       >
         <div class="section-header">
           <h3 class="section-title">{$LL.db.chart_historic_title()}</h3>
@@ -429,6 +393,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
       <section
         class="desktop-charts-section"
         class:tab-hidden={activeTab !== "charts"}
+        class:sin-datos={!hayValor}
       >
         <div class="charts-row-card">
           <div class="charts-mobile-hint">
@@ -440,16 +405,11 @@ import { formatCompactCurrency } from "$lib/chart-format";
                Siempre montados como el resto, sin `{#if}`: el selector
                región/sector del mapa del subyacente perdería su estado en cada
                cambio de pestaña. -->
-          <div class="charts-grid">
+          <div class="charts-grid" class:una-columna={!hayObjetivos}>
             <!--
-              ⚠️ Aquí había tres donuts y ahora hay uno. «Estrategia actual» y
-              «Detalle global» eran los mismos activos con distinto denominador,
-              y con seis o más porciones el anillo no hacía ningún trabajo: nadie
-              lee 13,02 % contra 10,98 % de dos arcos, se lee de la leyenda —una
-              leyenda que además truncaba dos fondos de la misma gestora al mismo
-              texto—. Los sustituye `CompositionBars`, que además tiene sitio para
-              la marca del objetivo. El de categorías se queda: tres porciones es
-              justo donde un donut sí funciona.
+              ⚠️ Aquí hubo donuts y no vuelven: con seis porciones nadie lee 13,02 % contra
+              10,98 % de dos arcos, se lee de la leyenda. `CompositionBars` dice lo mismo con
+              sitio para el nombre entero y para la marca del objetivo.
             -->
             <div class="chart-box is-composition">
               <h4 class="chart-label">{$LL.db.composition_title()}</h4>
@@ -460,47 +420,20 @@ import { formatCompactCurrency } from "$lib/chart-format";
               </p>
               <CompositionBars />
             </div>
-            <div class="chart-box is-donuts">
-              <div class="donut-block">
-                <h4 class="chart-label">{$LL.db.chart_global_weight()}</h4>
-                <DonutChart
-                  data={categoryChartData}
-                  center={{
-                    label: $LL.dashboard.total_value_label(),
-                    // Compacto y no el importe exacto: el hueco tiene 119 px de
-                    // diámetro y `116.052,36 €` se sale por los dos lados. La cifra
-                    // al céntimo ya está en el hero, justo encima.
-                    value: formatCompactCurrency(portfolio.globalCapital, ui.baseCurrency),
-                    blur: true
-                  }}
-                />
-              </div>
-              {#if portfolio.portfolioState.totalCapital > 0 && coreActualChartData.labels.length > 0}
-                <div class="donut-block">
-                  <h4 class="chart-label">{`${$LL.db.reclassify_core()} (${portfolio.targetLabel})`}</h4>
-                  <DonutChart
-                    data={coreActualChartData}
-                    center={{
-                      label: $LL.db.chart_label_core(),
-                      value: formatCompactCurrency(portfolio.portfolioState.totalCapital, ui.baseCurrency),
-                      blur: true
-                    }}
-                  />
-                </div>
-              {/if}
-            </div>
             <!--
               La deriva: cuánto tiempo llevas fuera de banda. El mapa de
               desviación contesta esa pregunta para hoy; ésta la contesta para
               los últimos meses, que es lo que permite ver si los rebalanceos
               que hiciste sirvieron de algo.
             -->
-            <div class="chart-box is-drift">
-              <h4 class="chart-label">{$LL.db.drift_title()}</h4>
-              <p class="chart-sub">{$LL.db.drift_subtitle()}</p>
-              <LeccionDelPanel panel="drift" />
-              <DriftChart />
-            </div>
+            {#if hayObjetivos}
+              <div class="chart-box is-drift">
+                <h4 class="chart-label">{$LL.db.drift_title()}</h4>
+                <p class="chart-sub">{$LL.db.drift_subtitle()}</p>
+                <LeccionDelPanel panel="drift" />
+                <DriftChart />
+              </div>
+            {/if}
             <!--
               Los dos mapas, plegados en escritorio tras una sola línea. En
               móvil este envoltorio es `display: contents`, así que los dos
@@ -592,24 +525,11 @@ import { formatCompactCurrency } from "$lib/chart-format";
         -->
         <aside class="sidebar" class:tab-hidden={activeTab !== "rebalance"}>
           <!--
-            Grupo 1: lo que habla de TU dinero. Las tres sacan su cifra del store, así que
-            pueden afirmarla en la cabecera cerrada.
+            Grupo 1: lo que habla de TU dinero. Su cifra sale del store, así que puede
+            afirmarla en la cabecera cerrada.
           -->
           <section class="grupo">
             <h2 class="grupo-rotulo">{$LL.db.tools_group_portfolio()}</h2>
-
-            <RebalancePanel
-              result={portfolio.rebalanceResult}
-              contribution={portfolio.contribution}
-              onContributionChange={(val) => portfolio.updateContribution(val)}
-              abierto={herramientaAbierta === "rebalance"}
-              onAlternar={(abrir) => alternarHerramienta("rebalance", abrir)}
-            />
-
-            <TaxAwareRebalance
-              abierto={herramientaAbierta === "tax"}
-              onAlternar={(abrir) => alternarHerramienta("tax", abrir)}
-            />
 
             <!--
               El solapamiento de toda la cartera: qué parte del dinero acaba en la
@@ -661,14 +581,14 @@ import { formatCompactCurrency } from "$lib/chart-format";
                 class="footer-link-btn" 
                 onclick={() => { ui.supportType = 'bug'; ui.showSupportModal = true; }}
               >
-                <span class="link-icon">🪲</span> {$LL.footer.report_bug()}
+                {$LL.footer.report_bug()}
               </button>
               <span class="link-separator">•</span>
               <button 
                 class="footer-link-btn" 
                 onclick={() => { ui.supportType = 'contact'; ui.showSupportModal = true; }}
               >
-                <span class="link-icon">✉️</span> {$LL.footer.contact()}
+                {$LL.footer.contact()}
               </button>
             </div>
 
@@ -684,7 +604,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
         </div>
 
         <div class="footer-copyright">
-          <p>© {new Date().getFullYear()} CoreBalance · {$LL.db.footer_made_with()} · <button class="changelog-badge-btn" onclick={() => ui.showChangelog = true} title="Ver historial de cambios">{$LL.db.changelog_trigger()}</button> · <button class="tour-repeat-btn" onclick={restartTour} title="Repetir tutorial de bienvenida">{$LL.db.tutorial_trigger()}</button></p>
+          <p>© {new Date().getFullYear()} CoreBalance · {$LL.db.footer_made_with()} · <button class="changelog-badge-btn" onclick={() => ui.showChangelog = true}>{$LL.db.changelog_trigger()}</button> · <button class="tour-repeat-btn" onclick={restartTour}>{$LL.db.tutorial_trigger()}</button></p>
         </div>
       </footer>
     </main>
@@ -702,10 +622,10 @@ import { formatCompactCurrency } from "$lib/chart-format";
     background: rgba(59, 130, 246, 0.08);
     border: 1px solid rgba(59, 130, 246, 0.15);
     color: var(--accent-blue-ink);
-    font-size: 0.7rem;
+    font-size: var(--texto-xs);
     font-weight: 700;
     padding: 0.12rem 0.45rem;
-    border-radius: 100px;
+    border-radius: var(--radio-full);
     cursor: pointer;
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     margin-left: 0.35rem;
@@ -719,7 +639,6 @@ import { formatCompactCurrency } from "$lib/chart-format";
     background: rgba(59, 130, 246, 0.18);
     border-color: rgba(59, 130, 246, 0.35);
     color: var(--accent-blue-ink);
-    transform: translateY(-0.5px);
     box-shadow: 0 4px 10px rgba(59, 130, 246, 0.15);
   }
 
@@ -756,17 +675,17 @@ import { formatCompactCurrency } from "$lib/chart-format";
     padding: 1rem;
     background: rgba(239, 68, 68, 0.1);
     border: 1px solid rgba(239, 68, 68, 0.2);
-    border-radius: 14px;
+    border-radius: var(--radio-m);
     color: var(--state-negative);
   }
 
   .error-text strong {
     display: block;
-    font-size: 0.85rem;
+    font-size: var(--texto-m);
   }
   .error-text p {
     margin: 0;
-    font-size: 0.75rem;
+    font-size: var(--texto-s);
     opacity: 0.7;
   }
 
@@ -775,9 +694,9 @@ import { formatCompactCurrency } from "$lib/chart-format";
     padding: 0.5rem 0.85rem;
     background: rgba(239, 68, 68, 0.15);
     border: 1px solid rgba(239, 68, 68, 0.3);
-    border-radius: 10px;
+    border-radius: var(--radio-m);
     color: inherit;
-    font-size: 0.75rem;
+    font-size: var(--texto-s);
     font-weight: 700;
     cursor: pointer;
   }
@@ -811,11 +730,9 @@ import { formatCompactCurrency } from "$lib/chart-format";
     display: flex;
     gap: 0.35rem;
     background: var(--bg-overlay);
-    backdrop-filter: blur(24px) saturate(200%);
-    -webkit-backdrop-filter: blur(24px) saturate(200%);
     padding: 0.5rem;
     border: 1px solid var(--border-subtle);
-    border-radius: 24px;
+    border-radius: var(--radio-l);
     /*
      * La sombra va por token: negro al 50 % da profundidad sobre fondo oscuro y
      * una mancha sucia sobre claro, y el filete `inset` blanco al 5 % sobre una
@@ -833,10 +750,10 @@ import { formatCompactCurrency } from "$lib/chart-format";
     gap: 0.25rem;
     padding: 0.6rem 0.25rem;
     border: none;
-    border-radius: 14px;
+    border-radius: var(--radio-m);
     background: transparent;
     color: var(--text-faint);
-    font-size: 0.65rem;
+    font-size: var(--texto-xs);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.02em;
@@ -876,6 +793,17 @@ import { formatCompactCurrency } from "$lib/chart-format";
     flex-direction: column;
     gap: 2rem;
   }
+  /* Se oculta y no se desmonta, como las pestañas: los lienzos de Chart.js no se rehacen. */
+  .sin-datos {
+    display: none !important;
+  }
+
+  .aun-nada {
+    margin: 0;
+    font-size: var(--texto-m);
+    color: var(--text-muted);
+  }
+
   .tab-hidden {
     display: none;
   }
@@ -897,8 +825,13 @@ import { formatCompactCurrency } from "$lib/chart-format";
    * rótulo **más pequeño en escritorio** que en el teléfono. Mismo dibujo que los
    * `.section-heading` que ya había dentro de los paneles.
    */
+  /* El solapamiento no se dibuja sin empresas que cruzar, y su rótulo se quedaba solo. */
+  .grupo:has(> .grupo-rotulo:only-child) {
+    display: none;
+  }
+
   .grupo-rotulo {
-    font-size: 0.7rem;
+    font-size: var(--texto-xs);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -909,10 +842,8 @@ import { formatCompactCurrency } from "$lib/chart-format";
   .history-section {
     padding: 1.5rem;
     background: var(--bg-card);
-    backdrop-filter: blur(24px) saturate(200%);
-    -webkit-backdrop-filter: blur(24px) saturate(200%);
     border: 1px solid var(--border-subtle);
-    border-radius: 28px;
+    border-radius: var(--radio-l);
     margin-bottom: 2rem;
     box-shadow: var(--card-shadow);
   }
@@ -928,7 +859,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
 
   .section-title {
     margin: 0;
-    font-size: 0.95rem;
+    font-size: var(--texto-base);
     font-weight: 700;
     letter-spacing: -0.01em;
     color: var(--text-primary);
@@ -937,10 +868,8 @@ import { formatCompactCurrency } from "$lib/chart-format";
   .charts-row-card {
     padding: 1.5rem;
     background: var(--bg-card);
-    backdrop-filter: blur(24px) saturate(200%);
-    -webkit-backdrop-filter: blur(24px) saturate(200%);
     border: 1px solid var(--border-subtle);
-    border-radius: 28px;
+    border-radius: var(--radio-l);
     box-shadow: var(--card-shadow);
     margin-bottom: 1.5rem;
     overflow: visible;
@@ -949,7 +878,8 @@ import { formatCompactCurrency } from "$lib/chart-format";
   .charts-grid {
     display: grid;
     /* Cinco carriles: composición, donut de categorías, deriva y los dos mapas. */
-    grid-template-columns: repeat(5, 100%);
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
     gap: 0;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -983,7 +913,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
   }
 
   .chart-label {
-    font-size: 0.75rem;
+    font-size: var(--texto-s);
     color: var(--text-faint);
     text-transform: uppercase;
     margin: 0;
@@ -993,7 +923,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
 
   .chart-sub {
     margin: -0.6rem 0 0;
-    font-size: 0.72rem;
+    font-size: var(--texto-xs);
     color: var(--text-muted);
     text-align: center;
   }
@@ -1008,25 +938,12 @@ import { formatCompactCurrency } from "$lib/chart-format";
     text-align: left;
   }
 
-  .chart-box.is-donuts {
-    align-items: stretch;
-    gap: 2.25rem;
-  }
-
-  .donut-block {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    align-items: center;
-    width: 100%;
-  }
-
   .charts-mobile-hint {
     display: flex;
     justify-content: center;
     margin-bottom: 1rem;
     opacity: 0.5;
-    font-size: 0.65rem;
+    font-size: var(--texto-xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -1062,11 +979,9 @@ import { formatCompactCurrency } from "$lib/chart-format";
       border-bottom: 1px solid var(--border-subtle);
       border-radius: 0;
       box-shadow: none;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
     }
     .history-section .section-title {
-      font-size: 1.05rem;
+      font-size: var(--texto-base);
     }
     /*
      * En escritorio la fila de gráficos pierde su tarjeta.
@@ -1084,18 +999,15 @@ import { formatCompactCurrency } from "$lib/chart-format";
       border: 0;
       border-radius: 0;
       box-shadow: none;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
     }
     .charts-grid {
       /*
-       * Los tres paneles de un vistazo, en una sola fila y con el mismo peso
-       * visual: composición, categorías y deriva. Los carriles no son iguales
-       * porque no lo son sus contenidos —la composición es una lista con
-       * nombres de fondo, y con un tercio justo trunca «iShares Core MSCI W…»,
-       * que es exactamente el defecto por el que se quitaron los donuts—.
+       * Composición y deriva de un vistazo. Sin objetivos no hay deriva, y la
+       * composición se queda con la fila.
        */
-      grid-template-columns: 1.25fr 0.8fr 1.15fr;
+      grid-auto-flow: row;
+      grid-auto-columns: auto;
+      grid-template-columns: repeat(2, 1fr);
       gap: 2rem;
       overflow: visible;
       scroll-snap-type: none;
@@ -1119,6 +1031,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
     /* Un mapa ampliado ocupa la fila entera. Es lo que convierte «ampliar» en
        algo útil sin abrir ningún modal, y sigue valiendo con dos carriles: el
        otro mapa se va a la fila siguiente a su ancho completo. */
+    .una-columna > .is-composition,
     .map-box.is-wide {
       grid-column: 1 / -1;
     }
@@ -1171,7 +1084,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
       padding: 0.85rem 1.1rem;
       background: none;
       border: 1px dashed rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
+      border-radius: var(--radio-l);
       color: inherit;
       font: inherit;
       text-align: left;
@@ -1189,7 +1102,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
       outline-offset: 2px;
     }
     .maps-fold-title {
-      font-size: 0.78rem;
+      font-size: var(--texto-s);
       font-weight: 700;
       color: var(--text-secondary);
       flex-shrink: 0;
@@ -1197,7 +1110,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
     .maps-fold-sub {
       flex: 1;
       min-width: 0;
-      font-size: 0.72rem;
+      font-size: var(--texto-xs);
       color: var(--text-muted);
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1208,7 +1121,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
       align-items: center;
       gap: 0.3rem;
       flex-shrink: 0;
-      font-size: 0.72rem;
+      font-size: var(--texto-xs);
       font-weight: 700;
       color: var(--accent-blue-ink);
     }
@@ -1221,7 +1134,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
       transform: rotate(180deg);
     }
 
-    .desktop-charts-section {
+    .desktop-charts-section:not(.sin-datos) {
       display: block !important;
     }
   }
@@ -1287,17 +1200,14 @@ import { formatCompactCurrency } from "$lib/chart-format";
   }
 
   .footer-title {
-    font-size: 1.25rem;
+    font-size: var(--texto-xl);
     font-weight: 800;
     letter-spacing: -0.02em;
-    background: linear-gradient(to bottom, var(--text-primary), var(--text-muted));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--text-primary);
   }
 
   .footer-tagline {
-    font-size: 0.9rem;
+    font-size: var(--texto-m);
     color: var(--text-faint);
     line-height: 1.5;
     max-width: 400px;
@@ -1325,7 +1235,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
   }
 
   .footer-link-btn {
-    font-size: 0.8rem;
+    font-size: var(--texto-s);
     color: var(--text-faint);
     text-decoration: none;
     transition: all 0.2s ease;
@@ -1340,17 +1250,11 @@ import { formatCompactCurrency } from "$lib/chart-format";
 
   .footer-link-btn:hover {
     color: var(--accent-blue-ink);
-    transform: translateY(-1px);
   }
 
   .link-separator {
     color: var(--text-faint);
-    font-size: 0.8rem;
-  }
-
-  .link-icon {
-    font-size: 0.9rem;
-    opacity: 0.7;
+    font-size: var(--texto-s);
   }
 
   .footer-legal {
@@ -1358,12 +1262,12 @@ import { formatCompactCurrency } from "$lib/chart-format";
     max-width: 800px;
     padding: 1.5rem;
     background: var(--bg-card);
-    border-radius: 20px;
+    border-radius: var(--radio-l);
     border: 1px solid var(--border-subtle);
   }
 
   .footer-legal p {
-    font-size: 0.7rem;
+    font-size: var(--texto-xs);
     line-height: 1.6;
     color: var(--text-faint);
     margin: 0;
@@ -1371,7 +1275,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
   }
 
   .footer-copyright p {
-    font-size: 0.75rem;
+    font-size: var(--texto-s);
     font-weight: 600;
     color: var(--text-faint);
     margin: 0;
@@ -1381,10 +1285,10 @@ import { formatCompactCurrency } from "$lib/chart-format";
     background: rgba(16, 185, 129, 0.08);
     border: 1px solid rgba(16, 185, 129, 0.15);
     color: var(--accent-green-ink);
-    font-size: 0.7rem;
+    font-size: var(--texto-xs);
     font-weight: 700;
     padding: 0.12rem 0.45rem;
-    border-radius: 100px;
+    border-radius: var(--radio-full);
     cursor: pointer;
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
     margin-left: 0.35rem;
@@ -1398,7 +1302,6 @@ import { formatCompactCurrency } from "$lib/chart-format";
     background: rgba(16, 185, 129, 0.18);
     border-color: rgba(16, 185, 129, 0.35);
     color: var(--state-positive);
-    transform: translateY(-0.5px);
     box-shadow: 0 4px 10px rgba(16, 185, 129, 0.15);
   }
 
@@ -1421,7 +1324,8 @@ import { formatCompactCurrency } from "$lib/chart-format";
     .mobile-tabs {
       display: none;
     }
-    .tab-hidden {
+    /* Las pestañas son del móvil; lo que no tiene datos sigue sin dibujarse también aquí. */
+    .tab-hidden:not(.sin-datos) {
       display: block !important;
     }
 

@@ -2,7 +2,7 @@
 	import type { Snippet } from 'svelte';
 
 	/**
-	 * La concha de los cinco paneles de la columna de herramientas.
+	 * La concha de los paneles de la columna de herramientas.
 	 *
 	 * ⚠️ **Existe porque su CSS estaba escrito cinco veces y las divergencias no eran
 	 * cosméticas: eran exactamente las reglas que hacen falta para que quepa una cifra.**
@@ -27,7 +27,7 @@
 		onAlternar: (abrir: boolean) => void;
 		/**
 		 * Objetivo del evento `tour-step` que abre este panel desde fuera (por ejemplo
-		 * `abrir-rebalance`). Es la vía que usan `OnboardingTour`, `e2e/tema.spec.ts` y
+		 * `abrir-crisis`). Es la vía que usan `OnboardingTour`, `e2e/tema.spec.ts` y
 		 * `scripts/contraste-vivo.mjs` — un mecanismo que la app ya tiene, no un
 		 * enganche de test — y la única forma de medir el contenido de un panel plegado,
 		 * porque su cabecera es un `<button>` cuyo estado no se fuerza desde fuera.
@@ -125,7 +125,7 @@
 	.panel {
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
-		border-radius: 20px;
+		border-radius: var(--radio-l);
 		overflow: hidden;
 		transition: border-color 0.3s ease;
 		/*
@@ -168,7 +168,7 @@
 		align-items: center;
 		justify-content: center;
 		background: var(--bg-card-hover);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		color: var(--accent-blue-ink);
 	}
 
@@ -184,7 +184,7 @@
 	}
 
 	.panel-title {
-		font-size: 1rem;
+		font-size: var(--texto-base);
 		font-weight: 700;
 		color: var(--text-primary);
 		margin: 0;
@@ -192,7 +192,7 @@
 	}
 
 	.panel-subtitle {
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		color: var(--text-muted);
 		margin: 0.1rem 0 0 0;
 	}

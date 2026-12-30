@@ -285,7 +285,7 @@
 		margin: 0 0 2.75rem;
 		padding: 2.25rem 1.75rem 2.25rem;
 		border: 1px solid var(--border-subtle);
-		border-radius: 20px;
+		border-radius: var(--radio-l);
 		background: var(--surface-quiet);
 		overflow: hidden; /* recorta la barra contra la esquina redondeada */
 	}
@@ -316,7 +316,7 @@
 		margin-left: auto;
 		padding: 0.2rem 0.5rem;
 		border: 1px solid var(--tint-ok-line);
-		border-radius: 999px;
+		border-radius: var(--radio-full);
 		background: var(--tint-ok);
 		color: var(--accent-green-ink);
 	}
@@ -393,12 +393,12 @@
 	.leccion :global(.bloque) {
 		margin: 2.5rem 0;
 		padding: 1.4rem 1.5rem;
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		border: 1px solid var(--border-subtle);
 	}
 	.leccion :global(.bloque h2) {
 		margin: 0 0 0.9rem;
-		font-size: 0.78rem;
+		font-size: var(--texto-s);
 		font-weight: 800;
 		letter-spacing: 0.09em;
 		text-transform: uppercase;
@@ -457,7 +457,7 @@
 	/* Pie de las calculadoras embebidas. */
 	.leccion :global(.pie-calc) {
 		margin: -1rem 0 2rem;
-		font-size: 0.78rem;
+		font-size: var(--texto-s);
 		text-align: center;
 		color: var(--text-muted);
 	}
@@ -473,7 +473,7 @@
 	 * con la tipografía más apretada — y buena parte de «se lee soso» era eso, no color.
 	 */
 	.leccion :global(.markdown-body) {
-		font-size: 1.08rem;
+		font-size: var(--texto-l);
 		line-height: 1.78;
 	}
 	.leccion :global(.markdown-body h2) {
@@ -500,7 +500,7 @@
 	 */
 	.leccion :global(.markdown-body h3) {
 		margin: 2.25rem 0 0.6rem;
-		font-size: 1.18rem;
+		font-size: var(--texto-l);
 		font-weight: 700;
 		line-height: 1.35;
 		color: var(--text-primary);
@@ -518,7 +518,7 @@
 	.leccion :global(.markdown-body code) {
 		padding: 0.12em 0.36em;
 		border: 1px solid var(--border-subtle);
-		border-radius: 6px;
+		border-radius: var(--radio-s);
 		background: var(--bg-card-hover);
 		color: var(--text-primary);
 		font-size: 0.9em;
@@ -571,7 +571,7 @@
 		width: 100%;
 		border-collapse: collapse;
 		margin: 1.75rem 0;
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 	}
 	.leccion :global(.markdown-body th),
 	.leccion :global(.markdown-body td) {
@@ -580,7 +580,7 @@
 		text-align: left;
 	}
 	.leccion :global(.markdown-body thead th) {
-		font-size: 0.72rem;
+		font-size: var(--texto-xs);
 		text-transform: uppercase;
 		letter-spacing: 0.06em;
 		color: var(--text-muted);
@@ -589,7 +589,7 @@
 		margin: 1.75rem 0;
 		padding: 0.2rem 0 0.2rem 1.2rem;
 		border-left: 3px solid var(--accent-blue);
-		font-size: 1.08rem;
+		font-size: var(--texto-l);
 		line-height: 1.6;
 		color: var(--text-primary);
 	}
@@ -607,7 +607,7 @@
 		margin: 3.5rem 0 2rem;
 		padding: 1.6rem 1.5rem;
 		border: 1px solid var(--tint-ok-line);
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		background: var(--tint-ok);
 	}
 	.accion-eyebrow {
@@ -621,18 +621,18 @@
 	.accion-texto {
 		margin: 0 0 1.1rem;
 		/* Es la frase que se obedece: no puede ir al tamaño del cuerpo. */
-		font-size: 1.08rem;
+		font-size: var(--texto-l);
 		line-height: 1.55;
 		color: var(--text-primary);
 	}
 	.accion-cta {
 		display: inline-block;
 		padding: 0.7rem 1.15rem;
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		background: var(--accent-blue);
 		color: var(--text-on-accent);
 		font-weight: 700;
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		text-decoration: none;
 	}
 
@@ -640,7 +640,7 @@
 		margin: 2.5rem 0;
 	}
 	.extras h2 {
-		font-size: 0.95rem;
+		font-size: var(--texto-base);
 		text-transform: uppercase;
 		letter-spacing: 0.06em;
 		color: var(--text-muted);
@@ -657,7 +657,7 @@
 		padding: 0.6rem 0;
 	}
 	.fuentes {
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 	}
 
 	.vecinas {
@@ -679,7 +679,7 @@
 		gap: 0.3rem;
 		padding: 1rem 1.15rem;
 		border: 1px solid var(--border-subtle);
-		border-radius: 14px;
+		border-radius: var(--radio-m);
 		background: var(--bg-card);
 		box-shadow: var(--card-shadow);
 		text-decoration: none;
@@ -701,20 +701,20 @@
 	}
 	.vecina-titulo {
 		font-weight: 700;
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		line-height: 1.35;
 	}
 
 	.gratis {
 		padding: 1.25rem 1.4rem;
 		border: 1px dashed var(--border-subtle);
-		border-radius: 14px;
+		border-radius: var(--radio-m);
 		color: var(--text-muted);
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 	}
 	.gratis h2 {
 		margin: 0 0 0.6rem;
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		color: var(--text-primary);
 	}
 	.gratis ul {

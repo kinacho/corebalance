@@ -88,7 +88,7 @@
 	.etiqueta {
 		flex: none;
 		padding: 0.1rem 0.35rem;
-		border-radius: 5px;
+		border-radius: var(--radio-s);
 		background: var(--bg-card-hover);
 		text-transform: uppercase;
 		letter-spacing: 0.05em;

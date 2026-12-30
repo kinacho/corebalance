@@ -47,7 +47,7 @@
 	}
 
 	h2 {
-		font-size: 1.4rem;
+		font-size: var(--texto-xl);
 		font-weight: 800;
 		color: var(--text-primary);
 		letter-spacing: -0.02em;
@@ -56,7 +56,7 @@
 
 	.subtitle {
 		color: var(--text-muted);
-		font-size: 0.92rem;
+		font-size: var(--texto-m);
 		margin: 0 0 1.5rem;
 	}
 
@@ -75,7 +75,7 @@
 		gap: 0.4rem;
 		height: 100%;
 		padding: 1.25rem;
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		border: 1px solid var(--border-subtle);
 		background: var(--bg-card);
 		text-decoration: none;
@@ -83,27 +83,26 @@
 	}
 
 	a:hover {
-		transform: translateY(-3px);
 		border-color: rgba(59, 130, 246, 0.28);
 		background: var(--bg-card);
 	}
 
 	.item-title {
-		font-size: 1rem;
+		font-size: var(--texto-base);
 		font-weight: 700;
 		color: var(--text-primary);
 		line-height: 1.4;
 	}
 
 	.item-desc {
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		line-height: 1.55;
 		color: var(--text-muted);
 		flex-grow: 1;
 	}
 
 	.item-meta {
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		color: var(--accent-blue-ink);
 	}

@@ -3,6 +3,7 @@
 	import { onMount, onDestroy } from 'svelte';
 	import { bloquearScroll, desbloquearScroll } from '$lib/modal-lock';
 	import { LL } from '$lib/i18n/i18n-svelte';
+	import { VERSIONES } from '$lib/novedades';
 
 	let { onClose }: { onClose: () => void } = $props();
 
@@ -23,49 +24,6 @@
 			.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
 			.replace(/`([^`]+)`/g, '<code>$1</code>');
 	}
-
-	// Mapeo dinámico desde el diccionario de traducciones
-	const releaseVersions = [
-		'v1_25_0',
-		'v1_24_2',
-		'v1_24_1',
-		'v1_24_0',
-		'v1_23_2',
-		'v1_23_1',
-		'v1_23_0',
-		'v1_22_0',
-		'v1_21_0',
-		'v1_20_2',
-		'v1_20_1',
-		'v1_20_0',
-		'v1_19_1',
-		'v1_19_0',
-		'v1_18_0',
-		'v1_17_3',
-		'v1_17_2',
-		'v1_17_1',
-		'v1_17_0',
-		'v1_16_0',
-		'v1_15_0',
-		'v1_14_0',
-		'v1_13_0',
-		'v1_12_1',
-		'v1_12_0',
-		'v1_11_0',
-		'v1_10_0',
-		'v1_9_0',
-		'v1_8_1',
-		'v1_8_0',
-		'v1_7_0',
-		'v1_6_1',
-		'v1_6_0',
-		'v1_5_0',
-		'v1_4_0',
-		'v1_3_0',
-		'v1_2_0',
-		'v1_1_0',
-		'v1_0_0'
-	] as const;
 
 	const badgeColors: Record<string, string> = {
 		/**
@@ -168,6 +126,7 @@
 		 * entradas más abajo es lo que esta lista ya hace: lo que tiene que distinguirse es
 		 * una chapa de la de al lado.
 		 */
+		v1_26_0: '#0d9488',
 		v1_25_0: '#8b5cf6',
 		v1_24_2: '#8b5cf6',
 		v1_24_1: '#8b5cf6',
@@ -217,7 +176,7 @@
 	};
 
 	const releases = $derived(
-		releaseVersions.map((v) => {
+		VERSIONES.map((v) => {
 			const releaseData = $LL.changelog_modal.releases[v];
 			// 'changes' es un objeto directo, no una función (según i18n-types)
 			const changesObj = releaseData.changes;
@@ -248,7 +207,6 @@
 	<div class="changelog-container" onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="changelog-title" tabindex="-1">
 		<header class="changelog-header">
 			<div class="title-group">
-				<span class="changelog-icon">🚀</span>
 				<h2 id="changelog-title" class="changelog-title">{$LL.changelog_modal.title()}</h2>
 			</div>
 			<button class="close-btn" onclick={onClose} aria-label={$LL.changelog_modal.close_aria()}>✕</button>
@@ -293,8 +251,6 @@
 		position: fixed;
 		inset: 0;
 		background: var(--bg-scrim);
-		backdrop-filter: blur(12px);
-		-webkit-backdrop-filter: blur(12px);
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -308,10 +264,8 @@
 		max-width: 600px;
 		max-height: 80vh;
 		background: var(--bg-overlay);
-		backdrop-filter: blur(24px) saturate(200%);
-		-webkit-backdrop-filter: blur(24px) saturate(200%);
 		border: 1px solid var(--border-subtle);
-		border-radius: 20px;
+		border-radius: var(--radio-l);
 		box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(59, 130, 246, 0.05);
 		display: flex;
 		flex-direction: column;
@@ -343,12 +297,8 @@
 		gap: 0.65rem;
 	}
 
-	.changelog-icon {
-		font-size: 1.3rem;
-	}
-
 	.changelog-title {
-		font-size: 1.2rem;
+		font-size: var(--texto-l);
 		font-weight: 800;
 		color: var(--text-primary);
 		margin: 0;
@@ -358,7 +308,7 @@
 		background: transparent;
 		border: none;
 		color: var(--text-faint);
-		font-size: 1.2rem;
+		font-size: var(--texto-l);
 		cursor: pointer;
 		transition: all 0.2s;
 		width: 32px;
@@ -420,16 +370,16 @@
 	}
 
 	.version-label {
-		font-size: 1.15rem;
+		font-size: var(--texto-l);
 		font-weight: 800;
 		color: var(--text-primary);
 	}
 
 	.version-badge {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		padding: 0.15rem 0.4rem;
-		border-radius: 100px;
+		border-radius: var(--radio-full);
 	}
 
 	.timeline-dot {
@@ -445,7 +395,7 @@
 	.timeline-content-card {
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
-		border-radius: 14px;
+		border-radius: var(--radio-m);
 		padding: 1rem;
 		transition: all 0.2s;
 	}
@@ -460,7 +410,7 @@
 	}
 
 	.release-date {
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		color: var(--text-faint);
 	}
@@ -474,7 +424,7 @@
 	}
 
 	.changes-list li {
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		color: var(--text-secondary);
 		line-height: 1.4;
 	}
@@ -488,7 +438,7 @@
 		font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 		font-size: 0.92em;
 		padding: 0.05rem 0.3rem;
-		border-radius: 5px;
+		border-radius: var(--radio-s);
 		background: var(--bg-card-hover);
 		color: var(--text-primary);
 	}
@@ -506,9 +456,9 @@
 		background: var(--accent-blue);
 		color: var(--text-on-accent);
 		border: none;
-		border-radius: 10px;
+		border-radius: var(--radio-m);
 		font-weight: 700;
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		cursor: pointer;
 		transition: all 0.2s;
 		box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
@@ -516,7 +466,6 @@
 
 	.btn-primary:hover {
 		background: var(--accent-blue);
-		transform: translateY(-1px);
 		box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
 	}
 

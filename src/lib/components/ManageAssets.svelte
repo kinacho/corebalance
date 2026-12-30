@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Icono from './Icono.svelte';
+	import IconoActivo from './IconoActivo.svelte';
 	import { portfolio } from '$lib/stores/portfolio.svelte';
 	import { ui } from '$lib/stores/ui.svelte';
 	import type { Asset, AssetCategory, HoldingsMap, InstrumentType, Transaction } from '$lib/types';
@@ -12,9 +14,10 @@
 	import { indexKeyOf, INDICES } from '$lib/lookthrough';
 	import { focusTrap } from '$lib/actions/focusTrap';
 	import { LL } from '$lib/i18n/i18n-svelte';
-	import { onMount, onDestroy } from 'svelte';
+	import { onMount, onDestroy, tick } from 'svelte';
 	import { bloquearScroll, desbloquearScroll } from '$lib/modal-lock';
 	import AssetSearch from './AssetSearch.svelte';
+	import CamposDelFondo from './CamposDelFondo.svelte';
 	import ImportModal from './ImportModal.svelte';
 	import LedgerModal from './LedgerModal.svelte';
 	import PosicionesCerradas from './PosicionesCerradas.svelte';
@@ -30,6 +33,7 @@
 	let showImport = $state(false);
 	let showLedger = $state(false);
 	let ledgerAsset = $state<Asset | null>(null);
+	let proponerAlLibro = $state<Partial<Transaction> | undefined>();
 	let searchCategory = $state<AssetCategory>('core');
 	let editingAsset = $state<string | null>(null);
 	let editName = $state('');
@@ -43,13 +47,36 @@
 		.map(([key, definition]) => ({ key, name: definition.name }))
 		.sort((a, b) => a.name.localeCompare(b.name));
 
-	let originalState: {
-		core: Asset[];
-		satellite: Asset[];
-		stock: Asset[];
-		holdings: HoldingsMap;
-		transactions: Transaction[];
-	};
+	/** Cómo estaba todo al abrir. Los cambios se aplican al momento; esto es para poder descartarlos. */
+	let originalState = $state.raw(fotografiar());
+
+	function fotografiar() {
+		return {
+			core: $state.snapshot(portfolio.coreAssets) as Asset[],
+			satellite: $state.snapshot(portfolio.satelliteAssets) as Asset[],
+			stock: $state.snapshot(portfolio.stockAssets) as Asset[],
+			holdings: $state.snapshot(portfolio.holdings) as HoldingsMap,
+			transactions: $state.snapshot(portfolio.transactions) as Transaction[]
+		};
+	}
+
+	/** Solo lo que se toca aquí: el sondeo de precios también reescribe activos, y no es un cambio. */
+	const huella = (e: Pick<typeof originalState, 'core' | 'satellite' | 'stock' | 'holdings'>) =>
+		JSON.stringify([
+			[e.core, e.satellite, e.stock].map((lista) =>
+				lista.map((a) => [a.ticker, a.targetWeight, a.name, a.instrumentType, a.indexKey, a.manualInterestRate])
+			),
+			Object.entries(e.holdings).map(([t, h]) => [t, h.shares, h.avgCost])
+		]);
+	const hayCambios = $derived(
+		huella(originalState) !==
+			huella({
+				core: portfolio.coreAssets,
+				satellite: portfolio.satelliteAssets,
+				stock: portfolio.stockAssets,
+				holdings: portfolio.holdings
+			})
+	);
 
 	/**
 	 * El reparto de pesos vive en `$lib/weights`, no aquí. No es interfaz: decide los
@@ -68,27 +95,18 @@
 
 	onMount(() => {
 		bloquearScroll();
-		originalState = {
-			core: JSON.parse(JSON.stringify(portfolio.coreAssets)),
-			satellite: JSON.parse(JSON.stringify(portfolio.satelliteAssets)),
-			stock: JSON.parse(JSON.stringify(portfolio.stockAssets)),
-			holdings: JSON.parse(JSON.stringify(portfolio.holdings)),
-			transactions: $state.snapshot(portfolio.transactions) as Transaction[]
-		};
 	});
 
 	/**
-	 * Lo que se escribe desde el libro o el importador está confirmado allí, y «Cancelar» solo
+	 * Lo que se escribe desde el libro o el importador está confirmado allí, y «Descartar» solo
 	 * deshace lo de este panel.
-	 *
-	 * ⚠️ **Cerrar el panel con la X deshacía la importación entera.** La X es cancelar, y cancelar
-	 * vuelve a la foto de cuando se abrió: importabas, leías «completado», cerrabas y no había nada.
 	 *
 	 * `ticker` limita qué activo recién añadido se da por bueno; sin él, todos.
 	 */
 	function consolidar(ticker?: string) {
+		registrarAjustes();
 		const borrados = Object.entries(originalState.holdings).filter(([t]) => !portfolio.hasAsset(t));
-		originalState.holdings = {
+		const holdings = {
 			...Object.fromEntries(borrados),
 			...($state.snapshot(portfolio.holdings) as HoldingsMap)
 		};
@@ -97,9 +115,24 @@
 		);
 		const nuevos = (lista: Asset[]) =>
 			$state.snapshot(lista).filter((a) => !previos.has(a.ticker) && (!ticker || a.ticker === ticker)) as Asset[];
-		originalState.core.push(...nuevos(portfolio.coreAssets));
-		originalState.satellite.push(...nuevos(portfolio.satelliteAssets));
-		originalState.stock.push(...nuevos(portfolio.stockAssets));
+		originalState = {
+			core: [...originalState.core, ...nuevos(portfolio.coreAssets)],
+			satellite: [...originalState.satellite, ...nuevos(portfolio.satelliteAssets)],
+			stock: [...originalState.stock, ...nuevos(portfolio.stockAssets)],
+			holdings,
+			transactions: originalState.transactions
+		};
+	}
+
+	/**
+	 * El histórico necesita saber que las participaciones cambiaron, una vez por fondo y con el
+	 * resultado. Se apunta al cerrar y no al salir de cada casilla porque aquí se puede descartar.
+	 */
+	function registrarAjustes() {
+		for (const [ticker, antes] of Object.entries(originalState.holdings)) {
+			const ahora = portfolio.holdings[ticker];
+			if (ahora && portfolio.hasAsset(ticker)) portfolio.commitHoldingEdit(ticker, antes.shares, ahora.shares);
+		}
 	}
 
 	onDestroy(() => {
@@ -107,24 +140,39 @@
 		dnd.cleanup();
 	});
 
-	function handleCancel() {
-		if (originalState) {
-			/*
-			 * ⚠️ Solo vuelven las operaciones de lo que se borró aquí: sin ellas el activo regresaba
-			 * con el libro vacío, o sea a cero. Restaurar el libro entero borraría lo que otro
-			 * dispositivo haya apuntado mientras el panel estaba abierto.
-			 */
-			const borradas = originalState.transactions.filter((t) => !portfolio.hasAsset(t.ticker));
-			const { transactions: _, ...resto } = originalState;
-			portfolio.restoreState({ ...resto, transactions: [...portfolio.transactions, ...borradas] });
+	function descartar() {
+		/*
+		 * ⚠️ Solo vuelven las operaciones de lo que se borró aquí: sin ellas el activo regresaba
+		 * con el libro vacío, o sea a cero. Restaurar el libro entero borraría lo que otro
+		 * dispositivo haya apuntado mientras el panel estaba abierto.
+		 */
+		const borradas = originalState.transactions.filter((t) => !portfolio.hasAsset(t.ticker));
+		const { transactions: _, ...resto } = originalState;
+		portfolio.restoreState({ ...resto, transactions: [...portfolio.transactions, ...borradas] });
+		originalState = fotografiar();
+		ui.addToast($LL.manage.discarded(), 'info');
+	}
+
+	/**
+	 * ⚠️ **Cerrar conserva, se cierre como se cierre.** La X, Escape y tocar fuera deshacían: se
+	 * perdía una importación entera después de leer «completado», y desde que las participaciones
+	 * se teclean aquí se habría perdido el alta. Para deshacer está «Descartar cambios».
+	 */
+	function cerrar() {
+		if (hayCambios) {
+			registrarAjustes();
+			ui.addToast($LL.toasts.portfolio_saved(), 'success');
+			ui.hapticFeedback('heavy');
 		}
 		onClose();
 	}
 
-	function handleSave() {
-		ui.addToast($LL.toasts.portfolio_saved(), 'success');
-		ui.hapticFeedback('heavy');
-		onClose();
+	/** De vuelta del buscador, el cursor va al primer fondo que está sin rellenar. */
+	async function cerrarBuscador() {
+		showSearch = false;
+		await tick();
+		const casillas = document.querySelectorAll<HTMLInputElement>('.manage-panel [data-participaciones]');
+		[...casillas].find((c) => c.value === '')?.focus();
 	}
 
 	const sections = $derived([
@@ -248,38 +296,25 @@
 		ui.hapticFeedback('medium');
 	}
 
-	function openLedger(asset: Asset) {
+	function openLedger(asset: Asset, proponer?: Partial<Transaction>) {
 		ledgerAsset = asset;
+		proponerAlLibro = proponer;
 		showLedger = true;
 	}
 
 	/**
-	 * ⚠️ **Faltaba `showImport`, y eso descartaba el trabajo del usuario sin
-	 * avisar.** Este panel monta tres hijos, y los handlers de `window` no se
-	 * consumen entre sí: con el importador abierto, un Escape disparaba el suyo
-	 * (`ImportModal` también escucha en `window`) **y además** este, que llama a
-	 * `handleCancel()` → `portfolio.restoreState(originalState)`. O sea que salir
-	 * del importador con Escape revertía todos los cambios pendientes de la
-	 * sesión de gestión.
-	 *
-	 * `!showLedger` era hasta ahora una guarda inerte —`LedgerModal` no tenía
-	 * Escape, así que mientras estaba abierto Escape simplemente no hacía nada— y
-	 * pasa a ser imprescindible ahora que sí lo tiene.
-	 *
-	 * El patrón de guardas a mano no escala más allá de esto; con tres hijos
-	 * sigue siendo legible. La salida buena el día que haya un cuarto es contar,
-	 * como hace `modal-lock.ts`: responde al Escape quien tomó el bloqueo más
-	 * reciente, y ningún modal tiene que saber qué hay encima de él.
+	 * Los handlers de `window` no se consumen entre sí: sin estas guardas, el Escape que cierra un
+	 * hijo cerraría también el panel. Si llega un cuarto, contar como `modal-lock.ts`.
 	 */
 	function handleKeydown(e: KeyboardEvent) {
-		if (e.key === 'Escape' && !showSearch && !showLedger && !showImport) handleCancel();
+		if (e.key === 'Escape' && !showSearch && !showLedger && !showImport) cerrar();
 	}
 </script>
 
 <svelte:window onkeydown={handleKeydown} />
 
 {#if showSearch}
-	<AssetSearch category={searchCategory} onClose={() => showSearch = false} />
+	<AssetSearch category={searchCategory} onClose={cerrarBuscador} />
 {/if}
 
 {#if showImport}
@@ -287,18 +322,18 @@
 {/if}
 
 {#if showLedger && ledgerAsset}
-	<LedgerModal asset={ledgerAsset} onClose={() => { consolidar(ledgerAsset?.ticker); showLedger = false; ledgerAsset = null; }} />
+	<LedgerModal asset={ledgerAsset} proponer={proponerAlLibro} onClose={() => { consolidar(ledgerAsset?.ticker); showLedger = false; ledgerAsset = null; }} />
 {/if}
 
 <div class="manage-overlay" role="dialog" aria-modal="true" aria-label={$LL.manage.title()}>
-	<button class="manage-backdrop" onclick={handleCancel} aria-label={$LL.common.cancel()}></button>
+	<button class="manage-backdrop" onclick={cerrar} aria-label={$LL.common.close()}></button>
 	<div class="manage-panel" use:focusTrap>
 		<div class="manage-header">
 			<div>
-				<h2 class="manage-title">⚙️ {$LL.manage.title()}</h2>
+				<h2 class="manage-title">{$LL.manage.title()}</h2>
 				<p class="manage-subtitle">{$LL.manage.subtitle()}</p>
 			</div>
-			<button class="close-btn" onclick={handleCancel} aria-label={$LL.common.cancel()}>
+			<button class="close-btn" onclick={cerrar} aria-label={$LL.common.close()}>
 				<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5">
 					<path d="M18 6L6 18M6 6l12 12" />
 				</svg>
@@ -380,11 +415,7 @@
 											class="weight-bar-segment"
 											style="width: {pct}%; background: {asset.color};"
 											title="{asset.name}: {pct}%"
-										>
-											{#if pct >= 8}
-												<span class="bar-label">{pct}%</span>
-											{/if}
-										</div>
+										></div>
 									{/if}
 								{/each}
 							</div>
@@ -432,7 +463,7 @@
 												<circle cx="15" cy="5" r="1.5" /><circle cx="15" cy="12" r="1.5" /><circle cx="15" cy="19" r="1.5" />
 											</svg>
 										</div>
-										<span class="asset-icon">{asset.icon}</span>
+										<span class="asset-icon"><IconoActivo {asset} /></span>
 										<div class="asset-info">
 											<span class="asset-name">{asset.name}</span>
 											<span class="asset-ticker-meta">
@@ -466,7 +497,7 @@
 															<input
 																id="ter-{asset.ticker}"
 																type="number"
-																class="ter-input"
+																class="ter-input no-privacy-blur"
 																bind:value={editTer}
 																onwheel={(e) => e.preventDefault()}
 																min="0"
@@ -481,7 +512,7 @@
 															<input
 																id="int-{asset.ticker}"
 																type="number"
-																class="ter-input"
+																class="ter-input no-privacy-blur"
 																bind:value={editInterest}
 																onwheel={(e) => e.preventDefault()}
 																min="0"
@@ -550,7 +581,7 @@
 												onclick={() => openLedger(asset)}
 												title={$LL.ledger.title_history()}
 											>
-												📜 {$LL.manage.btn_ledger()}
+												<Icono nombre="libro" /> {$LL.manage.btn_ledger()}
 											</button>
 										{/if}
 										<button class="action-delete" onclick={() => confirmRemove(asset)} title={$LL.common.delete()}>
@@ -561,15 +592,18 @@
 									</div>
 								</div>
 
+								<CamposDelFondo {asset} onAbrirLibro={(proponer = {}) => openLedger(asset, proponer)} />
+
 								<!-- Weight slider (only for Core) -->
 								{#if section.showWeights}
 									<div class="weight-slider-row">
-										<div class="slider-color-dot" style="background: {asset.color};"></div>
+										<label class="rotulo-objetivo" for="objetivo-{asset.ticker}">{$LL.manage.label_target()}</label>
 										<button 
 											class="lock-btn" 
 											class:is-locked={lockedAssets[asset.ticker]}
 											onclick={() => toggleLock(asset.ticker)}
 											title={lockedAssets[asset.ticker] ? $LL.manage.unlock_weight() : $LL.manage.lock_weight()}
+											aria-label={lockedAssets[asset.ticker] ? $LL.manage.unlock_weight() : $LL.manage.lock_weight()}
 										>
 											{#if lockedAssets[asset.ticker]}
 												<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
@@ -585,6 +619,7 @@
 										<input
 											type="range"
 											class="weight-slider"
+											aria-label={$LL.manage.label_target()}
 											style="--slider-color: {asset.color};"
 											min="0"
 											max="100"
@@ -596,7 +631,8 @@
 										<div class="weight-value-box">
 											<input
 												type="number"
-												class="weight-number-input"
+												id="objetivo-{asset.ticker}"
+												class="weight-number-input no-privacy-blur"
 												min="0"
 												max="100"
 												step="0.1"
@@ -623,7 +659,7 @@
 			{/each}
 
 			{#if portfolio.activosCerrados.length > 0}
-				<PosicionesCerradas onLibro={openLedger} onBorrar={confirmRemove} />
+				<PosicionesCerradas onLibro={(asset) => openLedger(asset)} onBorrar={confirmRemove} />
 			{/if}
 
 			<!-- Import CSV Button -->
@@ -639,14 +675,10 @@
 		</div>
 
 		<div class="manage-footer">
-			<button class="btn-save" onclick={handleSave}>
-				<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
-					<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
-					<polyline points="17 21 17 13 7 13 7 21"></polyline>
-					<polyline points="7 3 7 8 15 8"></polyline>
-				</svg>
-				{$LL.manage.btn_save()}
-			</button>
+			<button class="btn-save" onclick={cerrar}>{$LL.manage.btn_save()}</button>
+			{#if hayCambios}
+				<button class="btn-descartar" onclick={descartar}>{$LL.manage.btn_discard()}</button>
+			{/if}
 		</div>
 	</div>
 </div>
@@ -672,8 +704,6 @@
 		position: fixed;
 		inset: 0;
 		background: var(--bg-scrim);
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
 		border: none;
 		cursor: default;
 	}
@@ -684,10 +714,8 @@
 		max-width: 640px;
 		max-height: 85vh;
 		background: var(--bg-overlay);
-		backdrop-filter: blur(40px) saturate(200%);
-		-webkit-backdrop-filter: blur(40px) saturate(200%);
 		border: 1px solid var(--border-subtle);
-		border-radius: 24px;
+		border-radius: var(--radio-l);
 		overflow: hidden;
 		display: flex;
 		flex-direction: column;
@@ -709,14 +737,14 @@
 	}
 
 	.manage-title {
-		font-size: 1.15rem;
+		font-size: var(--texto-l);
 		font-weight: 700;
 		color: var(--text-primary);
 		margin: 0;
 	}
 
 	.manage-subtitle {
-		font-size: 0.72rem;
+		font-size: var(--texto-xs);
 		color: var(--text-muted);
 		margin: 0;
 	}
@@ -724,7 +752,7 @@
 	.close-btn {
 		width: 36px;
 		height: 36px;
-		border-radius: 10px;
+		border-radius: var(--radio-m);
 		border: 1px solid var(--border-subtle);
 		background: var(--bg-card);
 		color: var(--text-muted);
@@ -752,7 +780,7 @@
 	.section-block {
 		background: var(--bg-card-hover);
 		border: 1px solid var(--border-subtle);
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		padding: 1rem;
 		display: flex;
 		flex-direction: column;
@@ -774,14 +802,14 @@
 	}
 
 	.section-label {
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--text-primary);
 		margin: 0;
 	}
 
 	.section-desc {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		color: var(--text-faint);
 		margin: 0;
 	}
@@ -800,9 +828,9 @@
 		padding: 0.25rem 0.55rem;
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
-		border-radius: 6px;
+		border-radius: var(--radio-s);
 		color: var(--text-muted);
-		font-size: 0.62rem;
+		font-size: var(--text-micro);
 		font-weight: 600;
 		cursor: pointer;
 		transition: all 0.15s;
@@ -820,8 +848,8 @@
 		align-items: center;
 		gap: 0.3rem;
 		padding: 0.25rem 0.55rem;
-		border-radius: 8px;
-		font-size: 0.72rem;
+		border-radius: var(--radio-m);
+		font-size: var(--texto-xs);
 		font-weight: 700;
 	}
 
@@ -836,7 +864,7 @@
 	}
 
 	.weight-check, .weight-warn {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 	}
 
 	/* Weight distribution bar */
@@ -847,29 +875,18 @@
 	.weight-bar {
 		display: flex;
 		height: 10px;
-		border-radius: 6px;
+		border-radius: var(--radio-s);
 		overflow: hidden;
 		background: var(--bg-card-hover);
 		gap: 2px;
 	}
 
 	.weight-bar-segment {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		border-radius: 4px;
+		border-radius: var(--radio-s);
 		transition: width 0.3s ease;
-		position: relative;
 		min-width: 4px;
 	}
 
-	.bar-label {
-		font-size: 0.5rem;
-		font-weight: 800;
-		color: var(--text-primary);
-		text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
-		line-height: 1;
-	}
 
 	/* Asset list */
 	.asset-list {
@@ -884,7 +901,7 @@
 		background: var(--bg-card-hover);
 		border: 1px solid var(--border-subtle);
 		border-left: 3px solid var(--accent);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		padding: 0.75rem;
 		gap: 0.75rem;
 		position: relative;
@@ -912,7 +929,7 @@
 		margin-right: -0.2rem;
 		color: var(--text-faint);
 		cursor: inherit;
-		border-radius: 4px;
+		border-radius: var(--radio-s);
 		transition: all 0.15s;
 	}
 
@@ -936,7 +953,7 @@
 		flex: 1;
 		cursor: grab;
 		padding: 0.3rem 0.5rem 0.3rem 0.3rem;
-		border-radius: 8px;
+		border-radius: var(--radio-m);
 		transition: all 0.2s ease;
 		user-select: none;
 		-webkit-user-select: none;
@@ -952,7 +969,7 @@
 	}
 
 	.asset-icon {
-		font-size: 1.1rem;
+		font-size: var(--texto-m);
 		flex-shrink: 0;
 	}
 
@@ -962,7 +979,7 @@
 
 	.asset-name {
 		display: block;
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		color: var(--text-primary);
 		white-space: nowrap;
@@ -974,7 +991,7 @@
 		display: flex;
 		align-items: center;
 		gap: 0.4rem;
-		font-size: 0.6rem;
+		font-size: var(--text-micro);
 		color: var(--text-faint);
 		font-family: 'Monaco', 'Menlo', monospace;
 		margin-top: 0.1rem;
@@ -983,7 +1000,7 @@
 	.asset-ter-badge {
 		padding: 0.05rem 0.3rem;
 		background: var(--bg-card-hover);
-		border-radius: 4px;
+		border-radius: var(--radio-s);
 		color: var(--text-muted);
 		font-weight: 600;
 	}
@@ -997,11 +1014,11 @@
 
 	.action-move {
 		padding: 0.2rem 0.1rem 0.2rem 0.35rem;
-		border-radius: 6px;
+		border-radius: var(--radio-s);
 		border: 1px solid var(--border-subtle);
 		background: var(--bg-card);
 		color: var(--text-muted);
-		font-size: 0.58rem;
+		font-size: var(--text-micro);
 		font-weight: 700;
 		cursor: pointer;
 		transition: all 0.15s;
@@ -1026,11 +1043,11 @@
 
 	.action-ter {
 		padding: 0.2rem 0.45rem;
-		border-radius: 6px;
+		border-radius: var(--radio-s);
 		border: 1px solid var(--border-subtle);
 		background: var(--bg-card);
 		color: var(--text-muted);
-		font-size: 0.58rem;
+		font-size: var(--text-micro);
 		font-weight: 700;
 		cursor: pointer;
 		transition: all 0.15s;
@@ -1045,12 +1062,16 @@
 	}
 
 	.action-ledger {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3em;
+		white-space: nowrap;
 		padding: 0.2rem 0.45rem;
-		border-radius: 6px;
+		border-radius: var(--radio-s);
 		border: 1px solid var(--border-subtle);
 		background: var(--bg-card);
 		color: var(--text-muted);
-		font-size: 0.58rem;
+		font-size: var(--text-micro);
 		font-weight: 700;
 		cursor: pointer;
 		transition: all 0.15s;
@@ -1071,7 +1092,7 @@
 	.action-delete {
 		width: 28px;
 		height: 28px;
-		border-radius: 7px;
+		border-radius: var(--radio-m);
 		border: 1px solid var(--border-subtle);
 		background: var(--bg-card);
 		color: var(--text-faint);
@@ -1096,7 +1117,7 @@
 	}
 
 	.ter-label {
-		font-size: 0.58rem;
+		font-size: var(--text-micro);
 		color: var(--text-muted);
 		font-weight: 600;
 		text-transform: uppercase;
@@ -1107,9 +1128,9 @@
 		padding: 0.2rem 0.35rem;
 		background: var(--bg-card-hover);
 		border: 1px solid rgba(59, 130, 246, 0.3);
-		border-radius: 6px;
+		border-radius: var(--radio-s);
 		color: var(--text-primary);
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		outline: none;
 	}
@@ -1149,13 +1170,13 @@
 	.ter-save, .ter-cancel {
 		width: 24px;
 		height: 24px;
-		border-radius: 6px;
+		border-radius: var(--radio-s);
 		border: none;
 		cursor: pointer;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		transition: all 0.1s;
 	}
@@ -1178,12 +1199,10 @@
 		padding: 0;
 	}
 
-	.slider-color-dot {
-		width: 8px;
-		height: 8px;
-		border-radius: 50%;
-		flex-shrink: 0;
-		box-shadow: 0 0 6px currentColor;
+	.rotulo-objetivo {
+		font-size: var(--texto-xs);
+		font-weight: 600;
+		color: var(--text-muted);
 	}
 
 	.lock-btn {
@@ -1195,7 +1214,7 @@
 		align-items: center;
 		justify-content: center;
 		padding: 5px;
-		border-radius: 6px;
+		border-radius: var(--radio-s);
 		transition: all 0.2s ease;
 		flex-shrink: 0;
 	}
@@ -1241,10 +1260,6 @@
 		transition: transform 0.15s;
 	}
 
-	.weight-slider::-webkit-slider-thumb:hover {
-		transform: scale(1.15);
-	}
-
 	.weight-slider::-webkit-slider-thumb:active {
 		cursor: grabbing;
 		transform: scale(1.2);
@@ -1266,7 +1281,7 @@
 		gap: 0.1rem;
 		background: var(--bg-card-hover);
 		border: 1px solid var(--border-subtle);
-		border-radius: 8px;
+		border-radius: var(--radio-m);
 		padding: 0.25rem 0.15rem 0.25rem 0.35rem;
 		min-width: 62px;
 		flex-shrink: 0;
@@ -1277,7 +1292,7 @@
 		background: transparent;
 		border: none;
 		color: var(--text-primary);
-		font-size: 0.82rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		outline: none;
 		text-align: right;
@@ -1299,7 +1314,7 @@
 	}
 
 	.weight-percent-sign {
-		font-size: 0.72rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		color: var(--text-muted);
 	}
@@ -1313,9 +1328,9 @@
 		padding: 0.65rem;
 		background: rgba(59, 130, 246, 0.05);
 		border: 1.5px dashed rgba(59, 130, 246, 0.2);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		color: var(--accent-blue-ink);
-		font-size: 0.78rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		cursor: pointer;
 		transition: all 0.2s;
@@ -1328,48 +1343,37 @@
 	}
 
 	.manage-footer {
-		padding: 1.25rem 1.5rem;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem 1.25rem;
+		padding: 1rem 1.5rem;
 		border-top: 1px solid var(--border-subtle);
 		background: var(--bg-overlay);
-		display: flex;
-		justify-content: center;
+	}
+
+	.manage-footer button {
+		min-height: 2.75rem;
+		border: 0;
+		border-radius: var(--radio-m);
+		font: inherit;
+		font-size: var(--texto-m);
+		font-weight: 700;
+		cursor: pointer;
 	}
 
 	.btn-save {
-		width: 100%;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 0.6rem;
-		padding: 0.9rem;
-		background: linear-gradient(135deg, var(--surface-green), var(--surface-green));
-		border: none;
-		border-radius: 14px;
+		flex: 1;
+		background: var(--accent-blue);
 		color: var(--text-on-accent);
-		font-size: 1rem;
-		font-weight: 700;
-		cursor: pointer;
-		transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-		box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 	}
 
-	.btn-save:hover {
-		transform: translateY(-2px);
-		box-shadow: 0 12px 25px rgba(16, 185, 129, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-		/*
-		 * ⚠️ El reposo usa `--surface-green` y el hover se había quedado en
-		 * `--accent-green`: al pasar por encima, el blanco de encima caía de 5,48 a
-		 * **3,77:1**. Es exactamente la forma que no se ve leyendo una regla — el
-		 * color está en el bloque de reposo y el fondo que lo rompe, en el de hover.
-		 * Lo cazó el barrido en vivo con la pasada de `:hover`, no el estático.
-		 */
-		background: linear-gradient(135deg, var(--surface-green), var(--surface-green));
-		filter: brightness(1.1);
-	}
-
-	.btn-save:active {
-		transform: translateY(0);
-		box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+	.btn-descartar {
+		background: none;
+		color: var(--text-secondary);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
 	}
 
 	/* Scrollbar */
@@ -1399,29 +1403,37 @@
 		gap: 0.5rem;
 		width: 100%;
 		padding: 0.7rem;
-		background: linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(59, 130, 246, 0.08));
+		background: rgba(139, 92, 246, 0.08);
 		border: 1.5px dashed rgba(139, 92, 246, 0.25);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		color: var(--accent-violet-ink);
-		font-size: 0.78rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		cursor: pointer;
 		transition: all 0.2s;
 	}
 
 	.import-csv-btn:hover {
-		background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(59, 130, 246, 0.12));
+		background: rgba(139, 92, 246, 0.15);
 		border-color: rgba(139, 92, 246, 0.45);
 		color: var(--accent-violet-ink);
 	}
 
 	.import-hint {
-		font-size: 0.6rem;
+		font-size: var(--text-micro);
 		color: var(--text-faint);
 		margin: 0.4rem 0 0;
 	}
 
 	@media (max-width: 480px) {
+		.manage-body {
+			padding: 0.75rem;
+		}
+
+		.section-block {
+			padding: 0.75rem 0.6rem;
+		}
+
 		.asset-view {
 			flex-direction: column;
 			align-items: stretch;
@@ -1443,7 +1455,7 @@
 
 		.action-move, .action-ter, .action-ledger, .action-delete {
 			padding: 0.35rem 0.55rem;
-			font-size: 0.68rem;
+			font-size: var(--texto-xs);
 			height: auto;
 			display: inline-flex;
 			align-items: center;
@@ -1452,7 +1464,7 @@
 		.action-delete {
 			width: 32px;
 			height: 32px;
-			border-radius: 8px;
+			border-radius: var(--radio-m);
 		}
 	}
 </style>

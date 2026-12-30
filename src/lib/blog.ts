@@ -3,7 +3,6 @@ import type { ComponentType } from 'svelte';
 export interface Tool {
 	slug: string;
 	url: string;
-	icon: string;
 	title: { es: string; en: string };
 	description: { es: string; en: string };
 	badge: { es: string; en: string };
@@ -13,7 +12,6 @@ const TOOLS: Tool[] = [
 	{
 		slug: 'calculadora-ter',
 		url: '/herramientas/calculadora-ter',
-		icon: '📊',
 		title: {
 			es: 'Calculadora de TER total',
 			en: 'Total Expense Ratio Calculator'
@@ -27,7 +25,6 @@ const TOOLS: Tool[] = [
 	{
 		slug: 'checklist-rebalanceo',
 		url: '/herramientas/checklist-rebalanceo',
-		icon: '✅',
 		title: {
 			es: '¿Es hora de rebalancear?',
 			en: 'Is It Time to Rebalance?'

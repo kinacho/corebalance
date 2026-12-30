@@ -232,12 +232,12 @@
 
 <style>
 	.mapper-container { display: flex; flex-direction: column; gap: 1.25rem; }
-	.mapper-hint { font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; margin: 0; }
+	.mapper-hint { font-size: var(--texto-s); color: var(--text-muted); line-height: 1.4; margin: 0; }
 	
 	.score-indicator {
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		padding: 0.5rem 0.75rem;
-		border-radius: 8px;
+		border-radius: var(--radio-m);
 		margin-top: 0.5rem;
 		background: rgba(251, 191, 36, 0.08);
 		border: 1px solid rgba(251, 191, 36, 0.2);
@@ -257,24 +257,24 @@
 	/* Dos columnas si caben y una si no: un `select` mide lo que su opción más larga, y a 390 px
 	   la segunda columna —ticker, nombre, divisa y tipo— quedaba fuera de la pantalla. */
 	.mapping-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 0.75rem; }
-	.mapping-field { min-width: 0; display: flex; flex-direction: column; gap: 0.35rem; padding: 0.75rem; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px; transition: all 0.2s; }
+	.mapping-field { min-width: 0; display: flex; flex-direction: column; gap: 0.35rem; padding: 0.75rem; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radio-m); transition: all 0.2s; }
 	.mapping-field.active { border-color: rgba(59, 130, 246, 0.3); background: rgba(59, 130, 246, 0.05); }
 	.mapping-field.required label::after { content: ' *'; color: var(--state-negative); }
 	
-	label { font-size: 0.65rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.02em; }
-	select { width: 100%; min-width: 0; background: var(--bg-card-hover); border: 1px solid var(--border-subtle); border-radius: 8px; color: var(--text-primary); padding: 0.45rem; font-size: 0.8rem; outline: none; cursor: pointer; }
+	label { font-size: var(--texto-xs); font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.02em; }
+	select { width: 100%; min-width: 0; background: var(--bg-card-hover); border: 1px solid var(--border-subtle); border-radius: var(--radio-m); color: var(--text-primary); padding: 0.45rem; font-size: var(--texto-s); outline: none; cursor: pointer; }
 	select:focus { border-color: var(--accent-blue); }
 
-	.preview-table-container { background: var(--bg-card-hover); border-radius: 12px; border: 1px solid var(--border-subtle); padding: 0.75rem; }
+	.preview-table-container { background: var(--bg-card-hover); border-radius: var(--radio-m); border: 1px solid var(--border-subtle); padding: 0.75rem; }
 	.preview-scroll { overflow-x: auto; }
-	.preview-title { font-size: 0.7rem; font-weight: 700; color: var(--text-muted); margin: 0 0 0.5rem; text-transform: uppercase; }
-	.preview-table { width: 100%; border-collapse: collapse; font-size: 0.7rem; color: var(--text-secondary); }
+	.preview-title { font-size: var(--texto-xs); font-weight: 700; color: var(--text-muted); margin: 0 0 0.5rem; text-transform: uppercase; }
+	.preview-table { width: 100%; border-collapse: collapse; font-size: var(--texto-xs); color: var(--text-secondary); }
 	.preview-table th { text-align: left; padding: 0.4rem; color: var(--text-faint); border-bottom: 1px solid var(--border-subtle); }
 	.preview-table td { padding: 0.4rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; border-bottom: 1px solid var(--border-subtle); }
 
 	.mapper-actions { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
-	.btn-primary { flex: 1; padding: 0.85rem; background: var(--accent-blue); border: none; border-radius: 12px; color: var(--text-on-accent); font-weight: 700; cursor: pointer; transition: all 0.2s; }
-	.btn-primary:hover:not(:disabled) { background: var(--accent-blue); transform: translateY(-1px); }
+	.btn-primary { flex: 1; padding: 0.85rem; background: var(--accent-blue); border: none; border-radius: var(--radio-m); color: var(--text-on-accent); font-weight: 700; cursor: pointer; transition: all 0.2s; }
+	.btn-primary:hover:not(:disabled) { background: var(--accent-blue);}
 	.btn-primary:disabled { opacity: 0.4; cursor:not-allowed; }
-	.btn-secondary { padding: 0.85rem 1.5rem; background: var(--bg-card-hover); border: 1px solid var(--border-subtle); border-radius: 12px; color: var(--text-primary); font-weight: 600; cursor: pointer; }
+	.btn-secondary { padding: 0.85rem 1.5rem; background: var(--bg-card-hover); border: 1px solid var(--border-subtle); border-radius: var(--radio-m); color: var(--text-primary); font-weight: 600; cursor: pointer; }
 </style>

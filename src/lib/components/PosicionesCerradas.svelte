@@ -47,9 +47,9 @@
 		margin-top: 1.25rem;
 		padding: 0.9rem 1.1rem;
 		border: 1px solid var(--border-subtle);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		color: var(--text-secondary);
-		font-size: 0.82rem;
+		font-size: var(--texto-s);
 	}
 	summary {
 		cursor: pointer;
@@ -59,7 +59,7 @@
 	.nota {
 		margin: 0.35rem 0 0.6rem;
 		color: var(--text-muted);
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		line-height: 1.5;
 	}
 	ul {
@@ -84,11 +84,11 @@
 		min-height: 40px;
 		padding: 0 0.7rem;
 		border: 1px solid var(--border-subtle);
-		border-radius: 8px;
+		border-radius: var(--radio-m);
 		background: none;
 		color: var(--text-secondary);
 		font: inherit;
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		cursor: pointer;
 	}
 	button:hover {

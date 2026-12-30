@@ -68,17 +68,14 @@
 	.error-badge {
 		font-size: 6rem;
 		font-weight: 900;
-		background: linear-gradient(135deg, var(--accent-blue-ink), var(--accent-green-ink));
-		-webkit-background-clip: text;
-		background-clip: text;
-		-webkit-text-fill-color: transparent;
 		line-height: 1;
 		margin-bottom: 1.5rem;
 		letter-spacing: -0.05em;
+		color: var(--accent-blue-ink);
 	}
 
 	h1 {
-		font-size: 2.2rem;
+		font-size: var(--titulo-m);
 		font-weight: 800;
 		margin-bottom: 1rem;
 		letter-spacing: -0.02em;
@@ -86,7 +83,7 @@
 
 	p {
 		color: var(--text-secondary);
-		font-size: 1.1rem;
+		font-size: var(--texto-l);
 		margin-bottom: 2rem;
 		line-height: 1.5;
 	}
@@ -99,7 +96,7 @@
 	.btn {
 		display: inline-block;
 		padding: 0.8rem 2rem;
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		font-weight: 700;
 		text-decoration: none;
 		transition: all 0.2s ease;
@@ -113,7 +110,6 @@
 
 	.btn-primary:hover {
 		background: #60a5fa;
-		transform: translateY(-2px);
 		box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
 	}
 </style>

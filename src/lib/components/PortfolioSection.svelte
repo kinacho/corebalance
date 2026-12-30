@@ -56,14 +56,6 @@
 		{/if}
 		{#if portfolioState.totalCapital > 0}
 			<div class="header-badges">
-			<div class="header-badge daily" class:positive={portfolioState.dailyChangeValue > 0} class:negative={portfolioState.dailyChangeValue < 0} title={$LL.dashboard.today()}>
-					<span class="badge-label">{$LL.dashboard.today()}</span>
-					<span class="daily-arrow">
-						{portfolioState.dailyChangeValue > 0 ? '▲' : portfolioState.dailyChangeValue < 0 ? '▼' : '•'}
-					</span>
-					<span class="daily-percent">{formatPercent(Math.abs(portfolioState.dailyChangePercent))}</span>
-					<span class="daily-value privacy-blur">({formatEUR(portfolioState.dailyChangeValue)})</span>
-				</div>
 			<div class="header-badge total" class:positive={portfolioState.totalProfit > 0} class:negative={portfolioState.totalProfit < 0} title={$LL.dashboard.total()}>
 					<span class="badge-label">{$LL.dashboard.total()}</span>
 					<span class="daily-percent">{portfolioState.totalProfit > 0 ? '+' : ''}{formatPercent(portfolioState.totalProfitPercent)}</span>
@@ -117,9 +109,6 @@
 				</div>
 			{:else if portfolioState.positions.length === 0}
 				<div class="empty-state">
-					<div class="empty-icon-wrap">
-						<span class="empty-icon">✨</span>
-					</div>
 					<h4 class="empty-title">{$LL.db.empty_state_title()}</h4>
 					<p class="empty-desc">{$LL.db.empty_state_desc()}</p>
 				</div>
@@ -152,7 +141,7 @@
 		padding: 0.65rem 1.25rem;
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		cursor: pointer;
 		transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 		text-align: left;
@@ -161,7 +150,7 @@
 	@media (max-width: 768px) {
 		.section-header-btn {
 			padding: 1rem 1.25rem;
-			border-radius: 18px;
+			border-radius: var(--radio-l);
 		}
 	}
 
@@ -175,7 +164,7 @@
 	}
 
 	.section-title { 
-		font-size: 0.95rem; 
+		font-size: var(--texto-base); 
 		font-weight: 700; 
 		color: var(--text-primary); 
 		margin: 0; 
@@ -202,8 +191,8 @@
 		gap: 0.3rem;
 		padding: 0.2rem 0.5rem;
 		background: var(--bg-card);
-		border-radius: 8px;
-		font-size: 0.75rem;
+		border-radius: var(--radio-m);
+		font-size: var(--texto-s);
 		font-weight: 700;
 		color: var(--text-muted);
 	}
@@ -240,9 +229,6 @@
 		border: 1px solid rgba(244, 63, 94, 0.2);
 	}
 
-	.daily-arrow {
-		font-size: var(--text-micro);
-	}
 
 	.daily-value {
 		/* El suelo del `clamp` era `0.55rem` y a 390 px caía en 9,75 px, que es donde
@@ -258,7 +244,7 @@
 		}
 
 		.section-title {
-			font-size: 0.9rem;
+			font-size: var(--texto-m);
 		}
 		
 		.header-left-group {
@@ -278,8 +264,8 @@
 		.header-badge {
 			padding: 0.1rem 0.4rem;
 			background: var(--bg-card-hover) !important;
-			border-radius: 6px;
-			font-size: 0.65rem;
+			border-radius: var(--radio-s);
+			font-size: var(--texto-xs);
 		}
 
 		.header-sparkline {
@@ -337,9 +323,9 @@
 		padding: 0.4rem 0.8rem;
 		background: var(--bg-card-hover);
 		border: 1px solid var(--border-subtle);
-		border-radius: 8px;
+		border-radius: var(--radio-m);
 		color: var(--text-secondary);
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		font-weight: 600;
 		cursor: pointer;
 		transition: all 0.2s;
@@ -352,7 +338,7 @@
 
 	.compact-list {
 		background: var(--bg-card-hover);
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		border: 1px solid var(--border-subtle);
 		overflow: hidden;
 	}
@@ -369,7 +355,7 @@
 
 	.skeleton-card { 
 		background: var(--bg-card); 
-		border-radius: 20px; 
+		border-radius: var(--radio-l); 
 		min-height: 200px; 
 	}
 
@@ -379,37 +365,22 @@
 		align-items: center;
 		justify-content: center;
 		padding: 3rem 1.5rem;
-		background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+		background: rgba(255,255,255,0.02);
 		border: 1px dashed rgba(255, 255, 255, 0.1);
-		border-radius: 20px;
+		border-radius: var(--radio-l);
 		text-align: center;
 		margin-top: 1rem;
 	}
 
-	.empty-icon-wrap {
-		width: 64px;
-		height: 64px;
-		background: rgba(59, 130, 246, 0.1);
-		border-radius: 50%;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		margin-bottom: 1rem;
-	}
-
-	.empty-icon {
-		font-size: 1.8rem;
-	}
-
 	.empty-title {
-		font-size: 1.1rem;
+		font-size: var(--texto-l);
 		font-weight: 700;
 		color: var(--text-primary);
 		margin: 0 0 0.5rem 0;
 	}
 
 	.empty-desc {
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		color: var(--text-muted);
 		margin: 0;
 		max-width: 300px;

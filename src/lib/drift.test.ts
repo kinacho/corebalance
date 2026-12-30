@@ -1,5 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import { buildDriftSeries, driftAxisMax, type DriftAsset } from './drift';
+import {
+	buildDriftSeries,
+	caminoAportando,
+	caminoTraspasando,
+	driftAxisMax,
+	mesesQueSeVen,
+	type DriftAsset
+} from './drift';
 import type { DailyPoint } from './history/types';
 
 function day(date: string, byTicker?: Record<string, number>): DailyPoint {
@@ -171,5 +178,55 @@ describe('driftAxisMax', () => {
 
 	it('nunca devuelve un eje degenerado', () => {
 		expect(driftAxisMax(0, 0)).toBeGreaterThanOrEqual(1);
+	});
+});
+
+describe('el camino de vuelta', () => {
+	const hoy = { A: 0.9, B: 0.1 };
+
+	it('⚠️ pone cada aportación en su día del mes, también cuando el mes no lo tiene', () => {
+		const c = caminoAportando('2026-12-31', activos, [hoy, { A: 0.86, B: 0.14 }, { A: 0.8, B: 0.2 }])!;
+		expect(c.fechas[0]).toBe('2027-01-01');
+		// Del 31 de diciembre al 28 de febrero, sin el de hoy.
+		expect(c.fechas).toHaveLength(59);
+		expect(c.fechas.at(-1)).toBe('2027-02-28');
+		// El hueco 0 es hoy, así que el valor `i` cae en la fecha `i - 1`.
+		expect(c.valores.A).toHaveLength(60);
+		const conDato = c.valores.A.flatMap((v, i) => (v === null ? [] : [[c.fechas[i - 1], v]]));
+		expect(conDato.map(([f]) => f)).toEqual([undefined, '2027-01-31', '2027-02-28']);
+		expect(conDato.map(([, v]) => Math.round(v as number))).toEqual([10, 6, 0]);
+	});
+
+	it('no se come ni repite un día al cambiar la hora', () => {
+		const { fechas } = caminoAportando('2026-03-15', activos, [hoy, hoy, hoy])!;
+		expect(new Set(fechas).size).toBe(fechas.length);
+		expect(fechas).toHaveLength(61);
+		const otono = caminoAportando('2026-10-10', activos, [hoy, hoy])!.fechas;
+		expect(otono).toHaveLength(31);
+		expect(new Set(otono).size).toBe(31);
+	});
+
+	it('traspasando cambia de un día para otro y se queda quieto hasta el final', () => {
+		const c = caminoTraspasando('2026-12-30', activos, hoy, { A: 0.8, B: 0.2 }, 3);
+		expect(c.valores.A[0]).toBeCloseTo(10, 10);
+		expect(c.valores.A[1]).toBeCloseTo(0, 10);
+		expect(c.valores.A.at(-1)).toBeCloseTo(0, 10);
+		expect(c.valores.A.slice(2, -1).every((v) => v === null)).toBe(true);
+		expect(c.fechas.at(-1)).toBe('2027-03-30');
+	});
+
+	it('sin ninguna aportación por delante no hay camino', () => {
+		expect(caminoAportando('2026-12-30', activos, [])).toBeNull();
+		expect(caminoAportando('2026-12-30', activos, [hoy])).toBeNull();
+	});
+
+	it('⚠️ el futuro no se lleva el gráfico: como mucho, tanto como el pasado', () => {
+		expect(mesesQueSeVen(10, 30)).toBe(3);
+		expect(mesesQueSeVen(10, 180)).toBe(6);
+		expect(mesesQueSeVen(5, 400)).toBe(5);
+		expect(mesesQueSeVen(1, 30)).toBe(1);
+		// Ni más de un año, llegue o no llegue.
+		expect(mesesQueSeVen(40, 900)).toBe(12);
+		expect(mesesQueSeVen(null, 900)).toBe(12);
 	});
 });

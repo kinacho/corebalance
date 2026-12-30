@@ -51,6 +51,13 @@ export default defineConfig({
 				'src/lib/concentracion.ts',
 				'src/lib/treemap.ts',
 				'src/lib/instrument-type.ts',
+				// La frase de arriba del dashboard y lo que escribe en el libro.
+				'src/lib/respuesta-del-mes.ts',
+				'src/lib/aportacion-libro.ts',
+				'src/lib/cuadrar.ts',
+				'src/lib/calendario.ts',
+				'src/lib/senal.ts',
+				'src/lib/movil.ts',
 				// Sacado de `ManageAssets.svelte` el 7-ago-2026: decide los `targetWeight`,
 				// que son la entrada de `calculateRebalance()`.
 				'src/lib/weights.ts',
@@ -228,6 +235,12 @@ export default defineConfig({
 				'src/lib/history/timeline.ts': { statements: 95, branches: 93, functions: 100 },
 				'src/lib/history/comparacion.ts': { statements: 100, branches: 100, functions: 100 },
 				'src/lib/crisis.ts': { statements: 100, branches: 100, functions: 100 },
+				'src/lib/respuesta-del-mes.ts': { statements: 100, branches: 100, functions: 100 },
+				'src/lib/senal.ts': { statements: 100, branches: 95, functions: 100 },
+				'src/lib/movil.ts': { statements: 98, branches: 94, functions: 100 },
+				'src/lib/calendario.ts': { statements: 100, branches: 100, functions: 100 },
+				'src/lib/cuadrar.ts': { statements: 100, branches: 100, functions: 100 },
+				'src/lib/aportacion-libro.ts': { statements: 100, branches: 100, functions: 100 },
 				'src/lib/importers/orden.ts': { statements: 100, branches: 100, functions: 100 },
 				'src/lib/importers/fusion.ts': { statements: 100, branches: 97, functions: 100 },
 				'src/lib/importers/fichero.ts': { statements: 96, branches: 85, functions: 95 }

@@ -74,6 +74,19 @@
 	let seguirPagina = $state.raw<ReturnType<typeof iniciarMetricas> | null>(null);
 	$effect(() => seguirPagina?.(page.route.id, page.url.pathname));
 
+	/** Cumple el toque que llegó antes que el JavaScript. Lo apunta un guion de `app.html`. */
+	onMount(() => {
+		const w = window as any;
+		document.removeEventListener('click', w.__toquePendiente, true);
+		const boton: HTMLButtonElement | undefined = w.__botonTocado;
+		if (!boton) return;
+		// En otra vuelta: aquí el router de SvelteKit todavía no ha arrancado.
+		setTimeout(() => {
+			boton.removeAttribute('aria-busy');
+			if (boton.isConnected) boton.click();
+		});
+	});
+
 	onMount(() => {
 		/**
 		 * Las visitas propias no cuentan, si este navegador lo ha pedido con `?notrack=1`.
@@ -167,15 +180,6 @@
 	<meta property="og:site_name" content="CoreBalance" />
 	<meta property="og:locale" content={ogLocale} />
 </svelte:head>
-
-<div 
-	class="background-mesh" 
-	style="
-		--bg-mesh-1: {portfolio.globalDailyChangePercent > 0.002 ? 'rgba(16, 185, 129, 0.22)' : portfolio.globalDailyChangePercent < -0.002 ? 'rgba(239, 68, 68, 0.18)' : 'rgba(59, 130, 246, 0.22)'};
-		--bg-mesh-2: {portfolio.globalDailyChangePercent > 0.005 ? 'rgba(5, 150, 105, 0.18)' : portfolio.globalDailyChangePercent < -0.005 ? 'rgba(185, 28, 28, 0.15)' : 'rgba(139, 92, 246, 0.18)'};
-		--bg-mesh-3: {portfolio.globalDailyChangePercent > 0 ? 'rgba(16, 185, 129, 0.12)' : 'rgba(139, 92, 246, 0.12)'};
-	"
-></div>
 
 {#if showSplash}
 	<SplashScreen loading={!portfolio.isInitialized} />

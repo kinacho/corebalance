@@ -1,4 +1,5 @@
 <script lang="ts">
+	import IconoActivo from './IconoActivo.svelte';
 	import { portfolio } from '$lib/stores/portfolio.svelte';
 	import { ui } from '$lib/stores/ui.svelte';
 	import type { Asset, Transaction, TransactionType } from '$lib/types';
@@ -23,9 +24,11 @@
 	interface Props {
 		asset: Asset;
 		onClose: () => void;
+		/** Se abre por el libro, con esto ya puesto en el formulario si trae algo. */
+		proponer?: Partial<Transaction>;
 	}
 
-	let { asset, onClose }: Props = $props();
+	let { asset, onClose, proponer }: Props = $props();
 
 	/**
 	 * ⚠️ Aquí había un `onDestroy` **vacío**, con un comentario explicando que no
@@ -48,7 +51,7 @@
 
 	let transactions = $derived(portfolio.transactions.filter(t => t.ticker === asset.ticker).sort((a, b) => b.date - a.date));
 	
-	let showAddForm = $state(false);
+	let showAddForm = $state(untrack(() => !!proponer?.type));
 	
 	let showDatePicker = $state(false);
 	let pickerStep = $state<'day' | 'month' | 'year'>('day');
@@ -150,7 +153,8 @@
 		currency: '',
 		fees: 0,
 		fxRate: untrack(() => defaultFxRate),
-		notes: ''
+		notes: '',
+		...untrack(() => proponer)
 	});
 
 	/**
@@ -188,7 +192,7 @@
 	 * interruptor de modo libro, que para la mayoría no significa nada.
 	 */
 	type Pestana = 'ficha' | 'libro';
-	let pestana = $state<Pestana>('ficha');
+	let pestana = $state<Pestana>(untrack(() => (proponer ? 'libro' : 'ficha')));
 
 	$effect(() => {
 		const ticker = asset.ticker;
@@ -659,7 +663,7 @@
 	>
 		<div class="ledger-header" style="--accent: {asset.color}">
 			<div class="asset-brand">
-				<span class="asset-icon">{asset.icon}</span>
+				<span class="asset-icon"><IconoActivo {asset} /></span>
 				<div>
 					<h2 class="asset-name" id="ledger-title">{asset.name}</h2>
 					<p class="asset-ticker">{asset.ticker}</p>
@@ -696,7 +700,7 @@
 			<!-- Ledger Toggle -->
 			<div class="mode-selector" class:active={useLedger}>
 				<div class="mode-info">
-					<span class="mode-title">{useLedger ? '✅ ' + $LL.ledger.active() : '⚪ ' + $LL.ledger.manual()}</span>
+					<span class="mode-title">{useLedger ? $LL.ledger.active() : $LL.ledger.manual()}</span>
 					<p class="mode-desc">
 						{#if useLedger}
 							{$LL.ledger.desc_active()}
@@ -714,15 +718,15 @@
 				<div class="stats-grid" in:slide>
 					<div class="stat-card">
 						<span class="stat-label">{$LL.ledger.label_shares()}</span>
-						<span class="stat-value">{ledgerSummary.shares.toLocaleString()}</span>
+						<span class="stat-value privacy-blur">{ledgerSummary.shares.toLocaleString()}</span>
 					</div>
 					<div class="stat-card">
 						<span class="stat-label">{$LL.dashboard.avg_cost()}</span>
-						<span class="stat-value">{formatCurrency(ledgerSummary.avgCost, defaultCurrency)}</span>
+						<span class="stat-value privacy-blur">{formatCurrency(ledgerSummary.avgCost, defaultCurrency)}</span>
 					</div>
 					<div class="stat-card">
 						<span class="stat-label">{$LL.dashboard.value_total()}</span>
-						<span class="stat-value">{formatCurrency(ledgerSummary.shares * defaultPrice, defaultCurrency)}</span>
+						<span class="stat-value privacy-blur">{formatCurrency(ledgerSummary.shares * defaultPrice, defaultCurrency)}</span>
 					</div>
 				</div>
 
@@ -762,7 +766,7 @@
 										cambiar y volvería ambiguo lo que ahora es obvio.
 									-->
 									<div class="ruta-activo">
-										<span class="ruta-icono" aria-hidden="true">{asset.icon}</span>
+										<span class="ruta-icono"><IconoActivo {asset} /></span>
 										<div class="ruta-texto">
 											<span class="ruta-nombre">{descriptiveAssetLabel(asset)}</span>
 											<span class="ruta-posicion privacy-blur">
@@ -786,7 +790,7 @@
 									<span class="ruta-rotulo">{$LL.ledger.label_hacia()}</span>
 									{#if destino}
 										<div class="ruta-activo">
-											<span class="ruta-icono" aria-hidden="true">{destino.icon}</span>
+											<span class="ruta-icono"><IconoActivo asset={destino} /></span>
 											<div class="ruta-texto">
 												<span class="ruta-nombre">{descriptiveAssetLabel(destino)}</span>
 												<span class="ruta-posicion privacy-blur">
@@ -861,7 +865,7 @@
 												<span class="destino-grupo">{$LL.ledger.grupo_sin_tributar()}</span>
 												{#each candidatosSinTributar as cand (cand.ticker)}
 													<button class="destino-op" data-ticker={cand.ticker} onclick={() => (destinoTicker = cand.ticker)}>
-														<span class="ruta-icono" aria-hidden="true">{cand.icon}</span>
+														<span class="ruta-icono"><IconoActivo asset={cand} /></span>
 														<span class="destino-nombre">{descriptiveAssetLabel(cand)}</span>
 														<span class="destino-tipo">{$LL.ficha[`tipo_${instrumentTypeOf(cand)}`]()}</span>
 														<span class="destino-valor privacy-blur">{enEuros(valorDe(cand.ticker))}</span>
@@ -872,7 +876,7 @@
 												<span class="destino-grupo destino-grupo-tributa">{$LL.ledger.grupo_tributa()}</span>
 												{#each candidatosQueTributan as cand (cand.ticker)}
 													<button class="destino-op" data-ticker={cand.ticker} onclick={() => (destinoTicker = cand.ticker)}>
-														<span class="ruta-icono" aria-hidden="true">{cand.icon}</span>
+														<span class="ruta-icono"><IconoActivo asset={cand} /></span>
 														<span class="destino-nombre">{descriptiveAssetLabel(cand)}</span>
 														<span class="destino-tipo">{$LL.ficha[`tipo_${instrumentTypeOf(cand)}`]()}</span>
 														<span class="destino-valor privacy-blur">{enEuros(valorDe(cand.ticker))}</span>
@@ -1185,8 +1189,8 @@
 											crudo, o sea con punto decimal: `334.922` participaciones se leen como
 											trescientas mil en español, un factor mil en una app de dinero.
 										-->
-										<span class="tx-shares">{esSalida ? '−' : '+'}{tx.shares.toLocaleString($locale === 'es' ? 'es-ES' : 'en-US', { maximumFractionDigits: 3 })}</span>
-										<span class="tx-price">{formatCurrency(tx.price, tx.currency)}</span>
+										<span class="tx-shares privacy-blur">{esSalida ? '−' : '+'}{tx.shares.toLocaleString($locale === 'es' ? 'es-ES' : 'en-US', { maximumFractionDigits: 3 })}</span>
+										<span class="tx-price privacy-blur">{formatCurrency(tx.price, tx.currency)}</span>
 									</div>
 									<button class="tx-delete" onclick={(e) => { e.stopPropagation(); removeTx(tx.id); }}>✕</button>
 								</div>
@@ -1221,7 +1225,6 @@
 		position: absolute;
 		inset: 0;
 		background: var(--bg-scrim);
-		backdrop-filter: blur(4px);
 		border: none;
 		width: 100%;
 		height: 100%;
@@ -1233,7 +1236,7 @@
 		max-width: 500px;
 		background: var(--bg-overlay);
 		border: 1px solid var(--border-subtle);
-		border-radius: 24px;
+		border-radius: var(--radio-l);
 		overflow: hidden;
 		box-shadow: 0 30px 60px rgba(0,0,0,0.8);
 		display: flex;
@@ -1247,7 +1250,7 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		background: linear-gradient(to bottom right, rgba(255,255,255,0.02), transparent);
+		background: rgba(255,255,255,0.02);
 		border-top: 4px solid var(--accent);
 	}
 
@@ -1258,18 +1261,18 @@
 	}
 
 	.asset-icon {
-		font-size: 2rem;
+		font-size: var(--texto-l);
 	}
 
 	.asset-name {
-		font-size: 1.1rem;
+		font-size: var(--texto-l);
 		font-weight: 700;
 		color: var(--text-primary);
 		margin: 0;
 	}
 
 	.asset-ticker {
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		color: var(--text-faint);
 		margin: 0;
 		font-family: monospace;
@@ -1281,7 +1284,7 @@
 		color: var(--text-primary);
 		width: 32px;
 		height: 32px;
-		border-radius: 8px;
+		border-radius: var(--radio-m);
 		cursor: pointer;
 	}
 
@@ -1300,7 +1303,7 @@
 		border-bottom: 2px solid transparent;
 		padding: 0.7rem 0.9rem;
 		font: inherit;
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		color: var(--text-muted);
 		cursor: pointer;
@@ -1332,7 +1335,7 @@
 	.mode-selector {
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		padding: 1rem;
 		display: flex;
 		align-items: center;
@@ -1348,13 +1351,13 @@
 
 	.mode-title {
 		font-weight: 700;
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		color: var(--text-primary);
 		display: block;
 	}
 
 	.mode-desc {
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		color: var(--text-faint);
 		margin: 0.2rem 0 0;
 	}
@@ -1364,8 +1367,8 @@
 		color: var(--text-on-accent);
 		border: none;
 		padding: 0.5rem 0.8rem;
-		border-radius: 10px;
-		font-size: 0.8rem;
+		border-radius: var(--radio-m);
+		font-size: var(--texto-s);
 		font-weight: 600;
 		cursor: pointer;
 		white-space: nowrap;
@@ -1384,13 +1387,13 @@
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
 		padding: 0.75rem;
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		text-align: center;
 	}
 
 	.stat-label {
 		display: block;
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		color: var(--text-faint);
 		text-transform: uppercase;
 		margin-bottom: 0.2rem;
@@ -1398,7 +1401,7 @@
 
 	.stat-value {
 		font-weight: 700;
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		color: var(--text-primary);
 	}
 
@@ -1415,7 +1418,7 @@
 	}
 
 	.section-header h3 {
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		margin: 0;
 		color: var(--text-primary);
 	}
@@ -1434,8 +1437,8 @@
 		border: 1px dashed var(--border-subtle);
 		color: var(--text-primary);
 		padding: 0.3rem 0.6rem;
-		border-radius: 6px;
-		font-size: 0.75rem;
+		border-radius: var(--radio-s);
+		font-size: var(--texto-s);
 		cursor: pointer;
 	}
 
@@ -1444,8 +1447,8 @@
 		border: 1px solid var(--border-subtle);
 		color: var(--text-primary);
 		padding: 0.3rem 0.6rem;
-		border-radius: 6px;
-		font-size: 0.75rem;
+		border-radius: var(--radio-s);
+		font-size: var(--texto-s);
 		font-weight: 600;
 		cursor: pointer;
 	}
@@ -1455,7 +1458,7 @@
 	.transfer-form {
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		padding: 1rem;
 		display: flex;
 		flex-direction: column;
@@ -1473,7 +1476,7 @@
 		gap: 0.4rem;
 		background: var(--bg-card-hover);
 		border: 1px solid var(--border-subtle);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		padding: 0.75rem;
 	}
 
@@ -1502,7 +1505,7 @@
 	}
 
 	.ruta-icono {
-		font-size: 1.15rem;
+		font-size: var(--texto-s);
 		flex-shrink: 0;
 		line-height: 1;
 	}
@@ -1516,7 +1519,7 @@
 	}
 
 	.ruta-nombre {
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--text-primary);
 		overflow: hidden;
@@ -1550,14 +1553,14 @@
 
 	.flecha-glifo {
 		color: var(--text-muted);
-		font-size: 1rem;
+		font-size: var(--texto-base);
 		line-height: 1;
 	}
 
 	/* El importe vive en la flecha: es la respuesta a «cuánto muevo» justo donde ya
 	   estás mirando la dirección. */
 	.flecha-importe {
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--text-primary);
 	}
@@ -1589,7 +1592,7 @@
 		gap: 0.5rem;
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
-		border-radius: 8px;
+		border-radius: var(--radio-m);
 		padding: 0.45rem 0.55rem;
 		cursor: pointer;
 		text-align: left;
@@ -1601,7 +1604,7 @@
 	}
 
 	.destino-nombre {
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		color: var(--text-primary);
 		flex: 1;
@@ -1624,7 +1627,7 @@
 	}
 
 	.grupo-rotulo {
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		color: var(--text-faint);
 		font-weight: 600;
 	}
@@ -1640,9 +1643,9 @@
 		background: var(--bg-card-hover);
 		border: 1px solid var(--border-subtle);
 		color: var(--text-muted);
-		border-radius: 8px;
+		border-radius: var(--radio-m);
 		padding: 0.45rem 0.3rem;
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		cursor: pointer;
 	}
@@ -1657,7 +1660,7 @@
 		background: none;
 		border: none;
 		color: var(--text-muted);
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		cursor: pointer;
 		align-self: flex-start;
@@ -1671,13 +1674,13 @@
 		gap: 0.45rem;
 		background: var(--bg-card-hover);
 		border: 1px solid var(--border-subtle);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		padding: 0.7rem 0.8rem;
 	}
 
 	.resumen-linea {
 		margin: 0;
-		font-size: 0.78rem;
+		font-size: var(--texto-s);
 		line-height: 1.45;
 		color: var(--text-secondary);
 	}
@@ -1720,7 +1723,7 @@
 		color: var(--accent-orange-ink);
 		background: var(--tint-warn);
 		border: 1px solid var(--tint-warn-line);
-		border-radius: 10px;
+		border-radius: var(--radio-m);
 		padding: 0.5rem 0.7rem;
 	}
 
@@ -1735,7 +1738,7 @@
 	.add-tx-form {
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		padding: 1rem;
 		display: flex;
 		flex-direction: column;
@@ -1743,7 +1746,7 @@
 	}
 
 	.form-title {
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--accent-blue-ink);
 		margin: 0 0 0.25rem 0;
@@ -1775,7 +1778,7 @@
 	}
 
 	.form-group label {
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		color: var(--text-faint);
 		font-weight: 600;
 	}
@@ -1783,10 +1786,10 @@
 	.form-group input, .form-group select {
 		background: var(--bg-card-hover);
 		border: 1px solid var(--border-subtle);
-		border-radius: 8px;
+		border-radius: var(--radio-m);
 		padding: 0.5rem;
 		color: var(--text-primary);
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		/*
 		 * Que el campo ocupe su columna en vez de su ancho intrínseco, y `border-box`
 		 * para que el relleno y el borde no lo saquen de ella. `.currency-input` lleva su
@@ -1810,7 +1813,7 @@
 		color: var(--text-on-accent);
 		border: none;
 		padding: 0.75rem;
-		border-radius: 10px;
+		border-radius: var(--radio-m);
 		font-weight: 700;
 		cursor: pointer;
 		margin-top: 0.5rem;
@@ -1825,7 +1828,7 @@
 	.tx-item {
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		padding: 0.75rem;
 		display: flex;
 		align-items: center;
@@ -1857,13 +1860,13 @@
 	}
 
 	.tx-type-label {
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		color: var(--text-primary);
 	}
 
 	.tx-date {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		color: var(--text-faint);
 	}
 
@@ -1874,13 +1877,13 @@
 	}
 
 	.tx-shares {
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--text-primary);
 	}
 
 	.tx-price {
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		color: var(--text-faint);
 	}
 
@@ -1898,7 +1901,7 @@
 		text-align: center;
 		padding: 2rem;
 		color: var(--text-faint);
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-style: italic;
 	}
 
@@ -1906,23 +1909,23 @@
 		text-align: center;
 		padding: 2rem 1rem;
 		background: var(--bg-card);
-		border-radius: 20px;
+		border-radius: var(--radio-l);
 		border: 1px dashed rgba(255,255,255,0.1);
 	}
 
 	.notice-icon {
-		font-size: 2.5rem;
+		font-size: var(--titulo-l);
 		margin-bottom: 1rem;
 	}
 
 	.manual-notice p {
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		color: var(--text-secondary);
 		line-height: 1.5;
 	}
 
 	.notice-sub {
-		font-size: 0.75rem !important;
+		font-size: var(--texto-s) !important;
 		color: var(--text-faint) !important;
 		margin-top: 1rem;
 	}
@@ -1934,7 +1937,7 @@
 		z-index: 11;
 		background: var(--bg-overlay);
 		border: 1px solid rgba(255,255,255,0.15);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		padding: 0.75rem;
 		width: 240px;
 		box-shadow: 0 8px 32px rgba(0,0,0,0.6);
@@ -1951,16 +1954,16 @@
 		color: var(--text-primary);
 		cursor: pointer;
 		padding: 0.25rem 0.5rem;
-		border-radius: 6px;
-		font-size: 1rem;
+		border-radius: var(--radio-s);
+		font-size: var(--texto-base);
 	}
 	.picker-header button:hover { background: var(--bg-card-hover); }
-	.picker-title { font-weight: 600; font-size: 0.85rem; text-transform: capitalize; flex: 1; text-align: center; }
+	.picker-title { font-weight: 600; font-size: var(--texto-m); text-transform: capitalize; flex: 1; text-align: center; }
 	.picker-weekdays {
 		display: grid;
 		grid-template-columns: repeat(7, 1fr);
 		text-align: center;
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		color: var(--text-faint);
 		margin-bottom: 0.25rem;
 	}
@@ -1971,8 +1974,8 @@
 	}
 	.day-btn {
 		aspect-ratio: 1;
-		border-radius: 6px;
-		font-size: 0.75rem;
+		border-radius: var(--radio-s);
+		font-size: var(--texto-s);
 		color: var(--text-secondary);
 		background: none;
 		border: none;
@@ -1987,8 +1990,8 @@
 	}
 	.month-btn, .year-btn {
 		padding: 0.4rem;
-		border-radius: 6px;
-		font-size: 0.8rem;
+		border-radius: var(--radio-s);
+		font-size: var(--texto-s);
 		color: var(--text-secondary);
 		background: none;
 		border: none;

@@ -221,7 +221,6 @@
 />
 
 <div class="blog-post-page">
-  <div class="background-mesh"></div>
 
   <LandingNavBar onStart={() => goto(homePath)} />
 
@@ -358,7 +357,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.85rem;
+    font-size: var(--texto-m);
     color: var(--text-muted);
     margin-bottom: 2.5rem;
   }
@@ -395,17 +394,15 @@
   .post-article {
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    border-radius: 24px;
+    border-radius: var(--radio-l);
     padding: 3rem;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
     margin-bottom: 3rem;
   }
 
   @media (max-width: 768px) {
     .post-article {
       padding: 1.75rem;
-      border-radius: 16px;
+      border-radius: var(--radio-l);
     }
   }
 
@@ -416,7 +413,7 @@
   }
 
   .post-meta {
-    font-size: 0.9rem;
+    font-size: var(--texto-m);
     color: var(--text-muted);
     display: flex;
     flex-wrap: wrap;
@@ -430,7 +427,7 @@
   }
 
   .post-title {
-    font-size: 2.5rem;
+    font-size: var(--titulo-l);
     font-weight: 800;
     line-height: 1.25;
     margin: 0 0 1.5rem;
@@ -440,7 +437,7 @@
 
   @media (max-width: 768px) {
     .post-title {
-      font-size: 1.85rem;
+      font-size: var(--titulo-m);
     }
   }
 
@@ -457,7 +454,7 @@
   }
 
   .post-updated {
-    font-size: 0.85rem;
+    font-size: var(--texto-m);
     color: var(--accent-green-ink);
     margin: -0.75rem 0 1.5rem;
     font-weight: 600;
@@ -475,7 +472,7 @@
   }
 
   .related h2 {
-    font-size: 1.5rem;
+    font-size: var(--titulo-s);
     font-weight: 800;
     color: var(--text-primary);
     margin: 0 0 0.35rem;
@@ -484,7 +481,7 @@
 
   .related-subtitle {
     color: var(--text-muted);
-    font-size: 0.9rem;
+    font-size: var(--texto-m);
     margin: 0 0 1.5rem;
   }
 
@@ -503,7 +500,7 @@
     height: 100%;
     gap: 0.5rem;
     padding: 1.25rem;
-    border-radius: 16px;
+    border-radius: var(--radio-l);
     border: 1px solid var(--border-subtle);
     background: var(--bg-card);
     text-decoration: none;
@@ -511,13 +508,12 @@
   }
 
   .related-card:hover {
-    transform: translateY(-3px);
     border-color: rgba(139, 92, 246, 0.25);
     background: var(--bg-card);
   }
 
   .related-card h3 {
-    font-size: 1rem;
+    font-size: var(--texto-base);
     font-weight: 700;
     color: var(--text-primary);
     margin: 0;
@@ -525,7 +521,7 @@
   }
 
   .related-card p {
-    font-size: 0.85rem;
+    font-size: var(--texto-m);
     line-height: 1.55;
     color: var(--text-muted);
     margin: 0;
@@ -533,31 +529,31 @@
   }
 
   .related-meta {
-    font-size: 0.75rem;
+    font-size: var(--texto-s);
     font-weight: 600;
     color: var(--accent-violet-ink);
   }
 
   .tag-badge {
-    font-size: 0.8rem;
+    font-size: var(--texto-s);
     font-weight: 600;
     color: var(--accent-blue-ink);
     background: rgba(59, 130, 246, 0.1);
     padding: 0.3rem 0.75rem;
-    border-radius: 9999px;
+    border-radius: var(--radio-full);
   }
 
   /* ── Resumen rápido (TL;DR) ─────────────────────────────── */
   .post-summary {
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.07) 0%, rgba(59, 130, 246, 0.04) 100%);
+    background: rgba(16, 185, 129, 0.07);
     border: 1px solid rgba(16, 185, 129, 0.2);
-    border-radius: 16px;
+    border-radius: var(--radio-l);
     padding: 1.5rem 1.75rem;
     margin-bottom: 2.5rem;
   }
 
   .post-summary h2 {
-    font-size: 0.8rem;
+    font-size: var(--texto-s);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -576,7 +572,7 @@
   .post-summary li {
     color: var(--text-primary);
     line-height: 1.65;
-    font-size: 1rem;
+    font-size: var(--texto-base);
   }
 
   .post-summary li::marker {
@@ -589,19 +585,19 @@
     }
 
     .post-summary li {
-      font-size: 0.95rem;
+      font-size: var(--texto-base);
     }
   }
 
   .markdown-body {
     line-height: 1.8;
-    font-size: 1.1rem;
+    font-size: var(--texto-l);
     color: var(--text-secondary);
   }
 
   .markdown-body :global(p) { margin-bottom: 1.5rem; }
-  .markdown-body :global(h2) { font-size: 1.6rem; font-weight: 700; margin: 2.5rem 0 1rem; color: var(--text-primary); }
-  .markdown-body :global(h3) { font-size: 1.3rem; font-weight: 700; margin: 2rem 0 1rem; color: var(--text-primary); }
+  .markdown-body :global(h2) { font-size: var(--titulo-s); font-weight: 700; margin: 2.5rem 0 1rem; color: var(--text-primary); }
+  .markdown-body :global(h3) { font-size: var(--texto-xl); font-weight: 700; margin: 2rem 0 1rem; color: var(--text-primary); }
   /* El reinicio de Tailwind quita viñetas y números: los pasos de una guía salían sin numerar. */
   .markdown-body :global(ul), .markdown-body :global(ol) { padding-left: 1.5rem; margin-bottom: 1.5rem; }
   .markdown-body :global(ul) { list-style: disc; }
@@ -609,16 +605,16 @@
   .markdown-body :global(li) { margin-bottom: 0.4rem; }
   .markdown-body :global(li)::marker { color: var(--text-muted); }
   /* Solo las tablas escritas en Markdown: las de los componentes traen clase y estilo propios. */
-  .markdown-body :global(table:not([class])) { display: block; overflow-x: auto; border-collapse: collapse; margin-bottom: 1.5rem; font-size: 0.95rem; line-height: 1.5; }
+  .markdown-body :global(table:not([class])) { display: block; overflow-x: auto; border-collapse: collapse; margin-bottom: 1.5rem; font-size: var(--texto-base); line-height: 1.5; }
   .markdown-body :global(table:not([class]) th), .markdown-body :global(table:not([class]) td) { padding: 0.65rem 0.9rem; min-width: 7.5rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border-subtle); }
   .markdown-body :global(table:not([class]) th) { color: var(--text-primary); font-weight: 700; }
   .markdown-body :global(a) { color: var(--accent-blue-ink); text-decoration: underline; font-weight: 600; }
 
   .post-cta {
     margin-top: 4rem;
-    background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
+    background: rgba(139, 92, 246, 0.1);
     border: 1px solid rgba(139, 92, 246, 0.2);
-    border-radius: 20px;
+    border-radius: var(--radio-l);
     padding: 2.5rem;
     position: relative;
     overflow: hidden;
@@ -632,9 +628,9 @@
     color: var(--text-on-accent);
     border: none;
     padding: 0.75rem 1.75rem;
-    border-radius: 12px;
+    border-radius: var(--radio-m);
     font-weight: 700;
-    font-size: 0.95rem;
+    font-size: var(--texto-base);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -643,6 +639,6 @@
   }
 
   .post-back-nav { display: flex; justify-content: flex-start; margin-top: 2rem;}
-  .btn-back { color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; transition: color 0.2s ease; }
+  .btn-back { color: var(--text-muted); text-decoration: none; font-size: var(--texto-base); font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; transition: color 0.2s ease; }
   .btn-back:hover { color: var(--text-primary); }
 </style>

@@ -13,7 +13,10 @@ const app = await chromium.launch();
 
 async function nuevaPagina(width, height) {
 	const page = await app.newPage({ viewport: { width, height } });
-	await page.addInitScript(() => localStorage.setItem('corebalance_tour_seen', 'true'));
+	await page.addInitScript(() => {
+		localStorage.setItem('corebalance_tour_seen', 'true');
+		localStorage.setItem('corebalance_version_vista', '999.0.0');
+	});
 	return page;
 }
 

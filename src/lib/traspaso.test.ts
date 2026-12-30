@@ -1,5 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { calculateTaxAwareRebalance, DEVIATION_BAND } from './traspaso';
+import {
+	aportacionParaCuadrarEn,
+	calculateTaxAwareRebalance,
+	DEVIATION_BAND,
+	pesosTrasMover,
+	trayectoriaAportando
+} from './traspaso';
 import type { Asset, InstrumentType, PortfolioPosition, Transaction } from './types';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -975,5 +981,97 @@ describe('traspaso.ts · casos que el mutation testing dejó al descubierto', ()
 
 			expect(r.plans[0].maxDeviationBefore).toBe(0);
 		});
+	});
+});
+
+describe('una sola simulación para todo lo que mira hacia delante', () => {
+	const categorias = [
+		{
+			category: 'core' as const,
+			positions: makePositions([
+				{ ticker: 'A', type: 'etf', value: 9000, target: 0.8 },
+				{ ticker: 'B', type: 'etf', value: 1000, target: 0.2 }
+			])
+		}
+	];
+	const meses = (aportacion: number) =>
+		calculateTaxAwareRebalance(categorias, [], { now: NOW, contribution: aportacion }).monthsToConvergeByContribution;
+
+	it('⚠️ el camino llega a la banda en el mismo mes que dice el panel', () => {
+		const n = meses(300)!;
+		const camino = trayectoriaAportando(categorias, 300, n);
+		const fuera = (pesos: Record<string, number>) => Math.abs(pesos.A - 0.8) > DEVIATION_BAND;
+		expect(camino).toHaveLength(n + 1);
+		expect(camino[0]).toEqual({ A: 0.9, B: 0.1 });
+		expect(fuera(camino[n - 1])).toBe(true);
+		expect(fuera(camino[n])).toBe(false);
+	});
+
+	it('sin nada que simular no hay camino', () => {
+		expect(trayectoriaAportando(categorias, 0, 5)).toEqual([]);
+		expect(trayectoriaAportando([{ category: 'core', positions: [] }], 300, 5)).toEqual([]);
+	});
+
+	it('lo que no tiene objetivo no sale en el camino', () => {
+		const positions = makePositions([
+			{ ticker: 'A', type: 'etf', value: 9000, target: 1 },
+			{ ticker: 'SUELTA', type: 'equity', value: 1000, target: 0 }
+		]);
+		expect(Object.keys(trayectoriaAportando([{ category: 'core', positions }], 300, 1)[1])).toEqual(['A']);
+	});
+
+	it('⚠️ tras los traspasos del plan los pesos quedan en el objetivo', () => {
+		const positions = makePositions([
+			{ ticker: 'A', type: 'fund', value: 9000, target: 0.7 },
+			{ ticker: 'B', type: 'fund', value: 800, target: 0.2 },
+			{ ticker: 'C', type: 'fund', value: 200, target: 0.1 }
+		]);
+		const cartera = [{ category: 'core' as const, positions }];
+		const { plans } = calculateTaxAwareRebalance(cartera, [], { now: NOW });
+		const moves = plans.flatMap((p) => p.moves);
+		expect(moves).toHaveLength(2);
+		expect(pesosTrasMover(cartera, [])).toEqual({ A: 0.9, B: 0.08, C: 0.02 });
+		const despues = pesosTrasMover(cartera, moves);
+		expect(despues.A).toBeCloseTo(0.7, 4);
+		expect(despues.B).toBeCloseTo(0.2, 4);
+		expect(despues.C).toBeCloseTo(0.1, 4);
+	});
+
+	it('una categoría sin valor o sin objetivos no da pesos', () => {
+		const vacia = makePositions([{ ticker: 'A', type: 'fund', value: 0, target: 1 }]);
+		const suelta = makePositions([{ ticker: 'S', type: 'equity', value: 500, target: 0 }]);
+		expect(
+			pesosTrasMover(
+				[
+					{ category: 'core', positions: vacia },
+					{ category: 'stocks', positions: suelta }
+				],
+				[]
+			)
+		).toEqual({});
+	});
+
+	it('⚠️ la aportación que hace falta llega a tiempo, y diez euros menos no', () => {
+		for (const plazo of [1, 6, 12]) {
+			const cifra = aportacionParaCuadrarEn(categorias, plazo)!;
+			expect(cifra % 10).toBe(0);
+			expect(meses(cifra)).toBeLessThanOrEqual(plazo);
+			expect(meses(cifra - 10)).toBeGreaterThan(plazo);
+		}
+	});
+
+	it('no la pide si ya está cuadrada, ni se la inventa si ninguna basta', () => {
+		const cuadrada = makePositions([
+			{ ticker: 'A', type: 'etf', value: 8000, target: 0.8 },
+			{ ticker: 'B', type: 'etf', value: 2000, target: 0.2 }
+		]);
+		expect(aportacionParaCuadrarEn([{ category: 'core', positions: cuadrada }], 6)).toBeNull();
+		expect(aportacionParaCuadrarEn([{ category: 'core', positions: [] }], 6)).toBeNull();
+
+		const sinPrecio = makePositions([
+			{ ticker: 'A', type: 'etf', value: 9000, target: 0.8 },
+			{ ticker: 'B', type: 'etf', value: 0, target: 0.2, unitPrice: 0 }
+		]);
+		expect(aportacionParaCuadrarEn([{ category: 'core', positions: sinPrecio }], 6)).toBeNull();
 	});
 });

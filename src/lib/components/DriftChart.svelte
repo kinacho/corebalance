@@ -14,20 +14,32 @@
 	Chart.register(LineController, LineElement, PointElement, LinearScale, CategoryScale, Filler, Tooltip);
 
 	import { portfolio } from '$lib/stores/portfolio.svelte';
-	import { buildDriftSeries, driftAxisMax, type DriftAsset } from '$lib/drift';
+	import {
+		buildDriftSeries,
+		caminoAportando,
+		caminoTraspasando,
+		driftAxisMax,
+		mesesQueSeVen,
+		type Camino,
+		type DriftAsset
+	} from '$lib/drift';
+	import { DEVIATION_BAND } from '$lib/traspaso';
 	import { tickerLabel } from '$lib/asset-label';
 	import { TOLERANCE_BAND_PP } from '$lib/composition';
 	import {
 		applyChartDefaults,
+		CHART_FONT,
 		tooltipStyle,
 		categoryAxis,
 		valueAxis,
 		motionAllowed,
 		seguirTema,
 		chartAxisInk,
-		chartGrid
+		chartGrid,
+		cssVar
 	} from '$lib/chart-theme';
-	import { formatNumber } from '$lib/utils';
+	import { formatNumber, formatPercent } from '$lib/utils';
+	import { compartirImagen, dibujarImagen } from '$lib/imagen-compartir';
 	import { LL, locale } from '$lib/i18n/i18n-svelte';
 
 	/**
@@ -92,7 +104,72 @@
 		drift.series.some((s) => s.values.some((v) => v !== null))
 	);
 
-	const axisMax = $derived(driftAxisMax(drift.maxAbsPp, bandPp));
+	/**
+	 * Los dos caminos de vuelta, con lo que promete cada uno. Los meses y los movimientos salen del
+	 * mismo plan que la respuesta de arriba, así que no pueden decir otra cosa.
+	 *
+	 * ⚠️ Traspasar solo se ofrece cuando la respuesta también lo hace: dentro de la banda, proponer
+	 * que se mueva algo enseña a moverse por nada.
+	 */
+	type Via = 'aportar' | 'traspasar';
+	const caminos = $derived.by(() => {
+		const { tipo } = portfolio.respuestaDelMes;
+		const hoy = drift.dates[drift.dates.length - 1];
+		if (!hoy || !['traspasa', 'aporta', 'hecho', 'vende', 'fuera'].includes(tipo)) return [];
+
+		const { monthsToConvergeByContribution: meses, contributionUsed } = portfolio.taxAwareRebalance;
+		const horizonte = mesesQueSeVen(meses || null, drift.dates.length);
+		const vias: { via: Via; titulo: string; resultado: string; camino: Camino }[] = [];
+
+		const aportando =
+			contributionUsed > 0 && meses !== 0
+				? caminoAportando(hoy, driftAssets, portfolio.pesosAportando(horizonte))
+				: null;
+		if (aportando) {
+			vias.push({
+				via: 'aportar',
+				titulo: $LL.db.camino_aportar(),
+				resultado:
+					meses === null ? $LL.db.camino_aportar_nunca() : $LL.db.camino_aportar_meses({ meses }),
+				camino: aportando
+			});
+		}
+		if (tipo === 'traspasa') {
+			const { antes, despues } = portfolio.pesosTraspasando();
+			const queda = Math.max(
+				...driftAssets.map((a) => Math.abs((despues[a.ticker] ?? a.target) - a.target))
+			);
+			vias.push({
+				via: 'traspasar',
+				titulo: $LL.db.camino_traspasar(),
+				resultado:
+					queda <= DEVIATION_BAND
+						? $LL.db.camino_traspasar_cuadrada()
+						: $LL.db.camino_traspasar_queda({ pp: formatNumber(queda * 100, 1) }),
+				camino: caminoTraspasando(hoy, driftAssets, antes, despues, horizonte)
+			});
+		}
+		return vias;
+	});
+
+	let elegida = $state<Via>('aportar');
+	const via = $derived(caminos.find((c) => c.via === elegida) ?? caminos[0]);
+	const futuro = $derived(via?.camino);
+	const supuesto = $derived(
+		via?.via === 'aportar'
+			? $LL.db.camino_supuesto_aportar()
+			: $LL.db.camino_supuesto_traspasar()
+	);
+
+	const axisMax = $derived(
+		driftAxisMax(
+			Math.max(
+				drift.maxAbsPp,
+				...Object.values(futuro?.valores ?? {}).flatMap((v) => v.map((x) => Math.abs(x ?? 0)))
+			),
+			bandPp
+		)
+	);
 
 	const statusText = $derived.by(() => {
 		if (drift.currentStreakOutOfBand > 1)
@@ -113,7 +190,8 @@
 	function sync() {
 		if (!chart) return;
 
-		chart.data.labels = drift.dates.map((d) => axisDate(d, drift.dates.length));
+		const dias = [...drift.dates, ...(futuro?.fechas ?? [])];
+		chart.data.labels = dias.map((d) => axisDate(d, dias.length));
 
 		/**
 		 * La banda va como dataset relleno hasta `-bandPp` en lugar de como línea:
@@ -129,7 +207,7 @@
 		chart.data.datasets = [
 			{
 				label: $LL.db.band_legend({ pp: bandPp }),
-				data: drift.dates.map(() => bandPp),
+				data: dias.map(() => bandPp),
 				// El relleno da la zona y el borde punteado da el límite. Solo con
 				// relleno el canto de la banda no se lee, y el canto es justo lo que
 				// se está mirando cuando una línea se acerca.
@@ -143,7 +221,7 @@
 			},
 			{
 				label: '',
-				data: drift.dates.map(() => -bandPp),
+				data: dias.map(() => -bandPp),
 				borderColor: bandBorder,
 				borderDash: [3, 3],
 				borderWidth: 1,
@@ -164,7 +242,26 @@
 				spanGaps: false,
 				borderCapStyle: 'round' as const,
 				order: 1
-			}))
+			})),
+			// El supuesto, a trazos y con un punto en cada aportación. Empieza donde acaba la línea.
+			...(futuro
+				? drift.series.map((s) => ({
+						label: s.name,
+						data: [...Array(drift.dates.length - 1).fill(null), ...futuro.valores[s.ticker]],
+						borderColor: s.color,
+						backgroundColor: s.color,
+						fill: false,
+						tension: 0,
+						borderWidth: 2,
+						borderDash: [2, 5],
+						pointRadius: (ctx: { dataIndex: number }) =>
+							ctx.dataIndex >= drift.dates.length ? 2.5 : 0,
+						pointHoverRadius: 4,
+						spanGaps: true,
+						borderCapStyle: 'round' as const,
+						order: 1
+					}))
+				: [])
 		] as never;
 
 		const yAxis = chart.options.scales?.y as { min?: number; max?: number } | undefined;
@@ -180,8 +277,67 @@
 		// Leer antes de la guarda para que el efecto quede suscrito.
 		void drift;
 		void axisMax;
+		void futuro;
 		if (chart) sync();
 	});
+
+	async function compartir() {
+		if (!chart || !canvas || !via) return;
+		const { antes } = portfolio.pesosTraspasando();
+		// El gráfico se redibuja a más resolución y vuelve a la suya antes de que se pinte la página.
+		const densidad = chart.options.devicePixelRatio;
+		const grafico = document.createElement('canvas');
+		chart.options.devicePixelRatio = 3;
+		chart.resize();
+		chart.draw();
+		grafico.width = canvas.width;
+		grafico.height = canvas.height;
+		grafico.getContext('2d')?.drawImage(canvas, 0, 0);
+		chart.options.devicePixelRatio = densidad;
+		chart.resize();
+		chart.draw();
+
+		const imagen = await dibujarImagen({
+			titulo: $LL.db.camino_imagen_titulo(),
+			fondos: drift.series.map((s) => ({
+				nombre: tickerLabel(s),
+				color: s.color,
+				pesos: `${formatPercent(antes[s.ticker] ?? 0, 0)} → ${formatPercent(s.target, 0)}`
+			})),
+			resultado: `${via.titulo}. ${via.resultado}.`,
+			pie: [$LL.db.drift_axis(), supuesto, 'corebalance.app'],
+			grafico,
+			colores: {
+				fondo: cssVar('--bg-elevated', '#0f0f14'),
+				tinta: cssVar('--text-primary', '#ffffff'),
+				suave: cssVar('--text-secondary', '#d7d7e6')
+			},
+			fuentes: { titular: cssVar('--fuente-titular', 'sans-serif'), texto: CHART_FONT }
+		});
+		if (imagen) await compartirImagen(imagen, 'corebalance.png');
+	}
+
+	/** La raya de «hoy»: a su izquierda pasó, a su derecha se supone. */
+	const rayaDeHoy = {
+		id: 'hoy',
+		afterDatasetsDraw(c: Chart<'line'>) {
+			if (!futuro) return;
+			const { ctx, chartArea } = c;
+			const x = c.scales.x.getPixelForValue(drift.dates.length - 1);
+			ctx.save();
+			ctx.strokeStyle = chartAxisInk();
+			ctx.lineWidth = 1;
+			ctx.beginPath();
+			ctx.moveTo(x, chartArea.top);
+			ctx.lineTo(x, chartArea.bottom);
+			ctx.stroke();
+			ctx.fillStyle = chartAxisInk();
+			ctx.font = `600 11px ${CHART_FONT}`;
+			ctx.textBaseline = 'top';
+			ctx.fillText($LL.db.camino_hoy(), x + 5, chartArea.top + 2);
+			ctx.restore();
+		}
+	};
 
 	onMount(() => {
 		if (!canvas) return;
@@ -190,6 +346,7 @@
 		chart = new Chart(canvas, {
 			type: 'line',
 			data: { labels: [], datasets: [] },
+			plugins: [rayaDeHoy],
 			options: {
 				responsive: true,
 				maintainAspectRatio: false,
@@ -204,8 +361,18 @@
 						// tienen que moverse juntos: si se añade otro dataset de adorno
 						// delante, el tooltip empieza a listar «Banda de tolerancia ±5 pp»
 						// como si fuera una posición de la cartera.
-						filter: (item: { datasetIndex: number }) => item.datasetIndex > 1,
+						// Hoy está en las dos líneas, la de verdad y la supuesta: solo cuenta la primera.
+						filter: (item: { datasetIndex: number; dataIndex: number }) =>
+							item.datasetIndex > 1 &&
+							(item.datasetIndex < 2 + drift.series.length || item.dataIndex >= drift.dates.length),
 						callbacks: {
+							title: (items: { label: string; dataIndex: number }[]) => {
+								if (items.length === 0) return '';
+								const { label, dataIndex } = items[0];
+								return dataIndex >= drift.dates.length
+									? `${label} · ${$LL.db.camino_supuesto()}`
+									: label;
+							},
 							label: (ctx: { dataset: { label?: string }; parsed: { y: number | null } }) => {
 								const v = ctx.parsed.y;
 								if (v === null) return '';
@@ -261,9 +428,7 @@
 </script>
 
 <div class="drift">
-	{#if driftAssets.length === 0}
-		<p class="empty">{$LL.db.drift_empty_no_targets()}</p>
-	{:else if !hasData}
+	{#if !hasData}
 		<p class="empty">{$LL.db.drift_empty_no_history()}</p>
 	{:else}
 		<div class="head">
@@ -292,6 +457,33 @@
 		</div>
 
 		<p class="axis-caption">{$LL.db.drift_axis()}</p>
+
+		{#if via}
+			<div class="camino">
+				<h5>{$LL.db.camino_titulo()}</h5>
+				<div class="vias">
+					{#each caminos as c (c.via)}
+						<button
+							type="button"
+							class="via"
+							class:elegida={c.via === via.via}
+							aria-pressed={c.via === via.via}
+							onclick={() => (elegida = c.via)}
+						>
+							<span>{c.titulo}</span>
+							<strong>{c.resultado}</strong>
+						</button>
+					{/each}
+				</div>
+				<p class="supuesto-pie">
+					{supuesto}
+				</p>
+				<div class="compartir">
+					<button type="button" onclick={compartir}>{$LL.db.camino_compartir()}</button>
+					<span>{$LL.db.camino_compartir_nota()}</span>
+				</div>
+			</div>
+		{/if}
 	{/if}
 </div>
 
@@ -315,7 +507,7 @@
 		display: flex;
 		align-items: center;
 		gap: 0.45rem;
-		font-size: 0.76rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		color: var(--state-negative);
 	}
@@ -343,7 +535,7 @@
 		display: flex;
 		align-items: center;
 		gap: 0.35rem;
-		font-size: 0.66rem;
+		font-size: var(--texto-xs);
 		font-weight: 600;
 		letter-spacing: 0.04em;
 		color: var(--text-muted);
@@ -377,9 +569,95 @@
 		text-align: center;
 	}
 
+	.camino {
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
+		padding-top: 0.85rem;
+		border-top: 1px solid var(--border-subtle);
+	}
+
+	.camino h5 {
+		margin: 0;
+		font-size: var(--texto-s);
+		font-weight: 700;
+		color: var(--text-primary);
+	}
+
+	.vias {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+		gap: 0.5rem;
+	}
+
+	.via {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+		padding: 0.65rem 0.8rem;
+		border: 1px solid var(--border-subtle);
+		border-radius: var(--radio-m);
+		background: none;
+		color: var(--text-muted);
+		font: inherit;
+		font-size: var(--texto-s);
+		text-align: left;
+		cursor: pointer;
+	}
+
+	.via strong {
+		color: var(--text-primary);
+		font-weight: 700;
+	}
+
+	.via:hover {
+		border-color: var(--border-strong);
+	}
+
+	.via.elegida {
+		border-color: var(--text-primary);
+	}
+
+	.via:focus-visible {
+		outline: 2px solid var(--accent-blue);
+		outline-offset: 2px;
+	}
+
+	.compartir {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.4rem 0.8rem;
+	}
+
+	.compartir button {
+		min-height: 40px;
+		padding: 0 0.9rem;
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radio-full);
+		background: none;
+		color: var(--text-primary);
+		font: inherit;
+		font-size: var(--texto-s);
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.compartir button:hover {
+		background: var(--bg-card-hover);
+	}
+
+	.compartir span,
+	.supuesto-pie {
+		margin: 0;
+		font-size: var(--texto-xs);
+		line-height: 1.45;
+		color: var(--text-muted);
+	}
+
 	.empty {
 		margin: 0;
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		line-height: 1.5;
 		color: var(--text-muted);
 	}

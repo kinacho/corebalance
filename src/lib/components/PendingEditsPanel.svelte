@@ -42,7 +42,7 @@
 
 <style>
 	.pending-panel {
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		padding: 0.9rem 1rem;
 		background: rgba(245, 158, 11, 0.08);
 		border: 1px solid rgba(245, 158, 11, 0.25);
@@ -64,13 +64,13 @@
 	}
 
 	.count {
-		font-size: 0.82rem;
+		font-size: var(--texto-s);
 		font-weight: 800;
 		color: var(--text-primary);
 	}
 
 	.hint {
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		line-height: 1.4;
 		color: var(--text-muted);
 	}
@@ -78,8 +78,8 @@
 	.toggle {
 		flex-shrink: 0;
 		padding: 0.4rem 0.8rem;
-		border-radius: 9px;
-		font-size: 0.72rem;
+		border-radius: var(--radio-m);
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		cursor: pointer;
 		background: var(--bg-card-hover);

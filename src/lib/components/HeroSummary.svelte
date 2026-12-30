@@ -4,9 +4,12 @@
 	import { formatPercent } from '$lib/utils';
 	import { instrumentTypeOf } from '$lib/instrument-type';
 	import { LL } from '$lib/i18n/i18n-svelte';
+	import { assetLabelCandidates, descriptiveAssetLabel } from '$lib/asset-label';
+	import { enDosRenglones, truncateToWidth } from '$lib/treemap';
+	import { montar } from '$lib/movil';
 	import Sparkline from './Sparkline.svelte';
-	import { descriptiveAssetLabel } from '$lib/asset-label';
-	import type { PortfolioPosition, PortfolioState } from '$lib/types';
+	import Movil from './Movil.svelte';
+	import type { PortfolioState } from '$lib/types';
 
 	/**
 	 * ⚠️ **Aquí había cuatro contadores animados y se han ido.** El *count-up*
@@ -18,9 +21,8 @@
 	 */
 
 	/**
-	 * Las dos cajas que tienen una serie detrás la enseñan. Las otras dos no:
-	 * «Cambio hoy» y el TER son cifras de un instante, y dibujarles una línea
-	 * sería inventar una historia que no existe.
+	 * Las dos cajas que tienen una serie detrás la enseñan. El TER no: es la cifra de un
+	 * instante, y dibujarle una línea sería inventar una historia que no existe.
 	 */
 	const series = $derived(portfolio.performanceSeries);
 	const SPARK_WINDOW = 30;
@@ -50,19 +52,7 @@
 	 * de tres cifras sueltas puestas debajo.
 	 * ─────────────────────────────────────────────────────────────────────────────
 	 */
-	type Cajon = 'rentabilidad' | 'hoy';
-
-	let cajonAbierto = $state<Cajon | null>(null);
-
-	/**
-	 * Qué contenido se dibuja, que **no** es lo mismo que qué cajón está abierto.
-	 *
-	 * El contenido sigue montado al cerrarse porque la animación de plegado necesita
-	 * algo que plegar; si dependiera de `cajonAbierto`, al cerrar «hoy» el cajón
-	 * cambiaría a las cifras de rentabilidad justo mientras se encoge. Así que esto
-	 * solo se mueve al **abrir**.
-	 */
-	let cajonMostrado = $state<Cajon>('rentabilidad');
+	let cajonAbierto = $state(false);
 
 	interface Bloque {
 		key: string;
@@ -79,53 +69,30 @@
 		].filter((b) => b.estado.totalCapital > 0)
 	);
 
-	const MAX_MOVERS = 3;
-
 	/**
-	 * Las posiciones que más mueven el día, **por valor absoluto**: una bajada de
-	 * 300 € manda sobre una subida de 20 €, porque la pregunta es qué explica la
-	 * cifra de arriba y no quién va ganando.
-	 */
-	const movers: PortfolioPosition[] = $derived(
-		bloques
-			.flatMap((b) => b.estado.positions)
-			.filter((p) => p.holdings > 0 && p.dailyChangeValue !== 0)
-			.sort((a, b) => Math.abs(b.dailyChangeValue) - Math.abs(a.dailyChangeValue))
-			.slice(0, MAX_MOVERS)
-	);
-
-	/**
-	 * Una caja solo se vuelve pulsable si detrás hay algo que no esté ya arriba.
+	 * La caja solo se vuelve pulsable si detrás hay algo que no esté ya arriba: con un único
+	 * bloque, «rentabilidad por cartera» es una fila que repite la cabecera.
 	 *
-	 * Con un único bloque, «rentabilidad por cartera» es una fila que repite la
-	 * cabecera —el mismo criterio con el que `.capital-breakdown` no se dibuja cuando
-	 * no hay satélite ni acciones—. «Hoy» además abre los movers, así que le basta con
-	 * que haya más de una posición moviéndose.
+	 * ⚠️ Aquí había una segunda caja, «Cambio hoy», con lo que más mueve el día. Se quitó a
+	 * propósito: enseñar el día enseña a mirar cada día, que es el hábito que esta app evita.
 	 */
 	const abribleRentabilidad = $derived(bloques.length > 1);
-	const abribleHoy = $derived(bloques.length > 1 || movers.length > 1);
 
 	let cajonEl: HTMLElement | undefined = $state();
 
 	/** Un poco de aire bajo el cajón, para que no acabe pegado al borde. */
 	const MARGEN_ASOMO = 12;
 
-	async function alternar(cajon: Cajon) {
-		if (cajonAbierto === cajon) {
-			cajonAbierto = null;
-			return;
-		}
-		cajonMostrado = cajon;
-		cajonAbierto = cajon;
-		await asomarCajon();
+	async function alternar() {
+		cajonAbierto = !cajonAbierto;
+		if (cajonAbierto) await asomarCajon();
 	}
 
 	/**
 	 * ⚠️ **En móvil el cajón se abre por debajo de la ventana, y eso lo dijo una medición
 	 * y no una captura.** A 390 × 844 la cabecera ya ocupa 517 px cerrada, así que al
-	 * carril del cajón le quedan ~257 y su contenido mide 360: medido, «hoy» acababa en el
-	 * píxel **947 de una ventana de 844**, con la lista de movers entera fuera de
-	 * pantalla. Tocas la caja, se abre algo, y lo que se abre no se ve — la misma forma de
+	 * carril del cajón le quedan ~257 y su contenido podía acabar 100 px por debajo de la
+	 * ventana. Tocas la caja, se abre algo, y lo que se abre no se ve — la misma forma de
 	 * fallo que el selector de rangos del histórico: un control cuyo efecto no es
 	 * observable.
 	 *
@@ -156,6 +123,44 @@
 	 */
 	const pildoras = $derived(portfolio.portfolioState.positions.filter((p) => !p.priceMissing));
 
+	/** El nombre más largo que cabe debajo de una pieza en dos renglones, con la letra del móvil. */
+	function rotulo(asset: { name?: string; ticker: string }): string {
+		const opciones = assetLabelCandidates(asset);
+		for (const opcion of opciones) {
+			const renglones = enDosRenglones(opcion, 17, 118);
+			if (renglones) return renglones.join('\n');
+		}
+		return truncateToWidth(opciones[opciones.length - 1], 17, 118, 0);
+	}
+
+	/**
+	 * La cartera principal colgada en equilibrio. Con una posición sin precio no se dibuja:
+	 * las demás pesarían de más y la inclinación sería mentira.
+	 */
+	const piezas = $derived(
+		portfolio.portfolioState.positions.some((p) => p.priceMissing)
+			? []
+			: portfolio.portfolioState.positions
+					.filter((p) => p.asset.targetWeight > 0)
+					.map((p) => ({
+						clave: p.asset.ticker,
+						peso: p.totalValue,
+						objetivo: p.asset.targetWeight,
+						nombre: rotulo(p.asset),
+						entero: descriptiveAssetLabel(p.asset),
+						color: p.asset.color,
+						cifra: formatPercent(p.currentWeight, 0)
+					}))
+	);
+
+	/**
+	 * Vacía si no hay móvil que hacer. Cambia, y lo vuelve a montar, cuando cambian los
+	 * objetivos o el orden en que cuelgan; un cambio de peso solo lo mueve.
+	 */
+	const montura = $derived(
+		(montar(piezas)?.piezas ?? []).map((p) => `${p.clave}:${p.objetivo}`).join('|')
+	);
+
 	/** Un fondo o un ETF sin gastos apuntados: no es que no los tenga, es que no los sabemos. */
 	const faltaTer = $derived(
 		bloques
@@ -167,6 +172,13 @@
 	function signo(valor: number): string {
 		return valor > 0 ? '+' : '';
 	}
+
+	/**
+	 * Hay posiciones y ninguna tiene precio: la primera carga en un aparato nuevo, o sin conexión.
+	 * ⚠️ No se sabe cuánto vale, que no es lo mismo que «0,00 €».
+	 */
+	const sinCotizar = $derived(!(portfolio.globalCapital > 0) && !!portfolio.globalUnpriced);
+	const cifra = (valor: number) => (sinCotizar ? '—' : $LL.dashboard.currency(valor));
 </script>
 
 <!--
@@ -178,15 +190,16 @@
 	<section
 		id="tour-global-summary"
 		class="hero-summary"
+		class:con-movil={montura}
 		aria-label={$LL.dashboard.summary_aria()}
 		onkeydown={(e) => {
-			if (e.key === 'Escape') cajonAbierto = null;
+			if (e.key === 'Escape') cajonAbierto = false;
 		}}
 	>
 		<div class="hero-primary">
 
 			<span class="summary-label">{$LL.dashboard.total_value_label()}</span>
-			<div class="summary-value privacy-blur">{$LL.dashboard.currency(portfolio.globalCapital)}</div>
+			<div class="summary-value privacy-blur">{cifra(portfolio.globalCapital)}</div>
 			{#if portfolio.satelliteState.totalCapital > 0 || portfolio.stockState.totalCapital > 0}
 				<div class="capital-breakdown">
 					<div class="breakdown-item">
@@ -248,7 +261,7 @@
 			<div class="hero-metrics">
 				<div class="metric-card">
 					<span class="metric-label">{$LL.dashboard.invested_label()}</span>
-					<span class="metric-value privacy-blur">{$LL.dashboard.currency(portfolio.globalInvested)}</span>
+					<span class="metric-value privacy-blur">{cifra(portfolio.globalInvested)}</span>
 					{#if worthDrawing(investedSpark)}
 						<div class="metric-spark privacy-blur" aria-hidden="true">
 							<!--
@@ -289,18 +302,20 @@
 					class:interactiva={abribleRentabilidad}
 					class:positive={portfolio.globalProfit > 0}
 					class:negative={portfolio.globalProfit < 0}
-					aria-expanded={abribleRentabilidad ? cajonAbierto === 'rentabilidad' : undefined}
+					aria-expanded={abribleRentabilidad ? cajonAbierto : undefined}
 					aria-controls={abribleRentabilidad ? 'hero-cajon' : undefined}
-					onclick={abribleRentabilidad ? () => alternar('rentabilidad') : undefined}
+					onclick={abribleRentabilidad ? alternar : undefined}
 				>
 					<span class="metric-label">{$LL.dashboard.returns_label()}</span>
 					<div class="metric-row">
-						<span class="metric-value privacy-blur">{$LL.dashboard.currency(portfolio.globalProfit)}</span>
-						<span class="metric-badge">{$LL.dashboard.percent(portfolio.globalProfitPercent)}</span>
+						<span class="metric-value privacy-blur">{cifra(portfolio.globalProfit)}</span>
+						{#if !sinCotizar}
+							<span class="metric-badge">{$LL.dashboard.percent(portfolio.globalProfitPercent)}</span>
+						{/if}
 						{#if abribleRentabilidad}
 							<span
 								class="metric-chevron"
-								class:abierta={cajonAbierto === 'rentabilidad'}
+								class:abierta={cajonAbierto}
 								aria-hidden="true"
 							>
 								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -316,52 +331,11 @@
 					{/if}
 				</svelte:element>
 
-				<!--
-					svelte-ignore a11y_no_static_element_interactions
-					--
-					El compilador no puede saber que `this` es un `button` justo cuando hay
-					`onclick`: las dos cosas dependen de la misma condición. Poner un
-					`role="button"` para callarlo sería redundante en el botón de verdad y una
-					mentira en el `div`, que no tiene manejador ni entra en la tabulación.
-				-->
-				<svelte:element
-					this={abribleHoy ? 'button' : 'div'}
-					type={abribleHoy ? 'button' : undefined}
-					class="metric-card"
-					class:interactiva={abribleHoy}
-					class:positive={portfolio.globalDailyChangeValue > 0}
-					class:negative={portfolio.globalDailyChangeValue < 0}
-					aria-expanded={abribleHoy ? cajonAbierto === 'hoy' : undefined}
-					aria-controls={abribleHoy ? 'hero-cajon' : undefined}
-					onclick={abribleHoy ? () => alternar('hoy') : undefined}
-				>
-					<span class="metric-label">{$LL.dashboard.daily_change_label()}</span>
-					<div class="metric-row">
-						<span class="metric-value privacy-blur"
-							>{signo(portfolio.globalDailyChangeValue)}{$LL.dashboard.currency(
-								portfolio.globalDailyChangeValue
-							)}</span
-						>
-						<span class="metric-badge"
-							>{signo(portfolio.globalDailyChangeValue)}{$LL.dashboard.percent(
-								portfolio.globalDailyChangePercent
-							)}</span
-						>
-						{#if abribleHoy}
-							<span class="metric-chevron" class:abierta={cajonAbierto === 'hoy'} aria-hidden="true">
-								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-									<path d="M6 9l6 6 6-6" />
-								</svg>
-							</span>
-						{/if}
-					</div>
-				</svelte:element>
-
 				<div class="metric-card efficiency">
 					<span class="metric-label">{$LL.dashboard.efficiency_label()}</span>
 					<div class="metric-row">
-						{#if faltaTer && !(portfolio.globalAnnualCost > 0)}
-							<span class="metric-value" title={$LL.dashboard.ter_unknown()}>—</span>
+						{#if sinCotizar || (faltaTer && !(portfolio.globalAnnualCost > 0))}
+							<span class="metric-value" title={sinCotizar ? undefined : $LL.dashboard.ter_unknown()}>—</span>
 						{:else}
 							<span class="metric-value" title={faltaTer ? $LL.dashboard.ter_unknown() : undefined}
 								>{faltaTer ? '≥ ' : ''}{$LL.dashboard.percent(portfolio.globalWeightedAverageTer)}</span
@@ -388,90 +362,63 @@
 				<div class="cajon-wrapper" inert={!cajonAbierto}>
 					<div class="cajon-content" bind:this={cajonEl}>
 						<h3 class="cajon-titulo">
-							{cajonMostrado === 'hoy'
-								? $LL.dashboard.breakdown_today_title()
-								: $LL.dashboard.breakdown_returns_title()}
+							{$LL.dashboard.breakdown_returns_title()}
 						</h3>
 
 						<div class="cajon-bloques">
 							{#each bloques as bloque (bloque.key)}
-								{@const cifra =
-									cajonMostrado === 'hoy'
-										? bloque.estado.dailyChangeValue
-										: bloque.estado.totalProfit}
-								{@const pct =
-									cajonMostrado === 'hoy'
-										? bloque.estado.dailyChangePercent
-										: bloque.estado.totalProfitPercent}
+								{@const ganancia = bloque.estado.totalProfit}
+								{@const pct = bloque.estado.totalProfitPercent}
 								<div class="cajon-bloque">
 									<span class="bloque-titulo">{bloque.titulo}</span>
 									<div class="bloque-fila">
 										<span
 											class="bloque-cifra privacy-blur"
-											class:positive={cifra > 0}
-											class:negative={cifra < 0}>{signo(cifra)}{$LL.dashboard.currency(cifra)}</span
+											class:positive={ganancia > 0}
+											class:negative={ganancia < 0}>{signo(ganancia)}{$LL.dashboard.currency(ganancia)}</span
 										>
-										<span class="bloque-pct" class:positive={cifra > 0} class:negative={cifra < 0}
-											>{signo(cifra)}{$LL.dashboard.percent(pct)}</span
+										<span class="bloque-pct" class:positive={ganancia > 0} class:negative={ganancia < 0}
+											>{signo(ganancia)}{$LL.dashboard.percent(pct)}</span
 										>
 									</div>
-									{#if cajonMostrado === 'rentabilidad'}
 										<span class="bloque-aportado">
 											{$LL.dashboard.breakdown_invested()}
 											<strong class="bloque-aportado-valor privacy-blur"
 												>{$LL.dashboard.currency(bloque.estado.totalInvested)}</strong
 											>
 										</span>
-									{/if}
 								</div>
 							{/each}
 						</div>
-
-						{#if cajonMostrado === 'hoy' && movers.length > 0}
-							<div class="cajon-movers">
-								<span class="movers-titulo">{$LL.dashboard.movers_title()}</span>
-								{#each movers as mover (mover.asset.ticker)}
-									<div class="mover">
-										<span class="mover-dot" style="--accent: {mover.asset.color}"></span>
-										<!--
-											⚠️ `descriptiveAssetLabel()` y **no** `tickerLabel()`, que es lo que
-											había. Aquel prefiere el ticker y solo cae al nombre cuando el ticker
-											no dice nada —razonable en una celda estrecha—, pero esta lista
-											contesta a «qué está moviendo tu dinero hoy» y ahí `VWCE` obliga a
-											traducir antes de entender la respuesta. El nombre sin la fontanería
-											(«Vanguard FTSE All-World UCITS ETF» → «Vanguard FTSE All-World»)
-											es descriptivo y además más corto que el nombre entero, así que
-											trunca menos. La gestora se conserva siempre: es la mitad de lo que
-											distingue dos fondos del mismo índice.
-										-->
-										<span class="mover-nombre">{descriptiveAssetLabel(mover.asset)}</span>
-										<span
-											class="mover-valor privacy-blur"
-											class:positive={mover.dailyChangeValue > 0}
-											class:negative={mover.dailyChangeValue < 0}
-											>{signo(mover.dailyChangeValue)}{$LL.dashboard.currency(
-												mover.dailyChangeValue
-											)}</span
-										>
-										<span
-											class="mover-pct"
-											class:positive={mover.dailyChangeValue > 0}
-											class:negative={mover.dailyChangeValue < 0}
-											>{signo(mover.dailyChangeValue)}{$LL.dashboard.percent(
-												mover.dailyChangePercent
-											)}</span
-										>
-									</div>
-								{/each}
-							</div>
-						{/if}
 					</div>
 				</div>
 			</div>
 		</div>
 
 		<div class="hero-actions">
-			{#if portfolio.hasAnyHoldings}
+			{#if montura}
+				<!-- Con cuatro o cinco, sin nombres y más pequeño: la respuesta de debajo se iba de la pantalla. -->
+				<div class="movil-caja" class:pequena={piezas.length > 3}>
+					{#key montura}
+						<Movil
+							{piezas}
+							conNombres={piezas.length < 4}
+							descripcion={$LL.dashboard.movil_aria({
+								lista: piezas
+									.map((p) =>
+										$LL.dashboard.movil_pieza({
+											nombre: p.entero,
+											peso: p.cifra,
+											objetivo: formatPercent(p.objetivo, 0)
+										})
+									)
+									.join('. ')
+							})}
+						/>
+					{/key}
+				</div>
+				<p class="movil-pie">{$LL.dashboard.movil_pie()}</p>
+			{:else if portfolio.hasAnyHoldings}
 				<div class="asset-pills">
 					{#each pildoras as pos}
 						<div class="asset-pill" style="--accent: {pos.asset.color}">
@@ -490,28 +437,12 @@
 		display: flex;
 		flex-direction: column;
 		gap: 1.25rem;
-		padding: 1.5rem 1rem;
-		margin-bottom: 1.5rem;
-		border-radius: 28px;
-		background: linear-gradient(165deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
-		backdrop-filter: blur(32px) saturate(200%);
-		-webkit-backdrop-filter: blur(32px) saturate(200%);
+		padding: 1.25rem 1rem;
+		border-radius: var(--radio-l);
+		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
-		box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
 		overflow: hidden;
 		position: relative;
-	}
-
-	.hero-summary::before {
-		content: '';
-		position: absolute;
-		top: -20%;
-		right: -10%;
-		width: 60%;
-		height: 60%;
-		background: radial-gradient(circle, rgba(37, 99, 235, 0.16) 0%, transparent 70%);
-		filter: blur(40px);
-		pointer-events: none;
 	}
 
 	.hero-primary {
@@ -525,7 +456,7 @@
 	}
 
 	.summary-label {
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		font-weight: 800;
 		text-transform: uppercase;
 		letter-spacing: 0.15em;
@@ -538,7 +469,6 @@
 		color: var(--text-primary);
 		line-height: 1.1;
 		letter-spacing: -0.03em;
-		text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
 	}
 
 	/* Ver el comentario del marcado: existe para que el cajón plegado no cobre `gap`. */
@@ -552,14 +482,14 @@
 
 	.hero-metrics {
 		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: 0.6rem;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0.75rem;
 	}
 
 	.metric-card {
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
-		border-radius: 18px;
+		border-radius: var(--radio-l);
 		padding: 0.85rem;
 		display: flex;
 		flex-direction: column;
@@ -569,7 +499,7 @@
 			border-color 0.2s ease;
 		min-width: 0;
 		/*
-		 * Dos de las cuatro cajas se dibujan como `<button>`, así que aquí va su reseteo:
+		 * La que se puede abrir se dibuja como `<button>`, así que aquí va su reseteo:
 		 * sin él heredan el centrado y la tipografía del agente de usuario. `position` es
 		 * para el chevron, que se posiciona absoluto para no meterse en la columna del
 		 * rótulo.
@@ -588,7 +518,7 @@
 	/*
 	 * El borde solo se mueve en las cajas que se pueden abrir: es la señal de que hay
 	 * algo detrás. Antes `:hover` declaraba el mismo `border-color` que el reposo, o sea
-	 * que no hacía nada en ninguna de las cuatro.
+	 * que no hacía nada en ninguna.
 	 */
 	.metric-card.interactiva {
 		cursor: pointer;
@@ -654,17 +584,17 @@
 	}
 
 	.metric-value {
-		font-size: 1rem;
+		font-size: var(--texto-base);
 		font-weight: 700;
 		color: var(--text-primary);
 		white-space: nowrap;
 	}
 
 	.metric-badge {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		font-weight: 800;
 		padding: 0.1rem 0.35rem;
-		border-radius: 6px;
+		border-radius: var(--radio-s);
 		background: var(--bg-card-hover);
 		white-space: nowrap;
 	}
@@ -709,7 +639,7 @@
 		padding: 0.85rem;
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
-		border-radius: 18px;
+		border-radius: var(--radio-l);
 		display: flex;
 		flex-direction: column;
 		gap: 0.7rem;
@@ -745,7 +675,7 @@
 		gap: 0.15rem;
 		padding: 0.5rem 0.65rem;
 		background: var(--bg-card-hover);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		min-width: 0;
 	}
 
@@ -766,21 +696,21 @@
 	}
 
 	.bloque-cifra {
-		font-size: 0.95rem;
+		font-size: var(--texto-base);
 		font-weight: 700;
 		color: var(--text-primary);
 		white-space: nowrap;
 	}
 
 	.bloque-pct {
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		color: var(--text-muted);
 		white-space: nowrap;
 	}
 
 	.bloque-aportado {
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		color: var(--text-muted);
 	}
 
@@ -789,81 +719,18 @@
 		font-weight: 700;
 	}
 
-	.cajon-movers {
-		display: flex;
-		flex-direction: column;
-		gap: 0.35rem;
-		padding-top: 0.6rem;
-		border-top: 1px solid var(--border-subtle);
-	}
-
-	.movers-titulo {
-		font-size: var(--text-micro);
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
-		color: var(--text-faint);
-	}
-
-	/*
-	 * Rejilla y no flex: las dos cifras de la derecha se alinean entre filas, que es lo
-	 * que permite comparar de un vistazo. `minmax(0, 1fr)` en el nombre porque un hijo de
-	 * flex/grid nace con `min-width: auto` y sin esto los puntos suspensivos no se
-	 * aplican nunca — el defecto que este repo ya pagó en `LeccionDelPanel`.
-	 */
-	.mover {
-		display: grid;
-		grid-template-columns: 8px minmax(0, 1fr) auto auto;
-		align-items: center;
-		gap: 0.5rem;
-	}
-
-	.mover-dot {
-		width: 8px;
-		height: 8px;
-		border-radius: 50%;
-		background: var(--accent);
-	}
-
-	.mover-nombre {
-		font-size: 0.8rem;
-		color: var(--text-secondary);
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		min-width: 0;
-	}
-
-	.mover-valor {
-		font-size: 0.8rem;
-		font-weight: 700;
-		color: var(--text-primary);
-		white-space: nowrap;
-	}
-
-	.mover-pct {
-		font-size: 0.75rem;
-		font-weight: 700;
-		color: var(--text-muted);
-		white-space: nowrap;
-	}
-
 	/*
 	 * El estado va en el color del texto con su signo delante, que es la única forma en
 	 * la que este proyecto usa `--state-positive` / `--state-negative`: son la capa de
 	 * «sube o baja», nunca el color de una entidad.
 	 */
 	.bloque-cifra.positive,
-	.bloque-pct.positive,
-	.mover-valor.positive,
-	.mover-pct.positive {
+	.bloque-pct.positive {
 		color: var(--state-positive);
 	}
 
 	.bloque-cifra.negative,
-	.bloque-pct.negative,
-	.mover-valor.negative,
-	.mover-pct.negative {
+	.bloque-pct.negative {
 		color: var(--state-negative);
 	}
 
@@ -873,6 +740,19 @@
 		justify-content: center;
 		padding-top: 1rem;
 		border-top: 1px solid var(--border-subtle);
+	}
+
+	.movil-caja.pequena {
+		width: 100%;
+		max-width: 19rem;
+		margin-inline: auto;
+	}
+
+	.movil-pie {
+		margin: 0;
+		font-size: var(--texto-xs);
+		color: var(--text-muted);
+		text-align: center;
 	}
 
 	.asset-pills {
@@ -889,7 +769,7 @@
 		padding: 0.3rem 0.6rem;
 		background: var(--bg-card-hover);
 		border: 1px solid var(--border-subtle);
-		border-radius: 10px;
+		border-radius: var(--radio-m);
 	}
 
 	.pill-dot {
@@ -902,7 +782,7 @@
 	}
 
 	.pill-text {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		color: var(--text-secondary);
 	}
@@ -914,11 +794,11 @@
 		flex-wrap: wrap;
 		gap: 0.5rem 0.8rem;
 		margin-top: 0.5rem;
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		color: var(--text-faint);
 		padding: 0.35rem 0.6rem;
 		background: var(--bg-card);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		width: auto;
 		max-width: 100%;
 		border: 1px solid var(--border-subtle);
@@ -967,7 +847,7 @@
 		margin: 0.5rem 0 0;
 		max-width: 100%;
 		padding: 0.35rem 0.6rem;
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		background: var(--tint-warn);
 		border: 1px solid var(--tint-warn-line);
 		color: var(--accent-orange-ink);
@@ -980,6 +860,33 @@
 		font-weight: 800;
 	}
 
+	/*
+	 * En el teléfono el resumen se queda en lo justo: lo que tiene que caber en la primera pantalla es
+	 * la respuesta de debajo, y con cuatro cajas de dos en dos quedaba fuera.
+	 */
+	@media (max-width: 767px) {
+		.hero-summary {
+			gap: 0.9rem;
+		}
+
+		.metric-card,
+		.metric-card:hover {
+			padding: 0;
+			border: 0;
+			border-radius: 0;
+			background: none;
+		}
+
+		.metric-value {
+			font-size: var(--texto-m);
+		}
+
+		.metric-spark,
+		.hero-actions {
+			display: none;
+		}
+	}
+
 	/* Tablet / Small Desktop */
 	@media (min-width: 768px) {
 		.hero-summary {
@@ -987,7 +894,7 @@
 		}
 
 		.hero-metrics {
-			grid-template-columns: repeat(4, 1fr);
+			grid-template-columns: repeat(3, 1fr);
 			gap: 1rem;
 		}
 
@@ -1004,33 +911,46 @@
 	/* Large Desktop */
 	@media (min-width: 1024px) {
 		.hero-summary {
-			/* Transform to a robust grid on desktop */
+			/*
+			 * Las cifras apiladas a la izquierda y los pesos a la derecha, a todo el alto. En una
+			 * sola fila, por debajo de 1200 px las tres cajas se quedaban sin sitio y se pisaban.
+			 */
 			display: grid;
-			grid-template-columns: auto minmax(0, 1fr) auto;
-			align-items: center;
-			gap: 3rem;
-			padding: 3rem 3.5rem;
-			border-radius: 32px;
+			grid-template-columns: minmax(0, 1fr) auto;
+			/* Las dos filas de los extremos son aire: centran las cifras si la derecha es más alta. */
+			grid-template-rows: 1fr auto auto 1fr;
+			column-gap: 3rem;
+			row-gap: 0;
+			padding: 2.25rem 3.5rem;
+			border-radius: var(--radio-l);
 		}
 
 		.hero-primary {
 			align-items: flex-start;
 			padding: 0;
 			min-width: 280px;
+			grid-row: 2;
+		}
+
+		.hero-metrics-col {
+			grid-row: 3;
+			margin-top: 1.5rem;
 		}
 
 		.summary-value {
-			font-size: 3.5rem;
+			font-size: var(--titulo-xl);
 		}
 
 		.hero-metrics {
 			display: grid;
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 			gap: 1.5rem;
 		}
 
 		.hero-actions {
 			display: flex;
+			grid-area: 1 / 2 / -1;
+			align-self: stretch;
 			flex-direction: column;
 			gap: 1.25rem;
 			border-top: none;
@@ -1038,7 +958,23 @@
 			padding-top: 0;
 			padding-left: 3rem;
 			justify-content: center;
-			min-width: max-content;
+		}
+
+		.hero-summary.con-movil {
+			grid-template-columns: minmax(0, 1fr) clamp(20rem, 32vw, 27rem);
+			column-gap: 2rem;
+			padding-right: 1.5rem;
+		}
+
+		/* El móvil cuelga del borde de arriba de la tarjeta, que es quien corta el hilo. */
+		.con-movil .hero-actions {
+			align-self: stretch;
+			align-items: stretch;
+			justify-content: flex-start;
+			gap: 0.75rem;
+			margin-block: -2.25rem;
+			padding-left: 1.5rem;
+			padding-block: 0 1.25rem;
 		}
 
 		.asset-pills {

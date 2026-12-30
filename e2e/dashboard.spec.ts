@@ -58,28 +58,18 @@ test.describe('Dashboard', () => {
 		const rentabilidad = page.locator('button.metric-card', {
 			has: page.locator('.metric-label', { hasText: 'Rentabilidad' })
 		});
-		const hoy = page.locator('button.metric-card', {
-			has: page.locator('.metric-label', { hasText: 'Cambio Hoy' })
-		});
 
-		// La cartera sembrada tiene los tres bloques con capital, así que ambas abren.
+		// La cartera sembrada tiene los tres bloques con capital, así que la caja abre.
 		await expect(rentabilidad).toHaveAttribute('aria-expanded', 'false');
 
 		await rentabilidad.click();
 		await expect(rentabilidad).toHaveAttribute('aria-expanded', 'true');
 		await expect(page.locator('.cajon-bloque')).toHaveCount(3);
-		// Lo aportado solo sale en este cajón; los movers, en el otro.
 		await expect(page.locator('.bloque-aportado').first()).toBeVisible();
-		await expect(page.locator('.cajon-movers')).toHaveCount(0);
-
-		await hoy.click();
-		await expect(hoy).toHaveAttribute('aria-expanded', 'true');
-		await expect(rentabilidad).toHaveAttribute('aria-expanded', 'false');
-		await expect(page.locator('.cajon-movers')).toBeVisible();
 
 		// Y Escape lo cierra sin dejar el cajón en el orden de tabulación.
 		await page.keyboard.press('Escape');
-		await expect(hoy).toHaveAttribute('aria-expanded', 'false');
+		await expect(rentabilidad).toHaveAttribute('aria-expanded', 'false');
 		await expect(page.locator('.cajon-wrapper')).toHaveJSProperty('inert', true);
 
 		expect(errores, `errores de consola: ${errores.join(' | ')}`).toEqual([]);

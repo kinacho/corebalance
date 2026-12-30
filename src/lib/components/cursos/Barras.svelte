@@ -128,7 +128,7 @@
 		margin: 2rem 0;
 		padding: 1.3rem 1.4rem 1.1rem;
 		border: 1px solid var(--border-subtle);
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		background: var(--bg-card);
 		/* Nivel objeto; ver `Cifra`. El relleno sigue siendo `--bg-card`, que es la
 		   superficie contra la que `dataviz` validó estas paletas: la sombra no la toca. */
@@ -136,7 +136,7 @@
 	}
 	.titulo {
 		margin: 0 0 1.1rem;
-		font-size: 0.78rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
@@ -155,36 +155,36 @@
 		margin-bottom: 0.4rem;
 	}
 	.etiqueta {
-		font-size: 0.88rem;
+		font-size: var(--texto-m);
 		line-height: 1.35;
 		color: var(--text-primary);
 	}
 	.valor {
 		flex-shrink: 0;
-		font-size: 0.88rem;
+		font-size: var(--texto-m);
 		font-weight: 800;
 		color: var(--text-primary);
 		font-variant-numeric: tabular-nums;
 	}
 	.carril {
 		height: 10px;
-		border-radius: 5px;
+		border-radius: var(--radio-s);
 		background: var(--bg-card-hover);
 		overflow: hidden;
 	}
 	.barra {
 		height: 100%;
-		border-radius: 5px;
+		border-radius: var(--radio-s);
 	}
 	.matiz {
 		display: block;
 		margin-top: 0.35rem;
-		font-size: 0.74rem;
+		font-size: var(--texto-s);
 		color: var(--text-muted);
 	}
 	.nota {
 		margin: 1.1rem 0 0;
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		line-height: 1.55;
 		color: var(--text-muted);
 	}

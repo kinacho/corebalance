@@ -31,6 +31,54 @@ test('el botón dice lo que hace, y debajo que no hay nada que pagar', async ({ 
 	await expect.poll(() => page.evaluate(() => location.pathname)).toBe('/dashboard');
 });
 
+test('el móvil se nivela aportando y se vuelve a inclinar con el mercado', async ({ page }) => {
+	await page.goto('/');
+	const movil = page.locator('.hero-movil');
+	const barra = movil.locator('path.barra').first();
+	/** Cuánto baja un extremo respecto al otro, en unidades del dibujo. */
+	const desnivel = async () => {
+		const [, y1, y2] = (await barra.getAttribute('d'))!.match(/M\S+ (\S+)L\S+ (\S+)/)!;
+		return Math.abs(+y1 - +y2);
+	};
+	await expect(movil).toContainText('Bolsa mundial pesa el 78 % y querías el 70 %');
+	await expect.poll(desnivel).toBeGreaterThan(30);
+
+	for (let mes = 1; mes <= 3; mes++) {
+		await movil.getByRole('button', { name: 'Aportar 500 €' }).click();
+		await expect(movil).toContainText(`Mes ${mes}:`);
+	}
+	await expect(movil).toContainText('En equilibrio');
+	await expect.poll(desnivel).toBeLessThan(1);
+
+	await movil.getByRole('button', { name: 'Que se mueva el mercado' }).click();
+	await expect(movil).toContainText('Emergentes pesa');
+	await expect.poll(desnivel).toBeGreaterThan(10);
+});
+
+for (const [ruta, tema, sufijo] of [
+	['/', 'light', 'es-claro'],
+	['/en', 'dark', 'en-oscuro']
+]) {
+	test(`las capturas de ${ruta} son las de su idioma y su tema, y cargan`, async ({ page }) => {
+		await page.addInitScript((t) => localStorage.setItem('corebalance_theme', t), tema);
+		await page.goto(ruta);
+		const fotos = page.locator('.colgadas img:visible');
+		await expect(fotos).toHaveCount(3);
+		for (const foto of await fotos.all()) {
+			await foto.scrollIntoViewIfNeeded();
+			await expect(foto).toHaveAttribute('src', new RegExp(`-${sufijo}\\.webp$`));
+			// Que llega y que mide lo que la página le reserva: si no, el texto salta al cargar.
+			await expect
+				.poll(() =>
+					foto.evaluate((f: HTMLImageElement) => Math.round((f.naturalWidth / f.naturalHeight) * 50))
+				)
+				.toBe(
+					await foto.evaluate((f) => Math.round((+f.getAttribute('width')! / +f.getAttribute('height')!) * 50))
+				);
+		}
+	});
+}
+
 test('⚠️ los pasos de una guía van numerados, y las listas con viñeta', async ({ page }) => {
 	await page.goto('/blog/importar-movimientos-myinvestor');
 	await expect(page.locator('.markdown-body ol').first()).toHaveCSS('list-style-type', 'decimal');
@@ -46,3 +94,30 @@ test('⚠️ una tabla ancha del blog se desplaza ella, no la página', async ({
 	expect(await tabla.evaluate((t) => t.scrollWidth - t.clientWidth)).toBeGreaterThan(0);
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
+
+/**
+ * En un móvil medio la portada se ve dos segundos antes de que cargue el JavaScript, y en uno
+ * modesto cinco. Lo que se tocaba en ese rato se perdía sin ninguna señal.
+ */
+for (const [boton, llega] of [
+	['.hero .btn-demo', '.demo-ribbon'],
+	['.hero .btn-primary', '.dashboard-header']
+]) {
+	test(`⚠️ un toque antes de que cargue el JavaScript no se pierde: ${boton}`, async ({ page }) => {
+		await page.addInitScript(() => localStorage.setItem('corebalance_tour_seen', 'true'));
+		let soltar = () => {};
+		const retenido = new Promise<void>((r) => (soltar = r));
+		await page.route('**/_app/**/*.js', async (ruta) => {
+			await retenido;
+			await ruta.continue();
+		});
+		await page.goto('/', { waitUntil: 'commit' });
+		await page.locator(boton).click();
+		await expect(page.locator(boton)).toHaveAttribute('aria-busy', 'true');
+		expect(new URL(page.url()).pathname).toBe('/');
+
+		soltar();
+		await expect(page.locator(llega)).toBeVisible();
+		expect(new URL(page.url()).pathname).toBe('/dashboard');
+	});
+}

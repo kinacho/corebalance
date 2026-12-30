@@ -6,6 +6,10 @@
 	import { etiquetasDeRegion, etiquetasDeSector } from '$lib/etiquetas-indice';
 	import { ASSET_COLORS, CHART_NEUTRAL, MAX_CHART_SLICES } from '$lib/constants';
 	import MapFrame from './MapFrame.svelte';
+	import LecturaSenal from './LecturaSenal.svelte';
+	import { senales } from '$lib/stores/senal.svelte';
+	import { valorPorFranja } from '$lib/senal';
+	import { senalable } from '$lib/actions/senalable';
 
 	/**
 	 * Lo que hay dentro de los fondos: exposición real por región y por sector, y
@@ -155,6 +159,27 @@
 	 * `[A-Za-z0-9_]` puede colisionar, y dos celdas con el mismo recorte hacen que
 	 * una escupa su rótulo fuera de su cuadro.
 	 */
+	/** Cuánto pone lo señalado en cada franja. `null`: nada señalado en este mapa. */
+	const puesto = $derived(valorPorFranja(senales.activa, portfolio.allPositions, mode));
+
+	/** La parte de una franja que se queda a oscuras, de 0 a 1. */
+	function aOscuras(slice: { key: string; value: number }): number {
+		if (!puesto || slice.value <= 0) return 0;
+		const claves =
+			slice.key === OTHER_KEY ? rawSlices.slice(sliceLimit).map((s) => s.key) : [slice.key];
+		const valor = claves.reduce((suma, clave) => suma + (puesto[clave] ?? 0), 0);
+		return Math.max(0, 1 - valor / slice.value);
+	}
+
+	/** Una región marcada no significa nada en el mapa de sectores. */
+	function cambiarModo(nuevo: typeof mode) {
+		if (nuevo !== mode && senales.marcada?.tipo === mode) senales.quitar();
+		mode = nuevo;
+	}
+
+	/** «Otros» junta varias regiones: no es algo que se pueda señalar. */
+	const senalDe = (key: string) => (key === OTHER_KEY ? null : { tipo: mode, clave: key });
+
 	function clipId(index: number): string {
 		return `lt-clip-${index}`;
 	}
@@ -190,7 +215,7 @@
 					class="mode-btn"
 					class:active={mode === 'regions'}
 					aria-selected={mode === 'regions'}
-					onclick={() => (mode = 'regions')}
+					onclick={() => cambiarModo('regions')}
 				>
 					{$LL.lookthrough.tab_regions()}
 				</button>
@@ -199,7 +224,7 @@
 					class="mode-btn"
 					class:active={mode === 'sectors'}
 					aria-selected={mode === 'sectors'}
-					onclick={() => (mode = 'sectors')}
+					onclick={() => cambiarModo('sectors')}
 				>
 					{$LL.lookthrough.tab_sectors()}
 				</button>
@@ -237,7 +262,7 @@
 				</defs>
 
 				{#each cells as cell, i (cell.slice.key)}
-					<g>
+					<g class="celda" use:senalable={senalDe(cell.slice.key)}>
 						<title>{cell.full}: {formatPercent(cell.slice.weight, 1)}</title>
 						<rect
 							x={cell.rect.x}
@@ -250,6 +275,15 @@
 							rx={unitsFor(3)}
 						/>
 						<g clip-path="url(#{clipId(i)})">
+							<rect
+								class="velo"
+								x={cell.rect.x}
+								y={cell.rect.y}
+								width={cell.rect.w}
+								height={cell.rect.h * aOscuras(cell.slice)}
+								stroke="var(--chart-surface)"
+								stroke-width={unitsFor(2)}
+							/>
 							{#if cell.showPct}
 								<text
 									class="cell-pct"
@@ -276,6 +310,8 @@
 			</svg>
 		{/if}
 
+		<LecturaSenal modo={mode} />
+
 		<!-- En el carril estrecho el mapa no lleva nombres, así que el ranking es
 		     donde el usuario lee de qué es cada rectángulo: va una fila más largo.
 		     Ampliado caben todas las franjas, que es media razón para ampliar. -->
@@ -284,13 +320,20 @@
 		     nombres exactos, así que agruparlos otra vez sería perder el dato. -->
 		<ol class="ranking">
 			{#each rawSlices.slice(0, expanded ? rawSlices.length : isNarrow ? 6 : 5) as slice, i (slice.key)}
-				<li class="rank-row">
-					<span class="rank-swatch" aria-hidden="true" style="background: {rankFill(i)}"></span>
-					<span class="rank-label">{labelFor(slice.key)}</span>
-					<span class="rank-bar" aria-hidden="true">
-						<i style="width: {(slice.weight * 100).toFixed(1)}%"></i>
-					</span>
-					<span class="rank-pct">{formatPercent(slice.weight, 1)}</span>
+				<li>
+					<button
+						type="button"
+						class="rank-row"
+						aria-pressed={senales.marcada?.tipo === mode && senales.marcada.clave === slice.key}
+						use:senalable={senalDe(slice.key)}
+					>
+						<span class="rank-swatch" aria-hidden="true" style="background: {rankFill(i)}"></span>
+						<span class="rank-label">{labelFor(slice.key)}</span>
+						<span class="rank-bar" aria-hidden="true">
+							<i style="width: {(slice.weight * 100).toFixed(1)}%"></i>
+						</span>
+						<span class="rank-pct">{formatPercent(slice.weight, 1)}</span>
+					</button>
 				</li>
 			{/each}
 		</ol>
@@ -342,16 +385,16 @@
 		display: flex;
 		gap: 0.25rem;
 		background: var(--bg-card-hover);
-		border-radius: 999px;
+		border-radius: var(--radio-full);
 		padding: 0.2rem;
 		align-self: flex-start;
 	}
 
 	.mode-btn {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		padding: 0.3rem 0.7rem;
-		border-radius: 999px;
+		border-radius: var(--radio-full);
 		border: none;
 		background: none;
 		color: var(--text-muted);
@@ -367,7 +410,7 @@
 	.map {
 		width: 100%;
 		height: auto;
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		display: block;
 		/* La proporción la fija el atributo `style` en línea, porque cambia con el
 		   ancho de pantalla y el viewBox no se puede tocar desde una media query. */
@@ -399,11 +442,19 @@
 	}
 
 	.rank-row {
+		width: 100%;
+		padding: 0;
+		border: none;
+		background: none;
+		color: inherit;
+		font: inherit;
+		text-align: left;
+		cursor: pointer;
 		display: grid;
 		grid-template-columns: 9px minmax(80px, 1fr) 2fr auto;
 		align-items: center;
 		gap: 0.5rem;
-		font-size: 0.72rem;
+		font-size: var(--texto-xs);
 	}
 
 	/* La muestra de color es lo que ata cada fila a su rectángulo del mapa. Sin
@@ -426,15 +477,15 @@
 	.rank-bar {
 		height: 6px;
 		background: var(--bg-card-hover);
-		border-radius: 999px;
+		border-radius: var(--radio-full);
 		overflow: hidden;
 	}
 
 	.rank-bar i {
 		display: block;
 		height: 100%;
-		background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
-		border-radius: 999px;
+		background: var(--accent-blue);
+		border-radius: var(--radio-full);
 	}
 
 	.rank-pct {
@@ -449,7 +500,7 @@
 	}
 
 	.notes-summary {
-		font-size: 0.68rem;
+		font-size: var(--texto-xs);
 		color: var(--text-muted);
 		cursor: pointer;
 		list-style: none;
@@ -465,7 +516,7 @@
 
 	.notes-summary::before {
 		content: '▸';
-		font-size: 0.6rem;
+		font-size: var(--text-micro);
 		transition: transform 0.2s ease;
 	}
 
@@ -481,7 +532,7 @@
 	}
 
 	.note {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		color: var(--text-muted);
 		margin: 0;
 		line-height: 1.5;
@@ -493,12 +544,12 @@
 	}
 
 	.empty {
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		color: var(--text-muted);
 		margin: 0;
 		padding: 1rem;
 		background: var(--bg-card-hover);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 	}
 
 	@media (max-width: 640px) {
@@ -511,14 +562,19 @@
 		.mode-btn {
 			flex: 1;
 			padding: 0.55rem 0.5rem;
-			font-size: 0.72rem;
+			font-size: var(--texto-xs);
+		}
+
+		/* Cada fila ya mide lo que un dedo: el hueco sobraba. */
+		.ranking {
+			gap: 0;
 		}
 
 		.rank-row {
 			/* Sin la barra: en 340 px de ancho robaba sitio al nombre, que es lo
 			   que hay que poder leer. */
 			grid-template-columns: 9px 1fr auto;
-			font-size: 0.78rem;
+			font-size: var(--texto-s);
 			gap: 0.55rem;
 		}
 
@@ -527,7 +583,7 @@
 		}
 
 		.note {
-			font-size: 0.68rem;
+			font-size: var(--texto-xs);
 		}
 	}
 </style>

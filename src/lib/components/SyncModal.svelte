@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icono from './Icono.svelte';
 	import { fade, slide } from 'svelte/transition';
 	import { onMount, onDestroy } from 'svelte';
 	import { bloquearScroll, desbloquearScroll } from '$lib/modal-lock';
@@ -211,7 +212,7 @@
 						{#if qrCodeUrl}
 							<img src={qrCodeUrl} alt="QR Code" class="qr-image" transition:fade />
 						{:else if qrState === 'error'}
-							<div class="qr-skeleton">⚠️</div>
+							<div class="qr-skeleton"><Icono nombre="aviso" /></div>
 						{:else}
 							<div class="qr-skeleton">{$LL.common.loading()}</div>
 						{/if}
@@ -276,7 +277,6 @@
 		width: 100%;
 		height: 100%;
 		background: var(--bg-overlay);
-		backdrop-filter: blur(8px);
 		z-index: 1000;
 		display: flex;
 		align-items: flex-start;
@@ -289,7 +289,7 @@
 	.modal-content {
 		background: var(--bg-overlay);
 		border: 1px solid var(--border-subtle);
-		border-radius: 24px;
+		border-radius: var(--radio-l);
 		width: 100%;
 		max-width: 500px;
 		padding: 2rem;
@@ -302,7 +302,7 @@
 	@media (max-width: 480px) {
 		.modal-content {
 			padding: 1.5rem 1.5rem 3rem 1.5rem;
-			border-radius: 28px 28px 0 0;
+			border-radius: var(--radio-l) var(--radio-l) 0 0;
 			margin-top: 2rem;
 			margin-bottom: 0;
 			min-height: calc(100% - 2rem);
@@ -316,7 +316,7 @@
 		}
 
 		.modal-title {
-			font-size: 1.25rem !important;
+			font-size: var(--texto-xl) !important;
 			margin-top: 0.5rem;
 		}
 	}
@@ -331,7 +331,7 @@
 		width: 32px;
 		height: 32px;
 		border-radius: 50%;
-		font-size: 1.5rem;
+		font-size: var(--titulo-s);
 		line-height: 0;
 		cursor: pointer;
 		display: flex;
@@ -352,14 +352,14 @@
 	}
 
 	.modal-title {
-		font-size: 1.5rem;
+		font-size: var(--titulo-s);
 		font-weight: 700;
 		margin: 0 0 0.5rem 0;
 		color: var(--text-primary);
 	}
 
 	.modal-subtitle {
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		color: var(--text-secondary);
 		margin: 0 0 2rem 0;
 	}
@@ -368,7 +368,7 @@
 		display: flex;
 		background: var(--bg-card-hover);
 		padding: 0.35rem;
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		margin-bottom: 1.5rem;
 	}
 
@@ -379,8 +379,8 @@
 		padding: 0.6rem;
 		color: var(--text-secondary);
 		font-weight: 600;
-		font-size: 0.9rem;
-		border-radius: 8px;
+		font-size: var(--texto-m);
+		border-radius: var(--radio-m);
 		cursor: pointer;
 		transition: all 0.2s;
 	}
@@ -396,7 +396,7 @@
 	}
 
 	.section-desc {
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		color: var(--text-secondary);
 		line-height: 1.5;
 		margin-bottom: 1.5rem;
@@ -421,7 +421,7 @@
 
 	.copias .action-btn {
 		padding: 0.75rem;
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		background: var(--bg-card-hover);
 		color: var(--text-primary);
 		border-color: var(--border-subtle);
@@ -432,7 +432,7 @@
 	}
 
 	.copias h3 {
-		font-size: 1rem;
+		font-size: var(--texto-base);
 		color: var(--text-primary);
 	}
 
@@ -443,8 +443,8 @@
 		gap: 0.75rem;
 		width: 100%;
 		padding: 1rem;
-		border-radius: 12px;
-		font-size: 1rem;
+		border-radius: var(--radio-m);
+		font-size: var(--texto-base);
 		font-weight: 600;
 		cursor: pointer;
 		transition: all 0.2s;
@@ -475,8 +475,8 @@
 		margin-top: 1.5rem;
 		padding: 1rem;
 		background: var(--bg-card-hover);
-		border-radius: 8px;
-		font-size: 0.85rem;
+		border-radius: var(--radio-m);
+		font-size: var(--texto-m);
 		text-align: center;
 		color: var(--text-muted);
 	}
@@ -484,7 +484,7 @@
 	.qr-container {
 		background: white;
 		padding: 1rem;
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		display: flex;
 		justify-content: center;
 		align-items: center;
@@ -503,7 +503,7 @@
 		width: 100%;
 		max-width: 320px;
 		height: auto;
-		border-radius: 4px;
+		border-radius: var(--radio-s);
 		image-rendering: pixelated;
 		display: block;
 	}
@@ -524,11 +524,11 @@
 		align-items: center;
 		justify-content: center;
 		gap: 0.5rem;
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		color: var(--accent-blue-ink);
 		background: rgba(59, 130, 246, 0.1);
 		padding: 0.75rem;
-		border-radius: 8px;
+		border-radius: var(--radio-m);
 		margin-bottom: 1rem;
 	}
 
@@ -565,7 +565,7 @@
 
 	.qr-note {
 		margin: 0 0 1.25rem;
-		font-size: 0.72rem;
+		font-size: var(--texto-xs);
 		line-height: 1.5;
 		color: var(--text-muted);
 		text-align: left;
@@ -578,7 +578,7 @@
 		margin-bottom: 1.5rem;
 		padding: 1rem;
 		background: var(--bg-card-hover);
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		border: 1px solid var(--border-subtle);
 	}
 
@@ -586,7 +586,7 @@
 		display: flex;
 		align-items: center;
 		gap: 0.75rem;
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		color: var(--text-secondary);
 		text-align: left;
 	}
@@ -600,7 +600,7 @@
 		background: var(--accent-blue);
 		color: var(--text-on-accent);
 		border-radius: 50%;
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		font-weight: 800;
 	}
 

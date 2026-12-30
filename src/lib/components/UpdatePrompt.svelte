@@ -37,7 +37,6 @@
 		>
 
 		<div class="flex items-center gap-3">
-			<div class="text-3xl">✨</div>
 			<div>
 				<h3 class="font-bold text-sm titulo-tema">{$LL.db.pwa_update_title()}</h3>
 				<p class="text-xs mt-1 apoyo-tema">{$LL.db.pwa_update_desc()}</p>

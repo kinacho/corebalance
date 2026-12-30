@@ -68,8 +68,11 @@ test.describe('Tema claro y oscuro', () => {
 
 		await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 
-		await page.locator('.theme-toggle').first().click();
-		await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+		// Con la máquina cargada el primer clic llega antes de que la página responda (5 de cada 60).
+		await expect(async () => {
+			await page.locator('.theme-toggle').first().click();
+			await expect(page.locator('html')).toHaveAttribute('data-theme', 'light', { timeout: 500 });
+		}).toPass();
 
 		await page.reload();
 		await expect(
@@ -110,11 +113,11 @@ test.describe('Tema claro y oscuro', () => {
 		 * —blanco sobre blanco— y **nada más de la app se ve mal**, así que no lo nota
 		 * nadie.
 		 *
-		 * ⚠️ **Sin sembrar cartera, y eso es deliberado.** Con una semilla de un solo
-		 * activo y sin histórico, los lienzos apenas dibujan cromo y el brillo se
-		 * mueve 9 puntos o ninguno; el dashboard por defecto dibuja el histórico con
-		 * su rejilla y sus ejes, y ahí el cambio es de **~155 puntos**. Un test cuya
-		 * señal es del tamaño del ruido no distingue nada.
+		 * ⚠️ **Con más de un año de historia, y eso es deliberado.** Sin ella los
+		 * lienzos apenas dibujan cromo y el brillo se mueve 9 puntos o ninguno; con
+		 * la rejilla y los ejes del histórico el cambio es de más de cien. Un test
+		 * cuya señal es del tamaño del ruido no distingue nada. Antes medía el
+		 * gráfico vacío de una cartera sin poner, que ya no se dibuja.
 		 *
 		 * ⚠️ **No sirve leer `window.Chart`**: no es global, y un chequeo así devuelve
 		 * cero instancias y pasa siempre. Tampoco sirve «los píxeles han cambiado»:
@@ -129,8 +132,10 @@ test.describe('Tema claro y oscuro', () => {
 			sessionStorage.setItem('bypassLanding', 'true');
 			localStorage.setItem('corebalance_tour_seen', 'true');
 		});
-		await page.goto('/dashboard');
-		await page.waitForTimeout(4500);
+		await sembrarCartera(page, CON_OBJETIVOS);
+		await sembrarHistorial(page, 400);
+		await abrirDashboard(page);
+		await page.waitForTimeout(2500);
 		await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 
 		const antes = await brilloDeLienzos(page);
@@ -194,25 +199,9 @@ test.describe('Tema claro y oscuro', () => {
 		 * botones, no hay cajón que abrir y el barrido solo podría dejar un aviso
 		 * permanente — que es lo que ese mismo fichero llama el modo de fallo a evitar.
 		 * Aquí hay `CON_OBJETIVOS` sembrado, con sus tres bloques.
-		 *
-		 * ⚠️ **Se abre «Cambio hoy» y no «Rentabilidad», y la elección está razonada:**
-		 * solo puede haber un cajón abierto a la vez, y el de «hoy» es el que añade las
-		 * filas de movers. Lo único que el otro dibuja aparte es lo aportado, cuyos dos
-		 * colores —`--text-muted` sobre `--bg-card-hover` y `--text-secondary` sobre lo
-		 * mismo— ya los mide esta escena en `.bloque-titulo` y en `.mover-nombre`. O sea
-		 * que no queda ningún par color/fondo del cajón sin medir.
-		 *
-		 * ⚠️ **Y si alguien quiere comprobar que esto de verdad caza algo, dos avisos: los
-		 * dos primeros controles negativos que escribí salieron verdes y ninguno era un
-		 * hueco del test.** Uno ponía `--accent-blue` en `.mover-nombre` con el argumento
-		 * de que mide 3,22:1 — cierto en **oscuro**, donde vale `#3b82f6`; aquí se mide el
-		 * tema **claro**, donde es `#1d4ed8` y pasa de sobra. El otro cambiaba el `color`
-		 * de `.mover-pct`, que **no es la regla que pinta**: toda fila lleva `.positive` o
-		 * `.negative` y esas ganan por especificidad. Para romper esto hay que tocar la
-		 * regla de estado, o un rótulo que no tenga ninguna encima.
 		 */
-		await page.locator('button.metric-card', { hasText: 'Cambio Hoy' }).click();
-		await expect(page.locator('.cajon-movers')).toBeVisible();
+		await page.locator('button.metric-card', { hasText: 'Rentabilidad' }).click();
+		await expect(page.locator('.bloque-aportado').first()).toBeVisible();
 
 		/**
 		 * ⚠️ Tres detalles de la sonda que vienen de falsos positivos reales, todos

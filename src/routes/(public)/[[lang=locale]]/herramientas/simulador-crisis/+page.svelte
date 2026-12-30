@@ -38,9 +38,9 @@
     scenariosTitle: 'Historic scenarios',
     customLabel: 'Or set a custom drop',
     scenarios: [
-      { name: 'DotCom (2000)', drop: 49, emoji: '💻', desc: 'The tech bubble deflated slowly: the fall stretched over more than two years instead of arriving as a single shock.' },
-      { name: 'Lehman (2008)', drop: 56, emoji: '🏦', desc: 'The global financial crisis. The deepest drawdown of the modern era for a diversified equity portfolio.' },
-      { name: 'COVID-19 (2020)', drop: 34, emoji: '🦠', desc: 'The fastest crash in history: roughly a third of the market\'s value gone in a few weeks.' }
+      { name: 'DotCom (2000)', drop: 49, desc: 'The tech bubble deflated slowly: the fall stretched over more than two years instead of arriving as a single shock.' },
+      { name: 'Lehman (2008)', drop: 56, desc: 'The global financial crisis. The deepest drawdown of the modern era for a diversified equity portfolio.' },
+      { name: 'COVID-19 (2020)', drop: 34, desc: 'The fastest crash in history: roughly a third of the market\'s value gone in a few weeks.' }
     ],
     resultTitle: 'Value After the Drop',
     resultDesc: (loss: string) => `Unrealized loss: −${loss} €`,
@@ -92,9 +92,9 @@
     scenariosTitle: 'Escenarios históricos',
     customLabel: 'O ajusta una caída personalizada',
     scenarios: [
-      { name: 'DotCom (2000)', drop: 49, emoji: '💻', desc: 'La burbuja tecnológica se desinfló despacio: la caída se prolongó más de dos años en lugar de llegar como un shock único.' },
-      { name: 'Lehman (2008)', drop: 56, emoji: '🏦', desc: 'La crisis financiera global. El drawdown más profundo de la era moderna para una cartera de acciones diversificada.' },
-      { name: 'COVID-19 (2020)', drop: 34, emoji: '🦠', desc: 'El crash más rápido de la historia: aproximadamente un tercio del valor del mercado desapareció en unas semanas.' }
+      { name: 'DotCom (2000)', drop: 49, desc: 'La burbuja tecnológica se desinfló despacio: la caída se prolongó más de dos años en lugar de llegar como un shock único.' },
+      { name: 'Lehman (2008)', drop: 56, desc: 'La crisis financiera global. El drawdown más profundo de la era moderna para una cartera de acciones diversificada.' },
+      { name: 'COVID-19 (2020)', drop: 34, desc: 'El crash más rápido de la historia: aproximadamente un tercio del valor del mercado desapareció en unas semanas.' }
     ],
     resultTitle: 'Valor Tras la Caída',
     resultDesc: (loss: string) => `Pérdida latente: −${loss} €`,
@@ -193,13 +193,12 @@
 />
 
 <div class="crisis-page">
-  <div class="background-mesh"></div>
 
   <LandingNavBar onStart={() => goto($link('/'))} />
 
   <main class="crisis-container">
     <nav class="breadcrumb" aria-label="breadcrumb">
-      <a href={$link('/')}>🏠 {t.breadcrumb.home}</a>
+      <a href={$link('/')}>{t.breadcrumb.home}</a>
       <span class="breadcrumb-sep">›</span>
       <a href={$link('/herramientas')}>{t.breadcrumb.tools}</a>
       <span class="breadcrumb-sep">›</span>
@@ -242,7 +241,7 @@
                 class:active={dropPercent === scenario.drop}
                 onclick={() => dropPercent = scenario.drop}
               >
-                {scenario.emoji} {scenario.name} (−{scenario.drop}%)
+                {scenario.name} (−{scenario.drop}%)
               </button>
             {/each}
           </div>
@@ -250,7 +249,7 @@
           {#each t.scenarios as scenario}
             {#if dropPercent === scenario.drop}
               <div class="scenario-detail">
-                <span class="detail-title">{scenario.emoji} {scenario.name}</span>
+                <span class="detail-title">{scenario.name}</span>
                 <p class="detail-desc">{scenario.desc}</p>
               </div>
             {/if}
@@ -377,39 +376,36 @@
   }
 
   .category-badge {
-    font-size: 0.8rem;
+    font-size: var(--texto-s);
     font-weight: 700;
     text-transform: uppercase;
     color: var(--accent-blue-ink);
     background: rgba(59, 130, 246, 0.1);
     padding: 0.35rem 0.85rem;
-    border-radius: 9999px;
+    border-radius: var(--radio-full);
     letter-spacing: 0.05em;
     display: inline-block;
     margin-bottom: 1.5rem;
   }
 
   .gradient-text {
-    font-size: 3.2rem;
+    font-size: var(--titulo-xl);
     font-weight: 800;
     line-height: 1.15;
     margin-bottom: 1.5rem;
     letter-spacing: -0.03em;
-    background: linear-gradient(135deg, var(--text-primary) 40%, var(--accent-violet-ink) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--text-primary);
   }
 
   @media (max-width: 768px) {
     .gradient-text {
-      font-size: 2.25rem;
+      font-size: var(--titulo-l);
     }
   }
 
   .subtitle {
     color: var(--text-muted);
-    font-size: 1.2rem;
+    font-size: var(--texto-l);
     max-width: 700px;
     margin: 0 auto;
     line-height: 1.6;
@@ -432,10 +428,8 @@
   .card-glass {
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    border-radius: 24px;
+    border-radius: var(--radio-l);
     padding: 2.5rem;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
   }
 
   .panel-header {
@@ -446,7 +440,7 @@
   }
 
   .panel-header h2 {
-    font-size: 1.4rem;
+    font-size: var(--texto-xl);
     font-weight: 800;
     margin: 0;
   }
@@ -458,7 +452,7 @@
   }
 
   .input-group label {
-    font-size: 0.8rem;
+    font-size: var(--texto-s);
     font-weight: 600;
     color: var(--text-muted);
   }
@@ -466,10 +460,10 @@
   .input-group input[type="number"] {
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    border-radius: 12px;
+    border-radius: var(--radio-m);
     padding: 0.75rem 1rem;
     color: var(--text-primary);
-    font-size: 0.95rem;
+    font-size: var(--texto-base);
     width: 100%;
     outline: none;
     transition: border-color 0.2s ease;
@@ -497,7 +491,7 @@
   }
 
   .scenario-label {
-    font-size: 0.8rem;
+    font-size: var(--texto-s);
     font-weight: 600;
     color: var(--text-muted);
     margin: 0 0 0.75rem;
@@ -518,10 +512,10 @@
   .preset-btn {
     background: var(--bg-card-hover);
     border: 1px solid var(--border-subtle);
-    border-radius: 10px;
+    border-radius: var(--radio-m);
     padding: 0.6rem 0.4rem;
     color: var(--text-muted);
-    font-size: 0.75rem;
+    font-size: var(--texto-s);
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s;
@@ -541,7 +535,7 @@
   .scenario-detail {
     background: rgba(59, 130, 246, 0.06);
     border: 1px solid rgba(59, 130, 246, 0.15);
-    border-radius: 12px;
+    border-radius: var(--radio-m);
     padding: 0.85rem 1rem;
     margin-top: 0.85rem;
     display: flex;
@@ -550,13 +544,13 @@
   }
 
   .detail-title {
-    font-size: 0.85rem;
+    font-size: var(--texto-m);
     font-weight: 700;
     color: var(--accent-blue-ink);
   }
 
   .detail-desc {
-    font-size: 0.8rem;
+    font-size: var(--texto-s);
     line-height: 1.5;
     color: var(--text-secondary);
     margin: 0;
@@ -571,7 +565,7 @@
   }
 
   .drop-value {
-    font-size: 1rem;
+    font-size: var(--texto-base);
     font-weight: 800;
     color: var(--state-negative);
     font-variant-numeric: tabular-nums;
@@ -583,7 +577,7 @@
     width: 100%;
     height: 4px;
     background: var(--track);
-    border-radius: 10px;
+    border-radius: var(--radio-m);
     outline: none;
     touch-action: pan-y pinch-zoom;
   }
@@ -604,12 +598,12 @@
 
   .drop-result-card {
     text-align: center;
-    background: linear-gradient(135deg, rgba(239, 68, 68, 0.06) 0%, rgba(139, 92, 246, 0.03) 100%);
+    background: rgba(239, 68, 68, 0.06);
     border-color: rgba(239, 68, 68, 0.15);
   }
 
   .drop-result-card h3 {
-    font-size: 1.1rem;
+    font-size: var(--texto-l);
     font-weight: 700;
     color: var(--text-primary);
     margin-top: 0;
@@ -622,36 +616,33 @@
     margin: 0;
     letter-spacing: -0.04em;
     font-variant-numeric: tabular-nums;
-    background: linear-gradient(135deg, var(--state-negative) 30%, var(--accent-violet-ink) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--state-negative);
   }
 
   @media (max-width: 640px) {
-    .big-number { font-size: 3rem; }
+    .big-number { font-size: var(--titulo-xl); }
   }
 
-  .card-desc { color: var(--text-muted); font-size: 0.9rem; margin: 0.5rem 0 0; }
+  .card-desc { color: var(--text-muted); font-size: var(--texto-m); margin: 0.5rem 0 0; }
 
   .loss-desc { color: var(--state-negative); font-weight: 600; font-variant-numeric: tabular-nums; }
 
   .recovery-card {
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, transparent 100%);
+    background: rgba(16, 185, 129, 0.05);
     border-color: rgba(16, 185, 129, 0.2);
   }
 
-  .recovery-header h3 { font-size: 1.3rem; font-weight: 800; color: var(--text-primary); margin: 0 0 1.5rem; }
+  .recovery-header h3 { font-size: var(--texto-xl); font-weight: 800; color: var(--text-primary); margin: 0 0 1.5rem; }
 
   .recovery-breakdown { display: flex; flex-direction: column; gap: 0.75rem; border-top: 1px solid var(--border-subtle); padding-top: 1.25rem; }
 
-  .breakdown-row { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.9rem; color: var(--text-muted); }
+  .breakdown-row { display: flex; justify-content: space-between; gap: 1rem; font-size: var(--texto-m); color: var(--text-muted); }
 
   .value-highlight { color: var(--text-primary); font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
   .value-recovery { color: var(--accent-green-ink); font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
 
   .recovery-note {
-    font-size: 0.75rem;
+    font-size: var(--texto-s);
     color: var(--text-muted);
     line-height: 1.5;
     margin: 1.25rem 0 0;
@@ -664,7 +655,7 @@
   }
 
   .edu-sections h2 {
-    font-size: 1.6rem;
+    font-size: var(--titulo-s);
     font-weight: 800;
     letter-spacing: -0.02em;
     margin: 2.5rem 0 1rem;
@@ -675,7 +666,7 @@
   .edu-sections p {
     color: var(--text-secondary);
     line-height: 1.7;
-    font-size: 1rem;
+    font-size: var(--texto-base);
     margin: 0 0 1rem;
   }
 
@@ -690,7 +681,7 @@
   .edu-sections li {
     color: var(--text-secondary);
     line-height: 1.7;
-    font-size: 1rem;
+    font-size: var(--texto-base);
   }
 
   .edu-sections strong { color: var(--text-primary); }
@@ -699,13 +690,13 @@
   .other-tools {
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    border-radius: 16px;
+    border-radius: var(--radio-l);
     padding: 1.5rem 2rem;
     margin: 0 auto 3rem;
     max-width: 760px;
   }
   .other-tools h2 {
-    font-size: 1.05rem;
+    font-size: var(--texto-base);
     font-weight: 800;
     margin: 0 0 1rem;
   }
@@ -721,15 +712,15 @@
     color: var(--accent-blue-ink);
     text-decoration: none;
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: var(--texto-base);
     transition: color 0.2s ease;
   }
   .other-tools a:hover { color: var(--accent-blue-ink); text-decoration: underline; }
 
   .crisis-cta {
-    background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
+    background: rgba(139, 92, 246, 0.1);
     border: 1px solid rgba(139, 92, 246, 0.2);
-    border-radius: 24px;
+    border-radius: var(--radio-l);
     padding: 3.5rem 2rem;
     text-align: center;
     position: relative;
@@ -738,9 +729,9 @@
 
   .cta-inner { position: relative; z-index: 2; max-width: 600px; margin: 0 auto; }
 
-  .crisis-cta h2 { font-size: 2rem; font-weight: 800; margin-top: 0; margin-bottom: 1rem; letter-spacing: -0.02em; }
+  .crisis-cta h2 { font-size: var(--titulo-m); font-weight: 800; margin-top: 0; margin-bottom: 1rem; letter-spacing: -0.02em; }
 
-  .crisis-cta p { color: var(--text-secondary); line-height: 1.6; margin-bottom: 2rem; font-size: 1.05rem; }
+  .crisis-cta p { color: var(--text-secondary); line-height: 1.6; margin-bottom: 2rem; font-size: var(--texto-base); }
 
   /* Es un `<a>`, no un `<button>`: de ahí `inline-block` y quitar el subrayado. */
   .btn-primary {
@@ -750,15 +741,15 @@
     color: var(--text-on-accent);
     border: none;
     padding: 0.85rem 2rem;
-    border-radius: 12px;
+    border-radius: var(--radio-m);
     font-weight: 700;
-    font-size: 1rem;
+    font-size: var(--texto-base);
     cursor: pointer;
     box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
     transition: all 0.2s ease;
   }
 
-  .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35); }
+  .btn-primary:hover { filter: brightness(1.1);box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35); }
   .btn-primary:active { transform: scale(0.98); }
 
   /* Breadcrumb */
@@ -766,7 +757,7 @@
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    font-size: 0.8rem;
+    font-size: var(--texto-s);
     margin-bottom: 1.5rem;
     flex-wrap: wrap;
   }

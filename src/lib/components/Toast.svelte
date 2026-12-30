@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icono from './Icono.svelte';
 	import { ui } from '$lib/stores/ui.svelte';
 	import { fly, fade } from 'svelte/transition';
 </script>
@@ -12,11 +13,9 @@
 			role="alert"
 		>
 			{#if toast.type === 'success'}
-				<span class="icon">✓</span>
+				<span class="icon"><Icono nombre="hecho" /></span>
 			{:else if toast.type === 'error'}
-				<span class="icon">⚠️</span>
-			{:else}
-				<span class="icon">ℹ️</span>
+				<span class="icon"><Icono nombre="aviso" /></span>
 			{/if}
 			<span class="message">{toast.message}</span>
 			<button class="close-btn" onclick={() => ui.removeToast(toast.id)}>✕</button>
@@ -43,12 +42,11 @@
 		align-items: center;
 		gap: 0.75rem;
 		padding: 0.75rem 1rem;
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		background: var(--bg-overlay);
-		backdrop-filter: blur(12px);
 		border: 1px solid var(--border-subtle);
 		color: var(--text-primary);
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-weight: 600;
 		box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
 		min-width: 250px;
@@ -57,16 +55,16 @@
 
 	.toast.success {
 		border-color: rgba(16, 185, 129, 0.3);
-		background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), transparent), var(--bg-overlay);
+		background: linear-gradient(rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0.15)), var(--bg-overlay);
 	}
 
 	.toast.error {
 		border-color: rgba(239, 68, 68, 0.3);
-		background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), transparent), var(--bg-overlay);
+		background: linear-gradient(rgba(239, 68, 68, 0.15), rgba(239, 68, 68, 0.15)), var(--bg-overlay);
 	}
 
 	.icon {
-		font-size: 1rem;
+		font-size: var(--texto-base);
 	}
 
 	.message {
@@ -78,9 +76,9 @@
 		border: none;
 		color: var(--text-faint);
 		cursor: pointer;
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		padding: 0.2rem;
-		border-radius: 4px;
+		border-radius: var(--radio-s);
 	}
 
 	.close-btn:hover {

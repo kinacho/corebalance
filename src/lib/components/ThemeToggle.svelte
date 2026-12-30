@@ -62,7 +62,7 @@
 		height: 38px;
 		padding: 0;
 		border: 1px solid var(--border-subtle);
-		border-radius: 10px;
+		border-radius: var(--radio-m);
 		background: var(--bg-card);
 		color: var(--text-muted);
 		cursor: pointer;

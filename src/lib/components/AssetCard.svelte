@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Icono from './Icono.svelte';
+	import IconoActivo from './IconoActivo.svelte';
 	import { portfolio } from '$lib/stores/portfolio.svelte';
 	import type { PortfolioPosition, HoldingData } from '$lib/types';
 	import { formatCurrency, isMarketOpen, simboloDivisa } from '$lib/utils';
@@ -141,7 +143,7 @@
 				onclick={() => showLedger = true}
 				title={useLedger ? $LL.ledger.active() : $LL.ledger.title_open_ledger()}
 			>
-				<span class="asset-icon">{position.asset.icon || '📈'}</span>
+				<IconoActivo asset={position.asset} />
 				{#if !isCash}
 
 					<span class="market-dot" class:open={isMarketOpen(position.asset.ticker, position.marketState)} class:closed={!isMarketOpen(position.asset.ticker, position.marketState)} title={position.marketState || $LL.dashboard.market_state_unknown()}></span>
@@ -165,7 +167,7 @@
 						<div class="ticker-badges">
 							{#if useLedger}
 								<button class="ledger-badge active" onclick={() => showLedger = true} title="{$LL.ledger.active()} — {$LL.ledger.title_history()}">
-									📜
+									<Icono nombre="libro" />
 								</button>
 							{/if}
 						</div>
@@ -174,7 +176,7 @@
 				</div>
 				<div class="asset-meta">
 					{#if isCash}
-						<span class="asset-ter" title="Interés Anual Remunerado">{$LL.dashboard.percent(position.asset.manualInterestRate ?? 0)} TIN</span>
+						<span class="asset-ter" title={$LL.db.interest_tooltip()}>{$LL.dashboard.percent(position.asset.manualInterestRate ?? 0)} TIN</span>
 					{:else}
 						<span class="asset-isin">{position.asset.isin}</span>
 						<span class="asset-divider">•</span>
@@ -289,17 +291,6 @@
 					<span class="metric-value highlight privacy-blur">{$LL.dashboard.currency(position.totalValue)}</span>
 				</div>
 			</div>
-			<div class="metric pnl-metric" class:positive={position.dailyChangePercent > 0} class:negative={position.dailyChangePercent < 0}>
-				<span class="metric-label">{$LL.dashboard.today()}</span>
-				<div class="metric-content">
-					<span class="metric-value privacy-blur">
-						{position.dailyChangeValue > 0 ? '+' : ''}{$LL.dashboard.currency(position.dailyChangeValue)}
-					</span>
-					<span class="profit-tag">
-						{position.dailyChangePercent > 0 ? '+' : ''}{$LL.dashboard.percent(position.dailyChangePercent)}
-					</span>
-				</div>
-			</div>
 			<button 
 				class="metric pnl-metric clickable-metric" 
 				class:positive={(currentPerfValue ?? 0) > 0} 
@@ -390,10 +381,8 @@
 <style>
 	.asset-card {
 		background: color-mix(in srgb, var(--text-primary) 2.5%, transparent);
-		backdrop-filter: blur(20px) saturate(160%);
-		-webkit-backdrop-filter: blur(20px) saturate(160%);
 		border: 1px solid var(--border-subtle);
-		border-radius: 24px;
+		border-radius: var(--radio-l);
 		padding: 1.25rem;
 		display: flex;
 		flex-direction: column;
@@ -428,14 +417,13 @@
 		.asset-card {
 			padding: 1.25rem;
 			gap: 1rem;
-			border-radius: 28px;
+			border-radius: var(--radio-l);
 		}
 	}
 
 	.asset-card:hover {
 		background: var(--bg-card-hover);
 		border-color: color-mix(in srgb, var(--text-primary) 20%, transparent);
-		transform: translateY(-4px);
 		box-shadow: var(--card-shadow);
 	}
 
@@ -443,7 +431,7 @@
 		content: '';
 		position: absolute;
 		inset: 0;
-		border-radius: 28px;
+		border-radius: var(--radio-l);
 		padding: 1px;
 		background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent 50%, rgba(255,255,255,0.05));
 		-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -470,19 +458,16 @@
 	.asset-icon-wrapper {
 		width: 44px;
 		height: 44px;
-		background: var(--bg-card-hover);
-		border: 1px solid var(--border-subtle);
-		border-radius: 12px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		box-shadow: inset 0 2px 10px rgba(0,0,0,0.2);
+		background: none;
+		border: 0;
+		border-radius: var(--radio-m);
 		position: relative;
 		flex-shrink: 0;
 		/* Es un <button> desde que abre el libro: hay que soltar lo que el agente
 		   de usuario le pone por serlo. El anillo de foco es global y no se toca. */
 		padding: 0;
 		font: inherit;
+		font-size: calc(44px / 2.1);
 		color: inherit;
 		cursor: pointer;
 		transition: border-color 0.2s, background 0.2s;
@@ -493,26 +478,18 @@
 		background: var(--bg-overlay);
 	}
 
-	.asset-icon {
-		font-size: 1.5rem;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		line-height: 1;
-	}
-
 	.asset-icon-wrapper :global(.market-dot) {
 		position: absolute;
 		bottom: -2px;
 		right: -2px;
 		margin: 0;
-		border: 2px solid #1a1a2e; /* Fondo de la tarjeta aproximado para contraste */
+		border: 2px solid var(--bg-overlay);
 		width: 12px;
 		height: 12px;
 	}
 
 	.asset-name {
-		font-size: 1rem;
+		font-size: var(--texto-base);
 		font-weight: 700;
 		color: var(--text-primary);
 		margin: 0;
@@ -548,7 +525,7 @@
 
 	.asset-divider {
 		color: var(--text-faint);
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 	}
 
 	.asset-ter {
@@ -568,7 +545,7 @@
 		gap: 0.25rem;
 		padding: 0.15rem 0.4rem;
 		background: rgba(245, 158, 11, 0.1);
-		border-radius: 6px;
+		border-radius: var(--radio-s);
 		border: 1px solid rgba(245, 158, 11, 0.2);
 	}
 
@@ -577,23 +554,17 @@
 		height: 6px;
 		background: var(--accent-orange);
 		border-radius: 50%;
-		animation: pulse-orange 2s infinite;
-	}
-
-	@keyframes pulse-orange {
-		0%, 100% { opacity: 1; transform: scale(1); }
-		50% { opacity: 0.5; transform: scale(1.2); }
 	}
 
 	.btc-label {
-		font-size: 0.6rem;
+		font-size: var(--text-micro);
 		font-weight: 700;
 		color: var(--accent-orange-ink);
 		text-transform: uppercase;
 	}
 
 	.btc-value {
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		font-weight: 800;
 		color: var(--accent-orange-ink);
 		font-family: 'Monaco', monospace;
@@ -615,8 +586,8 @@
 		background: color-mix(in srgb, var(--accent) 15%, transparent);
 		color: color-mix(in srgb, var(--accent) 62%, var(--text-primary));
 		padding: 0.15rem 0.5rem;
-		border-radius: 6px;
-		font-size: 0.68rem;
+		border-radius: var(--radio-s);
+		font-size: var(--texto-xs);
 		font-weight: 800;
 		border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
 		line-height: 1;
@@ -633,8 +604,8 @@
 		color: var(--accent-violet-ink);
 		border: 1px solid rgba(167, 139, 250, 0.2);
 		padding: 0.15rem 0.35rem;
-		border-radius: 6px;
-		font-size: 0.7rem;
+		border-radius: var(--radio-s);
+		font-size: var(--texto-xs);
 		cursor: pointer;
 		transition: all 0.2s;
 		display: flex;
@@ -644,7 +615,6 @@
 
 	.ledger-badge:hover {
 		background: rgba(167, 139, 250, 0.2);
-		transform: scale(1.1);
 	}
 
 	.ledger-badge.active {
@@ -670,7 +640,7 @@
 	}
 
 	.field-label {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		font-weight: 600;
 		color: var(--text-muted);
 		text-transform: uppercase;
@@ -687,10 +657,10 @@
 		width: 100%;
 		background: var(--bg-card-hover);
 		border: 1.5px solid color-mix(in srgb, var(--text-primary) 8%, transparent);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		padding: 0.65rem 0.85rem;
 		color: var(--text-primary);
-		font-size: 0.95rem;
+		font-size: var(--texto-base);
 		font-weight: 600;
 		transition: all 0.2s;
 		outline: none;
@@ -713,7 +683,7 @@
 	.input-suffix {
 		position: absolute;
 		right: 0.85rem;
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		color: var(--text-faint);
 		font-weight: 700;
 		pointer-events: none;
@@ -736,7 +706,7 @@
 		gap: 0.4rem;
 		padding: 0.6rem;
 		background: var(--bg-card-hover);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 	}
 
 	@media (max-width: 380px) {
@@ -759,7 +729,7 @@
 
 	.metric-label {
 		display: block;
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		text-transform: uppercase;
 		letter-spacing: 0.02em;
@@ -773,7 +743,7 @@
 		cursor: pointer;
 		padding: 0.25rem;
 		margin: -0.25rem;
-		border-radius: 8px;
+		border-radius: var(--radio-m);
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
@@ -797,7 +767,7 @@
 	}
 
 	.metric-value {
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		color: var(--text-primary);
 		white-space: nowrap;
@@ -813,10 +783,10 @@
 	.pnl-metric.negative .metric-value { color: var(--state-negative); }
 
 	.profit-tag {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		font-weight: 800;
 		padding: 0.15rem 0.4rem;
-		border-radius: 6px;
+		border-radius: var(--radio-s);
 		background: var(--bg-card-hover);
 		margin-left: 0.4rem;
 	}
@@ -849,7 +819,7 @@
 		border-bottom: 1px dashed color-mix(in srgb, var(--text-primary) 20%, transparent);
 		width: 100%;
 		color: var(--state-positive);
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		padding: 0;
 		outline: none;
 	}
@@ -867,15 +837,15 @@
 	}
 
 	.current-weight {
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		font-weight: 800;
 	}
 
 	.deviation-tag {
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		font-weight: 800;
 		padding: 0.15rem 0.5rem;
-		border-radius: 6px;
+		border-radius: var(--radio-s);
 		background: var(--bg-card-hover);
 		display: flex;
 		align-items: center;
@@ -895,15 +865,15 @@
 		width: 100%;
 		height: 100%;
 		background: var(--bg-card-hover);
-		border-radius: 4px;
+		border-radius: var(--radio-s);
 		position: relative;
 		overflow: visible;
 	}
 
 	.progress-fill {
 		height: 100%;
-		background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 80%, white));
-		border-radius: 4px;
+		background: var(--accent);
+		border-radius: var(--radio-s);
 		transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
 	}
 

@@ -27,8 +27,9 @@
 import { spawn } from 'node:child_process';
 // Desde `@playwright/test`, que es la dependencia declarada. `playwright-core`
 // resuelve por izado de node_modules, pero es transitiva: cambia el aplanado y
-// el script deja de encontrarla. Mismo criterio que `measure-filters.mjs`.
+// el script deja de encontrarla.
 import { chromium } from '@playwright/test';
+import { FONDOS_DESVIADOS, sembrarCartera } from '../e2e/util/cartera.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -466,6 +467,7 @@ try {
 		await ctx.addInitScript((t) => {
 			localStorage.setItem('corebalance_theme', t);
 			localStorage.setItem('corebalance_tour_seen', 'true');
+			localStorage.setItem('corebalance_version_vista', '999.0.0');
 			sessionStorage.setItem('bypassLanding', 'true');
 		}, tema);
 		const page = await ctx.newPage();
@@ -537,8 +539,17 @@ try {
 		}
 		await ctxTour.close();
 
-		// Paneles y modales del dashboard.
+		// Paneles y modales del dashboard, con una cartera puesta: sin ella casi ninguno se dibuja.
 		try {
+			await sembrarCartera(page, FONDOS_DESVIADOS);
+			await page.addInitScript(() => localStorage.setItem('corebalance_version_vista', '0.0.0'));
+			await page.goto(ORIGIN + '/dashboard', { waitUntil: 'domcontentloaded' });
+			await page.locator('.novedades').waitFor();
+			await page.waitForTimeout(400);
+			const nNovedades = await medir(page, 'novedades', tema);
+			if (!JSON_OUT && nNovedades)
+				console.log(`${tema.padEnd(5)} novedades${' '.repeat(43)}${nNovedades}`);
+			await page.addInitScript(() => localStorage.setItem('corebalance_version_vista', '999.0.0'));
 			await page.goto(ORIGIN + '/dashboard', { waitUntil: 'domcontentloaded' });
 			await page.waitForTimeout(2500);
 			await page.evaluate(() =>
@@ -565,18 +576,16 @@ try {
 			 * era `e2e/tema.spec.ts`, que sí lo abre.
 			 */
 			/*
-			 * Los cinco, y no uno. ⚠️ **Cuatro de los cinco estaban en ese hueco**: la
+			 * Todos, y no uno. ⚠️ **Los demás estaban en ese hueco**: la
 			 * pasada solo abría el de solapamiento, así que el contenido de los otros
-			 * cuatro nunca se midió y salía en cero por no haberse mirado.
+			 * nunca se midió y salía en cero por no haberse mirado.
 			 *
 			 * Con una herramienta abierta a la vez, abrir la siguiente cierra la anterior:
-			 * son cinco escenas de una herramienta cada una en vez de una escena con cinco
+			 * son varias escenas de una herramienta cada una en vez de una escena con todas
 			 * abiertas. Es más cobertura y ~4 s más por tema, en un script que ya está
 			 * fuera de CI a propósito.
 			 */
 			for (const [objetivo, etiqueta, sel] of [
-				['abrir-rebalance', 'panel rebalanceo', '#tour-rebalance'],
-				['abrir-tax', 'panel fiscal', '#tour-tax'],
 				['abrir-concentracion', 'panel solapamiento', '#tour-concentracion'],
 				['abrir-projections', 'panel proyección', '#tour-projections'],
 				['abrir-crisis', 'panel crisis', '#tour-crisis']

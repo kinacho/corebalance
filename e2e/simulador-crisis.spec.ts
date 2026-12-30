@@ -24,9 +24,7 @@ test('⚠️ en el panel, 50 € son 50 €, y ningún plazo sale negativo', asy
 	// Lo tecleado aquí manda aunque después cambie la aportación de la cartera.
 	await campo.fill('50');
 	const aportar = page.locator('#tour-rebalance');
-	await aportar.locator('.panel-header').click();
 	await aportar.locator('#contribution-input').fill('800');
-	await panel.locator('.panel-header').click();
 	await expect(campo).toHaveValue('50');
 
 	await panel.locator('#return').fill('0');

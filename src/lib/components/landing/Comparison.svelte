@@ -7,43 +7,31 @@
       feature: $LL.comparison.item_prices_title(),
       excel: $LL.comparison.item_prices_excel(),
       others: $LL.comparison.item_prices_others(),
-      corebalance: $LL.comparison.item_prices_core(),
-      highlight: true
+      corebalance: $LL.comparison.item_prices_core()
     },
     {
       feature: $LL.comparison.item_calc_title(),
       excel: $LL.comparison.item_calc_excel(),
       others: $LL.comparison.item_calc_others(),
-      corebalance: $LL.comparison.item_calc_core(),
-      highlight: true
+      corebalance: $LL.comparison.item_calc_core()
     },
     {
       feature: $LL.comparison.item_privacy_title(),
       excel: $LL.comparison.item_privacy_excel(),
       others: $LL.comparison.item_privacy_others(),
-      corebalance: $LL.comparison.item_privacy_core(),
-      highlight: true
-    },
-    {
-      feature: $LL.comparison.item_ease_title(),
-      excel: $LL.comparison.item_ease_excel(),
-      others: $LL.comparison.item_ease_others(),
-      corebalance: $LL.comparison.item_ease_core(),
-      highlight: true
+      corebalance: $LL.comparison.item_privacy_core()
     },
     {
       feature: $LL.comparison.item_ledger_title(),
       excel: $LL.comparison.item_ledger_excel(),
       others: $LL.comparison.item_ledger_others(),
-      corebalance: $LL.comparison.item_ledger_core(),
-      highlight: true
+      corebalance: $LL.comparison.item_ledger_core()
     },
     {
       feature: $LL.comparison.item_currency_title(),
       excel: $LL.comparison.item_currency_excel(),
       others: $LL.comparison.item_currency_others(),
-      corebalance: $LL.comparison.item_currency_core(),
-      highlight: true
+      corebalance: $LL.comparison.item_currency_core()
     }
   ]);
 
@@ -59,7 +47,7 @@
 <section class="comparison">
   <div class="container">
     <div class="section-header">
-      <h2>{$LL.comparison.title()} <span class="text-gradient">{$LL.comparison.title_gradient()}</span> {$LL.comparison.title_and()}</h2>
+      <h2>{$LL.comparison.title()}</h2>
       <p>{$LL.comparison.subtitle()}</p>
     </div>
 
@@ -68,18 +56,18 @@
         <thead>
           <tr>
             <th>{$LL.comparison.col_feature()}</th>
+            <th class="active-col">CoreBalance</th>
             <th>{$LL.comparison.col_excel()}</th>
             <th>{$LL.comparison.col_others()}</th>
-            <th class="active-col">CoreBalance</th>
           </tr>
         </thead>
         <tbody>
           {#each comparison as item}
             <tr>
               <td class="feature-name">{item.feature}</td>
+              <td class="active-col">{item.corebalance}</td>
               <td>{item.excel}</td>
               <td>{item.others}</td>
-              <td class="active-col">{item.corebalance}</td>
             </tr>
           {/each}
         </tbody>
@@ -97,138 +85,80 @@
 
 <style>
   .comparison {
-    padding: 80px 1rem;
-  }
-
-  @media (min-width: 768px) {
-    .comparison {
-      padding: 100px 1.5rem;
-    }
-  }
-
-  .container {
-    max-width: 1000px;
+    max-width: 1320px;
     margin: 0 auto;
-  }
-
-  .section-header {
-    text-align: center;
-    margin-bottom: 3rem;
-  }
-
-  @media (min-width: 768px) {
-    .section-header {
-      margin-bottom: 4rem;
-    }
-  }
-
-  h2 {
-    font-size: clamp(1.75rem, 5vw, 2.5rem);
-    font-weight: 800;
-    margin-bottom: 1.25rem;
-    color: var(--text-primary);
-    line-height: 1.2;
-  }
-
-  .text-gradient {
-    background: linear-gradient(135deg, var(--accent-blue) 0%, #1d4ed8 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    padding: 5rem 1.5rem;
   }
 
   .section-header p {
-    color: var(--text-muted);
-    font-size: 1rem;
-    max-width: 600px;
-    margin: 0 auto;
+    max-width: 42rem;
+    margin: 0 0 2.5rem;
+    font-size: var(--texto-l);
+    line-height: 1.6;
+    color: var(--text-secondary);
   }
 
-  @media (min-width: 768px) {
-    .section-header p {
-      font-size: 1.1rem;
-    }
+  h2 {
+    max-width: 18ch;
+    margin: 0 0 1rem;
   }
 
   .table-container {
-    background: var(--bg-elevated);
-    border: 1px solid var(--border-subtle);
-    border-radius: 20px;
     overflow-x: auto;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-    -webkit-overflow-scrolling: touch;
-  }
-
-  @media (min-width: 768px) {
-    .table-container {
-      border-radius: 24px;
-    }
+    border-top: 3px solid var(--text-primary);
   }
 
   table {
     width: 100%;
+    min-width: 560px;
     border-collapse: collapse;
-    min-width: 500px;
   }
 
   th, td {
-    padding: 1rem;
+    padding: 1.1rem 1rem 1.1rem 0;
     text-align: left;
     border-bottom: 1px solid var(--border-subtle);
-    font-size: 0.85rem;
-  }
-
-  @media (min-width: 768px) {
-    th, td {
-      padding: 1.5rem;
-      font-size: 0.95rem;
-    }
+    color: var(--text-secondary);
   }
 
   th {
-    color: var(--text-faint);
-    font-weight: 600;
-    text-transform: uppercase;
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-  }
-
-  @media (min-width: 768px) {
-    th {
-      font-size: 0.75rem;
-    }
+    font-size: var(--texto-m);
+    font-weight: 700;
+    color: var(--text-primary);
   }
 
   .feature-name {
-    color: var(--text-primary);
-    font-weight: 600;
     position: sticky;
     left: 0;
-    background: var(--bg-elevated);
     z-index: 1;
-  }
-
-  td {
-    color: var(--text-muted);
+    background: var(--bg-primary);
+    font-weight: 700;
+    color: var(--text-primary);
   }
 
   .active-col {
-    background: rgba(59, 130, 246, 0.05);
-    color: var(--accent-blue-ink);
+    padding-inline: 1.25rem;
+    background: var(--papel);
+    color: var(--tinta);
     font-weight: 700;
-    text-align: center;
   }
 
-  th.active-col {
-    color: var(--accent-blue-ink);
+  .active-col + th,
+  .active-col + td {
+    padding-left: 1.25rem;
   }
 
   .comparison-links {
-    margin-top: 2rem;
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 0.9rem;
+    margin-top: 1.5rem;
+    font-size: var(--texto-m);
     line-height: 1.8;
+    color: var(--text-muted);
+  }
+
+  @media (min-width: 1024px) {
+    .comparison {
+      padding: 7rem 2.5rem;
+    }
   }
 
   .links-label {
@@ -264,7 +194,6 @@
     .comparison-links {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
       gap: 0.15rem 0.75rem;
     }
 

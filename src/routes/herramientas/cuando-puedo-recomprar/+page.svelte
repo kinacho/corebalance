@@ -88,7 +88,7 @@
 			{#if r.conRecompra}
 				<p class="veredicto">
 					{#if r.bloqueada}
-						⚠️ Con esa recompra, la pérdida <strong>queda bloqueada</strong> en este ejercicio.
+						Con esa recompra, la pérdida <strong>queda bloqueada</strong> en este ejercicio.
 					{:else}
 						Con esa recompra, la pérdida <strong>sí se puede compensar</strong>.
 					{/if}
@@ -167,7 +167,7 @@
 	}
 	fieldset {
 		border: 1px solid var(--border-subtle);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		padding: 1rem 1.15rem;
 		display: grid;
 		gap: 0.6rem;
@@ -187,7 +187,7 @@
 		cursor: pointer;
 	}
 	.radio span {
-		font-size: 0.92rem;
+		font-size: var(--texto-m);
 		color: var(--text-primary);
 		text-transform: none;
 		letter-spacing: 0;
@@ -205,20 +205,20 @@
 	}
 	input[type='date'] {
 		padding: 0.7rem 0.85rem;
-		border-radius: 10px;
+		border-radius: var(--radio-m);
 		border: 1px solid rgba(255, 255, 255, 0.14);
 		background: var(--bg-card);
 		color: var(--text-primary);
-		font-size: 1rem;
+		font-size: var(--texto-base);
 		max-width: 260px;
 	}
 	.espera {
 		color: var(--text-muted);
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 	}
 	.resultado {
 		padding: 1.5rem;
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		border: 1px solid var(--border-subtle);
 		background: var(--bg-card);
 	}
@@ -241,7 +241,7 @@
 	.pie {
 		margin: 0;
 		color: var(--text-muted);
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		line-height: 1.6;
 	}
 	.veredicto {
@@ -249,17 +249,17 @@
 		padding-top: 1rem;
 		border-top: 1px solid var(--border-subtle);
 		color: var(--text-primary);
-		font-size: 0.95rem;
+		font-size: var(--texto-base);
 	}
 	.letra,
 	.siguiente {
 		margin-top: 2.5rem;
-		font-size: 0.88rem;
+		font-size: var(--texto-m);
 		color: var(--text-muted);
 		line-height: 1.75;
 	}
 	.letra h2 {
-		font-size: 0.95rem;
+		font-size: var(--texto-base);
 		text-transform: uppercase;
 		letter-spacing: 0.06em;
 		margin: 0 0 0.75rem;

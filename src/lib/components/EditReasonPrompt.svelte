@@ -97,7 +97,7 @@
 		gap: 0.6rem;
 		padding: 0.85rem;
 		margin-top: 0.75rem;
-		border-radius: 14px;
+		border-radius: var(--radio-m);
 		background: rgba(99, 102, 241, 0.08);
 		border: 1px solid rgba(99, 102, 241, 0.25);
 	}
@@ -109,7 +109,7 @@
 
 	.question {
 		margin: 0;
-		font-size: 0.78rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		line-height: 1.35;
 		color: var(--text-primary);
@@ -123,8 +123,8 @@
 
 	.choice {
 		padding: 0.4rem 0.7rem;
-		border-radius: 9px;
-		font-size: 0.72rem;
+		border-radius: var(--radio-m);
+		font-size: var(--texto-xs);
 		font-weight: 700;
 		cursor: pointer;
 		background: var(--bg-card-hover);
@@ -135,7 +135,6 @@
 
 	.choice:hover {
 		background: rgba(255, 255, 255, 0.14);
-		transform: translateY(-1px);
 	}
 
 	.choice.sale {
@@ -153,7 +152,7 @@
 		background: transparent;
 		border: none;
 		padding: 0;
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		font-weight: 600;
 		color: var(--text-muted);
 		text-decoration: underline;
@@ -164,7 +163,7 @@
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
-		font-size: 0.7rem;
+		font-size: var(--texto-xs);
 		font-weight: 600;
 		color: var(--text-muted);
 	}
@@ -172,16 +171,16 @@
 	.date-field input {
 		background: var(--bg-card-hover);
 		border: 1px solid var(--border-subtle);
-		border-radius: 8px;
+		border-radius: var(--radio-m);
 		padding: 0.25rem 0.45rem;
 		color: var(--text-primary);
-		font-size: 0.72rem;
+		font-size: var(--texto-xs);
 		font-family: inherit;
 	}
 
 	.why {
 		margin: 0;
-		font-size: 0.68rem;
+		font-size: var(--texto-xs);
 		line-height: 1.4;
 		color: var(--text-muted);
 	}

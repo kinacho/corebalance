@@ -143,7 +143,7 @@
 		margin: 2.5rem 0;
 		padding: 1.4rem 1.5rem;
 		border: 1px solid var(--tint-info-line);
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		background: var(--tint-info);
 	}
 	.eyebrow {
@@ -156,14 +156,14 @@
 	}
 	.pregunta {
 		margin: 0 0 1rem;
-		font-size: 1.02rem;
+		font-size: var(--texto-base);
 		font-weight: 700;
 		line-height: 1.5;
 		color: var(--text-primary);
 	}
 	.pista {
 		margin: -0.6rem 0 1rem;
-		font-size: 0.84rem;
+		font-size: var(--texto-m);
 		line-height: 1.55;
 		color: var(--text-muted);
 	}
@@ -181,11 +181,11 @@
 		min-height: 44px;
 		padding: 0.7rem 0.9rem;
 		border: 1px solid var(--border-subtle);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		background: var(--bg-card);
 		color: var(--text-primary);
 		font: inherit;
-		font-size: 0.92rem;
+		font-size: var(--texto-m);
 		line-height: 1.45;
 		text-align: left;
 		cursor: pointer;
@@ -254,7 +254,7 @@
 		margin: 0 0 0 0.3rem;
 		overflow: hidden;
 		opacity: 0;
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		line-height: 1.6;
 		color: var(--text-muted);
 		transition:
@@ -275,7 +275,7 @@
 
 	.veredicto {
 		margin: 0;
-		font-size: 0.88rem;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--text-primary);
 	}

@@ -271,13 +271,12 @@
 />
 
 <div class="avg-page">
-  <div class="background-mesh"></div>
 
   <LandingNavBar onStart={() => goto($link('/'))} />
 
   <main class="avg-container">
     <nav class="breadcrumb" aria-label="breadcrumb">
-      <a href={$link('/')}>🏠 {t.breadcrumb.home}</a>
+      <a href={$link('/')}>{t.breadcrumb.home}</a>
       <span class="breadcrumb-sep">›</span>
       <a href={$link('/herramientas')}>{t.breadcrumb.tools}</a>
       <span class="breadcrumb-sep">›</span>
@@ -463,39 +462,36 @@
   }
 
   .category-badge {
-    font-size: 0.8rem;
+    font-size: var(--texto-s);
     font-weight: 700;
     text-transform: uppercase;
     color: var(--accent-blue-ink);
     background: rgba(59, 130, 246, 0.1);
     padding: 0.35rem 0.85rem;
-    border-radius: 9999px;
+    border-radius: var(--radio-full);
     letter-spacing: 0.05em;
     display: inline-block;
     margin-bottom: 1.5rem;
   }
 
   .gradient-text {
-    font-size: 3.2rem;
+    font-size: var(--titulo-xl);
     font-weight: 800;
     line-height: 1.15;
     margin-bottom: 1.5rem;
     letter-spacing: -0.03em;
-    background: linear-gradient(135deg, var(--text-primary) 40%, var(--accent-violet-ink) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--text-primary);
   }
 
   @media (max-width: 768px) {
     .gradient-text {
-      font-size: 2.25rem;
+      font-size: var(--titulo-l);
     }
   }
 
   .subtitle {
     color: var(--text-muted);
-    font-size: 1.2rem;
+    font-size: var(--texto-l);
     max-width: 700px;
     margin: 0 auto;
     line-height: 1.6;
@@ -518,10 +514,8 @@
   .card-glass {
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    border-radius: 24px;
+    border-radius: var(--radio-l);
     padding: 2.5rem;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
   }
 
   .panel-header {
@@ -532,7 +526,7 @@
   }
 
   .panel-header h2 {
-    font-size: 1.4rem;
+    font-size: var(--texto-xl);
     font-weight: 800;
     margin: 0;
   }
@@ -542,9 +536,9 @@
     border: 1px solid rgba(59, 130, 246, 0.2);
     color: var(--accent-blue-ink);
     padding: 0.5rem 1rem;
-    border-radius: 10px;
+    border-radius: var(--radio-m);
     font-weight: 700;
-    font-size: 0.85rem;
+    font-size: var(--texto-m);
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -578,7 +572,7 @@
   }
 
   .input-group label {
-    font-size: 0.8rem;
+    font-size: var(--texto-s);
     font-weight: 600;
     color: var(--text-muted);
   }
@@ -587,10 +581,10 @@
   .input-group select {
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    border-radius: 12px;
+    border-radius: var(--radio-m);
     padding: 0.75rem 1rem;
     color: var(--text-primary);
-    font-size: 0.95rem;
+    font-size: var(--texto-base);
     width: 100%;
     outline: none;
     transition: border-color 0.2s ease;
@@ -615,7 +609,7 @@
     color: var(--state-negative);
     padding: 0.75rem;
     cursor: pointer;
-    border-radius: 10px;
+    border-radius: var(--radio-m);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -630,10 +624,10 @@
   .validation-warning {
     background: rgba(245, 158, 11, 0.08);
     border: 1px solid rgba(245, 158, 11, 0.2);
-    border-radius: 14px;
+    border-radius: var(--radio-m);
     padding: 1rem 1.25rem;
     color: var(--accent-orange-ink);
-    font-size: 0.9rem;
+    font-size: var(--texto-m);
     display: flex;
     align-items: center;
     gap: 0.75rem;
@@ -644,7 +638,7 @@
 
   .panel-hint {
     color: var(--text-muted);
-    font-size: 0.85rem;
+    font-size: var(--texto-m);
     line-height: 1.5;
     margin: 0 0 0.5rem;
   }
@@ -653,12 +647,12 @@
 
   .avg-result-card {
     text-align: center;
-    background: linear-gradient(135deg, rgba(59, 130, 246, 0.06) 0%, rgba(139, 92, 246, 0.03) 100%);
+    background: rgba(59, 130, 246, 0.06);
     border-color: rgba(59, 130, 246, 0.15);
   }
 
   .avg-result-card h3 {
-    font-size: 1.1rem;
+    font-size: var(--texto-l);
     font-weight: 700;
     color: var(--text-primary);
     margin-top: 0;
@@ -666,20 +660,17 @@
   }
 
   .big-number {
-    font-size: 3.2rem;
+    font-size: var(--titulo-xl);
     font-weight: 800;
     margin: 0;
     letter-spacing: -0.04em;
-    background: linear-gradient(135deg, var(--accent-blue-ink) 30%, var(--accent-violet-ink) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--accent-blue-ink);
   }
 
-  .card-desc { color: var(--text-muted); font-size: 0.9rem; margin: 0.5rem 0 0; }
+  .card-desc { color: var(--text-muted); font-size: var(--texto-m); margin: 0.5rem 0 0; }
 
   .position-card h2,
-  .pnl-card h2 { font-size: 1.3rem; font-weight: 800; margin-top: 0; margin-bottom: 1.5rem; }
+  .pnl-card h2 { font-size: var(--texto-xl); font-weight: 800; margin-top: 0; margin-bottom: 1.5rem; }
 
   .breakdown-rows {
     display: flex;
@@ -693,14 +684,14 @@
 
   .pnl-rows { margin-top: 1.5rem; }
 
-  .breakdown-row { display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--text-muted); }
+  .breakdown-row { display: flex; justify-content: space-between; font-size: var(--texto-m); color: var(--text-muted); }
 
   .value-highlight { color: var(--text-primary); font-weight: 600; }
   .pnl-positive { color: var(--accent-green-ink); font-weight: 600; }
   .pnl-negative { color: var(--state-negative); font-weight: 600; }
 
   .pnl-card {
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, transparent 100%);
+    background: rgba(16, 185, 129, 0.05);
     border-color: rgba(16, 185, 129, 0.2);
   }
 
@@ -716,7 +707,7 @@
   }
 
   .edu-section h2 {
-    font-size: 1.7rem;
+    font-size: var(--titulo-s);
     font-weight: 800;
     letter-spacing: -0.02em;
     line-height: 1.3;
@@ -725,7 +716,7 @@
 
   .edu-section p {
     color: var(--text-secondary);
-    font-size: 1.05rem;
+    font-size: var(--texto-base);
     line-height: 1.75;
     margin: 0 0 1rem;
   }
@@ -736,13 +727,13 @@
   .other-tools {
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
-    border-radius: 16px;
+    border-radius: var(--radio-l);
     padding: 1.5rem 2rem;
     margin: 0 auto 3rem;
     max-width: 760px;
   }
   .other-tools h2 {
-    font-size: 1.05rem;
+    font-size: var(--texto-base);
     font-weight: 800;
     margin: 0 0 1rem;
   }
@@ -758,15 +749,15 @@
     color: var(--accent-blue-ink);
     text-decoration: none;
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: var(--texto-base);
     transition: color 0.2s ease;
   }
   .other-tools a:hover { color: var(--accent-blue-ink); text-decoration: underline; }
 
   .avg-cta {
-    background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
+    background: rgba(139, 92, 246, 0.1);
     border: 1px solid rgba(139, 92, 246, 0.2);
-    border-radius: 24px;
+    border-radius: var(--radio-l);
     padding: 3.5rem 2rem;
     text-align: center;
     position: relative;
@@ -775,24 +766,24 @@
 
   .cta-inner { position: relative; z-index: 2; max-width: 600px; margin: 0 auto; }
 
-  .avg-cta h2 { font-size: 2rem; font-weight: 800; margin-top: 0; margin-bottom: 1rem; letter-spacing: -0.02em; }
+  .avg-cta h2 { font-size: var(--titulo-m); font-weight: 800; margin-top: 0; margin-bottom: 1rem; letter-spacing: -0.02em; }
 
-  .avg-cta p { color: var(--text-secondary); line-height: 1.6; margin-bottom: 2rem; font-size: 1.05rem; }
+  .avg-cta p { color: var(--text-secondary); line-height: 1.6; margin-bottom: 2rem; font-size: var(--texto-base); }
 
   .btn-primary {
     background: var(--accent-blue);
     color: var(--text-on-accent);
     border: none;
     padding: 0.85rem 2rem;
-    border-radius: 12px;
+    border-radius: var(--radio-m);
     font-weight: 700;
-    font-size: 1rem;
+    font-size: var(--texto-base);
     cursor: pointer;
     box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
     transition: all 0.2s ease;
   }
 
-  .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35); }
+  .btn-primary:hover { filter: brightness(1.1);box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35); }
   .btn-primary:active { transform: scale(0.98); }
 
   /* Breadcrumb */
@@ -800,7 +791,7 @@
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    font-size: 0.8rem;
+    font-size: var(--texto-s);
     margin-bottom: 1.5rem;
     flex-wrap: wrap;
   }

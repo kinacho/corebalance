@@ -135,7 +135,7 @@
 	<div class="header-right">
 		{#if timestamp}
 			<div class="timestamp">
-				<span class="timestamp-dot" class:pulse={loading}></span>
+				<span class="timestamp-dot"></span>
 				<span class="timestamp-text">
 					{loading ? $LL.header.loading() : formattedTime}
 				</span>
@@ -292,8 +292,8 @@
 									value={$locale}
 									onchange={(e) => switchLocale((e.target as HTMLSelectElement).value as any)}
 								>
-									<option value="es">🇪🇸 ES</option>
-									<option value="en">🇬🇧 EN</option>
+									<option value="es">ES</option>
+									<option value="en">EN</option>
 								</select>
 							</div>
 
@@ -381,10 +381,6 @@
 	</div>
 
 
-	{#if loading}
-		<div class="loading-bar"></div>
-	{/if}
-
 	<!-- Notificación de Auth -->
 	{#if authNotification}
 		<div class="auth-notification" in:fly={{ y: -20, duration: 400 }} out:fade>
@@ -414,9 +410,7 @@
 		align-items: center;
 		justify-content: space-between;
 		padding: 1rem 1.25rem;
-		background: var(--bg-card-hover);
-		backdrop-filter: blur(24px) saturate(200%);
-		-webkit-backdrop-filter: blur(24px) saturate(200%);
+		background: var(--bg-primary);
 		border-bottom: 1px solid var(--border-subtle);
 		position: sticky;
 		top: var(--alto-cinta);
@@ -470,7 +464,7 @@
 	}
 
 	.logo-title {
-		font-size: 1.15rem;
+		font-size: var(--texto-l);
 		font-weight: 800;
 		color: var(--text-primary);
 		margin: 0;
@@ -482,7 +476,7 @@
 	}
 
 	.logo-subtitle {
-		font-size: 0.65rem;
+		font-size: var(--texto-xs);
 		color: var(--text-muted);
 		font-weight: 500;
 		letter-spacing: 0.05em;
@@ -515,19 +509,10 @@
 		flex-shrink: 0;
 	}
 
-	.timestamp-dot.pulse {
-		animation: pulse-dot 1s ease-in-out infinite;
-	}
-
-	@keyframes pulse-dot {
-		0%, 100% { opacity: 1; }
-		50% { opacity: 0.3; }
-	}
-
 	.action-btn {
 		width: 34px; /* Un poco más pequeños en móvil */
 		height: 34px;
-		border-radius: 10px;
+		border-radius: var(--radio-m);
 		border: 1px solid var(--border-subtle);
 		background: var(--bg-card);
 		color: var(--text-secondary);
@@ -575,8 +560,7 @@
 		justify-content: center;
 		color: var(--text-primary);
 		font-weight: 800;
-		font-size: 1rem;
-		text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+		font-size: var(--texto-base);
 	}
 
 	.user-zone {
@@ -591,7 +575,7 @@
 	.auth-skeleton {
 		width: 40px;
 		height: 40px;
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		background: var(--bg-card-hover);
 		animation: pulse-skeleton 2s ease-in-out infinite;
 	}
@@ -626,9 +610,7 @@
 		right: 0;
 		width: 220px;
 		background: var(--bg-overlay);
-		backdrop-filter: blur(24px) saturate(200%);
-		-webkit-backdrop-filter: blur(24px) saturate(200%);
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		border: 1px solid var(--border-subtle);
 		box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
 		z-index: 1000;
@@ -663,9 +645,9 @@
 		border: none;
 		background: transparent;
 		color: var(--text-secondary);
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		font-weight: 600;
-		border-radius: 10px;
+		border-radius: var(--radio-m);
 		cursor: pointer;
 		transition: all 0.2s;
 		text-align: left;
@@ -687,7 +669,7 @@
 
 	.dropdown-item.delete-account {
 		color: var(--state-negative);
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 	}
 
 	.dropdown-item.delete-account:hover {
@@ -703,7 +685,7 @@
 	}
 
 	.setting-label {
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		font-weight: 600;
 		color: var(--text-muted);
 	}
@@ -711,9 +693,9 @@
 	.currency-select {
 		background: var(--bg-overlay);
 		border: 1px solid color-mix(in srgb, var(--text-primary) 15%, transparent);
-		border-radius: 8px;
+		border-radius: var(--radio-m);
 		padding: 0.3rem 0.5rem;
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		color: var(--text-primary);
 		cursor: pointer;
@@ -742,10 +724,9 @@
 		gap: 0.6rem;
 		padding: 0.6rem 1rem;
 		background: var(--bg-overlay);
-		backdrop-filter: blur(10px);
-		border-radius: 100px;
+		border-radius: var(--radio-full);
 		color: var(--text-primary);
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
 		border: 1px solid var(--border-subtle);
@@ -782,7 +763,7 @@
 
 	/* User Dropdown Enhancements */
 	.user-name {
-		font-size: 0.95rem;
+		font-size: var(--texto-base);
 		font-weight: 800;
 		color: var(--text-primary);
 		margin-bottom: 0.1rem;
@@ -790,29 +771,12 @@
 	}
 
 	.user-email {
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		color: var(--text-faint);
 		word-break: break-all;
 		font-weight: 500;
 	}
 
-	/* Loading Bar */
-	.loading-bar {
-		position: absolute;
-		bottom: -1px;
-		left: 0;
-		height: 2px;
-		background: linear-gradient(90deg, var(--accent-blue), var(--accent-green), var(--accent-orange));
-		width: 100%;
-		animation: loading-slide 2s ease-in-out infinite;
-		z-index: 100;
-	}
-
-	@keyframes loading-slide {
-		0% { transform: translateX(-100%); }
-		50% { transform: translateX(0); }
-		100% { transform: translateX(100%); }
-	}
 
 	/* Desktop */
 	@media (min-width: 768px) {
@@ -821,7 +785,7 @@
 		}
 
 		.header-left :global(.logo-img) { width: 40px; height: 40px; }
-		.logo-title { font-size: 1.5rem; }
+		.logo-title { font-size: var(--titulo-s); }
 
 		.header-right { gap: 0.75rem; }
 		
@@ -836,7 +800,7 @@
 			display: flex;
 			align-items: center;
 			gap: 0.5rem;
-			font-size: 0.78rem;
+			font-size: var(--texto-s);
 			color: var(--text-muted);
 		}
 	}

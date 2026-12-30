@@ -105,7 +105,7 @@
 		margin: 2rem 0;
 		padding: 1.35rem;
 		border: 1px solid var(--border-subtle);
-		border-radius: 16px;
+		border-radius: var(--radio-l);
 		/* Blanco al 2,5 % es superficie solo sobre negro: medido en claro daba 1,00, o
 		   sea la tarjeta se quedaba sin fondo y solo con su borde. */
 		background: var(--bg-card);
@@ -122,21 +122,21 @@
 		gap: 0.3rem;
 	}
 	label span {
-		font-size: 0.66rem;
+		font-size: var(--texto-xs);
 		text-transform: uppercase;
 		letter-spacing: 0.06em;
 		color: var(--text-muted);
 	}
 	input {
 		padding: 0.55rem 0.7rem;
-		border-radius: 9px;
+		border-radius: var(--radio-m);
 		border: 1px solid var(--border-subtle);
 		/* Un peldaño por debajo de la tarjeta, no el mismo: con los dos en `--bg-card`
 		   el campo desaparece dentro de la caja en tema claro, que es blanco sobre
 		   blanco otra vez. */
 		background: var(--bg-card-hover);
 		color: var(--text-primary);
-		font-size: 0.95rem;
+		font-size: var(--texto-base);
 		font-variant-numeric: tabular-nums;
 		width: 100%;
 	}
@@ -147,7 +147,7 @@
 	}
 	.etiqueta {
 		margin: 0 0 0.25rem;
-		font-size: 0.66rem;
+		font-size: var(--texto-xs);
 		text-transform: uppercase;
 		letter-spacing: 0.08em;
 		color: var(--text-muted);
@@ -162,7 +162,7 @@
 	}
 	.pie {
 		margin: 0;
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		color: var(--text-muted);
 	}
 	table {
@@ -176,7 +176,7 @@
 		padding: 0.6rem 0.4rem;
 		text-align: right;
 		border-bottom: 1px solid var(--border-subtle);
-		font-size: 0.86rem;
+		font-size: var(--texto-m);
 	}
 	thead th,
 	tbody th {

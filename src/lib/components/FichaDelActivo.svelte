@@ -353,13 +353,13 @@
 	.bloque {
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
-		border-radius: 12px;
+		border-radius: var(--radio-m);
 		padding: 0.9rem 1rem;
 	}
 
 	h4 {
 		margin: 0 0 0.5rem;
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--text-primary);
 	}
@@ -382,7 +382,7 @@
 
 	.tipo-chip {
 		padding: 0.2rem 0.5rem;
-		border-radius: 8px;
+		border-radius: var(--radio-m);
 		background: var(--bg-card-hover);
 		border: 1px solid var(--border-subtle);
 		font-size: var(--text-micro);
@@ -396,7 +396,7 @@
 	 * colores de estado para subir y bajar.
 	 */
 	.traspaso {
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		color: var(--text-muted);
 	}
 
@@ -415,14 +415,14 @@
 
 	.indice-nombre {
 		margin: 0;
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--text-primary);
 	}
 
 	.indice-cobertura {
 		margin: 0.2rem 0 0;
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		color: var(--text-muted);
 	}
 
@@ -466,7 +466,7 @@
 	}
 
 	.peso-nombre {
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		color: var(--text-secondary);
 		white-space: nowrap;
 		overflow: hidden;
@@ -475,7 +475,7 @@
 	}
 
 	.peso-valor {
-		font-size: 0.8rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		color: var(--text-primary);
 		white-space: nowrap;
@@ -490,7 +490,7 @@
 	.cifra-caja {
 		background: var(--bg-card-hover);
 		border: 1px solid var(--border-subtle);
-		border-radius: 10px;
+		border-radius: var(--radio-m);
 		padding: 0.55rem 0.6rem;
 		text-align: center;
 	}
@@ -505,7 +505,7 @@
 	}
 
 	.dato-valor {
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--text-primary);
 	}
@@ -520,7 +520,7 @@
 
 	.dato-nota {
 		margin: 0.5rem 0 0;
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		color: var(--text-muted);
 	}
 
@@ -533,7 +533,7 @@
 
 	.aviso {
 		margin: 0.5rem 0 0;
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		color: var(--accent-orange-ink);
 	}
 
@@ -548,7 +548,7 @@
 		background: none;
 		border: none;
 		padding: 0;
-		font-size: 0.75rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		color: var(--accent-blue-ink);
 		cursor: pointer;

@@ -26,7 +26,7 @@ import { sembrarCartera, CON_OBJETIVOS } from './util/cartera';
  *
  * - Quitando la preparación del destino (que se abra el plegado de los mapas, que se
  *   despliegue el panel, que se cambie de pestaña) **falla, y nombra lo suyo**:
- *   `#tour-maps` a 0 px en escritorio, `#tour-rebalance` a 0 px en móvil, y el paso
+ *   `#tour-maps` a 0 px en escritorio, y el paso
  *   del CSV sin su botón.
  * - Quitando la **espera** a que el destino tenga caja antes de avanzar, **sigue en
  *   verde**. Y es esperable: este spec mide 600 ms después de cada cambio de paso, y
@@ -118,7 +118,7 @@ test.describe('El tutorial señala a donde dice', () => {
 		['escritorio', { width: 1280, height: 900 }],
 		['móvil', { width: 390, height: 844 }]
 	] as const) {
-		test(`⚠️ con cartera, las seis paradas existen y se ven · ${nombre}`, async ({ page }) => {
+		test(`⚠️ con cartera, las cinco paradas existen y se ven · ${nombre}`, async ({ page }) => {
 			await page.setViewportSize(viewport);
 			await sembrarCartera(page, CON_OBJETIVOS);
 			// `sembrarCartera` marca el tour como visto para que no estorbe; aquí es
@@ -128,7 +128,7 @@ test.describe('El tutorial señala a donde dice', () => {
 			await page.locator('.metric-card').first().waitFor({ state: 'visible' });
 			await page.waitForTimeout(2200);
 
-			revisar(await recorrerTutorial(page), 6);
+			revisar(await recorrerTutorial(page), 5);
 		});
 	}
 

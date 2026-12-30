@@ -150,7 +150,7 @@
 		padding: 1.75rem;
 		background: var(--bg-card);
 		border: 1px solid var(--border-subtle);
-		border-radius: 24px;
+		border-radius: var(--radio-l);
 		display: flex;
 		flex-direction: column;
 		gap: 1.25rem;
@@ -158,7 +158,7 @@
 
 	h1 {
 		margin: 0;
-		font-size: 1.15rem;
+		font-size: var(--texto-l);
 		font-weight: 800;
 		letter-spacing: -0.01em;
 		color: var(--text-primary);
@@ -166,7 +166,7 @@
 
 	.estado {
 		margin: 0;
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		line-height: 1.5;
 		color: var(--text-muted);
 	}
@@ -195,12 +195,12 @@
 		gap: 1rem;
 		padding-bottom: 0.5rem;
 		border-bottom: 1px solid var(--border-subtle);
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		color: var(--text-muted);
 	}
 
 	.resumen strong {
-		font-size: 1.05rem;
+		font-size: var(--texto-base);
 		font-weight: 800;
 		color: var(--text-primary);
 		font-variant-numeric: tabular-nums;
@@ -213,8 +213,8 @@
 		padding: 0.85rem 1rem;
 		background: rgba(239, 68, 68, 0.08);
 		border: 1px solid rgba(239, 68, 68, 0.2);
-		border-radius: 14px;
-		font-size: 0.8rem;
+		border-radius: var(--radio-m);
+		font-size: var(--texto-s);
 		line-height: 1.5;
 		color: var(--state-negative);
 	}
@@ -231,7 +231,7 @@
 		justify-content: center;
 		min-height: 44px;
 		padding: 0.7rem 1rem;
-		border-radius: 14px;
+		border-radius: var(--radio-m);
 		border: 1px solid transparent;
 		background: var(--accent-blue);
 		/*
@@ -242,7 +242,7 @@
 		color: #ffffff;
 		font: inherit;
 		font-weight: 700;
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		text-align: center;
 		text-decoration: none;
 		cursor: pointer;

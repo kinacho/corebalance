@@ -49,7 +49,7 @@
 	}
 	.titulo {
 		margin: 0 0 1rem;
-		font-size: 0.78rem;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
@@ -93,7 +93,7 @@
 		border: 1px solid var(--tint-info-line);
 		background: var(--tint-info);
 		color: var(--accent-blue-ink);
-		font-size: 0.78rem;
+		font-size: var(--texto-s);
 		font-weight: 800;
 		font-variant-numeric: tabular-nums;
 	}
@@ -102,14 +102,14 @@
 	}
 	.paso-titulo {
 		margin: 0 0 0.25rem;
-		font-size: 0.95rem;
+		font-size: var(--texto-base);
 		font-weight: 700;
 		line-height: 1.4;
 		color: var(--text-primary);
 	}
 	.detalle {
 		margin: 0;
-		font-size: 0.9rem;
+		font-size: var(--texto-m);
 		line-height: 1.6;
 		color: var(--text-muted);
 	}
@@ -125,7 +125,7 @@
 		 * el tema claro estropeando el oscuro.
 		 */
 		border-left: 2px solid var(--accent-orange);
-		font-size: 0.85rem;
+		font-size: var(--texto-m);
 		line-height: 1.55;
 		color: var(--text-muted);
 	}

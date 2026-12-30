@@ -1,7 +1,9 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { PortfolioStore } from './portfolio.svelte';
 import type { Asset } from '$lib/types';
+import { ui } from './ui.svelte';
 import { hoyDeCalendario, DAY_MS } from '$lib/history/dias';
+import { buildDriftSeries, caminoAportando, type DriftAsset } from '$lib/drift';
 
 vi.mock('$lib/db', () => ({
 	storageProvider: { isLocal: true, onAuthStateChanged: vi.fn(), saveHoldingEdits: vi.fn() }
@@ -574,5 +576,84 @@ describe('PortfolioStore - fundamentales', () => {
 		expect(intentos).toBe(2);
 
 		vi.unstubAllGlobals();
+	});
+});
+
+/**
+ * En «Tu desviación» la línea de verdad acaba en hoy y la supuesta empieza en hoy, y cada una sale de
+ * un cálculo distinto: el histórico, en la divisa de la pantalla, y el motor de traspasos, en euros.
+ * Si no dan lo mismo hay un escalón justo en la raya.
+ */
+describe('⚠️ lo que pasó y lo que se supone se juntan en hoy', () => {
+	const activo = (ticker: string, targetWeight: number, category: Asset['category']): Asset => ({
+		...VWCE,
+		ticker,
+		name: ticker,
+		isin: '',
+		targetWeight,
+		category
+	});
+	const precio = (price: number, sparkline: number[], currency = 'EUR') => ({
+		name: 'x',
+		price,
+		currency,
+		change: 0,
+		sparkline
+	});
+	const cierres = (desde: number) => Array.from({ length: 30 }, (_, i) => desde + i / 10);
+
+	it.each(['EUR', 'USD'] as const)('con la pantalla en %s', (divisa) => {
+		const store = new PortfolioStore();
+		store.holdingEdits = [];
+		store.history = [];
+		store.transactions = [
+			{ id: '1', ticker: 'A', type: 'buy', date: hoyDeCalendario() - 20 * DAY_MS, shares: 40, price: 90, fees: 0, currency: 'EUR', fxRate: 1 }
+		];
+		// Uno del bloque principal no tiene objetivo, y el satélite tiene los suyos.
+		store.coreAssets = [activo('A', 0.7, 'core'), activo('B', 0.3, 'core'), activo('SUELTO', 0, 'core')];
+		store.satelliteAssets = [activo('ORO', 0.5, 'satellite'), activo('CASH-1', 0.5, 'satellite')];
+		store.stockAssets = [activo('AAPL', 0, 'stocks')];
+		store.holdings = {
+			A: { shares: 0, avgCost: 0, useLedger: true },
+			B: { shares: 90, avgCost: 40, useLedger: false },
+			SUELTO: { shares: 25, avgCost: 10, useLedger: false },
+			ORO: { shares: 7, avgCost: 30, useLedger: false },
+			'CASH-1': { shares: 900, avgCost: 1, useLedger: false },
+			AAPL: { shares: 12, avgCost: 150, useLedger: false }
+		};
+		// El precio de ahora no es el último cierre.
+		store.prices = {
+			A: precio(101.3, cierres(95)),
+			B: precio(47.9, cierres(52), 'USD'),
+			SUELTO: precio(33.1, cierres(20)),
+			ORO: precio(61.7, cierres(70), 'USD'),
+			'CASH-1': precio(1, []),
+			AAPL: precio(210, cierres(190), 'USD'),
+			'EURUSD=X': precio(1.13, cierres(1))
+		};
+		store.contribution = 250;
+		ui.baseCurrency = divisa;
+
+		const bloques = [store.coreAssets, store.satelliteAssets];
+		const objetivos: DriftAsset[] = bloques.flatMap((b) =>
+			b
+				.filter((a) => a.targetWeight > 0)
+				.map((a) => ({
+					ticker: a.ticker,
+					name: a.name,
+					color: '',
+					target: a.targetWeight,
+					block: b.map((x) => x.ticker)
+				}))
+		);
+		const drift = buildDriftSeries(store.performanceSeries.points, objetivos, 5);
+		const camino = caminoAportando(drift.dates.at(-1)!, objetivos, store.pesosAportando(3))!;
+
+		expect(objetivos).toHaveLength(4);
+		for (const s of drift.series) {
+			expect(s.values.at(-1), s.ticker).not.toBeNull();
+			expect(camino.valores[s.ticker][0], s.ticker).toBeCloseTo(s.values.at(-1)!, 4);
+		}
+		ui.baseCurrency = 'EUR';
 	});
 });
