@@ -55,7 +55,7 @@ export function rangeStartDate(range: RangeId, today: Date): string | null {
  *
  * - `short` — «todavía no llevas tanto tiempo». No falta información: es todo lo que hay.
  * - `capped` — hay historial guardado **anterior** al primer día del gráfico, y la
- *   reconstrucción no llega porque vive del sparkline de Yahoo (`HISTORY_DAYS`, 30 días).
+ *   reconstrucción no llega: tiene un tope de días aunque el libro empiece antes.
  *   Aquí sí falta información, así que el texto de `short` —que afirma que no hay más
  *   datos— sería mentira.
  *

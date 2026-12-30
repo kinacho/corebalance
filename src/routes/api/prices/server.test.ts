@@ -136,6 +136,11 @@ describe('GET /api/prices', () => {
 			expect(diasAtras(period1De())).toBeGreaterThanOrEqual(499);
 		});
 
+		it('⚠️ y unos cuantos más, por si el primer día no hubo bolsa', async () => {
+			await pedir('RANGOE.DE', '&historyDays=500');
+			expect(diasAtras(period1De())).toBeGreaterThanOrEqual(506);
+		});
+
 		/**
 		 * El caso de enero, escrito como una relación entre las dos fechas para que no dependa
 		 * de cuándo se ejecute la suite: pedir año y medio tiene que ir **más atrás** que el
@@ -151,8 +156,9 @@ describe('GET /api/prices', () => {
 		it('el techo se respeta también en el rango, no sólo en el recorte', async () => {
 			await pedir('RANGOD.DE', '&historyDays=99999');
 
-			// 550 días es el máximo que sirve `diasDeHistorialPedidos`.
-			expect(diasAtras(period1De())).toBeLessThanOrEqual(551);
+			// Cinco años es el máximo que sirve `diasDeHistorialPedidos`, más la semana de margen.
+			expect(diasAtras(period1De())).toBeLessThanOrEqual(1838);
+			expect(diasAtras(period1De())).toBeGreaterThanOrEqual(1836);
 		});
 
 		/**
@@ -176,18 +182,61 @@ describe('GET /api/prices', () => {
 		});
 
 		/**
-		 * Y el simétrico, que es lo que evita una llamada a Yahoo cada treinta segundos: una
-		 * entrada pedida a lo grande vale para cualquier petición más corta. Se compara contra
-		 * los días **pedidos**, no contra la longitud de la serie — si a Yahoo se le piden 550
+		 * Y el simétrico: una entrada pedida a lo grande vale para otra larga más corta. Se compara
+		 * contra los días **pedidos**, no contra la longitud de la serie — si a Yahoo se le piden 550
 		 * días de un fondo con 229 cierres, la serie nunca alcanzará 550.
 		 */
-		it('una caché larga sí sirve una petición corta, sin volver a preguntar', async () => {
-			await pedir('CACHE2.DE', '&historyDays=550');
-			expect(chart).toHaveBeenCalledTimes(1);
+		it('y una de un año no sirve a la que pide cinco', async () => {
+			await pedir('CACHE4.DE', '&historyDays=365');
+			await pedir('CACHE4.DE', '&historyDays=1830');
+			expect(chart).toHaveBeenCalledTimes(2);
+		});
 
-			await pedir('CACHE2.DE');
+		it('una caché de cinco años sirve para la cartera que pide uno', async () => {
+			await pedir('CACHE2.DE', '&historyDays=1830');
+			await pedir('CACHE2.DE', '&historyDays=365');
 			expect(chart).toHaveBeenCalledTimes(1);
 		});
+
+		/**
+		 * ⚠️ El sondeo de cada treinta segundos no toca la entrada larga. Compartidas, cada consulta
+		 * leía cinco años de cierres para servir treinta días.
+		 */
+		it('el sondeo tiene su propia entrada, y no pisa la larga', async () => {
+			await pedir('CACHE3.DE', '&historyDays=550');
+			await pedir('CACHE3.DE');
+			await pedir('CACHE3.DE');
+			expect(chart).toHaveBeenCalledTimes(2);
+
+			await pedir('CACHE3.DE', '&historyDays=550');
+			expect(chart).toHaveBeenCalledTimes(2);
+		});
+	});
+
+	it('⚠️ cada cierre viaja con su día, y el recorte los corta a la par', async () => {
+		const inicio = Date.UTC(2026, 6, 1, 23);
+		chart.mockResolvedValue({
+			meta: { exchangeTimezoneName: 'Europe/London' },
+			quotes: Array.from({ length: 40 }, (_, i) => ({
+				date: new Date(inicio + i * 86_400_000),
+				close: i === 38 ? null : 100 + i
+			}))
+		});
+		const { prices } = await (await pedir('DIAS.L')).json();
+		const { sparkline, sparklineDays } = prices['DIAS.L'];
+
+		expect(sparkline).toHaveLength(30);
+		expect(sparklineDays).toHaveLength(30);
+		expect(sparkline.at(-1)).toBe(139);
+		expect(sparklineDays.at(-1)).toBe(Date.UTC(2026, 7, 10) / 86_400_000);
+		// El que vino sin precio no deja su fecha colgando del siguiente.
+		expect(sparkline.at(-2)).toBe(137);
+		expect(sparklineDays.at(-2)).toBe(sparklineDays.at(-1) - 2);
+
+		// Y lo que sale de la caché es lo mismo que lo recién pedido.
+		const otraVez = (await (await pedir('DIAS.L')).json()).prices['DIAS.L'];
+		expect(chart).toHaveBeenCalledTimes(1);
+		expect(otraVez.sparklineDays).toEqual(sparklineDays);
 	});
 
 	it('rechaza una petición con más tickers de los permitidos', async () => {

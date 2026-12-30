@@ -1,5 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { buildTimelineFromEdits, buildTimelineFromLedger, sharesAt, isEstimatedAt } from './timeline';
+import {
+	buildTimelineFromEdits,
+	buildTimelineFromLedger,
+	sharesAt,
+	isEstimatedAt,
+	traspasosCompletos
+} from './timeline';
 import type { EditReason, HoldingEdit } from './types';
 import type { Transaction } from '$lib/types';
 
@@ -259,4 +265,52 @@ describe('buildTimelineFromLedger con traspasos', () => {
 		const timeline = buildTimelineFromLedger('VWCE', [tx(D1, 'transfer', 50, 13)]);
 		expect(sharesAt(timeline, D1 + DAY)).toBe(50);
 	});
+});
+
+/**
+ * Un traspaso sale de un fondo un día y entra en el otro unos días después.
+ */
+describe('un traspaso con sus dos patas en el libro', () => {
+	const compra = tx(D1, 'buy', 10, 100);
+	const salida = { ...tx(D2, 'transfer_out', 10, 110), transferId: 'p1' };
+	const entrada = { ...tx(D3, 'transfer_in', 50, 22), ticker: 'NUEVO', transferId: 'p1' };
+	const libro = [compra, salida, entrada];
+
+	it('⚠️ el dinero no desaparece mientras va de camino', () => {
+		const traspasos = traspasosCompletos(libro);
+		const origen = buildTimelineFromLedger('VWCE', libro, traspasos);
+		const destino = buildTimelineFromLedger('NUEVO', libro, traspasos);
+
+		expect(sharesAt(origen, D3 - 1)).toBe(10);
+		expect(sharesAt(origen, D3)).toBe(0);
+		expect(sharesAt(destino, D3)).toBe(50);
+	});
+
+	it('y no es ni una retirada ni una aportación', () => {
+		const traspasos = traspasosCompletos(libro);
+		expect(buildTimelineFromLedger('VWCE', libro, traspasos).flows.map((f) => f.amount)).toEqual([1000]);
+		expect(buildTimelineFromLedger('NUEVO', libro, traspasos).flows).toEqual([]);
+	});
+
+	it('sin su otra pata, el dinero entra o sale de la cartera', () => {
+		expect(traspasosCompletos([compra, salida]).size).toBe(0);
+		expect(traspasosCompletos([entrada]).size).toBe(0);
+	});
+
+	it('una salida que el origen no puede pagar no cuadra el traspaso', () => {
+		expect(traspasosCompletos([{ ...compra, shares: 4 }, salida, entrada]).size).toBe(0);
+		// Unas milésimas de redondeo de la gestora no son participaciones que falten.
+		expect(traspasosCompletos([{ ...compra, shares: 9.995 }, salida, entrada]).size).toBe(1);
+	});
+
+	it('cuenta lo que quedaba tras ventas y dividendos', () => {
+		const venta = tx(D1 + 1, 'sell', 4, 100);
+		const dividendo = tx(D1 + 2, 'dividend', 4, 1);
+		expect(traspasosCompletos([compra, venta, dividendo, salida, entrada]).size).toBe(0);
+	});
+});
+
+it('de una venta llega el importe menos la comisión', () => {
+	const venta = { ...tx(D2, 'sell', 10, 100), fees: 5 };
+	expect(buildTimelineFromLedger('VWCE', [tx(D1, 'buy', 10, 100), venta]).flows[1].amount).toBe(-995);
 });

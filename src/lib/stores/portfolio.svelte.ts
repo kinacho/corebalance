@@ -1,22 +1,31 @@
 import { get } from 'svelte/store';
 import { LL } from '$lib/i18n/i18n-svelte';
-import { DEFAULT_CORE_ASSETS, DEFAULT_SATELLITE_ASSETS, DEFAULT_STOCK_ASSETS, STORAGE_KEY_HOLDINGS, STORAGE_KEY_CONTRIBUTION, STORAGE_KEY_ASSETS, STORAGE_KEY_PRICES, STORAGE_KEY_EDITS, STORAGE_KEY_SYNC, STORAGE_KEY_COPIES, STORAGE_KEY_THEME } from '$lib/constants';
+import { DEFAULT_CORE_ASSETS, DEFAULT_SATELLITE_ASSETS, DEFAULT_STOCK_ASSETS, STORAGE_KEY_HOLDINGS, STORAGE_KEY_CONTRIBUTION, STORAGE_KEY_ASSETS, STORAGE_KEY_PRICES, STORAGE_KEY_EDITS, STORAGE_KEY_SYNC, STORAGE_KEY_COPIES, STORAGE_KEY_COMPARED_INDEX, STORAGE_KEY_THEME } from '$lib/constants';
 import { esSalidaDeTraspaso, type Asset, type AssetCategory, type FundamentalData, type HoldingData, type HoldingsMap, type PortfolioPosition, type PortfolioState, type PriceData, type RebalanceResult, type Transaction } from '$lib/types';
 import { calculatePortfolioState, calculateRebalance } from '$lib/rebalance';
 import { calculateLedgerHoldings, type LedgerHoldings } from '$lib/ledger';
 import { assignAssetColors, nextAssetColor } from '$lib/asset-colors';
 import type { EditReason, HoldingEdit, PerformanceSeries, PositionTimeline } from '$lib/history/types';
 import {
-	alignPriceSeries,
-	alignPriceSeriesWithProxy,
+	anclasDelLibro,
+	aportadoDiario,
 	buildPerformanceSeries,
 	buildTimelineFromEdits,
 	buildTimelineFromLedger,
+	cierresDe,
 	DAY_MS,
+	diaDeOperacion,
+	hoyDeCalendario,
 	mergeHoldingEdits,
 	overlaySnapshots,
 	reconstructDailySeries,
-	startOfUTCDay
+	serieDePrecios,
+	serieRemunerada,
+	traspasosCompletos,
+	unirCierres,
+	desfaseDePrecio,
+	type Cierres,
+	type SerieCompleta
 } from '$lib/history';
 import { storageProvider } from '$lib/db';
 import { SYNC_PAYLOAD_VERSION, type SyncPayload } from '$lib/sync-payload';
@@ -46,7 +55,7 @@ import { detectSparklineChange, applyTerUpdates } from '$lib/stores/priceUtils';
 import { resolveInstrumentType, tipoCorregidoPorMigracion } from '$lib/instrument-type';
 import { calculateLookThrough } from '$lib/lookthrough';
 import { calcularConcentracion } from '$lib/concentracion';
-import { resolveIndexKey, priceProxyOf } from '$lib/lookthrough';
+import { INDICES_COMPARABLES, resolveIndexKey, priceProxyOf } from '$lib/lookthrough';
 import { calculateTaxAwareRebalance } from '$lib/traspaso';
 import { meritaApuntar, type PlanDeTraspaso } from '$lib/traspaso-libro';
 
@@ -302,6 +311,21 @@ export class PortfolioStore {
 		return [...tickers];
 	});
 
+	/** La clave del índice con el que se compara la cartera, o `null`. Es una preferencia del aparato. */
+	private claveComparada = $state<string | null>(
+		typeof localStorage === 'undefined' ? null : localStorage.getItem(STORAGE_KEY_COMPARED_INDEX)
+	);
+	indiceComparado = $derived(INDICES_COMPARABLES.find((i) => i.key === this.claveComparada) ?? null);
+
+	compararCon(key: string | null) {
+		this.claveComparada = key;
+		if (typeof localStorage !== 'undefined') {
+			if (key) localStorage.setItem(STORAGE_KEY_COMPARED_INDEX, key);
+			else localStorage.removeItem(STORAGE_KEY_COMPARED_INDEX);
+		}
+		if (key) void this.fetchPrices();
+	}
+
 	/**
 	 * Los ETF de referencia de los índices que replica la cartera, para poder reconstruir el
 	 * patrimonio de los días sin valor liquidativo del fondo. Ver `priceProxyOf`.
@@ -317,6 +341,8 @@ export class PortfolioStore {
 			const p = priceProxyOf(a);
 			if (p && !this.allUserTickers.includes(p)) proxies.add(p);
 		}
+		const comparado = this.indiceComparado?.ticker;
+		if (comparado && !this.allUserTickers.includes(comparado)) proxies.add(comparado);
 		return [...proxies];
 	});
 
@@ -443,8 +469,8 @@ export class PortfolioStore {
 	 * endpoint, no la fuente.
 	 */
 	static readonly HISTORY_DAYS = 30;
-	/** 550 ≈ 18 meses, el mismo techo que sirve el endpoint (`SPARKLINE_DIAS_MAX`). */
-	static readonly HISTORY_DAYS_MAX = 550;
+	/** Cinco años, el mismo techo que sirve el endpoint (`SPARKLINE_DIAS_MAX`). */
+	static readonly HISTORY_DAYS_MAX = 1830;
 
 	/**
 	 * Hasta dónde tiene sentido reconstruir, decidido por **el dato y no por una constante**.
@@ -469,7 +495,7 @@ export class PortfolioStore {
 		if (fechas.length === 0) return PortfolioStore.HISTORY_DAYS;
 
 		const masAntigua = Math.min(...fechas);
-		const dias = Math.ceil((startOfUTCDay(new Date()) - startOfUTCDay(new Date(masAntigua))) / DAY_MS) + 1;
+		const dias = Math.round((hoyDeCalendario() - diaDeOperacion(masAntigua)) / DAY_MS) + 1;
 		return Math.min(Math.max(dias, PortfolioStore.HISTORY_DAYS), PortfolioStore.HISTORY_DAYS_MAX);
 	});
 
@@ -512,13 +538,96 @@ export class PortfolioStore {
 	perShareBase: Record<string, number> = $derived.by(() => {
 		const map: Record<string, number> = {};
 		for (const pos of this.allPositions) {
-			map[pos.asset.ticker] =
+			const { ticker } = pos.asset;
+			map[ticker] =
 				pos.holdings > 0
 					? pos.totalValue / pos.holdings
-					: pos.unitPrice * (this.pricesWithFx[pos.asset.ticker]?.fxRate ?? 1);
+					: pos.unitPrice * (this.pricesWithFx[ticker]?.fxRate ?? 1);
+			/*
+			 * Lo que ya no se tiene puede no cotizar en ningún sitio, y valió algo: se cuenta con el
+			 * último precio al que se movió. Lo que sí se tiene se queda sin valorar, como en la
+			 * cabecera.
+			 */
+			if (!(map[ticker] > 0) && this.tickersCerrados.has(ticker)) {
+				const ultima = anclasDelLibro(ticker, this.transactions).at(-1);
+				map[ticker] = (ultima?.precio ?? 0) * (this.getExchangeRateToEur(ui.baseCurrency) ?? 1);
+			}
 		}
 		return map;
 	});
+
+	/** Unidades de `currency` por euro, día a día. Sin serie, el cambio de hoy para todos. */
+	private cambioDiario(currency: string, days: number, hoy: number): number[] {
+		const deHoy = this.getExchangeRateToEur(currency) ?? 0;
+		const par = this.prices[`EUR${currency}=X`];
+		return serieDePrecios({ cierres: cierresDe(par), precioHoy: deHoy, days, hoy }).series.map((c) => c || deHoy);
+	}
+
+	/** Los cierres de un activo en euros, cada uno con el cambio de su día. */
+	private cierresEnEuros(ticker: string, days: number, hoy: number): Cierres {
+		const precio = this.prices[ticker];
+		const cambio = this.cambioDiario(precio?.currency || 'EUR', days, hoy);
+		const { precios, dias } = cierresDe(precio);
+		const primerDia = hoy / DAY_MS - (days - 1);
+		return {
+			dias,
+			precios: precios?.map((p, i) => {
+				// Sin fechas no se sabe de qué día es, y se usa el de hoy.
+				const delDia = cambio[Math.max(0, (dias?.[i] ?? Infinity) - primerDia)] ?? cambio[days - 1];
+				return delDia > 0 ? p / delDia : 0;
+			})
+		};
+	}
+
+	/**
+	 * Los activos cuyo precio no es el de sus operaciones, con cuánto se separan.
+	 *
+	 * ⚠️ Un fondo enlazado a otra clase no da ningún error: se valora, se dibuja y se rebalancea con
+	 * un precio ajeno. Quien lo sabe es el libro.
+	 */
+	preciosQueNoCuadran: { ticker: string; name: string; desfase: number }[] = $derived.by(() => {
+		const days = this.ventanaHistorica;
+		const hoy = hoyDeCalendario();
+		return this.allPositions.flatMap(({ asset: { ticker, name } }) => {
+			if (!this.holdings[ticker]?.useLedger || this.tickersCerrados.has(ticker) || ticker.startsWith('CASH-')) return [];
+			const desfase = desfaseDePrecio(this.cierresEnEuros(ticker, days, hoy), anclasDelLibro(ticker, this.transactions));
+			return desfase === null ? [] : [{ ticker, name, desfase }];
+		});
+	});
+
+	/**
+	 * El precio de un activo cada día de la ventana, **en la divisa en que se mira la cartera**.
+	 *
+	 * ⚠️ Con el cambio de cada día y no con el de hoy: una acción en dólares sube o baja en euros
+	 * también cuando el dólar se mueve, y en dieciocho meses se ha movido más de un 10 %.
+	 */
+	private serieDe(asset: Asset, days: number, hoy: number): SerieCompleta {
+		const { ticker } = asset;
+		const base = this.cambioDiario(ui.baseCurrency, days, hoy);
+		const enBase = (serie: SerieCompleta) => ({ ...serie, series: serie.series.map((p, i) => p * base[i]) });
+
+		// El efectivo no cotiza: vale uno todos los días, más el interés que lleve devengado.
+		if (ticker.startsWith('CASH-')) {
+			const linea = this.positionTimelines.find((t) => t.ticker === ticker);
+			const conLibro = this.holdings[ticker]?.useLedger && linea;
+			const series = conLibro
+				? serieRemunerada(linea, asset.manualInterestRate ?? 0, days, hoy)
+				: new Array(days).fill(1);
+			return enBase({ series, paddedBefore: 0, estimadoConProxy: 0, conOperaciones: false });
+		}
+
+		const proxy = priceProxyOf(asset);
+		return enBase(
+			serieDePrecios({
+				cierres: this.cierresEnEuros(ticker, days, hoy),
+				precioHoy: this.precioEnEuros(ticker),
+				proxy: proxy && proxy !== ticker ? cierresDe(this.prices[proxy]) : undefined,
+				anclas: this.holdings[ticker]?.useLedger ? anclasDelLibro(ticker, this.transactions) : [],
+				days,
+				hoy
+			})
+		);
+	}
 
 	/**
 	 * Una línea temporal por activo, con los tramos en los que las participaciones
@@ -529,9 +638,13 @@ export class PortfolioStore {
 	 * comparten exactamente el mismo camino de código.
 	 */
 	positionTimelines: PositionTimeline[] = $derived.by(() => {
+		const delLibro = this.transactions.filter(
+			(t) => this.holdings[t.ticker]?.useLedger && this.allUserTickers.includes(t.ticker)
+		);
+		const traspasos = traspasosCompletos(delLibro);
 		return this.allUserTickers.map((ticker) =>
 			this.holdings[ticker]?.useLedger
-				? buildTimelineFromLedger(ticker, this.transactions)
+				? buildTimelineFromLedger(ticker, delLibro, traspasos)
 				: buildTimelineFromEdits(ticker, this.effectiveHoldings[ticker]?.shares ?? 0, this.holdingEdits)
 		);
 	});
@@ -549,29 +662,40 @@ export class PortfolioStore {
 		this.sparklineVersion;
 
 		const days = this.ventanaHistorica;
+		const hoy = hoyDeCalendario();
 		const priceSeries: Record<string, number[]> = {};
 		const paddedBefore: Record<string, number> = {};
 
-		/**
-		 * El hueco inicial de cada activo se rellena con **la forma de su índice** cuando hay
-		 * proxy, en vez de con una recta al primer precio conocido. El relleno plano afirmaba
-		 * 0 % de variación en meses enteros; ver `alignPriceSeriesWithProxy`.
-		 */
 		let diasConProxy = 0;
+		let conOperaciones = false;
+		const coste: Record<string, number> = {};
 		for (const pos of this.allPositions) {
-			const proxyTicker = priceProxyOf(pos.asset);
-			const aligned = alignPriceSeriesWithProxy(
-				this.prices[pos.asset.ticker]?.sparkline,
-				days,
-				proxyTicker ? this.prices[proxyTicker]?.sparkline : undefined
-			);
-			priceSeries[pos.asset.ticker] = aligned.series;
-			paddedBefore[pos.asset.ticker] = aligned.paddedBefore;
-			diasConProxy = Math.max(diasConProxy, aligned.estimadoConProxy);
+			const serie = this.serieDe(pos.asset, days, hoy);
+			priceSeries[pos.asset.ticker] = serie.series;
+			paddedBefore[pos.asset.ticker] = serie.paddedBefore;
+			diasConProxy = Math.max(diasConProxy, serie.estimadoConProxy);
+			conOperaciones ||= serie.conOperaciones;
+			coste[pos.asset.ticker] = pos.totalCost;
 		}
 
+		/*
+		 * ⚠️ Un activo sin precio queda fuera **entero**, con sus aportaciones: contarlas sin su
+		 * valor restaba ese dinero de la rentabilidad el día en que entró. Y los importes del libro
+		 * están en euros, así que se pasan a la divisa de la pantalla con el cambio de su día.
+		 */
+		const base = this.cambioDiario(ui.baseCurrency, days, hoy);
+		const cambioDel = (fecha: number) => base[Math.max(0, Math.round((fecha - hoy) / DAY_MS) + days - 1)] ?? base[days - 1];
+		const timelines = this.positionTimelines
+			.filter((t) => this.perShareBase[t.ticker] > 0)
+			.map((t) =>
+				this.holdings[t.ticker]?.useLedger
+					? { ...t, flows: t.flows.map((f) => ({ ...f, amount: f.amount * cambioDel(f.date) })) }
+					: t
+			);
+
 		const reconstructed = reconstructDailySeries({
-			timelines: this.positionTimelines,
+			timelines,
+			today: new Date(hoy),
 			priceSeries,
 			perShareBase: this.perShareBase,
 			paddedBefore,
@@ -597,12 +721,37 @@ export class PortfolioStore {
 		 * distinguir «no hay más historial» de «hay más y no cabe», y por eso sus rangos
 		 * `YTD` y `Todo` no advertían nada.
 		 */
-		const oldestKnownDate = this.history.reduce<string | null>(
-			(oldest, h) => (oldest === null || h.date < oldest ? h.date : oldest),
+		const conocidas = [
+			...this.history.map((h) => h.date),
+			// El libro puede llegar más atrás que la ventana, y eso también es historial.
+			...this.transactions.map((t) => formatDate(new Date(diaDeOperacion(t.date))))
+		];
+		const oldestKnownDate = conocidas.reduce<string | null>(
+			(oldest, d) => (oldest === null || d < oldest ? d : oldest),
 			null
 		);
 
-		return buildPerformanceSeries(points, this.globalInvested, oldestKnownDate, diasConProxy);
+		const aportado = aportadoDiario(timelines, { days, hoy, costeDe: (t) => coste[t] ?? 0 });
+		return buildPerformanceSeries(points, aportado, oldestKnownDate, diasConProxy, conOperaciones);
+	});
+
+	/**
+	 * El precio del índice comparado cada día de la ventana, en la divisa de la pantalla y al cambio
+	 * de su día. Los días de los que no hay cierre van a cero: aquí no se estima nada.
+	 */
+	serieComparada: number[] | null = $derived.by(() => {
+		const ticker = this.indiceComparado?.ticker;
+		if (!ticker || !this.prices[ticker]) return null;
+		const days = this.ventanaHistorica;
+		const hoy = hoyDeCalendario();
+		const base = this.cambioDiario(ui.baseCurrency, days, hoy);
+		const { series, paddedBefore } = serieDePrecios({
+			cierres: cierresDe(this.prices[ticker]),
+			precioHoy: this.precioEnEuros(ticker),
+			days,
+			hoy
+		});
+		return series.map((p, i) => (i < paddedBefore ? 0 : p * base[i]));
 	});
 
 	/** Cambios registrados que el usuario todavía no ha clasificado. */
@@ -772,6 +921,9 @@ export class PortfolioStore {
 	private isFetching = false;
 	/** Conjunto de tickers para el que ya se pidió el histórico largo. Ver `fetchPrices`. */
 	private firmaHistorialPedido = '';
+	private firmaCerradosPedida = '';
+	/** Alguien pidió precios con otra petición en marcha: esa no llevaba sus activos. */
+	private repetirPrecios = false;
 
 	/** Conjunto de tickers para el que ya se pidieron los fundamentales. Ver `asegurarFundamentales`. */
 	private firmaFundamentalesPedida = '';
@@ -1209,7 +1361,7 @@ export class PortfolioStore {
 		if (!this.user || !this.nubeLista || this.isDemo || this.cerrado || this.globalCapital === 0) return;
 		if (!this.historialListo) await this.loadHistory();
 		if (!this.historialListo || !this.user || this.isDemo) return;
-		const today = formatDate();
+		const today = formatDate(new Date(hoyDeCalendario()));
 
 		// El snapshot guarda el desglose por categoría y el flujo del día, no solo
 		// el total: sin el flujo no hay forma de calcular la rentabilidad a
@@ -1446,7 +1598,7 @@ export class PortfolioStore {
 		this.cleanupPolling();
 		this.cerrado = true;
 		if (typeof localStorage === 'undefined') return;
-		const preferencias = [STORAGE_KEY_THEME, NO_TRACK_KEY, 'corebalance_tour_seen', 'corebalance_currency', 'corebalance_hidden_history_lines'];
+		const preferencias = [STORAGE_KEY_THEME, NO_TRACK_KEY, 'corebalance_tour_seen', 'corebalance_currency', 'corebalance_hidden_history_lines', STORAGE_KEY_COMPARED_INDEX];
 		for (const clave of Object.keys(localStorage)) {
 			const esDatos = clave.startsWith('corebalance_') || clave.startsWith('csv_mapping_');
 			if (esDatos && !preferencias.includes(clave)) localStorage.removeItem(clave);
@@ -1478,30 +1630,69 @@ export class PortfolioStore {
 		return true;
 	}
 
+	/**
+	 * Los precios de una lista de activos, en tandas de lo que admite el servidor.
+	 *
+	 * ⚠️ El límite son cincuenta por petición, contando los índices de referencia, y pasarse no
+	 * recortaba: devolvía un 400 y la cartera entera se quedaba sin precios.
+	 */
+	private async pedirPrecios(tickers: string[], historyDays?: number) {
+		const historial = historyDays ? `&historyDays=${historyDays}` : '';
+		const tandas: string[][] = [];
+		for (let i = 0; i < tickers.length; i += 50) tandas.push(tickers.slice(i, i + 50));
+		const respuestas = await Promise.all(
+			tandas.map(async (tanda) => {
+				const lista = encodeURIComponent(tanda.join(','));
+				const response = await fetch(`/api/prices?tickers=${lista}${historial}&t=${Date.now()}`, { cache: 'no-store' });
+				if (!response.ok) throw new Error(`HTTP ${response.status}`);
+				return response.json();
+			})
+		);
+		const prices: Record<string, PriceData> = Object.assign({}, ...respuestas.map((r) => r.prices));
+		return { prices, timestamp: respuestas[0]?.timestamp as string | undefined };
+	}
+
 	async fetchPrices() {
-		if (this.isFetching) return;
+		if (this.isFetching) {
+			this.repetirPrecios = true;
+			return;
+		}
 		this.isFetching = true;
 		this.error = null;
 		try {
 			// Los proxies de índice viajan en la misma petición: son pocos, se comparten entre
 			// activos del mismo índice y su precio en el mapa no crea ninguna posición.
-			const tickerList = [...this.allUserTickers, ...this.proxyTickers].join(',');
-			if (!tickerList) { this.isFetching = false; return; }
+			const cerrados = this.allUserTickers.filter((t) => this.tickersCerrados.has(t));
+			const vivos = [...this.allUserTickers.filter((t) => !this.tickersCerrados.has(t)), ...this.proxyTickers];
+			if (vivos.length + cerrados.length === 0) return;
 
 			/**
-			 * El histórico largo se pide **una vez por conjunto de tickers**, no en cada
-			 * sondeo. Ese array viaja en la respuesta de precios, que se pide cada 30 s: a
+			 * El histórico largo se pide **una vez por conjunto de tickers, ventana y día**, no en
+			 * cada sondeo. La ventana va en la firma porque apuntar una compra más antigua la alarga
+			 * sin cambiar los activos; y el día, porque una pestaña puede quedarse abierta semanas. Ese array viaja en la respuesta de precios, que se pide cada 30 s: a
 			 * 250 puntos por activo son ~20 KB extra por respuesta con nueve activos, o
 			 * megabytes por hora de un dato que no se mueve durante la sesión.
 			 */
 			const quiereLargo = this.ventanaHistorica > PortfolioStore.HISTORY_DAYS;
-			const pedirLargo = quiereLargo && this.firmaHistorialPedido !== tickerList;
-			const paramHistorial = pedirLargo ? `&historyDays=${this.ventanaHistorica}` : '';
+			const firma = [hoyDeCalendario(), this.ventanaHistorica, ...vivos].join(',');
+			const pedirLargo = quiereLargo && this.firmaHistorialPedido !== firma;
 
-			const response = await fetch(`/api/prices?tickers=${encodeURIComponent(tickerList)}${paramHistorial}&t=${Date.now()}`, { cache: 'no-store' });
-			if (!response.ok) throw new Error(`HTTP ${response.status}`);
+			const data = await this.pedirPrecios(vivos, pedirLargo ? this.ventanaHistorica : undefined);
 
-			const data = await response.json();
+			/*
+			 * Lo que ya se vendió sólo hace falta para dibujar el pasado: se pide con el histórico y
+			 * no en cada sondeo. Aparte, para que un fondo que ya no existe no deje sin precio a los
+			 * que sí se tienen.
+			 */
+			const firmaCerrados = [hoyDeCalendario(), this.ventanaHistorica, ...cerrados].join(',');
+			if (cerrados.length > 0 && this.firmaCerradosPedida !== firmaCerrados) {
+				try {
+					Object.assign(data.prices, (await this.pedirPrecios(cerrados, this.ventanaHistorica)).prices);
+					this.firmaCerradosPedida = firmaCerrados;
+				} catch (e) {
+					console.error('Closed positions prices error:', e);
+				}
+			}
 
 			/**
 			 * ⚠️ **Un sondeo corto no puede pisar la serie larga**, y esto no es una
@@ -1510,23 +1701,24 @@ export class PortfolioStore {
 			 * no inflar la respuesta— lo dejaba en 30 otra vez. El gráfico se habría encogido
 			 * treinta segundos después de cargar, sin ningún error de por medio.
 			 *
-			 * Se conserva la más larga por activo. Los precios y todo lo demás vienen siempre
-			 * de la respuesta nueva, que es la fresca.
+			 * Los precios y todo lo demás vienen siempre de la respuesta nueva, que es la fresca.
 			 */
-			const recibidos: Record<string, PriceData> = data.prices || {};
+			const recibidos = data.prices;
 			const fusionados: Record<string, PriceData> = {};
+			for (const ticker of cerrados) if (this.prices[ticker]) fusionados[ticker] = this.prices[ticker];
 			for (const ticker in recibidos) {
 				const nuevo = recibidos[ticker];
 				const previo = this.prices[ticker];
-				const conservarSparkline =
-					!pedirLargo &&
-					(previo?.sparkline?.length ?? 0) > (nuevo.sparkline?.length ?? 0);
-				fusionados[ticker] = conservarSparkline
-					? { ...nuevo, sparkline: previo.sparkline }
-					: nuevo;
+				const llegaEntera = pedirLargo && (nuevo.sparkline?.length ?? 0) > 0;
+				if (llegaEntera || !previo?.sparkline) {
+					fusionados[ticker] = nuevo;
+					continue;
+				}
+				const { precios, dias } = unirCierres(cierresDe(previo), cierresDe(nuevo));
+				fusionados[ticker] = { ...nuevo, sparkline: precios, sparklineDays: dias };
 			}
 
-			if (pedirLargo) this.firmaHistorialPedido = tickerList;
+			if (pedirLargo) this.firmaHistorialPedido = firma;
 
 			if (detectSparklineChange(this.prices, fusionados)) {
 				this.sparklineVersion++;
@@ -1570,7 +1762,13 @@ export class PortfolioStore {
 			this.error = e instanceof Error ? e.message : 'Error de conexión';
 			// Incrementar errores para el backoff
 			this.consecutiveErrors++;
-		} finally { this.isFetching = false; }
+		} finally {
+			this.isFetching = false;
+		}
+		if (this.repetirPrecios) {
+			this.repetirPrecios = false;
+			await this.fetchPrices();
+		}
 	}
 
 	/**
@@ -1814,15 +2012,15 @@ export class PortfolioStore {
 		const base = this.perShareBase[ticker] ?? 0;
 		if (!(base > 0)) return 0;
 
-		const days = PortfolioStore.HISTORY_DAYS;
-		const { series } = alignPriceSeries(this.prices[ticker]?.sparkline, days);
-		const todayPrice = series[days - 1];
-		const offset = Math.round((startOfUTCDay(new Date()) - startOfUTCDay(new Date(date))) / DAY_MS);
-		const index = days - 1 - offset;
-		const dayPrice = index >= 0 && index < days ? series[index] : 0;
+		const hoy = hoyDeCalendario();
+		const offset = Math.round((hoy - diaDeOperacion(date)) / DAY_MS);
+		const asset = [...this.coreAssets, ...this.satelliteAssets, ...this.stockAssets].find((a) => a.ticker === ticker);
+		if (!asset || offset < 0 || offset >= PortfolioStore.HISTORY_DAYS_MAX) return base;
 
-		if (!(todayPrice > 0) || !(dayPrice > 0)) return base;
-		return base * (dayPrice / todayPrice);
+		const days = offset + 1;
+		const { series } = this.serieDe(asset, days, hoy);
+		const [dayPrice, todayPrice] = [series[0], series[days - 1]];
+		return todayPrice > 0 && dayPrice > 0 ? base * (dayPrice / todayPrice) : base;
 	}
 
 	/**
@@ -1848,7 +2046,7 @@ export class PortfolioStore {
 		// Durante el alta inicial no hay pasado que explicar, así que no se pregunta.
 		if (before === 0 && this.history.length === 0 && this.holdingEdits.length === 0) return null;
 
-		const when = date ?? startOfUTCDay(new Date());
+		const when = date ?? hoyDeCalendario();
 		const edit: HoldingEdit = {
 			id: `${ticker}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
 			ticker,

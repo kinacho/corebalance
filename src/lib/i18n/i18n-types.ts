@@ -803,6 +803,12 @@ type RootTranslation = {
 		 */
 		movers_title: string
 		/**
+		 * E​l​ ​p​r​e​c​i​o​ ​q​u​e​ ​t​e​n​e​m​o​s​ ​d​e​ ​{​n​a​m​e​}​ ​s​e​ ​s​e​p​a​r​a​ ​u​n​ ​{​d​i​f​f​}​ ​d​e​l​ ​d​e​ ​t​u​s​ ​o​p​e​r​a​c​i​o​n​e​s​.​ ​C​o​m​p​r​u​e​b​a​ ​q​u​e​ ​e​l​ ​I​S​I​N​ ​s​e​a​ ​e​l​ ​d​e​ ​l​a​ ​c​l​a​s​e​ ​q​u​e​ ​c​o​m​p​r​a​s​t​e​.
+		 * @param {string} diff
+		 * @param {string} name
+		 */
+		price_mismatch: RequiredParams<'diff' | 'name'>
+		/**
 		 * S​i​n​ ​c​o​t​i​z​a​c​i​ó​n​ ​(​{​c​o​u​n​t​}​)​ ​y​ ​f​u​e​r​a​ ​d​e​ ​e​s​t​a​s​ ​c​i​f​r​a​s​ ​—​ ​a​p​o​r​t​a​d​o
 		 * @param {number} count
 		 */
@@ -3026,7 +3032,7 @@ type RootTranslation = {
 		 */
 		chart_label_satellite: string
 		/**
-		 * I​n​v​e​r​t​i​d​o
+		 * A​p​o​r​t​a​d​o
 		 */
 		chart_label_invested: string
 		/**
@@ -3077,6 +3083,55 @@ type RootTranslation = {
 		 * E​l​ ​t​r​a​m​o​ ​d​i​s​c​o​n​t​i​n​u​o​ ​e​s​ ​u​n​a​ ​e​s​t​i​m​a​c​i​ó​n​:​ ​d​e​ ​e​s​o​s​ ​d​í​a​s​ ​n​o​ ​h​a​y​ ​v​a​l​o​r​ ​l​i​q​u​i​d​a​t​i​v​o​ ​d​e​ ​t​u​s​ ​f​o​n​d​o​s​,​ ​a​s​í​ ​q​u​e​ ​s​e​ ​h​a​ ​r​e​c​o​n​s​t​r​u​i​d​o​ ​c​o​n​ ​l​a​ ​e​v​o​l​u​c​i​ó​n​ ​d​e​l​ ​í​n​d​i​c​e​ ​q​u​e​ ​r​e​p​l​i​c​a​n​.​ ​L​a​ ​f​o​r​m​a​ ​e​s​ ​l​a​ ​d​e​l​ ​m​e​r​c​a​d​o​;​ ​e​l​ ​i​m​p​o​r​t​e​ ​e​x​a​c​t​o​ ​d​e​ ​c​a​d​a​ ​d​í​a​,​ ​n​o​.
 		 */
 		chart_estimated_note_index: string
+		/**
+		 * E​l​ ​t​r​a​m​o​ ​d​i​s​c​o​n​t​i​n​u​o​ ​e​s​ ​u​n​a​ ​e​s​t​i​m​a​c​i​ó​n​:​ ​d​e​ ​e​s​o​s​ ​d​í​a​s​ ​n​o​ ​h​a​y​ ​v​a​l​o​r​ ​l​i​q​u​i​d​a​t​i​v​o​,​ ​a​s​í​ ​q​u​e​ ​s​e​ ​h​a​ ​d​i​b​u​j​a​d​o​ ​c​o​n​ ​l​o​s​ ​p​r​e​c​i​o​s​ ​a​ ​l​o​s​ ​q​u​e​ ​c​o​m​p​r​a​s​t​e​ ​y​ ​v​e​n​d​i​s​t​e​.​ ​E​s​o​s​ ​d​í​a​s​ ​s​o​n​ ​e​x​a​c​t​o​s​;​ ​l​o​s​ ​d​e​ ​e​n​ ​m​e​d​i​o​,​ ​n​o​.
+		 */
+		chart_estimated_note_trades: string
+		/**
+		 * L​o​ ​a​p​o​r​t​a​d​o​ ​e​s​ ​e​l​ ​d​i​n​e​r​o​ ​q​u​e​ ​h​a​s​ ​p​u​e​s​t​o​ ​m​e​n​o​s​ ​e​l​ ​q​u​e​ ​h​a​s​ ​s​a​c​a​d​o​.​ ​N​o​ ​c​o​i​n​c​i​d​e​ ​c​o​n​ ​e​l​ ​«​I​n​v​e​r​t​i​d​o​»​ ​d​e​ ​a​r​r​i​b​a​,​ ​q​u​e​ ​e​s​ ​l​o​ ​q​u​e​ ​c​o​s​t​ó​ ​l​o​ ​q​u​e​ ​t​i​e​n​e​s​ ​h​o​y​:​ ​s​e​ ​s​e​p​a​r​a​n​ ​a​l​ ​v​e​n​d​e​r​ ​o​ ​t​r​a​s​p​a​s​a​r​ ​c​o​n​ ​g​a​n​a​n​c​i​a​ ​o​ ​p​é​r​d​i​d​a​.
+		 */
+		chart_contributed_note: string
+		/**
+		 * Y​a​ ​h​a​s​ ​r​e​t​i​r​a​d​o​ ​m​á​s​ ​d​i​n​e​r​o​ ​d​e​l​ ​q​u​e​ ​p​u​s​i​s​t​e​:​ ​t​o​d​o​ ​l​o​ ​q​u​e​ ​q​u​e​d​a​ ​e​s​ ​g​a​n​a​n​c​i​a​.
+		 */
+		chart_contributed_negative: string
+		/**
+		 * C​o​m​p​a​r​a​r​ ​c​o​n​ ​u​n​ ​í​n​d​i​c​e
+		 */
+		chart_compare_label: string
+		/**
+		 * C​o​m​p​a​r​a​r​ ​c​o​n​…
+		 */
+		chart_compare_none: string
+		/**
+		 * V​a​s​ ​{​d​i​f​f​}​ ​p​o​r​ ​e​n​c​i​m​a​ ​d​e​l​ ​{​i​n​d​e​x​}​.
+		 * @param {string} diff
+		 * @param {string} index
+		 */
+		chart_compare_above: RequiredParams<'diff' | 'index'>
+		/**
+		 * V​a​s​ ​{​d​i​f​f​}​ ​p​o​r​ ​d​e​b​a​j​o​ ​d​e​l​ ​{​i​n​d​e​x​}​.
+		 * @param {string} diff
+		 * @param {string} index
+		 */
+		chart_compare_below: RequiredParams<'diff' | 'index'>
+		/**
+		 * L​a​ ​l​í​n​e​a​ ​d​e​l​ ​{​i​n​d​e​x​}​ ​e​s​ ​l​o​ ​q​u​e​ ​t​e​n​d​r​í​a​s​ ​s​i​,​ ​d​e​s​d​e​ ​e​l​ ​p​r​i​m​e​r​ ​d​í​a​ ​q​u​e​ ​s​e​ ​v​e​,​ ​e​s​e​ ​d​i​n​e​r​o​ ​h​u​b​i​e​r​a​ ​e​s​t​a​d​o​ ​e​n​ ​e​l​ ​í​n​d​i​c​e​,​ ​c​o​n​ ​t​u​s​ ​m​i​s​m​a​s​ ​a​p​o​r​t​a​c​i​o​n​e​s​ ​y​ ​r​e​t​i​r​a​d​a​s​.​ ​S​e​ ​m​i​d​e​ ​c​o​n​ ​e​l​ ​f​o​n​d​o​ ​c​o​t​i​z​a​d​o​ ​{​t​i​c​k​e​r​}​,​ ​c​o​n​ ​s​u​s​ ​c​o​m​i​s​i​o​n​e​s​ ​i​n​c​l​u​i​d​a​s​.
+		 * @param {string} index
+		 * @param {string} ticker
+		 */
+		chart_compare_hint_value: RequiredParams<'index' | 'ticker'>
+		/**
+		 * L​a​ ​l​í​n​e​a​ ​d​e​l​ ​{​i​n​d​e​x​}​ ​e​s​ ​l​o​ ​q​u​e​ ​h​a​ ​v​a​r​i​a​d​o​ ​e​l​ ​í​n​d​i​c​e​ ​e​n​ ​e​l​ ​m​i​s​m​o​ ​p​e​r​i​o​d​o​.​ ​S​e​ ​m​i​d​e​ ​c​o​n​ ​e​l​ ​f​o​n​d​o​ ​c​o​t​i​z​a​d​o​ ​{​t​i​c​k​e​r​}​,​ ​c​o​n​ ​s​u​s​ ​c​o​m​i​s​i​o​n​e​s​ ​i​n​c​l​u​i​d​a​s​.
+		 * @param {string} index
+		 * @param {string} ticker
+		 */
+		chart_compare_hint_return: RequiredParams<'index' | 'ticker'>
+		/**
+		 * T​o​d​a​v​í​a​ ​n​o​ ​h​a​y​ ​p​r​e​c​i​o​s​ ​d​e​l​ ​{​i​n​d​e​x​}​ ​p​a​r​a​ ​t​o​d​o​ ​e​s​t​e​ ​p​e​r​i​o​d​o​.
+		 * @param {string} index
+		 */
+		chart_compare_missing: RequiredParams<'index'>
 		/**
 		 * L​o​s​ ​d​í​a​s​ ​g​u​a​r​d​a​d​o​s​ ​s​i​n​ ​d​e​s​g​l​o​s​e​ ​p​o​r​ ​c​a​t​e​g​o​r​í​a​ ​a​p​a​r​e​c​e​n​ ​c​o​r​t​a​d​o​s​ ​e​n​ ​l​u​g​a​r​ ​d​e​ ​r​e​l​l​e​n​a​d​o​s​.
 		 */
@@ -3199,7 +3254,7 @@ type RootTranslation = {
 		 */
 		chart_range_short: string
 		/**
-		 * E​l​ ​g​r​á​f​i​c​o​ ​r​e​c​o​n​s​t​r​u​y​e​ ​l​o​s​ ​ú​l​t​i​m​o​s​ ​{​d​a​y​s​}​ ​d​í​a​s​.​ ​T​i​e​n​e​s​ ​h​i​s​t​o​r​i​a​l​ ​a​n​t​e​r​i​o​r​ ​g​u​a​r​d​a​d​o​,​ ​p​e​r​o​ ​n​o​ ​s​e​ ​p​u​e​d​e​ ​r​e​c​o​n​s​t​r​u​i​r​ ​d​í​a​ ​a​ ​d​í​a​.
+		 * E​l​ ​g​r​á​f​i​c​o​ ​e​n​s​e​ñ​a​ ​l​o​s​ ​ú​l​t​i​m​o​s​ ​{​d​a​y​s​}​ ​d​í​a​s​.​ ​T​i​e​n​e​s​ ​h​i​s​t​o​r​i​a​l​ ​m​á​s​ ​a​n​t​i​g​u​o​:​ ​c​u​e​n​t​a​ ​e​n​ ​l​o​ ​a​p​o​r​t​a​d​o​,​ ​p​e​r​o​ ​n​o​ ​s​e​ ​d​i​b​u​j​a​.
 		 * @param {number} days
 		 */
 		chart_range_capped: RequiredParams<'days'>
@@ -6436,6 +6491,10 @@ export type TranslationFunctions = {
 		 */
 		movers_title: () => LocalizedString
 		/**
+		 * El precio que tenemos de {name} se separa un {diff} del de tus operaciones. Comprueba que el ISIN sea el de la clase que compraste.
+		 */
+		price_mismatch: (arg: { diff: string, name: string }) => LocalizedString
+		/**
 		 * Sin cotización ({count}) y fuera de estas cifras — aportado
 		 */
 		unpriced_label: (arg: { count: number }) => LocalizedString
@@ -8550,7 +8609,7 @@ export type TranslationFunctions = {
 		 */
 		chart_label_satellite: () => LocalizedString
 		/**
-		 * Invertido
+		 * Aportado
 		 */
 		chart_label_invested: () => LocalizedString
 		/**
@@ -8601,6 +8660,46 @@ export type TranslationFunctions = {
 		 * El tramo discontinuo es una estimación: de esos días no hay valor liquidativo de tus fondos, así que se ha reconstruido con la evolución del índice que replican. La forma es la del mercado; el importe exacto de cada día, no.
 		 */
 		chart_estimated_note_index: () => LocalizedString
+		/**
+		 * El tramo discontinuo es una estimación: de esos días no hay valor liquidativo, así que se ha dibujado con los precios a los que compraste y vendiste. Esos días son exactos; los de en medio, no.
+		 */
+		chart_estimated_note_trades: () => LocalizedString
+		/**
+		 * Lo aportado es el dinero que has puesto menos el que has sacado. No coincide con el «Invertido» de arriba, que es lo que costó lo que tienes hoy: se separan al vender o traspasar con ganancia o pérdida.
+		 */
+		chart_contributed_note: () => LocalizedString
+		/**
+		 * Ya has retirado más dinero del que pusiste: todo lo que queda es ganancia.
+		 */
+		chart_contributed_negative: () => LocalizedString
+		/**
+		 * Comparar con un índice
+		 */
+		chart_compare_label: () => LocalizedString
+		/**
+		 * Comparar con…
+		 */
+		chart_compare_none: () => LocalizedString
+		/**
+		 * Vas {diff} por encima del {index}.
+		 */
+		chart_compare_above: (arg: { diff: string, index: string }) => LocalizedString
+		/**
+		 * Vas {diff} por debajo del {index}.
+		 */
+		chart_compare_below: (arg: { diff: string, index: string }) => LocalizedString
+		/**
+		 * La línea del {index} es lo que tendrías si, desde el primer día que se ve, ese dinero hubiera estado en el índice, con tus mismas aportaciones y retiradas. Se mide con el fondo cotizado {ticker}, con sus comisiones incluidas.
+		 */
+		chart_compare_hint_value: (arg: { index: string, ticker: string }) => LocalizedString
+		/**
+		 * La línea del {index} es lo que ha variado el índice en el mismo periodo. Se mide con el fondo cotizado {ticker}, con sus comisiones incluidas.
+		 */
+		chart_compare_hint_return: (arg: { index: string, ticker: string }) => LocalizedString
+		/**
+		 * Todavía no hay precios del {index} para todo este periodo.
+		 */
+		chart_compare_missing: (arg: { index: string }) => LocalizedString
 		/**
 		 * Los días guardados sin desglose por categoría aparecen cortados en lugar de rellenados.
 		 */
@@ -8718,7 +8817,7 @@ export type TranslationFunctions = {
 		 */
 		chart_range_short: () => LocalizedString
 		/**
-		 * El gráfico reconstruye los últimos {days} días. Tienes historial anterior guardado, pero no se puede reconstruir día a día.
+		 * El gráfico enseña los últimos {days} días. Tienes historial más antiguo: cuenta en lo aportado, pero no se dibuja.
 		 */
 		chart_range_capped: (arg: { days: number }) => LocalizedString
 		/**

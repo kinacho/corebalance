@@ -126,7 +126,7 @@ export function indexKeyOf(asset: Asset): string | undefined {
  *
  * Se usa para reconstruir el patrimonio de los días en que no existe valor liquidativo del
  * fondo del usuario —Yahoo no cubre todas las clases desde siempre— arrastrando el hueco con
- * la forma del índice en lugar de con una recta. Ver `alignPriceSeriesWithProxy`.
+ * la forma del índice en lugar de con una recta. Ver `serieDePrecios`.
  *
  * ⚠️ Devuelve un **ETF cotizado en euros**, no el índice: los índices se publican en dólares y
  * arrastrar un fondo en euros con una serie en dólares mete el movimiento del par del periodo,
@@ -143,6 +143,20 @@ export function priceProxyOf(asset: Asset): string | undefined {
 	const index = (indicesData.indices as Record<string, { priceProxy?: { ticker: string } }>)[key];
 	return index?.priceProxy?.ticker;
 }
+
+/**
+ * Los índices contra los que se puede comparar la cartera, con el ETF en euros que los mide.
+ *
+ * Salen del mismo dataset que la reconstrucción, así que un índice nuevo no necesita otra lista de
+ * tickers. Sólo los tres con los que la gente se compara: World, All-World y S&P 500.
+ */
+export const INDICES_COMPARABLES = (
+	[
+		['msci-world', 'MSCI World'],
+		['ftse-all-world', 'FTSE All-World'],
+		['sp500', 'S&P 500']
+	] as const
+).map(([key, nombre]) => ({ key, nombre, ticker: indicesData.indices[key].priceProxy.ticker }));
 
 export interface ExposureSlice {
 	key: string;

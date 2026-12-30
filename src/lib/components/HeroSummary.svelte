@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { tick } from 'svelte';
 	import { portfolio } from '$lib/stores/portfolio.svelte';
+	import { formatPercent } from '$lib/utils';
 	import { LL } from '$lib/i18n/i18n-svelte';
 	import Sparkline from './Sparkline.svelte';
 	import { descriptiveAssetLabel } from '$lib/asset-label';
@@ -207,6 +208,11 @@
 				solo bloque con capital las cajas no llegan a ser botones, así que dentro del
 				cajón el aviso sería inalcanzable justo en la cartera más simple.
 			-->
+			{#each portfolio.preciosQueNoCuadran as { ticker, name, desfase } (ticker)}
+				<p class="aviso-sin-precio">
+					{$LL.dashboard.price_mismatch({ name, diff: formatPercent(Math.abs(desfase), 0) })}
+				</p>
+			{/each}
 			{#if portfolio.globalUnpriced}
 				<p class="aviso-sin-precio">
 					{$LL.dashboard.unpriced_label({ count: portfolio.globalUnpriced.count })}

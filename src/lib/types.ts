@@ -44,7 +44,8 @@ export interface PriceData {
 	currency: string;
 	name: string;
 	change: number;      // Cambio porcentual diario
-	sparkline?: number[]; // Precios de los últimos 7 días
+	sparkline?: number[]; // Cierres, del más antiguo al más reciente
+	sparklineDays?: number[]; // El día de cada cierre, en días desde 1970
 	marketState?: string; // REGULAR, CLOSED, PRE, POST, etc.
 	lastUpdate?: number;  // Unix timestamp de la última cotización
 	ytdChangePercent?: number; // Cambio Year-To-Date

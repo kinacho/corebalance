@@ -14,7 +14,7 @@
 	Chart.register(LineController, LineElement, PointElement, LinearScale, CategoryScale, Filler, Tooltip);
 
 	import { portfolio } from '$lib/stores/portfolio.svelte';
-	import { formatEUR, formatPercent } from '$lib/utils';
+	import { formatEUR, formatNumber, formatPercent } from '$lib/utils';
 	import {
 		formatCompactCurrency,
 		formatAxisPercent,
@@ -38,7 +38,9 @@
 		TREND_DOWN
 	} from '$lib/chart-theme';
 	import { CATEGORY_COLORS } from '$lib/constants';
+	import { mismoDineroEn, variacionDesdeElInicio } from '$lib/history/comparacion';
 	import { clipNoticeFor, isRangeRedundant, type RangeId } from '$lib/history/range';
+	import { INDICES_COMPARABLES } from '$lib/lookthrough';
 	import { ui } from '$lib/stores/ui.svelte';
 	import { LL, locale } from '$lib/i18n/i18n-svelte';
 
@@ -126,8 +128,9 @@
 		if (currentRange === 'ALL') return 0;
 
 		if (currentRange === 'YTD') {
-			const year = new Date().getFullYear();
-			const first = all.findIndex((p) => new Date(p.date).getFullYear() === year);
+			// Las fechas son días de calendario: como `Date` serían la víspera en América.
+			const year = String(new Date().getFullYear());
+			const first = all.findIndex((p) => p.date.startsWith(year));
 			return first === -1 ? Math.max(0, all.length - 1) : first;
 		}
 
@@ -143,9 +146,8 @@
 	 * ⚠️ **Se compara por fechas, no por `days`, porque `YTD` y `Todo` valen `null` y con
 	 * la comprobación anterior (`days !== null && points.length < days`) esos dos rangos
 	 * no avisaban nunca.** Y ese es justo el agujero que importa: la serie no puede pasar
-	 * de `HISTORY_DAYS` (30) porque la reconstrucción vive del sparkline de Yahoo, así que
-	 * **«Todo» —que además es el rango por defecto— enseñaba un mes llamándolo todo el
-	 * historial**, aunque hubiera años de snapshots guardados, y sin una palabra.
+	 * de la ventana reconstruida, así que **«Todo» —que además es el rango por defecto— enseñaba
+	 * un trozo llamándolo todo el historial**, aunque hubiera años guardados, y sin una palabra.
 	 *
 	 * La decisión vive en `$lib/history/range.ts`, fuera del componente, porque decide algo
 	 * y aquí no la miraba nadie. Distingue dos situaciones que el código anterior
@@ -235,6 +237,44 @@
 	const isSplitMode = $derived(viewMode === 'split');
 
 	/**
+	 * El índice con el que se compara, medido como el modo que se mira: con tu mismo dinero en
+	 * euros y en ganancia, y en porcentaje en la rentabilidad. En el modo apilado no cabe: ahí las
+	 * franjas son partes de tu patrimonio.
+	 */
+	const indice = $derived(isSplitMode ? null : portfolio.indiceComparado);
+	const comparacion = $derived.by(() => {
+		const serie = portfolio.serieComparada;
+		if (!indice || !serie) return null;
+		const precios = serie.slice(-view.points.length);
+		if (isPercentMode) return variacionDesdeElInicio(precios);
+		const valor = mismoDineroEn(view.points, precios);
+		return viewMode === 'gain' ? (valor?.map((v, i) => v - view.invested[i]) ?? null) : valor;
+	});
+
+	/** La cifra de la línea principal en el modo que se mira. */
+	const principal = $derived(
+		viewMode === 'twr' ? view.twrPct : viewMode === 'gain' ? view.gain : view.points.map((p) => p.total)
+	);
+
+	/** Cuánto te separa hoy del índice, ya escrito: en puntos o en dinero. */
+	const diferencia = $derived.by(() => {
+		if (!comparacion) return null;
+		const d = (principal.at(-1) ?? 0) - (comparacion.at(-1) ?? 0);
+		const texto = isPercentMode ? `${formatNumber(Math.abs(d), 2)} pp` : formatEUR(Math.abs(d));
+		return { arriba: d >= 0, texto };
+	});
+
+	/**
+	 * Lo aportado no es el «Invertido» de la cabecera, y cuando se separan hay que decirlo: uno es
+	 * el dinero que has puesto menos el que has sacado, el otro lo que costó lo que tienes hoy.
+	 */
+	const aportadoAparte = $derived.by(() => {
+		const hoy = view.invested.at(-1);
+		const aLaVista = viewMode === 'gain' || isSplitMode || (viewMode === 'value' && !hiddenDatasets.includes('Invertido'));
+		return aLaVista && hoy !== undefined && Math.abs(hoy - portfolio.globalInvested) > 1;
+	});
+
+	/**
 	 * En los días sin desglose por categoría se devuelve `null` para que el
 	 * gráfico deje un hueco. Los snapshots de versiones anteriores solo guardaban
 	 * el total, y dibujar una categoría inventada sería peor que no dibujarla.
@@ -251,7 +291,17 @@
 		const loc = $locale === 'es' ? 'es-ES' : 'en-US';
 		const opts: Intl.DateTimeFormatOptions =
 			span > 120 ? { month: 'short', year: '2-digit' } : { day: '2-digit', month: 'short' };
-		return new Date(iso).toLocaleDateString(loc, opts).replace('.', '');
+		return new Date(iso).toLocaleDateString(loc, { ...opts, timeZone: 'UTC' }).replace('.', '');
+	}
+
+	/** El día entero, para el globo: en el eje de un año sólo se lee el mes. */
+	function fechaCompleta(iso: string): string {
+		return new Date(iso).toLocaleDateString($locale === 'es' ? 'es-ES' : 'en-US', {
+			day: 'numeric',
+			month: 'long',
+			year: 'numeric',
+			timeZone: 'UTC'
+		});
 	}
 
 	/** Volcado de la serie al gráfico. */
@@ -276,12 +326,7 @@
 			? $LL.db.chart_label_contributed()
 			: $LL.db.chart_label_invested();
 
-		chart.data.datasets[0].data =
-			viewMode === 'twr'
-				? view.twrPct
-				: viewMode === 'gain'
-					? view.gain
-					: view.points.map((p) => p.total);
+		chart.data.datasets[0].data = principal;
 		chart.data.datasets[0].hidden = hiddenDatasets.includes('Total');
 
 		// Las categorías solo tienen sentido en euros: el desglose por categoría de
@@ -296,13 +341,19 @@
 		chart.data.datasets[3].hidden = !showCategories || hiddenDatasets.includes('Conservadora');
 
 		// El capital aportado es una escalera real, no el invertido de hoy repetido
-		// hacia atrás como si nunca hubieras aportado nada.
-		chart.data.datasets[4].data = view.invested;
+		// hacia atrás como si nunca hubieras aportado nada. Apilado no puede bajar del suelo:
+		// quien ha sacado más de lo que puso tiene ahí cero, y la nota lo dice.
+		chart.data.datasets[4].data = isSplitMode ? view.invested.map((v) => Math.max(0, v)) : view.invested;
 		// En modo split lo aportado no es opcional: es la mitad de abajo del
 		// gráfico, así que ignora el interruptor de la leyenda.
 		chart.data.datasets[4].hidden = isSplitMode
 			? false
 			: !showCategories || hiddenDatasets.includes('Invertido');
+
+		// Siempre el último: los rellenos de arriba se resuelven por posición.
+		chart.data.datasets[5].label = indice?.nombre ?? '';
+		chart.data.datasets[5].data = comparacion ?? [];
+		chart.data.datasets[5].hidden = !comparacion;
 
 		/**
 		 * ⚠️ Las dos franjas se montan **reconfigurando datasets que ya existen**,
@@ -370,6 +421,7 @@
 		void viewMode;
 		void hiddenDatasets;
 		void currentRange;
+		void comparacion;
 		if (hasData) syncChart();
 	});
 
@@ -405,6 +457,8 @@
 		 * contrario en el mismo sitio y más alto.
 		 */
 		const flowAt = (c: any) => view.flows[c.dataIndex] ?? 0;
+		/** Con tres años de aportaciones mensuales en un móvil, a tamaño normal los puntos tapan la línea. */
+		const radio = (c: any) => (view.flows.filter(Boolean).length > c.chart.width / 30 ? 2 : 4);
 
 		/**
 		 * El color de la línea principal: verde por encima de lo aportado, rojo por debajo.
@@ -421,10 +475,7 @@
 		 */
 		const referenciaEn = (i: number) =>
 			viewMode === 'value' ? (view.invested[i] ?? 0) : 0;
-		const valorEn = (i: number) =>
-			viewMode === 'twr' ? (view.twrPct[i] ?? 0)
-			: viewMode === 'gain' ? (view.gain[i] ?? 0)
-			: (view.points[i]?.total ?? 0);
+		const valorEn = (i: number) => principal[i] ?? 0;
 
 		const colorDeTramo = (c: any) => {
 			if (isSplitMode) return undefined; // que mande el color base del dataset
@@ -453,7 +504,7 @@
 						borderCapStyle: 'round',
 						borderJoinStyle: 'round',
 						segment: { borderDash: dashEstimated, borderColor: colorDeTramo },
-						pointRadius: (c: any) => (flowAt(c) ? 4 : 0),
+						pointRadius: (c: any) => (flowAt(c) ? radio(c) : 0),
 						pointHoverRadius: (c: any) => (flowAt(c) ? 6 : 4),
 						pointBackgroundColor: (c: any) => (flowAt(c) > 0 ? textPrimary() : chartSurface()),
 						pointBorderColor: () => textPrimary(),
@@ -509,6 +560,18 @@
 						stepped: true,
 						borderCapStyle: 'round',
 						borderJoinStyle: 'round'
+					},
+					{
+						// Tinta y no un tono: con las cinco líneas que ya puede haber no queda ninguno
+						// que se distinga de todas, y un índice es la vara de medir, no una parte tuya.
+						label: 'Indice',
+						data: [],
+						borderColor: () => textPrimary(),
+						borderWidth: 1.5,
+						pointRadius: 0,
+						fill: false,
+						tension: 0,
+						borderJoinStyle: 'round'
 					}
 				]
 			},
@@ -522,6 +585,10 @@
 						...tooltipStyle,
 						itemSort: (a: any, b: any) => (b.raw as number) - (a.raw as number),
 						callbacks: {
+							title: (items: any[]) => {
+								const punto = view.points[items[0]?.dataIndex];
+								return punto ? fechaCompleta(punto.date) : '';
+							},
 							label: (context: any) => {
 								const label = context.dataset.label || '';
 								if (portfolio.isPrivate) return ` ${label}: ****`;
@@ -593,10 +660,7 @@
 	const colorActual = $derived.by(() => {
 		const i = view.points.length - 1;
 		if (i < 0) return 'var(--text-primary)';
-		const valor =
-			viewMode === 'twr' ? (view.twrPct[i] ?? 0)
-			: viewMode === 'gain' ? (view.gain[i] ?? 0)
-			: (view.points[i]?.total ?? 0);
+		const valor = principal[i] ?? 0;
 		const referencia = viewMode === 'value' ? (view.invested[i] ?? 0) : 0;
 		return valor >= referencia ? TREND_UP : TREND_DOWN;
 	});
@@ -677,6 +741,21 @@
 					</button>
 				{/if}
 			{/each}
+			{#if !isSplitMode}
+				<label class="comparar" class:activa={indice}>
+					<span class="swatch is-line is-solid" style="--swatch: var(--text-primary)"></span>
+					<select
+						aria-label={$LL.db.chart_compare_label()}
+						value={indice?.key ?? ''}
+						onchange={(e) => portfolio.compararCon(e.currentTarget.value || null)}
+					>
+						<option value="">{$LL.db.chart_compare_none()}</option>
+						{#each INDICES_COMPARABLES as { key, nombre } (key)}
+							<option value={key}>{nombre}</option>
+						{/each}
+					</select>
+				</label>
+			{/if}
 		</div>
 
 		<div class="controls-group">
@@ -748,6 +827,26 @@
 		{/if}
 		{#if isSplitMode}
 			<p class="note accent">{$LL.db.chart_split_hint()}</p>
+			{#if (view.invested.at(-1) ?? 0) < 0}
+				<p class="note">{$LL.db.chart_contributed_negative()}</p>
+			{/if}
+		{/if}
+		{#if indice && comparacion && diferencia}
+			<p class="note comparado" class:privacy-blur={!isPercentMode}>
+				{diferencia.arriba
+					? $LL.db.chart_compare_above({ index: indice.nombre, diff: diferencia.texto })
+					: $LL.db.chart_compare_below({ index: indice.nombre, diff: diferencia.texto })}
+			</p>
+			<p class="note">
+				{isPercentMode
+					? $LL.db.chart_compare_hint_return({ index: indice.nombre, ticker: indice.ticker })
+					: $LL.db.chart_compare_hint_value({ index: indice.nombre, ticker: indice.ticker })}
+			</p>
+		{:else if indice}
+			<p class="note">{$LL.db.chart_compare_missing({ index: indice.nombre })}</p>
+		{/if}
+		{#if aportadoAparte}
+			<p class="note">{$LL.db.chart_contributed_note()}</p>
 		{/if}
 		{#if !hayQueElegir}
 			<!-- Sin selector, la frase es lo único que explica por qué no hay rangos. -->
@@ -762,13 +861,16 @@
 				Dos avisos porque son dos causas distintas, y el viejo se volvió falso al llegar
 				el libro de operaciones: decía «asumiendo que ya tenías esas participaciones»,
 				y con libro la app **sí** sabe las participaciones de cada día — lo que le falta
-				es el valor liquidativo. Cuando ese hueco se ha rellenado con el índice, hay que
-				decirlo: una estimación sin procedencia es indistinguible de un dato.
+				es el valor liquidativo. Cuando ese hueco se ha rellenado con el índice o con los
+				precios de tus operaciones, hay que decirlo: una estimación sin procedencia es
+				indistinguible de un dato.
 			-->
 			<p class="note">
 				{series.reconstructedWithIndexDays > 0
 					? $LL.db.chart_estimated_note_index()
-					: $LL.db.chart_estimated_note()}
+					: series.reconstructedWithTrades
+						? $LL.db.chart_estimated_note_trades()
+						: $LL.db.chart_estimated_note()}
 			</p>
 		{/if}
 		{#if view.hasGaps && viewMode === 'value'}
@@ -911,6 +1013,10 @@
 		background: none;
 	}
 
+	.swatch.is-solid {
+		border-bottom-style: solid;
+	}
+
 	.legend-item.is-off .swatch {
 		background: transparent;
 	}
@@ -929,6 +1035,37 @@
 
 	.legend-item.is-off .label {
 		color: var(--text-faint);
+	}
+
+	.comparar {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.2rem 0.4rem;
+	}
+
+	.comparar:not(.activa) .swatch {
+		opacity: 0.4;
+	}
+
+	.comparar select {
+		background: transparent;
+		border: none;
+		border-bottom: 1px solid var(--border-subtle);
+		padding: 0.15rem 0;
+		font-size: 0.75rem;
+		font-weight: 600;
+		color: var(--text-muted);
+		cursor: pointer;
+	}
+
+	.comparar.activa select {
+		color: var(--text-primary);
+	}
+
+	.comparar option {
+		background: var(--bg-overlay);
+		color: var(--text-primary);
 	}
 
 	.canvas-wrapper {
@@ -955,7 +1092,18 @@
 		color: var(--text-muted);
 	}
 
+	.note.comparado {
+		font-size: 0.8rem;
+		font-weight: 600;
+		color: var(--text-primary);
+		font-variant-numeric: tabular-nums;
+	}
+
 	@media (max-width: 640px) {
+		.comparar select {
+			min-height: 40px;
+		}
+
 		.chart-header {
 			flex-direction: column;
 			align-items: flex-start;
