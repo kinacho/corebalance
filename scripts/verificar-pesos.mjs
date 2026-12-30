@@ -15,7 +15,10 @@ const app = await chromium.launch();
 const page = await app.newPage({ viewport: { width: 1440, height: 900 } });
 
 // El tour monta un overlay que intercepta todos los clics.
-await page.addInitScript(() => localStorage.setItem('corebalance_tour_seen', 'true'));
+await page.addInitScript(() => {
+	localStorage.setItem('corebalance_tour_seen', 'true');
+	localStorage.setItem('corebalance_version_vista', '999.0.0');
+});
 await page.goto(ORIGIN, { waitUntil: 'load' });
 await page.waitForLoadState('networkidle');
 await page.waitForTimeout(2500);

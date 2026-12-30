@@ -50,7 +50,17 @@ export default defineConfig({
 		extraHTTPHeaders: { 'Accept-Language': 'es-ES,es;q=0.9' },
 		// El dashboard es un panel de escritorio: el carril del carrusel se prueba
 		// fijando el ancho del contenedor en los tests unitarios, no aquí.
-		viewport: { width: 1440, height: 1000 }
+		viewport: { width: 1440, height: 1000 },
+		// Las novedades, vistas: su modal se come los clics. Las prueba `novedades.spec.ts`.
+		storageState: {
+			cookies: [],
+			origins: [
+				{
+					origin: 'http://localhost:4173',
+					localStorage: [{ name: 'corebalance_version_vista', value: '999.0.0' }]
+				}
+			]
+		}
 	},
 
 	webServer: [

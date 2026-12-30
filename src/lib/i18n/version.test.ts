@@ -3,11 +3,12 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import es from './es';
 import en from './en';
+import { VERSIONES } from '../novedades';
 
 /**
  * El número de versión vive en cuatro sitios a la vez: `package.json`, la etiqueta
  * `changelog_trigger` del footer (en los dos idiomas), las claves de
- * `changelog_modal.releases` y la lista `releaseVersions` de `ChangelogModal.svelte`.
+ * `changelog_modal.releases` y la lista `VERSIONES` de `novedades.ts`.
  * Ya se desincronizaron una vez —el footer se quedó en v1.9.0 con la app en 1.10.0—
  * y una versión mal puesta en el footer no rompe nada, así que nadie se entera.
  * Esta suite es la que se entera.
@@ -38,20 +39,14 @@ describe('versión de la app y changelog', () => {
 		expect(enReleaseKeys).toEqual(esReleaseKeys);
 	});
 
-	it('ChangelogModal lista todas las versiones del diccionario, la actual primero', () => {
+	it('la lista trae todas las versiones del diccionario, la actual primero', () => {
+		expect(VERSIONES[0]).toBe(releaseKey);
+		expect(VERSIONES).toEqual(esReleaseKeys);
+
 		const source = readFileSync(
 			resolve(process.cwd(), 'src/lib/components/ChangelogModal.svelte'),
 			'utf-8'
 		);
-
-		const listed = source
-			.match(/const releaseVersions = \[([\s\S]*?)\]/)?.[1]
-			.match(/'([^']+)'/g)
-			?.map((quoted) => quoted.slice(1, -1));
-
-		expect(listed, 'no se pudo leer releaseVersions de ChangelogModal.svelte').toBeDefined();
-		expect(listed![0]).toBe(releaseKey);
-		expect(listed).toEqual(esReleaseKeys);
 
 		// Cada versión necesita su color: sin él el punto de la línea temporal sale transparente.
 		const colored = source

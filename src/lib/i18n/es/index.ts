@@ -885,7 +885,7 @@ const es = {
     timing_period_note: 'Medido sobre los {days:number} días con datos reales, sin anualizar.',
     legal_disclaimer: '<strong>Aviso Legal:</strong> CoreBalance es una herramienta puramente informativa y educativa. No constituye asesoramiento financiero, de inversión ni fiscal. Los datos mostrados pueden sufrir retrasos o ser inexactos. El desarrollador no se hace responsable de posibles pérdidas financieras derivadas del uso de esta aplicación. Invierte siempre bajo tu propia responsabilidad.',
     footer_tagline: 'Tu centro de mandos para una gestión de activos inteligente y equilibrada.',
-    changelog_trigger: 'v1.25.0 🚀',
+    changelog_trigger: 'v1.26.0',
     tutorial_trigger: '🎓 Tutorial',
     footer_made_with: 'Hecho con ❤️ para la comunidad inversora',
     reclassify_stocks: 'Acciones Individuales',
@@ -962,6 +962,19 @@ const es = {
     accion_ajustar: 'Ajustar objetivos',
     uno_u_otro: 'Elige uno de los dos. Al apuntarlo, el otro se vuelve a calcular.',
     cuadrar: 'No hace falta, pero puedes cuadrarla del todo',
+  },
+  novedades: {
+    rotulo: 'Novedades de la {version:string}',
+    titular: 'Ahora te dice qué hacer cada mes',
+    fondo_a: 'Mundo',
+    fondo_b: 'Emergentes',
+    puntos: [
+      { titulo: 'Apunta lo que haces', texto: 'Aportas o traspasas, lo confirmas con un botón y el mes que viene la cuenta ya está hecha.' },
+      { titulo: 'Compárate con un índice', texto: 'Qué tendrías si hubieras puesto el mismo dinero, los mismos días, en el MSCI World o el S&P 500.' },
+      { titulo: 'Tu patrimonio, mes a mes', texto: 'El gráfico ya cuenta lo que vendiste o traspasaste. Si importaste un archivo de tu bróker, vuelve a subirlo: solo se añade lo que falta.' }
+    ],
+    seguir: 'Ver mi cartera',
+    ver_todo: 'Todos los cambios',
   },
   aportacion: {
     abrir: 'Apuntar esta aportación',
@@ -1259,6 +1272,16 @@ const es = {
     close_aria: 'Cerrar modal',
     btn_understand: 'Entendido',
     releases: {
+      v1_26_0: {
+        date: '30 de Diciembre, 2026',
+        badge: 'Qué hago este mes',
+        changes: [
+          '**Una respuesta arriba del todo.** Qué comprar, qué traspasar o si no hay que tocar nada, con el importe y el motivo.',
+          '**Apuntar la aportación o el traspaso con un botón.** Se escribe en el libro con lo que hizo tu banco, y el mes siguiente ya cuenta con ello.',
+          '**Cuánto haría falta** al mes para tener la cartera cuadrada en medio año.',
+          '**Menos cosas en pantalla.** Fuera el cambio del día, los donuts y los adornos que se movían al pasar por encima.'
+        ]
+      },
       v1_25_0: {
         date: '30 de Diciembre, 2026',
         badge: 'Tu patrimonio de verdad, mes a mes',

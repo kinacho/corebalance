@@ -2,6 +2,7 @@ import { get } from 'svelte/store';
 import { LL } from '$lib/i18n/i18n-svelte';
 import { DEFAULT_CORE_ASSETS, DEFAULT_SATELLITE_ASSETS, DEFAULT_STOCK_ASSETS, STORAGE_KEY_HOLDINGS, STORAGE_KEY_CONTRIBUTION, STORAGE_KEY_ASSETS, STORAGE_KEY_PRICES, STORAGE_KEY_EDITS, STORAGE_KEY_SYNC, STORAGE_KEY_COPIES, STORAGE_KEY_COMPARED_INDEX, STORAGE_KEY_THEME } from '$lib/constants';
 import { esSalidaDeTraspaso, type Asset, type AssetCategory, type FundamentalData, type HoldingData, type HoldingsMap, type PortfolioPosition, type PortfolioState, type PriceData, type RebalanceResult, type Transaction } from '$lib/types';
+import { CLAVE_VERSION_VISTA } from '$lib/novedades';
 import { calculatePortfolioState, calculateRebalance } from '$lib/rebalance';
 import { calculateLedgerHoldings, type LedgerHoldings } from '$lib/ledger';
 import { assignAssetColors, nextAssetColor } from '$lib/asset-colors';
@@ -1636,7 +1637,7 @@ export class PortfolioStore {
 		this.cleanupPolling();
 		this.cerrado = true;
 		if (typeof localStorage === 'undefined') return;
-		const preferencias = [STORAGE_KEY_THEME, NO_TRACK_KEY, 'corebalance_tour_seen', 'corebalance_currency', 'corebalance_hidden_history_lines', STORAGE_KEY_COMPARED_INDEX];
+		const preferencias = [STORAGE_KEY_THEME, NO_TRACK_KEY, 'corebalance_tour_seen', CLAVE_VERSION_VISTA, 'corebalance_currency', 'corebalance_hidden_history_lines', STORAGE_KEY_COMPARED_INDEX];
 		for (const clave of Object.keys(localStorage)) {
 			const esDatos = clave.startsWith('corebalance_') || clave.startsWith('csv_mapping_');
 			if (esDatos && !preferencias.includes(clave)) localStorage.removeItem(clave);

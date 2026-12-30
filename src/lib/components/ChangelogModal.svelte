@@ -3,6 +3,7 @@
 	import { onMount, onDestroy } from 'svelte';
 	import { bloquearScroll, desbloquearScroll } from '$lib/modal-lock';
 	import { LL } from '$lib/i18n/i18n-svelte';
+	import { VERSIONES } from '$lib/novedades';
 
 	let { onClose }: { onClose: () => void } = $props();
 
@@ -23,49 +24,6 @@
 			.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
 			.replace(/`([^`]+)`/g, '<code>$1</code>');
 	}
-
-	// Mapeo dinámico desde el diccionario de traducciones
-	const releaseVersions = [
-		'v1_25_0',
-		'v1_24_2',
-		'v1_24_1',
-		'v1_24_0',
-		'v1_23_2',
-		'v1_23_1',
-		'v1_23_0',
-		'v1_22_0',
-		'v1_21_0',
-		'v1_20_2',
-		'v1_20_1',
-		'v1_20_0',
-		'v1_19_1',
-		'v1_19_0',
-		'v1_18_0',
-		'v1_17_3',
-		'v1_17_2',
-		'v1_17_1',
-		'v1_17_0',
-		'v1_16_0',
-		'v1_15_0',
-		'v1_14_0',
-		'v1_13_0',
-		'v1_12_1',
-		'v1_12_0',
-		'v1_11_0',
-		'v1_10_0',
-		'v1_9_0',
-		'v1_8_1',
-		'v1_8_0',
-		'v1_7_0',
-		'v1_6_1',
-		'v1_6_0',
-		'v1_5_0',
-		'v1_4_0',
-		'v1_3_0',
-		'v1_2_0',
-		'v1_1_0',
-		'v1_0_0'
-	] as const;
 
 	const badgeColors: Record<string, string> = {
 		/**
@@ -168,6 +126,7 @@
 		 * entradas más abajo es lo que esta lista ya hace: lo que tiene que distinguirse es
 		 * una chapa de la de al lado.
 		 */
+		v1_26_0: '#0d9488',
 		v1_25_0: '#8b5cf6',
 		v1_24_2: '#8b5cf6',
 		v1_24_1: '#8b5cf6',
@@ -217,7 +176,7 @@
 	};
 
 	const releases = $derived(
-		releaseVersions.map((v) => {
+		VERSIONES.map((v) => {
 			const releaseData = $LL.changelog_modal.releases[v];
 			// 'changes' es un objeto directo, no una función (según i18n-types)
 			const changesObj = releaseData.changes;

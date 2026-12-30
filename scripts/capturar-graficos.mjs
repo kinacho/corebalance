@@ -15,7 +15,10 @@ fs.mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1600, height: 1100 }, locale: 'es-ES' });
 
-await page.addInitScript(() => localStorage.setItem('corebalance_tour_seen', 'true'));
+await page.addInitScript(() => {
+	localStorage.setItem('corebalance_tour_seen', 'true');
+	localStorage.setItem('corebalance_version_vista', '999.0.0');
+});
 await page.goto(ORIGIN, { waitUntil: 'load' });
 await page.waitForLoadState('networkidle');
 await page.waitForTimeout(2500);

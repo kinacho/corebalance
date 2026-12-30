@@ -8,6 +8,7 @@
   import HistoryChart from "$lib/components/HistoryChart.svelte";
   import PendingEditsPanel from "$lib/components/PendingEditsPanel.svelte";
   import TimingCost from "$lib/components/TimingCost.svelte";
+  import Novedades from "$lib/components/Novedades.svelte";
   import QueHagoAhora from "$lib/components/QueHagoAhora.svelte";
   import DeviationTreemap from "$lib/components/DeviationTreemap.svelte";
 import CompositionBars from "$lib/components/CompositionBars.svelte";
@@ -277,6 +278,8 @@ import { formatCompactCurrency } from "$lib/chart-format";
 
   {@html `<script type="application/ld+json">${dashboardSchemaString}</script>`}
 </svelte:head>
+
+<Novedades />
 
 {#if portfolio.isInitialized}
 

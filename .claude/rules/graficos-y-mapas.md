@@ -137,6 +137,15 @@ La primera pantalla enseñaba cuánto tienes y dejaba «qué hago» repartido en
 - ⚠️ **El formulario lee la sugerencia una sola vez, al abrirse.** Si la siguiera, el sondeo de 30 segundos borraría lo tecleado: el mismo defecto que cerraba solo el formulario del libro.
 - **La superficie invertida (`--papel`, `--tinta`, `--tinta-suave`) es solo de la respuesta.** Si otra caja la usa, deja de haber una respuesta.
 
+#### Las novedades al volver (30-dic-2026)
+
+`Novedades.svelte` sale centrado la primera vez que alguien entra tras una versión con algo que contar. `src/lib/novedades.ts` decide y sus textos son `novedades`, uno solo por idioma: se reescriben, no se acumulan.
+
+- **No sale a quien entra por primera vez** (le recibe el tutorial), ni en la demo, ni con una versión de arreglos. `DESTACADA` solo se mueve con las `x.y.0`, y `novedades.test.ts` se pone rojo si se sube una sin decidir qué se cuenta.
+- ⚠️ **Se decide una sola vez, al cargar la cartera.** Mirándolo de continuo le saltaba a quien estaba dando de alta su primer fondo.
+- **Tres puntos como mucho.** El historial entero está a un botón.
+- ⚠️ **Toda la batería e2e arranca con ellas vistas** (`storageState` en `playwright.config.ts`), y los arneses de `scripts/` siembran la misma clave. Un arnés nuevo que no lo haga se encontrará el modal comiéndose los clics.
+
 #### La columna de herramientas: una concha, una abierta a la vez, dos grupos (19-ago-2026)
 
 ⚠️ **Desde el 30-dic-2026 son tres paneles y no cinco**: solapamiento, proyección y crisis. Los dos de rebalanceo viven en «Qué hago ahora». Lo de abajo cuenta por qué la concha es como es.

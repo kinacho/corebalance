@@ -3302,7 +3302,7 @@ type RootTranslation = {
 		 */
 		footer_tagline: string
 		/**
-		 * v​1​.​2​5​.​0​ ​�​�
+		 * v​1​.​2​6​.​0
 		 */
 		changelog_trigger: string
 		/**
@@ -3633,6 +3633,65 @@ type RootTranslation = {
 		 * N​o​ ​h​a​c​e​ ​f​a​l​t​a​,​ ​p​e​r​o​ ​p​u​e​d​e​s​ ​c​u​a​d​r​a​r​l​a​ ​d​e​l​ ​t​o​d​o
 		 */
 		cuadrar: string
+	}
+	novedades: {
+		/**
+		 * N​o​v​e​d​a​d​e​s​ ​d​e​ ​l​a​ ​{​v​e​r​s​i​o​n​}
+		 * @param {string} version
+		 */
+		rotulo: RequiredParams<'version'>
+		/**
+		 * A​h​o​r​a​ ​t​e​ ​d​i​c​e​ ​q​u​é​ ​h​a​c​e​r​ ​c​a​d​a​ ​m​e​s
+		 */
+		titular: string
+		/**
+		 * M​u​n​d​o
+		 */
+		fondo_a: string
+		/**
+		 * E​m​e​r​g​e​n​t​e​s
+		 */
+		fondo_b: string
+		puntos: {
+			'0': {
+				/**
+				 * A​p​u​n​t​a​ ​l​o​ ​q​u​e​ ​h​a​c​e​s
+				 */
+				titulo: string
+				/**
+				 * A​p​o​r​t​a​s​ ​o​ ​t​r​a​s​p​a​s​a​s​,​ ​l​o​ ​c​o​n​f​i​r​m​a​s​ ​c​o​n​ ​u​n​ ​b​o​t​ó​n​ ​y​ ​e​l​ ​m​e​s​ ​q​u​e​ ​v​i​e​n​e​ ​l​a​ ​c​u​e​n​t​a​ ​y​a​ ​e​s​t​á​ ​h​e​c​h​a​.
+				 */
+				texto: string
+			}
+			'1': {
+				/**
+				 * C​o​m​p​á​r​a​t​e​ ​c​o​n​ ​u​n​ ​í​n​d​i​c​e
+				 */
+				titulo: string
+				/**
+				 * Q​u​é​ ​t​e​n​d​r​í​a​s​ ​s​i​ ​h​u​b​i​e​r​a​s​ ​p​u​e​s​t​o​ ​e​l​ ​m​i​s​m​o​ ​d​i​n​e​r​o​,​ ​l​o​s​ ​m​i​s​m​o​s​ ​d​í​a​s​,​ ​e​n​ ​e​l​ ​M​S​C​I​ ​W​o​r​l​d​ ​o​ ​e​l​ ​S​&​P​ ​5​0​0​.
+				 */
+				texto: string
+			}
+			'2': {
+				/**
+				 * T​u​ ​p​a​t​r​i​m​o​n​i​o​,​ ​m​e​s​ ​a​ ​m​e​s
+				 */
+				titulo: string
+				/**
+				 * E​l​ ​g​r​á​f​i​c​o​ ​y​a​ ​c​u​e​n​t​a​ ​l​o​ ​q​u​e​ ​v​e​n​d​i​s​t​e​ ​o​ ​t​r​a​s​p​a​s​a​s​t​e​.​ ​S​i​ ​i​m​p​o​r​t​a​s​t​e​ ​u​n​ ​a​r​c​h​i​v​o​ ​d​e​ ​t​u​ ​b​r​ó​k​e​r​,​ ​v​u​e​l​v​e​ ​a​ ​s​u​b​i​r​l​o​:​ ​s​o​l​o​ ​s​e​ ​a​ñ​a​d​e​ ​l​o​ ​q​u​e​ ​f​a​l​t​a​.
+				 */
+				texto: string
+			}
+		}
+		/**
+		 * V​e​r​ ​m​i​ ​c​a​r​t​e​r​a
+		 */
+		seguir: string
+		/**
+		 * T​o​d​o​s​ ​l​o​s​ ​c​a​m​b​i​o​s
+		 */
+		ver_todo: string
 	}
 	aportacion: {
 		/**
@@ -4611,6 +4670,34 @@ type RootTranslation = {
 		 */
 		btn_understand: string
 		releases: {
+			v1_26_0: {
+				/**
+				 * 3​0​ ​d​e​ ​D​i​c​i​e​m​b​r​e​,​ ​2​0​2​6
+				 */
+				date: string
+				/**
+				 * Q​u​é​ ​h​a​g​o​ ​e​s​t​e​ ​m​e​s
+				 */
+				badge: string
+				changes: {
+					/**
+					 * *​*​U​n​a​ ​r​e​s​p​u​e​s​t​a​ ​a​r​r​i​b​a​ ​d​e​l​ ​t​o​d​o​.​*​*​ ​Q​u​é​ ​c​o​m​p​r​a​r​,​ ​q​u​é​ ​t​r​a​s​p​a​s​a​r​ ​o​ ​s​i​ ​n​o​ ​h​a​y​ ​q​u​e​ ​t​o​c​a​r​ ​n​a​d​a​,​ ​c​o​n​ ​e​l​ ​i​m​p​o​r​t​e​ ​y​ ​e​l​ ​m​o​t​i​v​o​.
+					 */
+					'0': string
+					/**
+					 * *​*​A​p​u​n​t​a​r​ ​l​a​ ​a​p​o​r​t​a​c​i​ó​n​ ​o​ ​e​l​ ​t​r​a​s​p​a​s​o​ ​c​o​n​ ​u​n​ ​b​o​t​ó​n​.​*​*​ ​S​e​ ​e​s​c​r​i​b​e​ ​e​n​ ​e​l​ ​l​i​b​r​o​ ​c​o​n​ ​l​o​ ​q​u​e​ ​h​i​z​o​ ​t​u​ ​b​a​n​c​o​,​ ​y​ ​e​l​ ​m​e​s​ ​s​i​g​u​i​e​n​t​e​ ​y​a​ ​c​u​e​n​t​a​ ​c​o​n​ ​e​l​l​o​.
+					 */
+					'1': string
+					/**
+					 * *​*​C​u​á​n​t​o​ ​h​a​r​í​a​ ​f​a​l​t​a​*​*​ ​a​l​ ​m​e​s​ ​p​a​r​a​ ​t​e​n​e​r​ ​l​a​ ​c​a​r​t​e​r​a​ ​c​u​a​d​r​a​d​a​ ​e​n​ ​m​e​d​i​o​ ​a​ñ​o​.
+					 */
+					'2': string
+					/**
+					 * *​*​M​e​n​o​s​ ​c​o​s​a​s​ ​e​n​ ​p​a​n​t​a​l​l​a​.​*​*​ ​F​u​e​r​a​ ​e​l​ ​c​a​m​b​i​o​ ​d​e​l​ ​d​í​a​,​ ​l​o​s​ ​d​o​n​u​t​s​ ​y​ ​l​o​s​ ​a​d​o​r​n​o​s​ ​q​u​e​ ​s​e​ ​m​o​v​í​a​n​ ​a​l​ ​p​a​s​a​r​ ​p​o​r​ ​e​n​c​i​m​a​.
+					 */
+					'3': string
+				}
+			}
 			v1_25_0: {
 				/**
 				 * 3​0​ ​d​e​ ​D​i​c​i​e​m​b​r​e​,​ ​2​0​2​6
@@ -9112,7 +9199,7 @@ export type TranslationFunctions = {
 		 */
 		footer_tagline: () => LocalizedString
 		/**
-		 * v1.25.0 🚀
+		 * v1.26.0
 		 */
 		changelog_trigger: () => LocalizedString
 		/**
@@ -9409,6 +9496,64 @@ export type TranslationFunctions = {
 		 * No hace falta, pero puedes cuadrarla del todo
 		 */
 		cuadrar: () => LocalizedString
+	}
+	novedades: {
+		/**
+		 * Novedades de la {version}
+		 */
+		rotulo: (arg: { version: string }) => LocalizedString
+		/**
+		 * Ahora te dice qué hacer cada mes
+		 */
+		titular: () => LocalizedString
+		/**
+		 * Mundo
+		 */
+		fondo_a: () => LocalizedString
+		/**
+		 * Emergentes
+		 */
+		fondo_b: () => LocalizedString
+		puntos: {
+			'0': {
+				/**
+				 * Apunta lo que haces
+				 */
+				titulo: () => LocalizedString
+				/**
+				 * Aportas o traspasas, lo confirmas con un botón y el mes que viene la cuenta ya está hecha.
+				 */
+				texto: () => LocalizedString
+			}
+			'1': {
+				/**
+				 * Compárate con un índice
+				 */
+				titulo: () => LocalizedString
+				/**
+				 * Qué tendrías si hubieras puesto el mismo dinero, los mismos días, en el MSCI World o el S&P 500.
+				 */
+				texto: () => LocalizedString
+			}
+			'2': {
+				/**
+				 * Tu patrimonio, mes a mes
+				 */
+				titulo: () => LocalizedString
+				/**
+				 * El gráfico ya cuenta lo que vendiste o traspasaste. Si importaste un archivo de tu bróker, vuelve a subirlo: solo se añade lo que falta.
+				 */
+				texto: () => LocalizedString
+			}
+		}
+		/**
+		 * Ver mi cartera
+		 */
+		seguir: () => LocalizedString
+		/**
+		 * Todos los cambios
+		 */
+		ver_todo: () => LocalizedString
 	}
 	aportacion: {
 		/**
@@ -10312,6 +10457,34 @@ export type TranslationFunctions = {
 		 */
 		btn_understand: () => LocalizedString
 		releases: {
+			v1_26_0: {
+				/**
+				 * 30 de Diciembre, 2026
+				 */
+				date: () => LocalizedString
+				/**
+				 * Qué hago este mes
+				 */
+				badge: () => LocalizedString
+				changes: {
+					/**
+					 * **Una respuesta arriba del todo.** Qué comprar, qué traspasar o si no hay que tocar nada, con el importe y el motivo.
+					 */
+					'0': () => LocalizedString
+					/**
+					 * **Apuntar la aportación o el traspaso con un botón.** Se escribe en el libro con lo que hizo tu banco, y el mes siguiente ya cuenta con ello.
+					 */
+					'1': () => LocalizedString
+					/**
+					 * **Cuánto haría falta** al mes para tener la cartera cuadrada en medio año.
+					 */
+					'2': () => LocalizedString
+					/**
+					 * **Menos cosas en pantalla.** Fuera el cambio del día, los donuts y los adornos que se movían al pasar por encima.
+					 */
+					'3': () => LocalizedString
+				}
+			}
 			v1_25_0: {
 				/**
 				 * 30 de Diciembre, 2026

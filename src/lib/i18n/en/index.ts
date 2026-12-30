@@ -864,7 +864,7 @@ const en: Translation = {
     timing_period_note: 'Measured over the {days} days with real data, not annualised.',
     legal_disclaimer: '<strong>Legal Disclaimer:</strong> CoreBalance is a purely informative and educational tool. It does not constitute financial, investment, or tax advice. The data displayed may be subject to delays or inaccuracies. The developer is not responsible for any financial losses resulting from the use of this application. Always invest at your own risk.',
     footer_tagline: 'Your control center for smart and balanced asset management.',
-    changelog_trigger: 'v1.25.0 🚀',
+    changelog_trigger: 'v1.26.0',
     tutorial_trigger: '🎓 Tutorial',
     footer_made_with: 'Made with ❤️ for the investing community',
     reclassify_stocks: 'Individual Stocks',
@@ -941,6 +941,19 @@ const en: Translation = {
     accion_ajustar: 'Adjust targets',
     uno_u_otro: 'Pick one of the two. Once you record it, the other is worked out again.',
     cuadrar: 'You do not need to, but you can put it exactly on target',
+  },
+  novedades: {
+    rotulo: 'What’s new in {version}',
+    titular: 'It now tells you what to do each month',
+    fondo_a: 'World',
+    fondo_b: 'Emerging Markets',
+    puntos: [
+      { titulo: 'Record what you do', texto: 'Contribute or transfer, confirm it with one button, and next month the maths is already done.' },
+      { titulo: 'Compare yourself with an index', texto: 'What you would have if the same money, on the same days, had gone into the MSCI World or the S&P 500.' },
+      { titulo: 'Your net worth, month by month', texto: 'The chart now includes what you sold or transferred. If you imported a file from your broker, upload it again: only what is missing gets added.' }
+    ],
+    seguir: 'See my portfolio',
+    ver_todo: 'All changes',
   },
   aportacion: {
     abrir: 'Record this contribution',
@@ -1221,6 +1234,16 @@ const en: Translation = {
     close_aria: 'Close modal',
     btn_understand: 'Got it',
     releases: {
+      v1_26_0: {
+        date: 'December 30, 2026',
+        badge: 'What to do this month',
+        changes: [
+          '**One answer at the very top.** What to buy, what to transfer or whether to leave everything alone, with the amount and the reason.',
+          '**Record a contribution or a transfer with one button.** It goes into the ledger with what your bank actually did, and next month already counts on it.',
+          '**How much it would take** each month to have the portfolio on target in half a year.',
+          '**Fewer things on screen.** The daily change, the donuts and the ornaments that moved on hover are gone.'
+        ]
+      },
       v1_25_0: {
         date: 'December 30, 2026',
         badge: 'Your real net worth, month by month',

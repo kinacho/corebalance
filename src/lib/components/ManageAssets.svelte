@@ -380,11 +380,7 @@
 											class="weight-bar-segment"
 											style="width: {pct}%; background: {asset.color};"
 											title="{asset.name}: {pct}%"
-										>
-											{#if pct >= 8}
-												<span class="bar-label">{pct}%</span>
-											{/if}
-										</div>
+										></div>
 									{/if}
 								{/each}
 							</div>
@@ -850,22 +846,11 @@
 	}
 
 	.weight-bar-segment {
-		display: flex;
-		align-items: center;
-		justify-content: center;
 		border-radius: var(--radio-s);
 		transition: width 0.3s ease;
-		position: relative;
 		min-width: 4px;
 	}
 
-	.bar-label {
-		font-size: var(--text-micro);
-		font-weight: 800;
-		color: var(--text-primary);
-		text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
-		line-height: 1;
-	}
 
 	/* Asset list */
 	.asset-list {

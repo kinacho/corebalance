@@ -29,6 +29,7 @@ import { spawn } from 'node:child_process';
 // resuelve por izado de node_modules, pero es transitiva: cambia el aplanado y
 // el script deja de encontrarla.
 import { chromium } from '@playwright/test';
+import { FONDOS_DESVIADOS, sembrarCartera } from '../e2e/util/cartera.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -466,6 +467,7 @@ try {
 		await ctx.addInitScript((t) => {
 			localStorage.setItem('corebalance_theme', t);
 			localStorage.setItem('corebalance_tour_seen', 'true');
+			localStorage.setItem('corebalance_version_vista', '999.0.0');
 			sessionStorage.setItem('bypassLanding', 'true');
 		}, tema);
 		const page = await ctx.newPage();
@@ -537,8 +539,17 @@ try {
 		}
 		await ctxTour.close();
 
-		// Paneles y modales del dashboard.
+		// Paneles y modales del dashboard, con una cartera puesta: sin ella casi ninguno se dibuja.
 		try {
+			await sembrarCartera(page, FONDOS_DESVIADOS);
+			await page.addInitScript(() => localStorage.setItem('corebalance_version_vista', '0.0.0'));
+			await page.goto(ORIGIN + '/dashboard', { waitUntil: 'domcontentloaded' });
+			await page.locator('.novedades').waitFor();
+			await page.waitForTimeout(400);
+			const nNovedades = await medir(page, 'novedades', tema);
+			if (!JSON_OUT && nNovedades)
+				console.log(`${tema.padEnd(5)} novedades${' '.repeat(43)}${nNovedades}`);
+			await page.addInitScript(() => localStorage.setItem('corebalance_version_vista', '999.0.0'));
 			await page.goto(ORIGIN + '/dashboard', { waitUntil: 'domcontentloaded' });
 			await page.waitForTimeout(2500);
 			await page.evaluate(() =>
