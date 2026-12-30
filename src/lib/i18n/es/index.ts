@@ -891,7 +891,7 @@ const es = {
     timing_period_note: 'Medido sobre los {days:number} días con datos reales, sin anualizar.',
     legal_disclaimer: '<strong>Aviso Legal:</strong> CoreBalance es una herramienta puramente informativa y educativa. No constituye asesoramiento financiero, de inversión ni fiscal. Los datos mostrados pueden sufrir retrasos o ser inexactos. El desarrollador no se hace responsable de posibles pérdidas financieras derivadas del uso de esta aplicación. Invierte siempre bajo tu propia responsabilidad.',
     footer_tagline: 'Tu centro de mandos para una gestión de activos inteligente y equilibrada.',
-    changelog_trigger: 'v1.24.2 🚀',
+    changelog_trigger: 'v1.25.0 🚀',
     tutorial_trigger: '🎓 Tutorial',
     footer_made_with: 'Hecho con ❤️ para la comunidad inversora',
     reclassify_stocks: 'Acciones Individuales',
@@ -1224,6 +1224,19 @@ const es = {
     close_aria: 'Cerrar modal',
     btn_understand: 'Entendido',
     releases: {
+      v1_25_0: {
+        date: '30 de Diciembre, 2026',
+        badge: 'Tu patrimonio de verdad, mes a mes',
+        changes: [
+          '📈 **El gráfico enseña el patrimonio que tenías cada mes.** Antes faltaban los fondos que ya habías vendido o traspasado, y al importar de MyInvestor los primeros meses salían vacíos. Si te pasó, vuelve a subir tu archivo.',
+          '🏁 **Compárate con un índice.** Elige MSCI World, FTSE All-World o S&P 500 y verás qué tendrías con tus mismas aportaciones, los mismos días.',
+          '🗓️ **Hasta cinco años de historia** en vez de año y medio, con cada precio en su día y al cambio de su día.',
+          '📥 **Volver a importar ya no dobla la cartera.** Se añaden solo las operaciones nuevas, y antes de guardar ves lo que tienes y lo que quedará.',
+          '🔍 **Te avisamos si algo no cuadra**: un fondo cuyo precio no coincide con el de tus operaciones, o un activo sin coste medio, que antes salía ganando todo su valor.',
+          '🧾 **«Aportado» es el dinero que has puesto menos el que has sacado.** Antes, vender con ganancia lo inflaba.',
+          '📱 **En el móvil, la herramienta que tocas ya no se va de la pantalla** al cerrarse la de encima.'
+        ]
+      },
       v1_24_2: {
         date: '29 de Diciembre, 2026',
         badge: 'Decir lo que no se sabe',

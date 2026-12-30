@@ -3327,7 +3327,7 @@ type RootTranslation = {
 		 */
 		footer_tagline: string
 		/**
-		 * v​1​.​2​4​.​2​ ​�​�
+		 * v​1​.​2​5​.​0​ ​�​�
 		 */
 		changelog_trigger: string
 		/**
@@ -4438,6 +4438,46 @@ type RootTranslation = {
 		 */
 		btn_understand: string
 		releases: {
+			v1_25_0: {
+				/**
+				 * 3​0​ ​d​e​ ​D​i​c​i​e​m​b​r​e​,​ ​2​0​2​6
+				 */
+				date: string
+				/**
+				 * T​u​ ​p​a​t​r​i​m​o​n​i​o​ ​d​e​ ​v​e​r​d​a​d​,​ ​m​e​s​ ​a​ ​m​e​s
+				 */
+				badge: string
+				changes: {
+					/**
+					 * �​�​ ​*​*​E​l​ ​g​r​á​f​i​c​o​ ​e​n​s​e​ñ​a​ ​e​l​ ​p​a​t​r​i​m​o​n​i​o​ ​q​u​e​ ​t​e​n​í​a​s​ ​c​a​d​a​ ​m​e​s​.​*​*​ ​A​n​t​e​s​ ​f​a​l​t​a​b​a​n​ ​l​o​s​ ​f​o​n​d​o​s​ ​q​u​e​ ​y​a​ ​h​a​b​í​a​s​ ​v​e​n​d​i​d​o​ ​o​ ​t​r​a​s​p​a​s​a​d​o​,​ ​y​ ​a​l​ ​i​m​p​o​r​t​a​r​ ​d​e​ ​M​y​I​n​v​e​s​t​o​r​ ​l​o​s​ ​p​r​i​m​e​r​o​s​ ​m​e​s​e​s​ ​s​a​l​í​a​n​ ​v​a​c​í​o​s​.​ ​S​i​ ​t​e​ ​p​a​s​ó​,​ ​v​u​e​l​v​e​ ​a​ ​s​u​b​i​r​ ​t​u​ ​a​r​c​h​i​v​o​.
+					 */
+					'0': string
+					/**
+					 * �​�​ ​*​*​C​o​m​p​á​r​a​t​e​ ​c​o​n​ ​u​n​ ​í​n​d​i​c​e​.​*​*​ ​E​l​i​g​e​ ​M​S​C​I​ ​W​o​r​l​d​,​ ​F​T​S​E​ ​A​l​l​-​W​o​r​l​d​ ​o​ ​S​&​P​ ​5​0​0​ ​y​ ​v​e​r​á​s​ ​q​u​é​ ​t​e​n​d​r​í​a​s​ ​c​o​n​ ​t​u​s​ ​m​i​s​m​a​s​ ​a​p​o​r​t​a​c​i​o​n​e​s​,​ ​l​o​s​ ​m​i​s​m​o​s​ ​d​í​a​s​.
+					 */
+					'1': string
+					/**
+					 * �​�​️​ ​*​*​H​a​s​t​a​ ​c​i​n​c​o​ ​a​ñ​o​s​ ​d​e​ ​h​i​s​t​o​r​i​a​*​*​ ​e​n​ ​v​e​z​ ​d​e​ ​a​ñ​o​ ​y​ ​m​e​d​i​o​,​ ​c​o​n​ ​c​a​d​a​ ​p​r​e​c​i​o​ ​e​n​ ​s​u​ ​d​í​a​ ​y​ ​a​l​ ​c​a​m​b​i​o​ ​d​e​ ​s​u​ ​d​í​a​.
+					 */
+					'2': string
+					/**
+					 * �​�​ ​*​*​V​o​l​v​e​r​ ​a​ ​i​m​p​o​r​t​a​r​ ​y​a​ ​n​o​ ​d​o​b​l​a​ ​l​a​ ​c​a​r​t​e​r​a​.​*​*​ ​S​e​ ​a​ñ​a​d​e​n​ ​s​o​l​o​ ​l​a​s​ ​o​p​e​r​a​c​i​o​n​e​s​ ​n​u​e​v​a​s​,​ ​y​ ​a​n​t​e​s​ ​d​e​ ​g​u​a​r​d​a​r​ ​v​e​s​ ​l​o​ ​q​u​e​ ​t​i​e​n​e​s​ ​y​ ​l​o​ ​q​u​e​ ​q​u​e​d​a​r​á​.
+					 */
+					'3': string
+					/**
+					 * �​�​ ​*​*​T​e​ ​a​v​i​s​a​m​o​s​ ​s​i​ ​a​l​g​o​ ​n​o​ ​c​u​a​d​r​a​*​*​:​ ​u​n​ ​f​o​n​d​o​ ​c​u​y​o​ ​p​r​e​c​i​o​ ​n​o​ ​c​o​i​n​c​i​d​e​ ​c​o​n​ ​e​l​ ​d​e​ ​t​u​s​ ​o​p​e​r​a​c​i​o​n​e​s​,​ ​o​ ​u​n​ ​a​c​t​i​v​o​ ​s​i​n​ ​c​o​s​t​e​ ​m​e​d​i​o​,​ ​q​u​e​ ​a​n​t​e​s​ ​s​a​l​í​a​ ​g​a​n​a​n​d​o​ ​t​o​d​o​ ​s​u​ ​v​a​l​o​r​.
+					 */
+					'4': string
+					/**
+					 * �​�​ ​*​*​«​A​p​o​r​t​a​d​o​»​ ​e​s​ ​e​l​ ​d​i​n​e​r​o​ ​q​u​e​ ​h​a​s​ ​p​u​e​s​t​o​ ​m​e​n​o​s​ ​e​l​ ​q​u​e​ ​h​a​s​ ​s​a​c​a​d​o​.​*​*​ ​A​n​t​e​s​,​ ​v​e​n​d​e​r​ ​c​o​n​ ​g​a​n​a​n​c​i​a​ ​l​o​ ​i​n​f​l​a​b​a​.
+					 */
+					'5': string
+					/**
+					 * �​�​ ​*​*​E​n​ ​e​l​ ​m​ó​v​i​l​,​ ​l​a​ ​h​e​r​r​a​m​i​e​n​t​a​ ​q​u​e​ ​t​o​c​a​s​ ​y​a​ ​n​o​ ​s​e​ ​v​a​ ​d​e​ ​l​a​ ​p​a​n​t​a​l​l​a​*​*​ ​a​l​ ​c​e​r​r​a​r​s​e​ ​l​a​ ​d​e​ ​e​n​c​i​m​a​.
+					 */
+					'6': string
+				}
+			}
 			v1_24_2: {
 				/**
 				 * 2​9​ ​d​e​ ​D​i​c​i​e​m​b​r​e​,​ ​2​0​2​6
@@ -8915,7 +8955,7 @@ export type TranslationFunctions = {
 		 */
 		footer_tagline: () => LocalizedString
 		/**
-		 * v1.24.2 🚀
+		 * v1.25.0 🚀
 		 */
 		changelog_trigger: () => LocalizedString
 		/**
@@ -9957,6 +9997,46 @@ export type TranslationFunctions = {
 		 */
 		btn_understand: () => LocalizedString
 		releases: {
+			v1_25_0: {
+				/**
+				 * 30 de Diciembre, 2026
+				 */
+				date: () => LocalizedString
+				/**
+				 * Tu patrimonio de verdad, mes a mes
+				 */
+				badge: () => LocalizedString
+				changes: {
+					/**
+					 * 📈 **El gráfico enseña el patrimonio que tenías cada mes.** Antes faltaban los fondos que ya habías vendido o traspasado, y al importar de MyInvestor los primeros meses salían vacíos. Si te pasó, vuelve a subir tu archivo.
+					 */
+					'0': () => LocalizedString
+					/**
+					 * 🏁 **Compárate con un índice.** Elige MSCI World, FTSE All-World o S&P 500 y verás qué tendrías con tus mismas aportaciones, los mismos días.
+					 */
+					'1': () => LocalizedString
+					/**
+					 * 🗓️ **Hasta cinco años de historia** en vez de año y medio, con cada precio en su día y al cambio de su día.
+					 */
+					'2': () => LocalizedString
+					/**
+					 * 📥 **Volver a importar ya no dobla la cartera.** Se añaden solo las operaciones nuevas, y antes de guardar ves lo que tienes y lo que quedará.
+					 */
+					'3': () => LocalizedString
+					/**
+					 * 🔍 **Te avisamos si algo no cuadra**: un fondo cuyo precio no coincide con el de tus operaciones, o un activo sin coste medio, que antes salía ganando todo su valor.
+					 */
+					'4': () => LocalizedString
+					/**
+					 * 🧾 **«Aportado» es el dinero que has puesto menos el que has sacado.** Antes, vender con ganancia lo inflaba.
+					 */
+					'5': () => LocalizedString
+					/**
+					 * 📱 **En el móvil, la herramienta que tocas ya no se va de la pantalla** al cerrarse la de encima.
+					 */
+					'6': () => LocalizedString
+				}
+			}
 			v1_24_2: {
 				/**
 				 * 29 de Diciembre, 2026

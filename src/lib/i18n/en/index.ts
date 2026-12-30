@@ -870,7 +870,7 @@ const en: Translation = {
     timing_period_note: 'Measured over the {days} days with real data, not annualised.',
     legal_disclaimer: '<strong>Legal Disclaimer:</strong> CoreBalance is a purely informative and educational tool. It does not constitute financial, investment, or tax advice. The data displayed may be subject to delays or inaccuracies. The developer is not responsible for any financial losses resulting from the use of this application. Always invest at your own risk.',
     footer_tagline: 'Your control center for smart and balanced asset management.',
-    changelog_trigger: 'v1.24.2 🚀',
+    changelog_trigger: 'v1.25.0 🚀',
     tutorial_trigger: '🎓 Tutorial',
     footer_made_with: 'Made with ❤️ for the investing community',
     reclassify_stocks: 'Individual Stocks',
@@ -1186,6 +1186,19 @@ const en: Translation = {
     close_aria: 'Close modal',
     btn_understand: 'Got it',
     releases: {
+      v1_25_0: {
+        date: 'December 30, 2026',
+        badge: 'Your real net worth, month by month',
+        changes: [
+          '📈 **The chart shows the net worth you had each month.** Funds you had already sold or transferred were missing, and MyInvestor imports left the first months empty. If that happened to you, upload your file again.',
+          '🏁 **Compare yourself with an index.** Pick MSCI World, FTSE All-World or S&P 500 and see what you would have with your same contributions on the same days.',
+          '🗓️ **Up to five years of history** instead of a year and a half, with every price on its own day and at that day’s exchange rate.',
+          '📥 **Importing again no longer doubles your portfolio.** Only new operations are added, and before saving you see what you have and what you will end up with.',
+          '🔍 **We tell you when something does not add up**: a fund whose price does not match your trades, or an asset with no average cost, which used to show its whole value as profit.',
+          '🧾 **“Contributed” is the money you put in minus the money you took out.** Selling at a profit used to inflate it.',
+          '📱 **On mobile, the tool you tap no longer leaves the screen** when the one above it closes.'
+        ]
+      },
       v1_24_2: {
         date: 'December 29, 2026',
         badge: 'Saying what we do not know',
