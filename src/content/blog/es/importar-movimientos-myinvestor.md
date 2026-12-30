@@ -1,12 +1,13 @@
 ---
 title: "Cómo importar tus movimientos de MyInvestor a CoreBalance (CSV)"
-description: "Guía paso a paso para exportar tus movimientos de fondos indexados de MyInvestor e importarlos en CoreBalance con detección automática del CSV."
+description: "Qué archivo descargar de MyInvestor, órdenes o movimientos, y cómo importarlo en CoreBalance con tus traspasos y tu patrimonio de cada mes."
 summary:
   - "CoreBalance detecta automáticamente los CSV de movimientos de MyInvestor por sus cabeceras (nombre del fondo, ISIN, participaciones, importe, estado) y calcula tu precio medio ponderado."
-  - "El importador procesa suscripciones, reembolsos, compras, ventas, aportaciones y traspasos de entrada y salida, e ignora las órdenes que no estén finalizadas o ejecutadas."
+  - "El archivo de Órdenes no dice si cada una entra o sale: CoreBalance te propone los traspasos que reconoce y tú confirmas antes de guardar nada."
+  - "Los fondos que ya vendiste o traspasaste también entran, para que el gráfico enseñe el patrimonio que tenías entonces. Volver a subir el archivo no duplica nada."
   - "Si la detección automática falla, puedes mapear las columnas manualmente y CoreBalance recuerda ese mapeo para futuros archivos con la misma estructura."
 publishDate: "2026-08-01"
-updatedDate: "2026-08-01"
+updatedDate: "2026-12-30"
 author: "kinacho"
 tags: [myinvestor, importar, csv, fondos-indexados]
 lang: es
@@ -38,10 +39,20 @@ MyInvestor no tiene un botón único de "exportar todo", y **su interfaz cambia 
 
 1. Inicia sesión en la **web** de MyInvestor (desde ordenador suele ser más cómodo que desde la app para descargar archivos).
 2. Ve a la sección de **Inversiones > Fondos de inversión** y entra en el detalle de tus posiciones o en el histórico de **órdenes/movimientos**.
-3. Busca la opción de **descargar o exportar** el listado. Según la pantalla, MyInvestor ofrece el archivo en formato CSV o Excel.
-4. Si solo te ofrece **Excel (.xlsx)**, ábrelo y guárdalo como **CSV** antes de importarlo: CoreBalance lee archivos CSV, con separador de coma o de punto y coma (el punto y coma es el habitual en los exports españoles y se detecta automáticamente).
+3. Busca la opción de **descargar o exportar** el listado, y elige el periodo más largo que te deje: desde tu primera aportación si es posible.
+4. Sube el archivo **tal como lo descargas**, sea CSV o Excel. No lo abras y lo guardes antes: al convertirlo es donde se estropean las comas y las fechas.
 
-Lo importante es que el archivo final contenga, en columnas, al menos: **el nombre del fondo o su ISIN, las participaciones, el importe y la fecha** de cada operación. Una columna de "Estado" y otra de "Tipo de operación" ayudan a afinar el resultado, como verás ahora.
+### ¿Órdenes o movimientos?
+
+Hay dos archivos distintos, y los dos sirven:
+
+| | Órdenes | Movimientos |
+|---|---|---|
+| Columnas | Fecha de la orden, ISIN, importe estimado, nº de participaciones y estado | Las mismas y, además, el tipo de operación |
+| ¿Dice si entra o sale? | **No.** Un reembolso y una suscripción son la misma fila | Sí |
+| Qué te pide CoreBalance | Que confirmes cuáles fueron salidas | Nada más |
+
+Si puedes elegir, descarga el que trae el **tipo de operación**.
 
 ---
 
@@ -49,9 +60,9 @@ Lo importante es que el archivo final contenga, en columnas, al menos: **el nomb
 
 1. Abre el [dashboard de CoreBalance](/dashboard) y entra en la gestión de activos.
 2. Pulsa el botón de **importar CSV** y arrastra tu archivo.
-3. CoreBalance analiza las cabeceras y, si reconoce el formato de MyInvestor con confianza suficiente, pasa directamente a la **vista previa** de posiciones.
+3. Si el archivo es el de **Órdenes**, verás la lista de operaciones para decir cuáles fueron salidas. CoreBalance te propone los traspasos que reconoce —una salida de un fondo y una entrada parecida en otro pocos días después— y tú confirmas. Mientras tanto te enseña cuántas participaciones quedan en cada fondo: **compáralas con las de tu banco**, que es la forma más rápida de saber que está bien.
 4. Los ISIN se resuelven automáticamente a tickers con cotización, para que los precios se actualicen solos a partir de ese momento.
-5. Revisa la lista, desmarca lo que no quieras traer, asigna la categoría (núcleo, satélite o acciones) y confirma.
+5. En la **vista previa** ves lo que tienes ahora y lo que quedará. Desmarca lo que no quieras traer, asigna la categoría y confirma.
 
 ### ¿Qué pasa si CoreBalance no reconoce mi archivo?
 
@@ -66,11 +77,16 @@ Esto no es marketing: es lo que hace el código, línea a línea.
 * **Detección:** el detector de MyInvestor busca en las cabeceras marcadores como *nombre del fondo, ISIN, participaciones, valor liquidativo, importe, fecha de la orden o estado*. Con tres o más coincidencias, la confianza es alta y se salta el mapeo manual.
 * **Filtro por estado:** si el archivo tiene columna **Estado**, solo se procesan las filas **finalizadas o ejecutadas**. Las órdenes pendientes o canceladas se descartan (y se listan como filas omitidas, con su motivo).
 * **ISIN obligatorio:** cada fila necesita un ISIN válido. Si no hay columna de ISIN pero el código aparece dentro del nombre del fondo, el importador **lo extrae del propio texto**. Sin ISIN, la fila se omite.
-* **Tipos de operación:** se interpretan como *aumento* de posición las filas cuyo tipo contiene **suscripción, compra, aportación o entrada**; y como *disminución* las que contienen **reembolso, venta o salida**. Un traspaso queda cubierto por sus dos patas: "traspaso entrada" y "traspaso salida". Si no hay columna de tipo pero la fila tiene participaciones y estado finalizado, se asume que es una compra.
+* **Tipos de operación:** se interpretan como *aumento* de posición las filas cuyo tipo contiene **suscripción, compra, aportación o entrada**; y como *disminución* las que contienen **reembolso, venta o salida**. Un traspaso queda cubierto por sus dos patas: "traspaso entrada" y "traspaso salida". Si el archivo no trae el tipo, cada orden se propone como compra y se te pregunta antes de seguir.
 * **Precio por participación:** si tu archivo trae una columna de precio o coste medio, se usa; si no, se calcula como **importe ÷ participaciones**. Los formatos numéricos europeos (1.234,56 €) y las fechas DD/MM/AAAA se interpretan correctamente, y el importe se asume en euros.
-* **Agregación en coste medio ponderado:** todas las operaciones se ordenan cronológicamente y se reducen a una posición por ISIN. Las compras suman participaciones y coste; las ventas restan participaciones y reducen el coste total **proporcionalmente, sin alterar el precio medio** de lo que queda. Las posiciones que acaban a cero no se importan.
+* **Agregación en coste medio ponderado:** todas las operaciones se ordenan cronológicamente y se reducen a una posición por ISIN. Las compras suman participaciones y coste; las ventas restan participaciones y reducen el coste total **proporcionalmente, sin alterar el precio medio** de lo que queda.
+* **Lo que ya no tienes:** un fondo que vendiste o traspasaste entero no cuenta en tu cartera de hoy, pero su historia se guarda. Sin ella, el gráfico diría que en aquellos meses no tenías nada.
 
-El resultado son tus **posiciones consolidadas** (participaciones + precio medio), que se cargan como holdings de tu cartera.
+El resultado son tus posiciones con su **libro de operaciones**: participaciones, precio medio y la evolución de tu patrimonio desde la primera orden del archivo.
+
+### ¿Puedo volver a subir el archivo el mes que viene?
+
+**Sí. CoreBalance reconoce las operaciones que ya tenías y añade solo las nuevas.** Subir dos veces el mismo archivo no cambia nada. Y si el nuevo solo trae los últimos meses, se conserva lo anterior.
 
 ---
 
@@ -85,14 +101,15 @@ Los traspasos son la operación estrella del inversor indexado español, porque 
 > [!IMPORTANT]
 > Ese precio medio es el **operativo**, no el **fiscal**. En España, los [traspasos entre fondos conservan a efectos de Hacienda el precio y la fecha de adquisición originales](/blog/traspasos-fondos-indexados-hacienda); tu bróker es quien custodia ese dato fiscal. CoreBalance es una herramienta de rebalanceo y seguimiento, no un sustituto del informe fiscal de tu entidad.
 
-Además, una vez importada la cartera, el libro de transacciones del dashboard incluye un tipo de operación **traspaso** (`transfer`) junto a compra, venta y dividendo: al registrar la pata de entrada de un traspaso futuro, las participaciones y su coste se incorporan a tu posición igual que una compra al valor liquidativo de ese día.
+CoreBalance guarda los dos datos. El precio medio que ves es el mismo que enseña tu banco, y aparte lleva el **valor y la fecha de adquisición originales** para estimar lo que pagarías al vender. Los traspasos que hagas después de importar se apuntan desde el propio fondo, con «Traspasar a otro fondo».
 
 ---
 
 ## 6. Problemas comunes
 
 * **"Se han omitido varias filas".** Casi siempre son órdenes no finalizadas, filas sin ISIN o filas con cero participaciones. CoreBalance te muestra el detalle de cada fila omitida y el motivo; revísalo antes de asumir que falta algo.
-* **El archivo es .xlsx.** Guárdalo como CSV desde Excel o LibreOffice. El separador (coma o punto y coma) da igual: se detecta solo.
+* **Un fondo tiene el doble de participaciones de las que tocan, o de más.** Alguna salida entró como compra. Vuelve a subir el archivo y márcala en la lista de órdenes.
+* **El gráfico empieza más tarde de lo que esperabas.** El archivo no llega hasta tu primera aportación. Descarga un periodo más largo y súbelo encima.
 * **Detecta otro bróker o no detecta nada.** Usa el mapeo manual de columnas; se recordará para la próxima vez.
 * **El precio medio no coincide exactamente con MyInvestor.** Comprueba que el histórico exportado está completo (desde la primera aportación) y recuerda la diferencia entre coste operativo y coste fiscal en fondos con traspasos.
 * **Un fondo aparece sin ticker.** Si el ISIN no se resuelve automáticamente, puedes buscarlo y asignarlo a mano desde la propia vista previa.
