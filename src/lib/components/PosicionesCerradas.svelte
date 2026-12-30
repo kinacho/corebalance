@@ -45,9 +45,8 @@
 <style>
 	.cerradas {
 		margin-top: 1.25rem;
-		padding: 0.9rem 1.1rem;
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-m);
+		padding: 0.75rem 0;
+		border-top: 1px solid var(--border-subtle);
 		color: var(--text-secondary);
 		font-size: var(--texto-s);
 	}
@@ -82,11 +81,11 @@
 	}
 	button {
 		min-height: 40px;
-		padding: 0 0.7rem;
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-m);
+		padding: 0 0.9rem;
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radio-full);
 		background: none;
-		color: var(--text-secondary);
+		color: var(--text-primary);
 		font: inherit;
 		font-size: var(--texto-s);
 		cursor: pointer;

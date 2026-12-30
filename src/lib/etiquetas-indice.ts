@@ -1,4 +1,5 @@
-import type { TranslationFunctions } from './i18n/i18n-types';
+import indices from './data/indices.json';
+import type { Locales, TranslationFunctions } from './i18n/i18n-types';
 
 /**
  * Los rótulos de las nueve regiones y los once sectores del dataset.
@@ -46,4 +47,21 @@ export function etiquetasDeSector(LL: TranslationFunctions): Record<string, stri
 		utilities: LL.lookthrough.sector_utilities(),
 		real_estate: LL.lookthrough.sector_real_estate()
 	};
+}
+
+/**
+ * Los textos del propio dataset en inglés. La traducción va en `indices.json` al lado del original
+ * (`coverageEn`, `noteEn`, `nameEn`) y se busca por el texto en español, porque así los módulos que
+ * calculan no tienen que saber nada de idiomas. Lo que no está traducido sale tal cual: el nombre
+ * de casi todos los índices es el mismo en los dos.
+ */
+const EN_INGLES = new Map<string, string>();
+for (const indice of Object.values(indices.indices)) {
+	EN_INGLES.set(indice.coverage, indice.coverageEn);
+	if ('nameEn' in indice) EN_INGLES.set(indice.name, indice.nameEn);
+}
+for (const regla of indices.overlaps) EN_INGLES.set(regla.note, regla.noteEn);
+
+export function textoDeIndice(texto: string, idioma: Locales): string {
+	return idioma === 'en' ? (EN_INGLES.get(texto) ?? texto) : texto;
 }

@@ -1,6 +1,7 @@
 <script lang="ts">
   import LandingNavBar from '$lib/components/landing/LandingNavBar.svelte';
   import LandingFooter from '$lib/components/landing/LandingFooter.svelte';
+  import CabeceraPagina from '$lib/components/publico/CabeceraPagina.svelte';
   import type { Post, Tool } from '$lib/blog';
   import { goto } from '$app/navigation';
   import { localeLink, localizePath } from '$lib/i18n/routing';
@@ -15,27 +16,21 @@
   const t = $derived(lang === 'en' ? {
     title: 'CoreBalance Blog',
     subtitle: 'Guides, analysis, and tips on passive investing, index funds, and portfolio rebalancing.',
-    readMore: 'Read article',
     noPosts: 'No articles published yet.',
     backToHome: 'Back to home',
-    tagsTitle: 'Topics:',
+    breadcrumb: 'Home',
     toolsSection: 'Interactive Tools',
     toolsSubtitle: 'Free calculators and resources to help you manage your portfolio.',
-    openTool: 'Open tool →',
-    readTime: (min: number) => `${min} min read`,
-    authorPrefix: 'By'
+    readTime: (min: number) => `${min} min read`
   } : {
     title: 'Blog de CoreBalance',
     subtitle: 'Guías, análisis y consejos sobre inversión pasiva, fondos indexados y rebalanceo de carteras.',
-    readMore: 'Leer artículo',
     noPosts: 'No hay artículos publicados todavía.',
     backToHome: 'Volver al inicio',
-    tagsTitle: 'Temas:',
+    breadcrumb: 'Inicio',
     toolsSection: 'Herramientas Interactivas',
     toolsSubtitle: 'Calculadoras y recursos gratuitos para gestionar tu cartera mejor.',
-    openTool: 'Abrir herramienta →',
-    readTime: (min: number) => `${min} min de lectura`,
-    authorPrefix: 'Por'
+    readTime: (min: number) => `${min} min de lectura`
   });
 
   const homePath = $derived(localizePath('/', lang));
@@ -46,82 +41,52 @@
   }
 </script>
 
-
 <div class="blog-page">
-  <!-- Mesh de fondo animado idéntico al resto de la web -->
-  
   <LandingNavBar onStart={() => goto(homePath)} />
 
   <main class="blog-container">
-    <header class="blog-header">
-      <h1 class="gradient-text">{t.title}</h1>
-      <p class="subtitle">{t.subtitle}</p>
-    </header>
+    <CabeceraPagina
+      titulo={t.title}
+      entradilla={t.subtitle}
+      migas={[{ texto: t.breadcrumb, href: homePath }, { texto: 'Blog' }]}
+    />
 
     {#if tools.length > 0}
-      <section class="tools-section">
-        <div class="section-label">
-          <span class="section-label-line"></span>
-          <span class="section-label-text">{t.toolsSection}</span>
-          <span class="section-label-line"></span>
+      <section class="tools">
+        <div>
+          <h2>{t.toolsSection}</h2>
+          <p>{t.toolsSubtitle}</p>
         </div>
-        <p class="tools-subtitle">{t.toolsSubtitle}</p>
-        <div class="tools-grid">
-          {#each tools as tool}
-            <a href={localeLink(tool.url, lang)} class="tool-card">
-              <div class="tool-body">
-                <span class="tool-badge">{tool.badge[lang]}</span>
-                <h2 class="tool-title">{tool.title[lang]}</h2>
-                <p class="tool-description">{tool.description[lang]}</p>
-              </div>
-              <span class="tool-cta">{t.openTool}</span>
-            </a>
-          {/each}
-        </div>
+        {#each tools as tool (tool.url)}
+          <a href={localeLink(tool.url, lang)}>
+            <h3>{tool.title[lang]} →</h3>
+            <p>{tool.description[lang]}</p>
+          </a>
+        {/each}
       </section>
     {/if}
 
     {#if posts.length === 0}
-      <div class="no-posts-card">
-        <p>{t.noPosts}</p>
-        <button class="btn-secondary" onclick={() => goto(homePath)}>{t.backToHome}</button>
-      </div>
+      <p class="no-posts">{t.noPosts}</p>
+      <a class="pub-boton-borde se-invierte" href={homePath}>{t.backToHome}</a>
     {:else}
-      <div class="posts-grid">
-        {#each posts as post}
-          <!-- Enlace real, no un onclick: así el crawler sigue el artículo y el
-               teclado puede navegarlo (antes hacía falta silenciar tres reglas
-               de accesibilidad). -->
-          <article class="post-card">
-            <a class="card-content" href={`/blog/${post.slug}`}>
-              <div class="post-meta">
+      <ol class="posts">
+        {#each posts as post (post.slug)}
+          <li>
+            <a href={`/blog/${post.slug}`}>
+              <span class="post-meta">
                 <time datetime={post.publishDate}>{formatPostDate(post.publishDate)}</time>
-                <span class="author">· {t.authorPrefix} {post.author}</span>
-                <span>· {t.readTime(post.readingMinutes ?? 3)}</span>
-              </div>
-
-              <h2 class="post-title">{post.title}</h2>
-              <p class="post-description">{post.description}</p>
-
-              <div class="post-tags">
-                {#each post.tags as tag}
-                  <span class="tag-badge">#{tag}</span>
-                {/each}
-              </div>
-
-              <div class="card-footer">
-                <span class="read-link">
-                  {t.readMore}
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arrow-icon">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </span>
-              </div>
+                <span>{t.readTime(post.readingMinutes ?? 3)}</span>
+              </span>
+              <span class="post-texto">
+                <h2>{post.title}</h2>
+                <span class="post-description">{post.description}</span>
+                <span class="post-tags">{post.tags.join(', ')}</span>
+              </span>
             </a>
-          </article>
+          </li>
         {/each}
-      </div>
+      </ol>
     {/if}
   </main>
 
@@ -129,333 +94,156 @@
 </div>
 
 <style>
-  /* ── Tools Section ────────────────────────────────────── */
-  .tools-section {
-    margin-bottom: 5rem;
-  }
-
-  .section-label {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .section-label-line {
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.3), transparent);
-  }
-
-  .section-label-text {
-    font-size: var(--texto-s);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--accent-violet-ink);
-    white-space: nowrap;
-  }
-
-  .tools-subtitle {
-    text-align: center;
-    color: var(--text-muted);
-    font-size: var(--texto-base);
-    margin-bottom: 2rem;
-  }
-
-  .tools-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-    gap: 1.25rem;
-  }
-
-  @media (max-width: 768px) {
-    .tools-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .tool-card {
-    display: flex;
-    align-items: flex-start;
-    gap: 1.25rem;
-    padding: 1.5rem;
-    border-radius: var(--radio-l);
-    border: 1px solid rgba(139, 92, 246, 0.2);
-    background: rgba(139, 92, 246, 0.05);
-    text-decoration: none;
-    color: inherit;
-    position: relative;
-    overflow: hidden;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .tool-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: var(--radio-l);
-    padding: 1px;
-    background: rgba(139, 92, 246, 0.4);
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
-  .tool-card:hover {
-    border-color: rgba(139, 92, 246, 0.4);
-    background: rgba(139, 92, 246, 0.1);
-    box-shadow: 0 12px 30px rgba(139, 92, 246, 0.12);
-  }
-
-  .tool-card:hover::before {
-    opacity: 1;
-  }
-
-  .tool-body {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .tool-badge {
-    display: inline-block;
-    font-size: var(--texto-xs);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--accent-violet-ink);
-    background: rgba(139, 92, 246, 0.12);
-    padding: 0.2rem 0.6rem;
-    border-radius: var(--radio-full);
-    margin-bottom: 0.5rem;
-  }
-
-  .tool-title {
-    font-size: var(--texto-l);
-    font-weight: 700;
-    color: var(--text-primary);
-    margin: 0 0 0.4rem;
-    line-height: 1.3;
-  }
-
-  .tool-description {
-    font-size: var(--texto-m);
-    color: var(--text-muted);
-    line-height: 1.5;
-    margin: 0;
-  }
-
-  .tool-cta {
-    font-size: var(--texto-s);
-    font-weight: 700;
-    color: var(--accent-violet-ink);
-    white-space: nowrap;
-    align-self: center;
-    flex-shrink: 0;
-    transition: transform 0.2s ease;
-  }
-
   .blog-page {
-    background: var(--bg-primary);
-    color: var(--text-primary);
-    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    position: relative;
-    overflow-x: hidden;
+    min-height: 100vh;
+    background: var(--bg-primary);
+    color: var(--text-primary);
   }
 
   .blog-container {
-    max-width: 1100px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 140px 1.5rem 80px;
     flex-grow: 1;
-    z-index: 10;
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 7.5rem 1.5rem 5rem;
   }
 
-  .blog-header {
-    text-align: center;
-    margin-bottom: 4rem;
+  .tools {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--border-subtle);
   }
 
-  .gradient-text {
-    font-size: var(--titulo-xl);
-    font-weight: 800;
-    margin-bottom: 1rem;
-    letter-spacing: -0.03em;
+  .tools h2,
+  .tools h3 {
+    margin: 0 0 0.25rem;
+    font-size: var(--texto-base);
+    font-weight: 700;
+    line-height: 1.4;
     color: var(--text-primary);
   }
 
-  @media (max-width: 768px) {
-    .gradient-text {
-      font-size: var(--titulo-l);
-    }
+  .tools p {
+    margin: 0;
+    font-size: var(--texto-m);
+    line-height: 1.55;
+    color: var(--text-secondary);
   }
 
-  .subtitle {
-    color: var(--text-muted);
-    font-size: var(--texto-l);
-    max-width: 600px;
-    margin: 0 auto;
-    line-height: 1.6;
-  }
-
-  .no-posts-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radio-l);
-    padding: 4rem 2rem;
-    text-align: center;
-  }
-
-  .no-posts-card p {
-    color: var(--text-muted);
-    margin-bottom: 1.5rem;
-  }
-
-  .posts-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 2rem;
-  }
-
-  .post-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radio-l);
-    cursor: pointer;
-    overflow: hidden;
-    position: relative;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-  }
-
-  .post-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    border-radius: var(--radio-l);
-    padding: 1px;
-    background: rgba(255, 255, 255, 0.1);
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-    transition: all 0.3s ease;
-  }
-
-  .post-card:hover {
-    background: var(--bg-card);
-    border-color: rgba(139, 92, 246, 0.2);
-    box-shadow: 0 12px 30px rgba(139, 92, 246, 0.08);
-  }
-
-  .post-card:hover::before {
-    background: rgba(59, 130, 246, 0.4);
-  }
-
-  .card-content {
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
+  .tools a {
     text-decoration: none;
-    color: inherit;
+  }
+
+  .tools a:hover h3,
+  .posts a:hover h2 {
+    text-decoration-color: currentColor;
+  }
+
+  .tools h3,
+  .posts h2 {
+    text-decoration: underline transparent;
+    text-underline-offset: 0.2em;
+  }
+
+  .no-posts {
+    margin: 0 0 1.5rem;
+    color: var(--text-secondary);
+  }
+
+  .posts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .posts a {
+    display: grid;
+    gap: 0.6rem;
+    padding: 1.25rem 0 1.75rem;
+    border-top: 2px solid var(--text-primary);
+    text-decoration: none;
+  }
+
+  .posts li:first-child a {
+    border-top-width: 3px;
   }
 
   .post-meta {
-    font-size: var(--texto-m);
-    color: var(--text-muted);
-    margin-bottom: 1rem;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem;
+    gap: 0 1rem;
+    font-size: var(--texto-m);
+    line-height: 1.6;
+    color: var(--text-muted);
   }
 
-  .post-title {
-    font-size: var(--texto-xl);
+  .post-texto {
+    display: block;
+    max-width: 46rem;
+  }
+
+  .posts h2 {
+    margin: 0 0 0.6rem;
+    font-family: var(--fuente-titular);
+    font-stretch: 75%;
+    font-size: var(--titulo-s);
     font-weight: 700;
-    line-height: 1.4;
-    margin: 0 0 1rem;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
     color: var(--text-primary);
-    transition: color 0.2s ease;
   }
 
-  .post-card:hover .post-title {
-    color: var(--accent-violet-ink);
+  .posts li:first-child h2 {
+    font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
   }
 
   .post-description {
-    font-size: var(--texto-base);
+    display: block;
     line-height: 1.6;
     color: var(--text-secondary);
-    margin: 0 0 1.5rem;
-    flex-grow: 1;
+  }
+
+  .posts li:first-child .post-description {
+    font-size: var(--texto-l);
   }
 
   .post-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .tag-badge {
-    font-size: var(--texto-s);
-    font-weight: 600;
-    color: var(--accent-blue-ink);
-    background: rgba(59, 130, 246, 0.1);
-    padding: 0.25rem 0.6rem;
-    border-radius: var(--radio-full);
-  }
-
-  .card-footer {
-    border-top: 1px solid var(--border-subtle);
-    padding-top: 1.25rem;
-    margin-top: auto;
-  }
-
-  .read-link {
+    display: block;
+    margin-top: 0.6rem;
     font-size: var(--texto-m);
-    font-weight: 700;
-    color: var(--accent-blue-ink);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    transition: color 0.2s ease;
+    color: var(--text-muted);
   }
 
-  .post-card:hover .read-link {
-    color: var(--accent-blue-ink);
-  }
+  @media (min-width: 1024px) {
+    .blog-container {
+      padding: 9rem 2.5rem 7rem;
+    }
 
-  .arrow-icon {
-    transition: transform 0.2s ease;
-  }
+    .tools {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3rem;
+      margin-bottom: 4rem;
+    }
 
-  .btn-secondary {
-    background: var(--bg-card-hover);
-    color: var(--text-primary);
-    border: 1px solid var(--border-subtle);
-    padding: 0.75rem 1.5rem;
-    border-radius: var(--radio-m);
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
+    .posts a {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 46rem);
+      gap: 4rem;
+      padding: 1.5rem 0 2.25rem;
+    }
 
-  .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.1);
+    .posts li:first-child a {
+      padding-bottom: 3.5rem;
+    }
+
+    .post-meta {
+      flex-direction: column;
+    }
   }
 </style>

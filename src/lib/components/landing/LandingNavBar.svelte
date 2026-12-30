@@ -147,12 +147,6 @@
     border-bottom: 1px solid var(--border-subtle);
   }
 
-  @media (max-width: 768px) {
-    .navbar.scrolled {
-      background: var(--bg-elevated);
-    }
-  }
-
   .nav-container {
     max-width: 1500px;
     margin: 0 auto;
@@ -273,6 +267,17 @@
     gap: 0.85rem;
     align-items: center;
     flex-shrink: 0; /* Protege los botones de acción para que no se aplasten */
+  }
+
+  /* Redondo y con el borde del conmutador de idioma, que es lo que tiene al lado. */
+  .nav-actions :global(.theme-toggle) {
+    border-color: var(--border-strong);
+    border-radius: var(--radio-full);
+    background: none;
+  }
+
+  .nav-actions :global(.theme-toggle:hover) {
+    background: var(--bg-card-hover);
   }
 
   .lang-container {

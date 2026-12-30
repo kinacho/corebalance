@@ -1,6 +1,7 @@
 import adapter from '@sveltejs/adapter-auto';
 import { mdsvex } from 'mdsvex';
 import { BILINGUAL_ROUTES, localizeInternalLink } from './src/lib/i18n/bilingual-routes.js';
+import { remarkAvisos } from './src/lib/remark-avisos.js';
 
 /**
  * `'*'` cubre las rutas sin parámetros obligatorios, lo que incluye la variante
@@ -151,7 +152,7 @@ export const opcionesKit = () => ({
 	preprocess: [
 		mdsvex({
 			extensions: ['.md'],
-			remarkPlugins: [remarkReadingTime, remarkFaq, remarkLocalizeLinks]
+			remarkPlugins: [remarkAvisos, remarkReadingTime, remarkFaq, remarkLocalizeLinks]
 		})
 	],
 	compilerOptions: {

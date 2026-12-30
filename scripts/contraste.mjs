@@ -81,7 +81,6 @@ export const TOKENS = {
 		'--accent-blue-ink': '#60a5fa',
 		'--accent-green-ink': '#10b981',
 		'--accent-orange-ink': '#f59e0b',
-		'--accent-violet-ink': '#a78bfa',
 		'--state-positive': '#34d399',
 		'--state-negative': '#f43f5e',
 		'--border-strong': '#61617a',
@@ -103,7 +102,6 @@ export const TOKENS = {
 		'--accent-blue-ink': '#1d4ed8',
 		'--accent-green-ink': '#046c4e',
 		'--accent-orange-ink': '#9a5408',
-		'--accent-violet-ink': '#6d28d9',
 		'--state-positive': '#03714f',
 		'--state-negative': '#be123c',
 		'--border-strong': '#8a8aa0',
@@ -239,7 +237,7 @@ function cssDe(archivo, texto) {
  *
  * Tres cosas que **no** se marcan, cada una por su razón:
  * - `var(--token)` sigue al tema y está validado en su propia escala.
- * - Un valor con `{…}` es una expresión de Svelte (`{release.badgeColor}`): su
+ * - Un valor con `{…}` es una expresión de Svelte (`{stateColor(fila)}`): su
  *   valor no existe hasta que corre, así que esto no puede decir nada de él.
  * - Una propiedad personalizada (`--slider-color: …`) no pinta texto; la alterna
  *   `[^-\w]` de la expresión ya la excluye, igual que a `border-color`.

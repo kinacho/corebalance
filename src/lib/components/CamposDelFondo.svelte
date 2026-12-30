@@ -172,7 +172,7 @@
 		padding: 0 0.7rem;
 		border: 1px solid var(--border-strong);
 		border-radius: var(--radio-m);
-		background: var(--bg-primary);
+		background: var(--bg-card);
 		color: var(--text-primary);
 		font: inherit;
 		font-size: var(--texto-m);

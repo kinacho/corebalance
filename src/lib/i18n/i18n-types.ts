@@ -1317,6 +1317,10 @@ type RootTranslation = {
 		 */
 		label_email: string
 		/**
+		 * e​j​e​m​p​l​o​@​c​o​r​r​e​o​.​c​o​m
+		 */
+		placeholder_email: string
+		/**
 		 * A​s​u​n​t​o
 		 */
 		label_subject: string
@@ -3236,7 +3240,7 @@ type RootTranslation = {
 		 */
 		footer_tagline: string
 		/**
-		 * v​1​.​2​6​.​0
+		 * v​1​.​2​6​.​1
 		 */
 		changelog_trigger: string
 		/**
@@ -3321,6 +3325,22 @@ type RootTranslation = {
 		 * S​i​n​ ​o​b​j​e​t​i​v​o
 		 */
 		target_tooltip_none: string
+		/**
+		 * R​e​n​d​i​m​i​e​n​t​o
+		 */
+		cash_yield: string
+		/**
+		 * C​a​m​b​i​a​r​ ​e​n​t​r​e​ ​Y​T​D​,​ ​M​T​D​ ​y​ ​1​M
+		 */
+		perf_tooltip: string
+		/**
+		 * P​a​r​t​.
+		 */
+		shares_short: string
+		/**
+		 * C​o​s​t​e
+		 */
+		cost_short: string
 		/**
 		 * I​n​t​e​r​é​s​ ​A​n​u​a​l​ ​R​e​m​u​n​e​r​a​d​o
 		 */
@@ -4717,6 +4737,38 @@ type RootTranslation = {
 		 */
 		btn_understand: string
 		releases: {
+			v1_26_1: {
+				/**
+				 * 3​0​ ​d​e​ ​D​i​c​i​e​m​b​r​e​,​ ​2​0​2​6
+				 */
+				date: string
+				/**
+				 * T​o​d​a​ ​l​a​ ​w​e​b​,​ ​c​o​n​ ​e​l​ ​m​i​s​m​o​ ​a​s​p​e​c​t​o
+				 */
+				badge: string
+				changes: {
+					/**
+					 * *​*​E​l​ ​b​l​o​g​,​ ​l​a​s​ ​h​e​r​r​a​m​i​e​n​t​a​s​,​ ​l​a​s​ ​c​o​m​p​a​r​a​t​i​v​a​s​ ​y​ ​l​o​s​ ​t​e​x​t​o​s​ ​l​e​g​a​l​e​s​ ​e​s​t​r​e​n​a​n​ ​d​i​s​e​ñ​o​*​*​,​ ​e​l​ ​m​i​s​m​o​ ​d​e​ ​l​a​ ​p​o​r​t​a​d​a​.​ ​F​u​e​r​a​ ​e​l​ ​m​o​r​a​d​o​,​ ​l​o​s​ ​d​e​g​r​a​d​a​d​o​s​ ​y​ ​l​a​s​ ​c​a​j​a​s​ ​d​e​n​t​r​o​ ​d​e​ ​c​a​j​a​s​.
+					 */
+					'0': string
+					/**
+					 * *​*​E​n​ ​l​a​ ​c​a​l​c​u​l​a​d​o​r​a​,​ ​l​o​ ​m​i​s​m​o​*​*​:​ ​e​l​ ​l​i​b​r​o​,​ ​e​l​ ​i​m​p​o​r​t​a​d​o​r​,​ ​l​a​ ​g​e​s​t​i​ó​n​ ​y​ ​l​o​s​ ​a​v​i​s​o​s​ ​u​s​a​n​ ​l​o​s​ ​m​i​s​m​o​s​ ​b​o​t​o​n​e​s​ ​y​ ​l​o​s​ ​m​i​s​m​o​s​ ​t​í​t​u​l​o​s​.
+					 */
+					'1': string
+					/**
+					 * *​*​L​o​s​ ​a​v​i​s​o​s​ ​d​e​ ​l​o​s​ ​a​r​t​í​c​u​l​o​s​ ​s​e​ ​l​e​e​n​ ​b​i​e​n​.​*​*​ ​S​a​l​í​a​ ​«​[​!​T​I​P​]​»​ ​d​e​l​a​n​t​e​ ​d​e​l​ ​t​e​x​t​o​.
+					 */
+					'2': string
+					/**
+					 * *​*​L​a​s​ ​t​a​b​l​a​s​ ​c​a​b​e​n​ ​e​n​ ​e​l​ ​m​ó​v​i​l​.​*​*​ ​E​n​ ​l​a​ ​p​o​r​t​a​d​a​ ​y​ ​e​n​ ​l​a​s​ ​c​o​m​p​a​r​a​t​i​v​a​s​,​ ​a​l​g​u​n​a​ ​c​o​l​u​m​n​a​ ​q​u​e​d​a​b​a​ ​f​u​e​r​a​ ​d​e​ ​l​a​ ​p​a​n​t​a​l​l​a​.
+					 */
+					'3': string
+					/**
+					 * *​*​U​n​a​ ​p​é​r​d​i​d​a​ ​s​a​l​e​ ​e​n​ ​r​o​j​o​*​*​ ​e​n​ ​e​l​ ​p​l​a​n​ ​c​o​n​ ​i​m​p​u​e​s​t​o​s​.​ ​S​a​l​í​a​ ​e​n​ ​v​e​r​d​e​.
+					 */
+					'4': string
+				}
+			}
 			v1_26_0: {
 				/**
 				 * 3​0​ ​d​e​ ​D​i​c​i​e​m​b​r​e​,​ ​2​0​2​6
@@ -6048,6 +6100,14 @@ type RootTranslation = {
 		}
 	}
 	header: {
+		/**
+		 * O​c​u​l​t​a​r​ ​o​ ​m​o​s​t​r​a​r​ ​l​o​s​ ​i​m​p​o​r​t​e​s
+		 */
+		toggle_privacy: string
+		/**
+		 * I​r​ ​a​l​ ​i​n​i​c​i​o
+		 */
+		go_home: string
 		/**
 		 * C​o​n​f​i​g​u​r​a​c​i​ó​n​ ​d​e​ ​l​a​ ​A​p​p
 		 */
@@ -7407,6 +7467,10 @@ export type TranslationFunctions = {
 		 * Tu Email
 		 */
 		label_email: () => LocalizedString
+		/**
+		 * ejemplo@correo.com
+		 */
+		placeholder_email: () => LocalizedString
 		/**
 		 * Asunto
 		 */
@@ -9210,7 +9274,7 @@ export type TranslationFunctions = {
 		 */
 		footer_tagline: () => LocalizedString
 		/**
-		 * v1.26.0
+		 * v1.26.1
 		 */
 		changelog_trigger: () => LocalizedString
 		/**
@@ -9293,6 +9357,22 @@ export type TranslationFunctions = {
 		 * Sin objetivo
 		 */
 		target_tooltip_none: () => LocalizedString
+		/**
+		 * Rendimiento
+		 */
+		cash_yield: () => LocalizedString
+		/**
+		 * Cambiar entre YTD, MTD y 1M
+		 */
+		perf_tooltip: () => LocalizedString
+		/**
+		 * Part.
+		 */
+		shares_short: () => LocalizedString
+		/**
+		 * Coste
+		 */
+		cost_short: () => LocalizedString
 		/**
 		 * Interés Anual Remunerado
 		 */
@@ -10560,6 +10640,38 @@ export type TranslationFunctions = {
 		 */
 		btn_understand: () => LocalizedString
 		releases: {
+			v1_26_1: {
+				/**
+				 * 30 de Diciembre, 2026
+				 */
+				date: () => LocalizedString
+				/**
+				 * Toda la web, con el mismo aspecto
+				 */
+				badge: () => LocalizedString
+				changes: {
+					/**
+					 * **El blog, las herramientas, las comparativas y los textos legales estrenan diseño**, el mismo de la portada. Fuera el morado, los degradados y las cajas dentro de cajas.
+					 */
+					'0': () => LocalizedString
+					/**
+					 * **En la calculadora, lo mismo**: el libro, el importador, la gestión y los avisos usan los mismos botones y los mismos títulos.
+					 */
+					'1': () => LocalizedString
+					/**
+					 * **Los avisos de los artículos se leen bien.** Salía «[!TIP]» delante del texto.
+					 */
+					'2': () => LocalizedString
+					/**
+					 * **Las tablas caben en el móvil.** En la portada y en las comparativas, alguna columna quedaba fuera de la pantalla.
+					 */
+					'3': () => LocalizedString
+					/**
+					 * **Una pérdida sale en rojo** en el plan con impuestos. Salía en verde.
+					 */
+					'4': () => LocalizedString
+				}
+			}
 			v1_26_0: {
 				/**
 				 * 30 de Diciembre, 2026
@@ -11891,6 +12003,14 @@ export type TranslationFunctions = {
 		}
 	}
 	header: {
+		/**
+		 * Ocultar o mostrar los importes
+		 */
+		toggle_privacy: () => LocalizedString
+		/**
+		 * Ir al inicio
+		 */
+		go_home: () => LocalizedString
 		/**
 		 * Configuración de la App
 		 */

@@ -1,14 +1,7 @@
 <script lang="ts">
   import { mesesHastaRecuperar } from '$lib/crisis';
-  import LandingNavBar from '$lib/components/landing/LandingNavBar.svelte';
-  import LandingFooter from '$lib/components/landing/LandingFooter.svelte';
-  import RelatedReading from '$lib/components/blog/RelatedReading.svelte';
-  import { goto } from '$app/navigation';
   import { page } from '$app/state';
-  import SeoHead from '$lib/components/seo/SeoHead.svelte';
-  import { pageOgImage } from '$lib/seo/og';
-  import { link } from '$lib/i18n/link';
-  import { absoluteUrl, localizePath } from '$lib/i18n/routing';
+  import MarcoHerramienta from '$lib/components/publico/MarcoHerramienta.svelte';
   import type { Locales } from '$lib/i18n/i18n-types';
 
   // El idioma sale de la URL (lo resuelve el layout del grupo), no del store
@@ -26,8 +19,7 @@
   );
 
   const t = $derived(lang === 'en' ? {
-    badge: 'Interactive Tool',
-    breadcrumb: { home: 'Home', tools: 'Tools', tool: 'Crash Simulator' },
+    miga: 'Crash Simulator',
     title: 'Stock Market Crash Simulator',
     subtitle: 'See what a historic crash would do to your portfolio today — and how long recovery would take if you keep contributing versus doing nothing.',
     panelTitle: '1. Your Scenario',
@@ -70,18 +62,11 @@
     q2P: 'Mathematically, yes — and the simulator above shows it. Contributions made during a drawdown buy at depressed prices, so every euro invested then buys more shares. That is exactly why the "with contributions" recovery is months or years shorter than the "without" one. The hard part is not the math but the behavior: automating your monthly contribution is the simplest way to make sure you actually do it when headlines are terrifying.',
     q3Title: 'How long does the stock market take to recover from a crash?',
     q3P: 'There is no fixed answer: historically it has ranged from a few months (2020) to several years (2000, 2008), and those figures are approximate and index-dependent. What you can control is the variables in this simulator — your contribution rate and your allocation. A portfolio you keep feeding recovers on your schedule, not only on the market\'s.',
-    otherToolsTitle: 'Other tools',
-    otherTools: [
-      { path: '/herramientas/calculadora-ter', label: 'TER Calculator' },
-      { path: '/herramientas/checklist-rebalanceo', label: 'Rebalancing Checklist' },
-      { path: '/herramientas/calculadora-precio-medio', label: 'Average Price Calculator' }
-    ],
     ctaTitle: 'Ready to prepare your portfolio before the next crash?',
     ctaDesc: 'Use CoreBalance\'s free calculator to set your target allocation and rebalance with new contributions — locally and 100% privately.',
     ctaBtn: 'Go to calculator'
   } : {
-    badge: 'Herramienta Interactiva',
-    breadcrumb: { home: 'Inicio', tools: 'Herramientas', tool: 'Simulador de Crisis' },
+    miga: 'Simulador de Crisis',
     title: 'Simulador de crisis bursátil',
     subtitle: 'Comprueba qué le haría a tu cartera un crash histórico hoy — y cuánto tardarías en recuperarte si sigues aportando frente a no hacer nada.',
     panelTitle: '1. Tu Escenario',
@@ -124,26 +109,18 @@
     q2P: 'Matemáticamente, sí — y el simulador de arriba lo demuestra. Las aportaciones hechas durante un drawdown compran a precios deprimidos, así que cada euro invertido entonces compra más participaciones. Justo por eso la recuperación "con aportaciones" es meses o años más corta que la de "sin aportaciones". Lo difícil no son las matemáticas sino la conducta: automatizar la aportación mensual es la forma más sencilla de asegurarte de que la haces cuando los titulares dan miedo.',
     q3Title: '¿Cuánto tarda la bolsa en recuperarse de un crash?',
     q3P: 'No hay una respuesta fija: históricamente ha oscilado entre unos meses (2020) y varios años (2000, 2008), y esas cifras son aproximadas y dependen del índice. Lo que sí controlas son las variables de este simulador — tu ritmo de aportación y tu asignación. Una cartera que sigues alimentando se recupera a tu ritmo, no solo al del mercado.',
-    otherToolsTitle: 'Otras herramientas',
-    otherTools: [
-      { path: '/herramientas/calculadora-ter', label: 'Calculadora de TER' },
-      { path: '/herramientas/checklist-rebalanceo', label: 'Checklist de rebalanceo' },
-      { path: '/herramientas/calculadora-precio-medio', label: 'Calculadora de precio medio' }
-    ],
     ctaTitle: '¿Listo para preparar tu cartera antes del próximo crash?',
     ctaDesc: 'Usa la calculadora gratuita de CoreBalance para fijar tu asignación objetivo y rebalancear con nuevas aportaciones — de forma local y 100% privada.',
     ctaBtn: 'Ir a la calculadora'
   });
 
-  const breadcrumbSchema = $derived({
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": t.breadcrumb.home, "item": absoluteUrl(localizePath('/', lang)) },
-      { "@type": "ListItem", "position": 2, "name": t.breadcrumb.tools, "item": absoluteUrl(localizePath('/herramientas', lang)) },
-      { "@type": "ListItem", "position": 3, "name": t.breadcrumb.tool, "item": absoluteUrl(page.url.pathname) }
-    ]
-  });
+  const secciones = $derived([
+    { heading: t.eduTitle, paragraphs: [t.eduP1, t.eduP2] },
+    { heading: t.historyTitle, paragraphs: [t.historyP], puntos: t.historyItems, nota: t.historyNote },
+    { heading: t.q1Title, paragraphs: [t.q1P] },
+    { heading: t.q2Title, paragraphs: [t.q2P] },
+    { heading: t.q3Title, paragraphs: [t.q3P] }
+  ]);
 
   // --- Estado del simulador (standalone: sin store del dashboard) ---
   let initialCapital = $state(10000);
@@ -183,590 +160,153 @@
   }
 </script>
 
-<SeoHead
-  title={metaTitle}
-  description={metaDesc}
-  path={page.url.pathname}
+<MarcoHerramienta
   {lang}
-  image={pageOgImage('crisis', lang)}
-  jsonLd={breadcrumbSchema}
-/>
-
-<div class="crisis-page">
-
-  <LandingNavBar onStart={() => goto($link('/'))} />
-
-  <main class="crisis-container">
-    <nav class="breadcrumb" aria-label="breadcrumb">
-      <a href={$link('/')}>{t.breadcrumb.home}</a>
-      <span class="breadcrumb-sep">›</span>
-      <a href={$link('/herramientas')}>{t.breadcrumb.tools}</a>
-      <span class="breadcrumb-sep">›</span>
-      <span aria-current="page">{t.breadcrumb.tool}</span>
-    </nav>
-    <header class="crisis-header">
-      <span class="category-badge">{t.badge}</span>
-      <h1 class="gradient-text">{t.title}</h1>
-      <p class="subtitle">{t.subtitle}</p>
-    </header>
-
-    <div class="calculator-grid">
-      <!-- PANEL IZQUIERDO: Configuración del escenario -->
-      <section class="left-panel card-glass">
-        <div class="panel-header">
-          <h2>{t.panelTitle}</h2>
+  og="crisis"
+  {metaTitle}
+  {metaDesc}
+  miga={t.miga}
+  titulo={t.title}
+  entradilla={t.subtitle}
+  {secciones}
+  cierre={{ titulo: t.ctaTitle, texto: t.ctaDesc, boton: t.ctaBtn }}
+  lecturas={data.relatedReading}
+>
+  <div class="calculadora">
+    <section class="panel">
+      <h2>{t.panelTitle}</h2>
+      <div class="casillas">
+        <div class="casilla">
+          <label for="initial-capital">{t.labelCapital}</label>
+          <input id="initial-capital" type="number" bind:value={initialCapital} min="0" step="500" />
         </div>
-
-        <div class="config-grid">
-          <div class="input-group">
-            <label for="initial-capital">{t.labelCapital}</label>
-            <input id="initial-capital" type="number" bind:value={initialCapital} min="0" step="500" />
-          </div>
-          <div class="input-group">
-            <label for="monthly-dca">{t.labelMonthly}</label>
-            <input id="monthly-dca" type="number" bind:value={monthlyDca} min="0" step="50" />
-          </div>
-          <div class="input-group">
-            <label for="annual-return">{t.labelReturn}</label>
-            <input id="annual-return" type="number" bind:value={annualReturn} min="0" max="20" step="0.5" />
-          </div>
+        <div class="casilla">
+          <label for="monthly-dca">{t.labelMonthly}</label>
+          <input id="monthly-dca" type="number" bind:value={monthlyDca} min="0" step="50" />
         </div>
-
-        <div class="scenario-block">
-          <p class="scenario-label">{t.scenariosTitle}</p>
-          <div class="presets">
-            {#each t.scenarios as scenario}
-              <button
-                class="preset-btn"
-                class:active={dropPercent === scenario.drop}
-                onclick={() => dropPercent = scenario.drop}
-              >
-                {scenario.name} (−{scenario.drop}%)
-              </button>
-            {/each}
-          </div>
-
-          {#each t.scenarios as scenario}
-            {#if dropPercent === scenario.drop}
-              <div class="scenario-detail">
-                <span class="detail-title">{scenario.name}</span>
-                <p class="detail-desc">{scenario.desc}</p>
-              </div>
-            {/if}
-          {/each}
+        <div class="casilla">
+          <label for="annual-return">{t.labelReturn}</label>
+          <input id="annual-return" type="number" bind:value={annualReturn} min="0" max="20" step="0.5" />
         </div>
+      </div>
 
-        <div class="input-group slider-group">
-          <div class="slider-header">
-            <label for="drop-range">{t.customLabel}</label>
-            <span class="drop-value">−{dropPercent}%</span>
-          </div>
-          <input id="drop-range" type="range" min="10" max="70" step="1" bind:value={dropPercent} />
-        </div>
-      </section>
-
-      <!-- PANEL DERECHO: Resultados -->
-      <section class="right-panel">
-        <div class="drop-result-card card-glass">
-          <h3>{t.resultTitle}</h3>
-          <p class="big-number">{fmt(capitalAfterDrop)} €</p>
-          <p class="card-desc loss-desc">{t.resultDesc(fmt(lossAmount))}</p>
-        </div>
-
-        <div class="recovery-card card-glass">
-          <div class="recovery-header">
-            <h3>{t.recoveryTitle}</h3>
-          </div>
-          <div class="recovery-breakdown">
-            <div class="breakdown-row">
-              <span>{t.rowNoDca}</span>
-              <span class="value-highlight">{fmtRecovery(stats.monthsNoDca)}</span>
-            </div>
-            <div class="breakdown-row">
-              <span>{t.rowWithDca(fmt(monthlyDca || 0))}</span>
-              <span class="value-recovery">{fmtRecovery(stats.monthsWithDca)}</span>
-            </div>
-            <div class="breakdown-row">
-              <span>{t.rowSaved}</span>
-              <span class="value-recovery">{stats.timeSaved === null ? '—' : t.months(stats.timeSaved)}</span>
-            </div>
-          </div>
-          <p class="recovery-note">{t.recoveryNote(fmt(initialCapital || 0))}</p>
-        </div>
-      </section>
-    </div>
-
-    <!-- Contenido educativo -->
-    <section class="edu-sections">
-      <h2>{t.eduTitle}</h2>
-      <p>{t.eduP1}</p>
-      <p>{t.eduP2}</p>
-
-      <h2>{t.historyTitle}</h2>
-      <p>{t.historyP}</p>
-      <ul>
-        {#each t.historyItems as item}
-          <li><strong>{item.strong}</strong> {item.text}</li>
+      <p class="rotulo">{t.scenariosTitle}</p>
+      <div class="escenarios">
+        {#each t.scenarios as scenario}
+          <button class="se-invierte" aria-pressed={dropPercent === scenario.drop} onclick={() => (dropPercent = scenario.drop)}>
+            {scenario.name} (−{scenario.drop}%)
+          </button>
         {/each}
-      </ul>
-      <p>{t.historyNote}</p>
+      </div>
 
-      <h2>{t.q1Title}</h2>
-      <p>{t.q1P}</p>
+      {#each t.scenarios as scenario}
+        {#if dropPercent === scenario.drop}
+          <p class="pista"><strong>{scenario.name}</strong> {scenario.desc}</p>
+        {/if}
+      {/each}
 
-      <h2>{t.q2Title}</h2>
-      <p>{t.q2P}</p>
-
-      <h2>{t.q3Title}</h2>
-      <p>{t.q3P}</p>
-    </section>
-
-    <!-- Enlaces cruzados a las demás herramientas -->
-    <aside class="other-tools">
-      <h2>{t.otherToolsTitle}</h2>
-      <ul>
-        {#each t.otherTools as tool}
-          <li><a href={$link(tool.path)}>{tool.label}</a></li>
-        {/each}
-      </ul>
-    </aside>
-
-    <!-- CTA final -->
-    <section class="crisis-cta">
-      <div class="cta-inner">
-        <h2>{t.ctaTitle}</h2>
-        <p>{t.ctaDesc}</p>
-        <!--
-          ⚠️ El botón decía «Ir a la calculadora» y llevaba a la portada. Es el mismo
-          defecto que se arregló en el índice de herramientas: el destino tiene que cumplir
-          lo que promete el botón, y la calculadora es el dashboard.
-
-          Y es un enlace de verdad, no un `goto()`, por lo mismo que allí: así lo ve un
-          rastreador. `/dashboard` no es ruta bilingüe, así que no pasa por `$link` —
-          `localizeInternalLink` devolvería el href intacto de todos modos.
-        -->
-        <a class="btn-primary" href="/dashboard">{t.ctaBtn}</a>
+      <div class="casilla caida">
+        <div>
+          <label for="drop-range">{t.customLabel}</label>
+          <span>−{dropPercent}%</span>
+        </div>
+        <input id="drop-range" type="range" min="10" max="70" step="1" bind:value={dropPercent} />
       </div>
     </section>
-  </main>
 
-  <RelatedReading items={data.relatedReading} {lang} />
+    <section class="resultado">
+      <h2>{t.resultTitle}</h2>
+      <p class="grande">{fmt(capitalAfterDrop)} €</p>
+      <p><strong>{t.resultDesc(fmt(lossAmount))}</strong></p>
 
-  <LandingFooter />
-</div>
+      <div class="parte">
+        <h2>{t.recoveryTitle}</h2>
+        <div class="desglose recovery-breakdown">
+          <div>
+            <span>{t.rowNoDca}</span>
+            <span>{fmtRecovery(stats.monthsNoDca)}</span>
+          </div>
+          <div>
+            <span>{t.rowWithDca(fmt(monthlyDca || 0))}</span>
+            <span class="value-recovery">{fmtRecovery(stats.monthsWithDca)}</span>
+          </div>
+          <div>
+            <span>{t.rowSaved}</span>
+            <span class="value-recovery">{stats.timeSaved === null ? '—' : t.months(stats.timeSaved)}</span>
+          </div>
+        </div>
+        <p class="suave nota">{t.recoveryNote(fmt(initialCapital || 0))}</p>
+      </div>
+    </section>
+  </div>
+</MarcoHerramienta>
 
 <style>
-  .crisis-page {
-    background: var(--bg-primary);
-    color: var(--text-primary);
-    min-height: 100vh;
-    position: relative;
-    overflow-x: hidden;
+  .rotulo {
+    margin: 2rem 0 0.75rem;
+    font-size: var(--texto-m);
+    font-weight: 600;
+    color: var(--text-secondary);
   }
 
-  .crisis-container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 140px 1.5rem 80px;
-  }
-
-  .crisis-header {
-    text-align: center;
-    margin-bottom: 4rem;
-  }
-
-  .category-badge {
-    font-size: var(--texto-s);
-    font-weight: 700;
-    text-transform: uppercase;
-    color: var(--accent-blue-ink);
-    background: rgba(59, 130, 246, 0.1);
-    padding: 0.35rem 0.85rem;
-    border-radius: var(--radio-full);
-    letter-spacing: 0.05em;
-    display: inline-block;
-    margin-bottom: 1.5rem;
-  }
-
-  .gradient-text {
-    font-size: var(--titulo-xl);
-    font-weight: 800;
-    line-height: 1.15;
-    margin-bottom: 1.5rem;
-    letter-spacing: -0.03em;
-    color: var(--text-primary);
-  }
-
-  @media (max-width: 768px) {
-    .gradient-text {
-      font-size: var(--titulo-l);
-    }
-  }
-
-  .subtitle {
-    color: var(--text-muted);
-    font-size: var(--texto-l);
-    max-width: 700px;
-    margin: 0 auto;
-    line-height: 1.6;
-  }
-
-  .calculator-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 2.5rem;
-    margin-bottom: 5rem;
-  }
-
-  @media (max-width: 900px) {
-    .calculator-grid {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
-  }
-
-  .card-glass {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radio-l);
-    padding: 2.5rem;
-  }
-
-  .panel-header {
+  .escenarios {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 2rem;
-  }
-
-  .panel-header h2 {
-    font-size: var(--texto-xl);
-    font-weight: 800;
-    margin: 0;
-  }
-
-  .input-group {
-    display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     gap: 0.5rem;
   }
 
-  .input-group label {
-    font-size: var(--texto-s);
-    font-weight: 600;
-    color: var(--text-muted);
-  }
-
-  .input-group input[type="number"] {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
+  .escenarios button {
+    padding: 0.7rem 1.1rem;
+    border: 1px solid var(--border-strong);
     border-radius: var(--radio-m);
-    padding: 0.75rem 1rem;
+    background: none;
     color: var(--text-primary);
-    font-size: var(--texto-base);
-    width: 100%;
-    outline: none;
-    transition: border-color 0.2s ease;
-  }
-
-  .input-group input[type="number"]:focus {
-    border-color: var(--accent-blue-ink);
-  }
-
-  .config-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 1.25rem;
-    margin-bottom: 2rem;
-  }
-
-  @media (max-width: 640px) {
-    .config-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .scenario-block {
-    margin-bottom: 2rem;
-  }
-
-  .scenario-label {
-    font-size: var(--texto-s);
-    font-weight: 600;
-    color: var(--text-muted);
-    margin: 0 0 0.75rem;
-  }
-
-  .presets {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.5rem;
-  }
-
-  @media (max-width: 640px) {
-    .presets {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .preset-btn {
-    background: var(--bg-card-hover);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radio-m);
-    padding: 0.6rem 0.4rem;
-    color: var(--text-muted);
-    font-size: var(--texto-s);
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .preset-btn:hover { background: rgba(255, 255, 255, 0.1); }
-
-  .preset-btn.active {
-    background: rgba(59, 130, 246, 0.2);
-    border-color: var(--accent-blue-ink);
-    color: var(--accent-blue-ink);
-  }
-
-  .scenario-detail {
-    background: rgba(59, 130, 246, 0.06);
-    border: 1px solid rgba(59, 130, 246, 0.15);
-    border-radius: var(--radio-m);
-    padding: 0.85rem 1rem;
-    margin-top: 0.85rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-
-  .detail-title {
     font-size: var(--texto-m);
     font-weight: 700;
-    color: var(--accent-blue-ink);
+    cursor: pointer;
   }
 
-  .detail-desc {
-    font-size: var(--texto-s);
-    line-height: 1.5;
-    color: var(--text-secondary);
-    margin: 0;
+  .escenarios button:hover {
+    background: var(--bg-card-hover);
   }
 
-  .slider-group { gap: 0.75rem; }
+  .escenarios button[aria-pressed='true'] {
+    border-color: var(--text-primary);
+    background: var(--text-primary);
+    color: var(--bg-primary);
+  }
 
-  .slider-header {
+  .pista strong {
+    color: var(--text-primary);
+  }
+
+  .caida {
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .caida div {
     display: flex;
+    align-items: baseline;
     justify-content: space-between;
-    align-items: center;
   }
 
-  .drop-value {
-    font-size: var(--texto-base);
-    font-weight: 800;
-    color: var(--state-negative);
+  .caida span {
+    font-size: var(--texto-l);
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
   }
 
-  input[type="range"] {
-    -webkit-appearance: none;
-    appearance: none;
+  input[type='range'] {
     width: 100%;
-    height: 4px;
-    background: var(--track);
-    border-radius: var(--radio-m);
-    outline: none;
+    height: 1.5rem;
+    accent-color: var(--accent-blue);
     touch-action: pan-y pinch-zoom;
   }
 
-  input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 16px;
-    height: 16px;
-    background: var(--accent-blue);
-    border-radius: 50%;
-    cursor: pointer;
-    border: 2px solid #05050a;
-    box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+  .nota {
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--tinta-suave);
+    font-size: var(--texto-m);
   }
-
-  .right-panel { display: flex; flex-direction: column; gap: 2rem; }
-
-  .drop-result-card {
-    text-align: center;
-    background: rgba(239, 68, 68, 0.06);
-    border-color: rgba(239, 68, 68, 0.15);
-  }
-
-  .drop-result-card h3 {
-    font-size: var(--texto-l);
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-top: 0;
-    margin-bottom: 0.5rem;
-  }
-
-  .big-number {
-    font-size: 4rem;
-    font-weight: 800;
-    margin: 0;
-    letter-spacing: -0.04em;
-    font-variant-numeric: tabular-nums;
-    color: var(--state-negative);
-  }
-
-  @media (max-width: 640px) {
-    .big-number { font-size: var(--titulo-xl); }
-  }
-
-  .card-desc { color: var(--text-muted); font-size: var(--texto-m); margin: 0.5rem 0 0; }
-
-  .loss-desc { color: var(--state-negative); font-weight: 600; font-variant-numeric: tabular-nums; }
-
-  .recovery-card {
-    background: rgba(16, 185, 129, 0.05);
-    border-color: rgba(16, 185, 129, 0.2);
-  }
-
-  .recovery-header h3 { font-size: var(--texto-xl); font-weight: 800; color: var(--text-primary); margin: 0 0 1.5rem; }
-
-  .recovery-breakdown { display: flex; flex-direction: column; gap: 0.75rem; border-top: 1px solid var(--border-subtle); padding-top: 1.25rem; }
-
-  .breakdown-row { display: flex; justify-content: space-between; gap: 1rem; font-size: var(--texto-m); color: var(--text-muted); }
-
-  .value-highlight { color: var(--text-primary); font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
-  .value-recovery { color: var(--accent-green-ink); font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
-
-  .recovery-note {
-    font-size: var(--texto-s);
-    color: var(--text-muted);
-    line-height: 1.5;
-    margin: 1.25rem 0 0;
-  }
-
-  /* Contenido educativo */
-  .edu-sections {
-    max-width: 760px;
-    margin: 0 auto 5rem;
-  }
-
-  .edu-sections h2 {
-    font-size: var(--titulo-s);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    margin: 2.5rem 0 1rem;
-  }
-
-  .edu-sections h2:first-child { margin-top: 0; }
-
-  .edu-sections p {
-    color: var(--text-secondary);
-    line-height: 1.7;
-    font-size: var(--texto-base);
-    margin: 0 0 1rem;
-  }
-
-  .edu-sections ul {
-    margin: 0 0 1rem;
-    padding-left: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .edu-sections li {
-    color: var(--text-secondary);
-    line-height: 1.7;
-    font-size: var(--texto-base);
-  }
-
-  .edu-sections strong { color: var(--text-primary); }
-
-  /* Otras herramientas */
-  .other-tools {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radio-l);
-    padding: 1.5rem 2rem;
-    margin: 0 auto 3rem;
-    max-width: 760px;
-  }
-  .other-tools h2 {
-    font-size: var(--texto-base);
-    font-weight: 800;
-    margin: 0 0 1rem;
-  }
-  .other-tools ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 1.75rem;
-  }
-  .other-tools a {
-    color: var(--accent-blue-ink);
-    text-decoration: none;
-    font-weight: 600;
-    font-size: var(--texto-base);
-    transition: color 0.2s ease;
-  }
-  .other-tools a:hover { color: var(--accent-blue-ink); text-decoration: underline; }
-
-  .crisis-cta {
-    background: rgba(139, 92, 246, 0.1);
-    border: 1px solid rgba(139, 92, 246, 0.2);
-    border-radius: var(--radio-l);
-    padding: 3.5rem 2rem;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .cta-inner { position: relative; z-index: 2; max-width: 600px; margin: 0 auto; }
-
-  .crisis-cta h2 { font-size: var(--titulo-m); font-weight: 800; margin-top: 0; margin-bottom: 1rem; letter-spacing: -0.02em; }
-
-  .crisis-cta p { color: var(--text-secondary); line-height: 1.6; margin-bottom: 2rem; font-size: var(--texto-base); }
-
-  /* Es un `<a>`, no un `<button>`: de ahí `inline-block` y quitar el subrayado. */
-  .btn-primary {
-    display: inline-block;
-    text-decoration: none;
-    background: var(--accent-blue);
-    color: var(--text-on-accent);
-    border: none;
-    padding: 0.85rem 2rem;
-    border-radius: var(--radio-m);
-    font-weight: 700;
-    font-size: var(--texto-base);
-    cursor: pointer;
-    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
-    transition: all 0.2s ease;
-  }
-
-  .btn-primary:hover { filter: brightness(1.1);box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35); }
-  .btn-primary:active { transform: scale(0.98); }
-
-  /* Breadcrumb */
-  .breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: var(--texto-s);
-    margin-bottom: 1.5rem;
-    flex-wrap: wrap;
-  }
-  .breadcrumb a {
-    color: var(--text-muted);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .breadcrumb a:hover { color: var(--text-primary); }
-  .breadcrumb-sep { color: var(--text-faint); }
-  .breadcrumb span[aria-current="page"] { color: var(--text-secondary); font-weight: 500; }
 </style>

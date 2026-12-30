@@ -1,6 +1,5 @@
 <script lang="ts">
 	import Logo from '$lib/components/Logo.svelte';
-  import { portfolio } from '$lib/stores/portfolio.svelte';
   import { ui } from '$lib/stores/ui.svelte';
   import { LL, locale } from '$lib/i18n/i18n-svelte';
   import { link } from '$lib/i18n/link';
@@ -93,7 +92,6 @@
       </div>
     </div>
 
-
     <div class="footer-bottom">
       <p>© {new Date().getFullYear()} CoreBalance. {$LL.footer.made_with()}</p>
       <div class="legal-notice">
@@ -105,66 +103,53 @@
 
 <style>
   .landing-footer {
-    padding: 80px 1.5rem 40px;
     background: var(--bg-primary);
-    border-top: 1px solid var(--border-subtle);
+    border-top: 2px solid var(--text-primary);
   }
 
   .container {
-    max-width: 1200px;
+    max-width: 1320px;
     margin: 0 auto;
+    padding: 3.5rem 1.5rem 2.5rem;
   }
 
   .footer-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 4rem;
-    margin-bottom: 4rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 1.5rem;
+    margin-bottom: 3rem;
   }
 
-  @media (min-width: 1024px) {
-    .brand-col {
-      grid-column: span 2;
-    }
+  .brand-col {
+    grid-column: 1 / -1;
   }
 
   .logo-group {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .logo-group :global(.logo) {
-    width: 32px;
-    height: 32px;
-  }
-
-  @media (min-width: 768px) {
-    .logo-group :global(.logo) {
-      width: 36px;
-      height: 36px;
-    }
+    margin-bottom: 1rem;
   }
 
   .brand-name {
     font-size: var(--texto-xl);
     font-weight: 800;
+    letter-spacing: -0.02em;
     color: var(--text-primary);
   }
 
   .brand-col p {
-    color: var(--text-muted);
+    max-width: 22rem;
+    margin: 0;
     line-height: 1.6;
-    max-width: 300px;
-    margin-bottom: 2rem;
+    color: var(--text-muted);
   }
 
   h3 {
-    color: var(--text-primary);
+    margin: 0 0 0.75rem;
+    font-size: var(--texto-m);
     font-weight: 700;
-    margin-bottom: 1.5rem;
-    font-size: var(--texto-base);
+    color: var(--text-primary);
   }
 
   ul {
@@ -173,56 +158,82 @@
     margin: 0;
   }
 
-  li {
-    margin-bottom: 0.75rem;
-  }
-
-  li a, .footer-btn {
-    color: var(--text-muted);
-    text-decoration: none;
-    font-size: var(--texto-m);
-    transition: color 0.2s ease;
-    background: transparent;
+  /* El alto va en el enlace y no en un margen: es lo que recibe el dedo. */
+  li a,
+  .footer-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0.25rem 0;
     border: none;
+    background: none;
+    font: inherit;
+    font-size: var(--texto-m);
+    line-height: 1.35;
+    text-align: left;
+    text-decoration: none;
+    color: var(--text-muted);
     cursor: pointer;
-    /* Medidos a 390 px: 16-18 px de alto. Un pie de página es casi todo enlaces y
-       es lo último que se toca en móvil, así que van con sitio para el dedo. */
-    display: inline-block;
-    padding: 0.45rem 0;
-    font-family: inherit;
-    display: inline;
   }
 
-  li a:hover, .footer-btn:hover {
-    color: var(--accent-blue-ink);
+  li a:hover,
+  .footer-btn:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
 
   .footer-bottom {
-    padding-top: 2rem;
-    border-top: 1px solid var(--border-subtle);
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-    text-align: center;
-  }
-
-  @media (min-width: 768px) {
-    .footer-bottom {
-      flex-direction: row;
-      justify-content: space-between;
-      text-align: left;
-    }
+    gap: 0.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-subtle);
+    font-size: var(--texto-s);
+    line-height: 1.6;
+    color: var(--text-faint);
   }
 
   .footer-bottom p {
-    color: var(--text-faint);
-    font-size: var(--texto-m);
     margin: 0;
   }
 
-  .legal-notice {
-    color: var(--text-faint);
-    font-size: var(--texto-s);
+  @media (min-width: 640px) {
+    .footer-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding: 4rem 2.5rem 2.5rem;
+    }
+
+    .footer-grid {
+      grid-template-columns: repeat(5, auto);
+      justify-content: space-between;
+      gap: 3rem 2rem;
+    }
+
+    li a,
+    .footer-btn {
+      min-height: 32px;
+    }
+
+    .footer-bottom {
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .footer-grid {
+      grid-template-columns: minmax(0, 17rem) repeat(5, auto);
+    }
+
+    .brand-col {
+      grid-column: auto;
+    }
   }
 </style>

@@ -25,22 +25,16 @@
 	let { valor, unidad, etiqueta, matiz, tono = 'neutro' }: Props = $props();
 </script>
 
-<div class="cifra tono-{tono}">
+<div class="dato tono-{tono}">
 	<p class="valor">{valor}{#if unidad}<span class="unidad">{unidad}</span>{/if}</p>
 	<p class="etiqueta">{etiqueta}</p>
 	{#if matiz}<p class="matiz">{matiz}</p>{/if}
 </div>
 
 <style>
-	.cifra {
-		padding: 1rem 1.1rem;
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-l);
-		background: var(--bg-card);
-		/* Nivel objeto. En claro la sombra es lo que despega la tarjeta de una página
-		   casi blanca, donde el borde cargaba solo; en oscuro `--card-shadow` es negro
-		   sobre casi negro y no se ve, que es lo correcto: ahí eleva el relleno. */
-		box-shadow: var(--card-shadow);
+	.dato {
+		padding-top: 0.9rem;
+		border-top: 2px solid var(--text-primary);
 	}
 	.valor {
 		margin: 0 0 0.3rem;

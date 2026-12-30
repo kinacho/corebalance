@@ -46,139 +46,83 @@ const LABEL = {
 	en: 'Portfolio rebalancing · corebalance.app'
 };
 
-
-
+/** El móvil de la portada, colgado del borde de arriba. Sobre el azul va en blanco y negro. */
+const MOVIL = (await readFile(join(ROOT, 'assets', 'movil.svg'), 'utf8')).replace(/\s+/g, ' ');
+const enUri = (svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
+const PAPEL = { fondo: '#f4f4f9', tinta: '#111118', apagado: '#5c5c73', movil: enUri(MOVIL) };
+const AZUL = {
+	fondo: '#1f4fd8',
+	tinta: '#ffffff',
+	apagado: '#ffffff',
+	movil: enUri(MOVIL.replace(/#1f4fd8|#d62f1f/g, '#ffffff'))
+};
 
 /** Tamaño de fuente adaptado al largo del título, para que quepa siempre. */
 function titleFontSize(title) {
-	if (title.length <= 45) return 68;
-	if (title.length <= 70) return 58;
-	if (title.length <= 95) return 50;
-	return 44;
+	if (title.length <= 45) return 104;
+	if (title.length <= 70) return 88;
+	if (title.length <= 95) return 76;
+	return 66;
 }
 
-function template({ title, label, kicker }) {
-	return {
-		type: 'div',
-		props: {
-			style: {
-				width: '100%',
-				height: '100%',
-				display: 'flex',
-				flexDirection: 'column',
-				justifyContent: 'space-between',
-				padding: '72px',
-				backgroundColor: '#05050a',
-				backgroundImage:
-					'radial-gradient(at 0% 0%, rgba(59,130,246,0.35) 0px, transparent 55%), radial-gradient(at 100% 100%, rgba(139,92,246,0.28) 0px, transparent 55%)',
-				fontFamily: 'Plus Jakarta Sans'
-			},
-			children: [
-				// Marca
-				{
-					type: 'div',
-					props: {
-						style: { display: 'flex', alignItems: 'center', gap: '18px' },
-						children: [
-							{
-								type: 'div',
-								props: {
-									style: {
-										width: '22px',
-										height: '22px',
-										borderRadius: '9999px',
-										backgroundImage: 'linear-gradient(135deg, #3b82f6 0%, #10b981 100%)'
-									}
-								}
-							},
-							{
-								type: 'div',
-								props: {
-									style: {
-										fontSize: '32px',
-										fontWeight: 800,
-										color: '#ffffff',
-										letterSpacing: '-0.02em'
-									},
-									children: 'CoreBalance'
-								}
-							}
-						]
-					}
-				},
-				// Antetítulo (sólo en las páginas fijas) + título
-				{
-					type: 'div',
-					props: {
-						style: { display: 'flex', flexDirection: 'column', gap: '20px' },
-						children: [
-							...(kicker
-								? [
-										{
-											type: 'div',
-											props: {
-												style: {
-													display: 'flex',
-													fontSize: '24px',
-													fontWeight: 700,
-													color: '#60a5fa',
-													textTransform: 'uppercase',
-													letterSpacing: '0.12em'
-												},
-												children: kicker
-											}
-										}
-									]
-								: []),
-							{
-								type: 'div',
-								props: {
-									style: {
-										display: 'flex',
-										fontSize: `${titleFontSize(title)}px`,
-										fontWeight: 800,
-										lineHeight: 1.18,
-										color: '#ffffff',
-										letterSpacing: '-0.03em',
-										maxWidth: '1000px'
-									},
-									children: title
-								}
-							}
-						]
-					}
-				},
-				// Pie
-				{
-					type: 'div',
-					props: {
-						style: {
-							display: 'flex',
-							alignItems: 'center',
-							gap: '16px',
-							fontSize: '26px',
-							fontWeight: 500,
-							color: 'rgba(160,160,200,0.85)'
-						},
-						children: [
-							{
-								type: 'div',
-								props: {
-									style: {
-										width: '48px',
-										height: '4px',
-										borderRadius: '9999px',
-										backgroundColor: '#3b82f6'
-									}
-								}
-							},
-							{ type: 'div', props: { children: label } }
-						]
-					}
+const caja = (style, children) => ({
+	type: 'div',
+	props: { style: { display: 'flex', ...style }, children }
+});
+
+/** Papel, un titular estrecho y negro y el móvil: lo mismo que se ve al abrir la portada. */
+function template({ title, label, kicker, azul = false }) {
+	const { fondo, tinta, apagado, movil } = azul ? AZUL : PAPEL;
+	return caja(
+		{
+			position: 'relative',
+			width: '100%',
+			height: '100%',
+			flexDirection: 'column',
+			justifyContent: 'space-between',
+			padding: '64px 72px 56px',
+			backgroundColor: fondo,
+			color: tinta,
+			fontFamily: 'Plus Jakarta Sans'
+		},
+		[
+			{
+				type: 'img',
+				props: {
+					src: movil,
+					width: 395,
+					height: 260,
+					style: { position: 'absolute', top: 0, right: 40 }
 				}
-			]
-		}
-	};
+			},
+			caja({ fontSize: '28px', fontWeight: 500, color: apagado }, kicker ?? 'Blog'),
+			caja({ flexDirection: 'column', gap: '40px' }, [
+				caja(
+					{
+						maxWidth: '960px',
+						fontFamily: 'Instrument Sans',
+						fontSize: `${titleFontSize(title)}px`,
+						fontWeight: 700,
+						lineHeight: 1,
+						letterSpacing: '-0.02em'
+					},
+					title
+				),
+				caja(
+					{
+						justifyContent: 'space-between',
+						paddingTop: '22px',
+						borderTop: `4px solid ${tinta}`,
+						fontSize: '26px'
+					},
+					[
+						caja({ fontWeight: 800, letterSpacing: '-0.02em' }, 'CoreBalance'),
+						caja({ fontWeight: 500, color: apagado }, label)
+					]
+				)
+			])
+		]
+	);
 }
 
 async function loadFonts() {
@@ -202,7 +146,14 @@ async function loadFonts() {
 		});
 	}
 
-	if (fonts.length === 0) {
+	fonts.push({
+		name: 'Instrument Sans',
+		data: await readFile(join(ROOT, 'assets', 'instrument-sans-estrecha-700.ttf')),
+		weight: 700,
+		style: 'normal'
+	});
+
+	if (fonts.length === 1) {
 		throw new Error(
 			`No se encontró ninguna fuente en ${FONT_DIR}. ¿Falta @fontsource/plus-jakarta-sans?`
 		);
@@ -286,7 +237,12 @@ async function main() {
 
 			await render(
 				outPath,
-				{ title: page.title[lang], kicker: page.kicker[lang], label: LABEL[lang] },
+				{
+					title: page.title[lang],
+					kicker: page.kicker[lang],
+					label: LABEL[lang],
+					azul: page.key.startsWith('curso')
+				},
 				fonts
 			);
 			generated++;

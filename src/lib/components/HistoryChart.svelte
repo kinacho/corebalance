@@ -914,10 +914,10 @@
 
 	.toggle-btn,
 	.range-btn {
-		border-radius: var(--radio-m);
+		border-radius: var(--radio-s);
 		font-size: var(--texto-xs);
 		font-weight: 700;
-		color: var(--text-faint);
+		color: var(--text-muted);
 		transition:
 			background 0.18s ease,
 			color 0.18s ease;
@@ -958,14 +958,10 @@
 		display: none;
 	}
 
-	.toggle-btn.active {
+	.toggle-btn.active,
+	.range-btn.active {
 		background: var(--text-primary);
 		color: var(--bg-primary);
-	}
-
-	.range-btn.active {
-		background: color-mix(in srgb, var(--text-primary) 10%, transparent);
-		color: var(--text-primary);
 	}
 
 	.legend {

@@ -165,7 +165,7 @@
 	{@html `<script type="application/ld+json">${datasetSchemaString}</script>`}
 </svelte:head>
 
-<figure class="backtest">
+<figure>
 	<figcaption>{t.caption}</figcaption>
 
 	<div class="table-scroll">
@@ -173,16 +173,16 @@
 			<thead>
 				<tr>
 					<th scope="col">{t.metric}</th>
-					<th scope="col">{t.never}</th>
-					<th scope="col" class="highlight">{t.annual}</th>
+					<th scope="col" class="numeric">{t.never}</th>
+					<th scope="col" class="numeric highlight">{t.annual}</th>
 				</tr>
 			</thead>
 			<tbody>
 				{#each t.rows as [label, a, b]}
 					<tr>
 						<th scope="row">{label}</th>
-						<td>{a}</td>
-						<td class="highlight">{b}</td>
+						<td class="numeric">{a}</td>
+						<td class="numeric highlight">{b}</td>
 					</tr>
 				{/each}
 			</tbody>
@@ -216,124 +216,104 @@
 </figure>
 
 <style>
-	.backtest {
-		margin: 2.5rem 0;
-		padding: 1.5rem;
-		border-radius: var(--radio-l);
-		border: 1px solid rgba(59, 130, 246, 0.22);
-		background: rgba(59, 130, 246, 0.06);
+	figure {
+		margin: 3rem 0;
+		padding-top: 1.25rem;
+		border-top: 3px solid var(--text-primary);
 	}
 
 	figcaption {
-		font-size: var(--texto-s);
+		margin-bottom: 1rem;
+		font-family: var(--fuente-titular);
+		font-stretch: 75%;
+		font-size: var(--titulo-s);
 		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
-		color: var(--accent-blue-ink);
-		margin-bottom: 1.25rem;
+		line-height: 1.1;
+		letter-spacing: -0.01em;
+		text-wrap: balance;
+		color: var(--text-primary);
 	}
 
 	.table-scroll {
 		overflow-x: auto;
-		-webkit-overflow-scrolling: touch;
 	}
 
 	table {
 		width: 100%;
 		border-collapse: collapse;
-		font-size: var(--texto-m);
-		min-width: 460px;
+		font-size: var(--texto-base);
+		line-height: 1.45;
+		color: var(--text-secondary);
+	}
+
+	th,
+	td {
+		padding: 0.7rem 0.75rem;
+		border-bottom: 1px solid var(--border-subtle);
+		text-align: left;
+		vertical-align: top;
+		font-weight: 400;
+	}
+
+	:is(th, td):first-child {
+		padding-left: 0;
+	}
+
+	:is(th, td):last-child {
+		padding-right: 0;
 	}
 
 	thead th {
-		text-align: left;
-		font-size: var(--texto-s);
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
-		color: var(--text-secondary);
-		padding: 0 0.75rem 0.6rem;
-		border-bottom: 1px solid var(--border-subtle);
+		border-bottom: 2px solid var(--text-primary);
+		vertical-align: bottom;
 		font-weight: 700;
-	}
-
-	tbody th {
-		text-align: left;
-		font-weight: 500;
-		color: var(--text-secondary);
-	}
-
-	tbody th,
-	tbody td {
-		padding: 0.6rem 0.75rem;
-		border-bottom: 1px solid var(--border-subtle);
-	}
-
-	tbody td {
 		color: var(--text-primary);
+	}
+
+	.numeric {
+		text-align: right;
 		font-variant-numeric: tabular-nums;
-		font-weight: 600;
 	}
 
 	.highlight {
-		background: rgba(59, 130, 246, 0.07);
+		font-weight: 700;
+		color: var(--text-primary);
 	}
 
-	tbody tr:last-child th,
-	tbody tr:last-child td {
-		border-bottom: none;
-	}
-
-	.reading {
-		margin-top: 1.5rem;
-		padding-top: 1.25rem;
-		border-top: 1px solid var(--border-subtle);
-	}
-
-	.reading h4 {
+	h4 {
+		margin: 1.75rem 0 0.4rem;
 		font-size: var(--texto-base);
 		font-weight: 700;
 		color: var(--text-primary);
-		margin: 0 0 0.5rem;
 	}
 
 	.reading p {
 		margin: 0;
 		font-size: var(--texto-base);
-		line-height: 1.7;
-		color: var(--text-secondary);
+		line-height: 1.65;
 	}
 
 	.method {
 		margin-top: 1.25rem;
 		font-size: var(--texto-m);
-	}
-
-	.method summary {
-		cursor: pointer;
-		color: var(--accent-violet-ink);
-		font-weight: 600;
-	}
-
-	.method ul {
-		margin: 0.75rem 0 0;
-		padding-left: 1.25rem;
-		display: flex;
-		flex-direction: column;
-		gap: 0.4rem;
-		color: var(--text-secondary);
 		line-height: 1.6;
 	}
 
-	.method code {
-		background: var(--bg-card-hover);
-		padding: 0.1rem 0.4rem;
-		border-radius: var(--radio-s);
-		font-size: var(--texto-s);
+	.method summary {
+		padding: 0.5rem 0;
+		font-weight: 700;
+		color: var(--text-primary);
+		cursor: pointer;
 	}
 
-	@media (max-width: 640px) {
-		.backtest {
-			padding: 1.15rem;
-		}
+	.method summary:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.25em;
+	}
+
+	.method ul {
+		margin: 0.5rem 0 0;
+		padding-left: 1.25rem;
+		overflow-wrap: anywhere;
 	}
 </style>

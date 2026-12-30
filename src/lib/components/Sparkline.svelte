@@ -13,7 +13,7 @@
 	 *
 	 * Pasando por el token, el valor lo resuelve el tema: `#34d399` en oscuro,
 	 * `#03714f` en claro (5,7:1). El color se inyecta como variable en el `<svg>` y
-	 * el CSS de abajo la aplica a `stroke` y a `stop-color`, que en CSS sí son
+	 * el CSS de abajo la aplica a `stroke` y a `fill`, que en CSS sí son
 	 * propiedades. `color` sigue aceptando una cadena para quien pase un tono
 	 * concreto.
 	 */
@@ -58,8 +58,6 @@
 				: 'var(--state-negative)'
 			: color
 	);
-	/** Id propio por instancia: dos degradados con el mismo id colisionan en el documento. */
-	const gradientId = `spark-${Math.random().toString(36).slice(2, 9)}`;
 </script>
 
 {#if geometry}
@@ -72,13 +70,7 @@
 		style="--spark: {sparkColor}"
 	>
 		{#if filled}
-			<defs>
-				<linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-					<stop offset="0%" stop-opacity="0.28" />
-					<stop offset="100%" stop-opacity="0" />
-				</linearGradient>
-			</defs>
-			<path class="area" d={geometry.area} fill="url(#{gradientId})" />
+			<path class="area" d={geometry.area} />
 		{/if}
 		<path
 			class="linea"
@@ -97,7 +89,7 @@
 	}
 
 	/*
-	 * `stroke` y `stop-color` como propiedades de CSS, no como atributos de
+	 * `stroke` y `fill` como propiedades de CSS, no como atributos de
 	 * presentación: es lo que permite que el valor sea un `var()` y por tanto que
 	 * lo resuelva el tema. Ver la nota de arriba.
 	 */
@@ -105,7 +97,8 @@
 		stroke: var(--spark);
 	}
 
-	.sparkline stop {
-		stop-color: var(--spark);
+	.sparkline .area {
+		fill: var(--spark);
+		opacity: 0.14;
 	}
 </style>

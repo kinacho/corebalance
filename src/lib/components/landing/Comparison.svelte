@@ -206,6 +206,44 @@
       display: none;
     }
 
+    /* Con el ancho mínimo, dos de las cuatro columnas quedaban fuera sin que nada lo dijera. */
+    table {
+      min-width: 0;
+    }
+
+    tr {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    th,
+    td {
+      padding: 0.75rem 0.6rem;
+      border-bottom: 0;
+      font-size: var(--texto-s);
+      line-height: 1.45;
+      hyphens: auto;
+      overflow-wrap: anywhere;
+    }
+
+    .active-col,
+    .active-col + th,
+    .active-col + td {
+      padding-inline: 0.6rem;
+    }
+
+    th:first-child {
+      display: none;
+    }
+
+    .feature-name {
+      grid-column: 1 / -1;
+      position: static;
+      padding: 1rem 0 0.4rem;
+      font-size: var(--texto-m);
+    }
+
     /* Y con sitio para el dedo: 18 px de alto no es un objetivo de toque. */
     .comparison-links a {
       padding: 0.35rem 0;

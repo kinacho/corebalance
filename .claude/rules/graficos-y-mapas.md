@@ -179,6 +179,20 @@ La portada tenía la estructura de cualquier portada: héroe, ventajas en tarjet
 - **Los titulares van en `--fuente-titular`**, estrecha y negra. Los bloques de color son `--bloque-azul` y `--bloque-rojo`, iguales en los dos temas y con su tinta `--bloque-tinta`. ⚠️ `contraste.mjs` mide esas tintas contra su bloque, no contra la página: están en su lista `TINTAS`.
 - ⚠️ **Un botón que cambia de fondo y de tinta al pasar por encima lleva `se-invierte`.** Con la transición general el fondo tardaba y la letra no: dos décimas de blanco sobre blanco, que encontró `a11y:vivo`.
 
+#### El mismo aspecto en toda la web (30-dic-2026)
+
+La portada y la respuesta del mes estrenaron diseño en la 1.26.0 y el resto siguió con el anterior. Lo encontró el autor mirando, no una prueba: el contraste estaba bien. Desde la 1.26.1 hay un solo repertorio y `src/lib/diseno.test.ts` vigila que el viejo no vuelva.
+
+- **Lo que separa son filetes, no cajas**: 3 px para abrir la página, 2 px entre secciones, 1 px entre filas. Una caja se reserva para lo que de verdad es un objeto: una tarjeta de activo, un modal, una casilla.
+- **Los titulares van en `--fuente-titular` a partir de `--texto-xl`**; por debajo, la letra normal en negrita. Sin mayúsculas ni insignias encima del título.
+- ⚠️ **La superficie invertida (`--papel`, `--tinta`) es la respuesta, y hay una por página**: el resultado de una calculadora, la columna de CoreBalance en una comparativa, «Qué hago ahora» en la app.
+- **Las acciones son píldoras.** En el sitio público la principal es negra (`pub-boton`) y en la app, azul; la secundaria lleva borde. Lo elegido en un selector se rellena con `--text-primary`. Un botón nunca va teñido: el tinte es para un aviso.
+- **Las piezas públicas están en `src/lib/components/publico/`**: `CabeceraPagina.svelte`, `Cierre.svelte`, `MarcoHerramienta.svelte`, `MarcoComparativa.svelte` y `TextoLegal.svelte`. Cada comparativa llevaba su copia de 469 líneas de CSS; una página nueva pone los textos y nada más. ⚠️ Los cursos no usan la cabecera: sus titulares van a su manera, por decisión del autor.
+- ⚠️ **Las clases de `layout.css` que pintan no se pueden repetir en un componente.** El CSS con ámbito no quita el global: las dos se suman.
+- ⚠️ **Tailwind quita las viñetas de todas las listas**, así que una lista de texto declara su `list-style`. En los artículos y en dos calculadoras no se veían.
+- **Los avisos de los artículos (`> [!TIP]`) los convierte `src/lib/remark-avisos.js`**, el primero de la cadena de `kit.config.js`. Sin él la marca sale escrita.
+- **Las tarjetas sociales** usan `assets/instrument-sans-estrecha-700.ttf`, porque `satori` no lee una fuente variable, y `assets/movil.svg`, que es el dibujo de la portada en claro. Si cambia uno de los dos en la web, hay que rehacer el fichero.
+
 #### El camino de vuelta (30-dic-2026)
 
 «Tu desviación, día a día» acababa en hoy. Ahora sigue, a trazos, hasta el día en que la cartera vuelve a su objetivo, y se elige por dónde: aportando cada mes o traspasando hoy.

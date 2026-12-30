@@ -43,18 +43,20 @@
 		</p>
 	</header>
 
-	<ul class="lista">
-		{#each data.cursos as c}
+	<ol class="lista">
+		{#each data.cursos as c, i (c.slug)}
 			<li>
 				<a href={`/cursos/${c.slug}`}>
-					<span class="nivel">{c.nivel}</span>
-					<h2>{c.titulo}</h2>
-					<p>{c.gancho}</p>
-					<span class="ir">Ver el curso →</span>
+					<span class="num" aria-hidden="true">{i + 1}</span>
+					<div>
+						<span class="nivel">{c.nivel}</span>
+						<h2>{c.titulo}</h2>
+						<p>{c.gancho}</p>
+					</div>
 				</a>
 			</li>
 		{/each}
-	</ul>
+	</ol>
 
 	<aside class="gratis">
 		<h2>{PROMESA_GRATIS.titulo}</h2>
@@ -71,26 +73,11 @@
 
 <style>
 	.cursos {
-		max-width: 900px;
+		display: grid;
+		gap: 3rem;
+		max-width: 1320px;
 		margin: 0 auto;
-		padding: 5.5rem 1.25rem 4rem;
-	}
-	/* La misma placa que la portada de la lección: es lo que hace que el índice, la
-	   ficha y la lección se sientan del mismo sitio. Ver `--surface-quiet`. */
-	header {
-		margin: 0 0 3rem;
-		padding: 2.5rem 1.75rem 2.25rem;
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-l);
-		background: var(--surface-quiet);
-	}
-	.eyebrow {
-		margin: 0 0 0.8rem;
-		font-size: var(--text-micro);
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--accent-green-ink);
+		padding: 7.5rem 1.5rem 5rem;
 	}
 	h1 {
 		margin: 0 0 1rem;
@@ -98,73 +85,58 @@
 		line-height: 1.1;
 		color: var(--text-primary);
 	}
+	.eyebrow {
+		margin: 0 0 0.8rem;
+		font-size: var(--texto-m);
+		color: var(--text-muted);
+	}
 	.intro {
-		/* El margen inferior lo lleva ahora la placa. */
 		margin: 0;
 		max-width: 60ch;
-		font-size: var(--texto-base);
-		line-height: 1.65;
-		color: var(--text-muted);
+		font-size: var(--texto-l);
+		line-height: 1.6;
+		color: var(--text-secondary);
 	}
 	.lista {
 		list-style: none;
-		margin: 0 0 3rem;
+		margin: 0;
 		padding: 0;
-		display: grid;
-		gap: 1rem;
 	}
-	/* Nivel objeto; ver `Cifra` y `.vecina` de la lección. */
 	.lista a {
-		display: block;
-		padding: 1.5rem;
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-l);
-		background: var(--bg-card);
-		box-shadow: var(--card-shadow);
-		text-decoration: none;
+		display: grid;
+		grid-template-columns: 3.5rem minmax(0, 1fr);
+		padding: 1.4rem 0;
+		border-top: 2px solid var(--text-primary);
 		color: var(--text-primary);
-		transition:
-			border-color 0.18s ease,
-			background 0.18s ease;
+		text-decoration: none;
 	}
-	.lista a:hover {
-		border-color: var(--border-strong);
-		background: var(--bg-card-hover);
+	.num {
+		font-size: var(--titulo-l);
+		line-height: 1;
+		font-variant-numeric: tabular-nums;
 	}
-	/* Sello y no una línea de texto más: es lo único que distingue una tarjeta de otra
-	   antes de leer el título, y el color de identidad por curso no cabía (ver
-	   `.claude/rules/cursos.md`, sección Color). */
 	.nivel {
-		display: inline-block;
-		padding: 0.25rem 0.6rem;
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-full);
-		background: var(--bg-card-hover);
-		font-size: var(--text-micro);
-		font-weight: 800;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--text-secondary);
+		font-size: var(--texto-m);
+		color: var(--text-muted);
 	}
 	.lista h2 {
-		margin: 0.5rem 0 0.6rem;
+		margin: 0.2rem 0 0.5rem;
 		font-size: var(--texto-xl);
 		line-height: 1.25;
+		text-decoration: underline transparent 1px;
+		text-underline-offset: 0.2em;
+	}
+	.lista a:hover h2 {
+		text-decoration-color: currentColor;
 	}
 	.lista p {
-		margin: 0 0 1rem;
+		margin: 0;
 		color: var(--text-muted);
 		line-height: 1.6;
 	}
-	.ir {
-		font-size: var(--texto-m);
-		font-weight: 700;
-		color: var(--accent-blue-ink);
-	}
 	.gratis {
-		padding: 1.25rem 1.4rem;
-		border: 1px dashed var(--border-subtle);
-		border-radius: var(--radio-m);
+		padding-top: 1rem;
+		border-top: 1px solid var(--border-subtle);
 		color: var(--text-muted);
 		font-size: var(--texto-m);
 	}
@@ -177,8 +149,23 @@
 		margin: 0 0 0.7rem;
 		padding-left: 1.1rem;
 		line-height: 1.7;
+		list-style: disc;
 	}
 	.gratis p {
 		margin: 0;
+	}
+
+	@media (min-width: 1024px) {
+		.cursos {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+			grid-template-rows: auto 1fr;
+			column-gap: 4rem;
+			align-items: start;
+			padding: 9rem 2.5rem 7rem;
+		}
+		.lista {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+		}
 	}
 </style>

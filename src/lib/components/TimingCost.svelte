@@ -105,6 +105,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.75rem;
+		margin-top: 1.5rem;
 	}
 
 	.card-head {
@@ -116,34 +117,22 @@
 	.title {
 		margin: 0;
 		font-size: var(--texto-m);
-		font-weight: 800;
+		font-weight: 700;
 		color: var(--text-primary);
 	}
 
 	.figures {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
-		gap: 0.6rem;
+		gap: 0.6rem 1.25rem;
 	}
 
 	.figure {
 		display: flex;
 		flex-direction: column;
 		gap: 0.2rem;
-		padding: 0.65rem 0.75rem;
-		border-radius: var(--radio-m);
-		background: var(--bg-card);
-		border: 1px solid var(--border-subtle);
-	}
-
-	.figure.delta.cost {
-		background: rgba(244, 63, 94, 0.1);
-		border-color: rgba(244, 63, 94, 0.28);
-	}
-
-	.figure.delta.gain {
-		background: rgba(52, 211, 153, 0.1);
-		border-color: rgba(52, 211, 153, 0.28);
+		padding-top: 0.6rem;
+		border-top: 1px solid var(--border-subtle);
 	}
 
 	.figure-label {
@@ -160,8 +149,10 @@
 		color: var(--text-primary);
 	}
 
-	.figure-value.positive { color: var(--state-positive); }
-	.figure-value.negative { color: var(--state-negative); }
+	.figure-value.positive,
+	.gain .figure-value { color: var(--state-positive); }
+	.figure-value.negative,
+	.cost .figure-value { color: var(--state-negative); }
 
 	.explainer {
 		margin: 0;
@@ -169,7 +160,6 @@
 		line-height: 1.5;
 		color: var(--text-primary);
 	}
-
 
 	.footnote {
 		margin: 0;

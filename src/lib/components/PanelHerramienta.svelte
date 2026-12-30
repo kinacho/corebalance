@@ -162,20 +162,14 @@
 
 	.panel-icon {
 		grid-area: icono;
-		width: 40px;
-		height: 40px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		background: var(--bg-card-hover);
-		border-radius: var(--radio-m);
-		color: var(--accent-blue-ink);
+		color: var(--text-primary);
 	}
 
 	/* Un icono sin tamaño propio se estira a la caja que le toque. Ya pasó una vez. */
 	.panel-icon :global(svg) {
-		width: 20px;
-		height: 20px;
+		display: block;
+		width: 24px;
+		height: 24px;
 	}
 
 	.panel-text {

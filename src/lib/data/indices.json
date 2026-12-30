@@ -92,6 +92,7 @@
       "assetClass": "equity",
       "priceProxy": { "ticker": "IWDA.AS", "currency": "EUR" },
       "coverage": "Grandes y medianas empresas de mercados desarrollados",
+      "coverageEn": "Large and mid-sized companies in developed markets",
       "regionsConfidence": "factsheet",
       "sectorsConfidence": "factsheet",
       "holdingsSource": "IWDA.AS",
@@ -136,6 +137,7 @@
       "assetClass": "equity",
       "priceProxy": { "ticker": "VWCE.DE", "currency": "EUR" },
       "coverage": "Desarrollados y emergentes, grandes y medianas",
+      "coverageEn": "Developed and emerging markets, large and mid-sized companies",
       "regionsConfidence": "derived",
       "sectorsConfidence": "derived",
       "holdingsSource": "VWCE.DE",
@@ -180,6 +182,7 @@
       "assetClass": "equity",
       "priceProxy": { "ticker": "CSPX.AS", "currency": "EUR" },
       "coverage": "Las 500 mayores empresas cotizadas de EEUU",
+      "coverageEn": "The 500 largest listed companies in the US",
       "regionsConfidence": "factsheet",
       "sectorsConfidence": "factsheet",
       "holdingsSource": "CSPX.AS",
@@ -223,6 +226,7 @@
       "name": "Nasdaq 100",
       "assetClass": "equity",
       "coverage": "Las 100 mayores no financieras del Nasdaq",
+      "coverageEn": "The 100 largest non-financial companies on the Nasdaq",
       "regionsConfidence": "estimate",
       "sectorsConfidence": "estimate",
       "holdingsSource": "CNDX.AS",
@@ -267,6 +271,7 @@
       "assetClass": "equity",
       "priceProxy": { "ticker": "EMIM.AS", "currency": "EUR" },
       "coverage": "Mercados emergentes",
+      "coverageEn": "Emerging markets",
       "regionsConfidence": "derived",
       "sectorsConfidence": "estimate",
       "holdingsSource": "EMIM.AS",
@@ -310,6 +315,7 @@
       "name": "MSCI Europe",
       "assetClass": "equity",
       "coverage": "Mercados desarrollados europeos",
+      "coverageEn": "Developed European markets",
       "regionsConfidence": "estimate",
       "sectorsConfidence": "estimate",
       "holdingsSource": "IMEU.AS",
@@ -354,6 +360,7 @@
       "name": "MSCI Japan",
       "assetClass": "equity",
       "coverage": "Mercado desarrollado japonés",
+      "coverageEn": "Japan, a developed market",
       "regionsConfidence": "factsheet",
       "sectorsConfidence": "estimate",
       "holdingsSource": "IJPN.L",
@@ -399,6 +406,7 @@
       "assetClass": "equity",
       "priceProxy": { "ticker": "IUSN.DE", "currency": "EUR" },
       "coverage": "Pequeñas empresas de mercados desarrollados",
+      "coverageEn": "Small companies in developed markets",
       "regionsConfidence": "estimate",
       "sectorsConfidence": "estimate",
       "regions": {
@@ -430,6 +438,7 @@
       "name": "IBEX 35",
       "assetClass": "equity",
       "coverage": "Las 35 mayores cotizadas españolas",
+      "coverageEn": "The 35 largest listed companies in Spain",
       "regionsConfidence": "factsheet",
       "sectorsConfidence": "estimate",
       "holdingsSource": "LYXIB.MC",
@@ -474,6 +483,7 @@
       "name": "Bloomberg Global Aggregate",
       "assetClass": "bond",
       "coverage": "Renta fija global con grado de inversión",
+      "coverageEn": "Global investment-grade bonds",
       "regionsConfidence": "estimate",
       "sectorsConfidence": "factsheet",
       "regions": {
@@ -491,8 +501,10 @@
     },
     "euro-govt-bond": {
       "name": "Deuda pública de la zona euro",
+      "nameEn": "Eurozone government bonds",
       "assetClass": "bond",
       "coverage": "Bonos soberanos denominados en euros",
+      "coverageEn": "Sovereign bonds denominated in euros",
       "regionsConfidence": "factsheet",
       "sectorsConfidence": "factsheet",
       "regions": {
@@ -515,105 +527,120 @@
       "b": "sp500",
       "sharedWeightOfA": 72.5,
       "sharedWeightOfB": 97,
-      "note": "El S&P 500 es prácticamente toda la parte estadounidense del MSCI World."
+      "note": "El S&P 500 es prácticamente toda la parte estadounidense del MSCI World.",
+      "noteEn": "The S&P 500 is practically the whole US part of the MSCI World."
     },
     {
       "a": "msci-world",
       "b": "nasdaq-100",
       "sharedWeightOfA": 30,
       "sharedWeightOfB": 95,
-      "note": "El Nasdaq 100 son las mayores tecnológicas, que ya pesan casi un tercio del MSCI World."
+      "note": "El Nasdaq 100 son las mayores tecnológicas, que ya pesan casi un tercio del MSCI World.",
+      "noteEn": "The Nasdaq 100 is the biggest tech companies, which already make up almost a third of the MSCI World."
     },
     {
       "a": "ftse-all-world",
       "b": "sp500",
       "sharedWeightOfA": 64.5,
       "sharedWeightOfB": 97,
-      "note": "El S&P 500 está contenido en la parte estadounidense del All-World."
+      "note": "El S&P 500 está contenido en la parte estadounidense del All-World.",
+      "noteEn": "The S&P 500 is contained in the US part of the All-World."
     },
     {
       "a": "ftse-all-world",
       "b": "nasdaq-100",
       "sharedWeightOfA": 27,
       "sharedWeightOfB": 95,
-      "note": "Las mayores tecnológicas estadounidenses ya van dentro del All-World."
+      "note": "Las mayores tecnológicas estadounidenses ya van dentro del All-World.",
+      "noteEn": "The biggest US tech companies are already inside the All-World."
     },
     {
       "a": "ftse-all-world",
       "b": "msci-world",
       "sharedWeightOfA": 88.9,
       "sharedWeightOfB": 99,
-      "note": "El All-World es el MSCI World más emergentes: casi todo el World está dentro."
+      "note": "El All-World es el MSCI World más emergentes: casi todo el World está dentro.",
+      "noteEn": "The All-World is the MSCI World plus emerging markets: almost all of the World is inside it."
     },
     {
       "a": "ftse-all-world",
       "b": "msci-emerging",
       "sharedWeightOfA": 11.1,
       "sharedWeightOfB": 95,
-      "note": "El All-World ya incluye emergentes; añadirlos aparte solo sobrepondera."
+      "note": "El All-World ya incluye emergentes; añadirlos aparte solo sobrepondera.",
+      "noteEn": "The All-World already includes emerging markets; adding them separately only overweights them."
     },
     {
       "a": "ftse-all-world",
       "b": "msci-europe",
       "sharedWeightOfA": 14.1,
       "sharedWeightOfB": 90,
-      "note": "Europa desarrollada ya va dentro del All-World."
+      "note": "Europa desarrollada ya va dentro del All-World.",
+      "noteEn": "Developed Europe is already inside the All-World."
     },
     {
       "a": "ftse-all-world",
       "b": "msci-japan",
       "sharedWeightOfA": 4.9,
       "sharedWeightOfB": 95,
-      "note": "Japón ya va dentro del All-World."
+      "note": "Japón ya va dentro del All-World.",
+      "noteEn": "Japan is already inside the All-World."
     },
     {
       "a": "msci-world",
       "b": "msci-europe",
       "sharedWeightOfA": 15.9,
       "sharedWeightOfB": 90,
-      "note": "Europa desarrollada ya va dentro del MSCI World."
+      "note": "Europa desarrollada ya va dentro del MSCI World.",
+      "noteEn": "Developed Europe is already inside the MSCI World."
     },
     {
       "a": "msci-world",
       "b": "msci-japan",
       "sharedWeightOfA": 5.5,
       "sharedWeightOfB": 95,
-      "note": "Japón ya va dentro del MSCI World."
+      "note": "Japón ya va dentro del MSCI World.",
+      "noteEn": "Japan is already inside the MSCI World."
     },
     {
       "a": "sp500",
       "b": "nasdaq-100",
       "sharedWeightOfA": 45,
       "sharedWeightOfB": 90,
-      "note": "Casi todo el Nasdaq 100 está dentro del S&P 500."
+      "note": "Casi todo el Nasdaq 100 está dentro del S&P 500.",
+      "noteEn": "Almost all of the Nasdaq 100 is inside the S&P 500."
     },
     {
       "a": "msci-europe",
       "b": "ibex-35",
       "sharedWeightOfA": 4,
       "sharedWeightOfB": 85,
-      "note": "Las grandes españolas ya van dentro del MSCI Europe."
+      "note": "Las grandes españolas ya van dentro del MSCI Europe.",
+      "noteEn": "The big Spanish companies are already inside the MSCI Europe."
     },
     {
       "a": "global-agg-bond",
       "b": "euro-govt-bond",
       "sharedWeightOfA": 17,
       "sharedWeightOfB": 88,
-      "note": "La deuda pública de la zona euro ya va dentro del agregado global: tenerla aparte concentra en gobiernos europeos, no diversifica."
+      "note": "La deuda pública de la zona euro ya va dentro del agregado global: tenerla aparte concentra en gobiernos europeos, no diversifica.",
+      "noteEn": "Eurozone government debt is already inside the global aggregate: holding it separately concentrates you in European governments, it does not diversify."
     },
     {
       "a": "msci-world",
       "b": "ibex-35",
       "sharedWeightOfA": 0.7,
       "sharedWeightOfB": 80,
-      "note": "Las grandes españolas ya van dentro del MSCI World, aunque pesen muy poco."
+      "note": "Las grandes españolas ya van dentro del MSCI World, aunque pesen muy poco.",
+      "noteEn": "The big Spanish companies are already inside the MSCI World, even if they weigh very little."
     },
     {
       "a": "ftse-all-world",
       "b": "ibex-35",
       "sharedWeightOfA": 0.6,
       "sharedWeightOfB": 80,
-      "note": "Las grandes españolas ya van dentro del All-World, aunque pesen muy poco."
+      "note": "Las grandes españolas ya van dentro del All-World, aunque pesen muy poco.",
+      "noteEn": "The big Spanish companies are already inside the All-World, even if they weigh very little."
     }
   ]
 }

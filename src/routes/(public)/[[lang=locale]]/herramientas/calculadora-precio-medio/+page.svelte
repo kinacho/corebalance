@@ -1,13 +1,6 @@
 <script lang="ts">
-  import LandingNavBar from '$lib/components/landing/LandingNavBar.svelte';
-  import LandingFooter from '$lib/components/landing/LandingFooter.svelte';
-  import RelatedReading from '$lib/components/blog/RelatedReading.svelte';
-  import { goto } from '$app/navigation';
   import { page } from '$app/state';
-  import SeoHead from '$lib/components/seo/SeoHead.svelte';
-  import { pageOgImage } from '$lib/seo/og';
-  import { link } from '$lib/i18n/link';
-  import { absoluteUrl, localizePath } from '$lib/i18n/routing';
+  import MarcoHerramienta from '$lib/components/publico/MarcoHerramienta.svelte';
   import type { Locales } from '$lib/i18n/i18n-types';
 
   // El idioma sale de la URL (lo resuelve el layout del grupo), no del store
@@ -25,8 +18,7 @@
   );
 
   const t = $derived(lang === 'en' ? {
-    badge: 'Interactive Tool',
-    breadcrumb: { home: 'Home', tools: 'Tools', tool: 'Average Price Calculator' },
+    miga: 'Average Price Calculator',
     title: 'Average Purchase Price Calculator',
     subtitle: 'Add your buys, sells and dividends and see live your weighted average cost, total cost basis and unrealized P&L — the same ledger accounting CoreBalance uses.',
     panelTitle: '1. Your Transactions',
@@ -83,18 +75,11 @@
         ]
       }
     ],
-    otherToolsTitle: 'Other tools',
-    otherTools: [
-      { path: '/herramientas/calculadora-ter', label: 'TER Calculator' },
-      { path: '/herramientas/checklist-rebalanceo', label: 'Rebalancing Checklist' },
-      { path: '/herramientas/simulador-crisis', label: 'Crash Simulator' }
-    ],
     ctaTitle: 'Put your transaction ledger on autopilot',
     ctaDesc: 'In CoreBalance the transaction ledger does all of this automatically — average price, cost basis and P&L updated with every buy, sell or dividend — and you can import your broker\'s CSV in seconds. Free, local and 100% private.',
     ctaBtn: 'Open the dashboard'
   } : {
-    badge: 'Herramienta Interactiva',
-    breadcrumb: { home: 'Inicio', tools: 'Herramientas', tool: 'Calculadora Precio Medio' },
+    miga: 'Calculadora Precio Medio',
     title: 'Calculadora de precio medio de compra',
     subtitle: 'Añade tus compras, ventas y dividendos y ve en vivo tu precio medio ponderado, tu coste total y tu P&L latente — con la misma contabilidad de libro que usa CoreBalance.',
     panelTitle: '1. Tus Transacciones',
@@ -151,38 +136,9 @@
         ]
       }
     ],
-    otherToolsTitle: 'Otras herramientas',
-    otherTools: [
-      { path: '/herramientas/calculadora-ter', label: 'Calculadora de TER' },
-      { path: '/herramientas/checklist-rebalanceo', label: 'Checklist de rebalanceo' },
-      { path: '/herramientas/simulador-crisis', label: 'Simulador de crisis' }
-    ],
     ctaTitle: 'Pon tu libro de transacciones en piloto automático',
     ctaDesc: 'En CoreBalance el libro de transacciones hace todo esto automáticamente — precio medio, coste base y P&L actualizados con cada compra, venta o dividendo — y puedes importar el CSV de tu bróker en segundos. Gratis, local y 100% privado.',
     ctaBtn: 'Abrir el dashboard'
-  });
-
-  const breadcrumbSchema = $derived({
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": t.breadcrumb.home, "item": absoluteUrl(localizePath('/', lang)) },
-      { "@type": "ListItem", "position": 2, "name": t.breadcrumb.tools, "item": absoluteUrl(localizePath('/herramientas', lang)) },
-      { "@type": "ListItem", "position": 3, "name": t.breadcrumb.tool, "item": absoluteUrl(page.url.pathname) }
-    ]
-  });
-
-  // FAQPage con los encabezados que son pregunta, con su respuesta directa.
-  const faqSchema = $derived({
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": t.sections
-      .filter((s) => s.heading.endsWith('?'))
-      .map((s) => ({
-        "@type": "Question",
-        "name": s.heading,
-        "acceptedAnswer": { "@type": "Answer", "text": s.paragraphs[0] }
-      }))
   });
 
   type TxType = 'buy' | 'sell' | 'dividend';
@@ -261,546 +217,150 @@
     v.toLocaleString(numLocale, { maximumFractionDigits: 4 }));
 </script>
 
-<SeoHead
-  title={metaTitle}
-  description={metaDesc}
-  path={page.url.pathname}
+<MarcoHerramienta
   {lang}
-  image={pageOgImage('precio-medio', lang)}
-  jsonLd={[breadcrumbSchema, faqSchema]}
-/>
+  og="precio-medio"
+  {metaTitle}
+  {metaDesc}
+  miga={t.miga}
+  titulo={t.title}
+  entradilla={t.subtitle}
+  secciones={t.sections}
+  esquemaPreguntas
+  cierre={{ titulo: t.ctaTitle, texto: t.ctaDesc, boton: t.ctaBtn }}
+  lecturas={data.relatedReading}
+>
+  <div class="calculadora">
+    <section class="panel">
+      <div class="panel-cabeza">
+        <h2>{t.panelTitle}</h2>
+        <button class="anadir" onclick={addRow}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+          {t.addRow}
+        </button>
+      </div>
 
-<div class="avg-page">
-
-  <LandingNavBar onStart={() => goto($link('/'))} />
-
-  <main class="avg-container">
-    <nav class="breadcrumb" aria-label="breadcrumb">
-      <a href={$link('/')}>{t.breadcrumb.home}</a>
-      <span class="breadcrumb-sep">›</span>
-      <a href={$link('/herramientas')}>{t.breadcrumb.tools}</a>
-      <span class="breadcrumb-sep">›</span>
-      <span aria-current="page">{t.breadcrumb.tool}</span>
-    </nav>
-    <header class="avg-header">
-      <span class="category-badge">{t.badge}</span>
-      <h1 class="gradient-text">{t.title}</h1>
-      <p class="subtitle">{t.subtitle}</p>
-    </header>
-
-    <div class="calculator-grid">
-      <!-- PANEL IZQUIERDO: Libro de transacciones -->
-      <section class="left-panel card-glass">
-        <div class="panel-header">
-          <h2>{t.panelTitle}</h2>
-          <button class="btn-add" onclick={addRow}>
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-              <line x1="12" y1="5" x2="12" y2="19"></line>
-              <line x1="5" y1="12" x2="19" y2="12"></line>
+      {#each rows as row, index}
+        <div class="fila">
+          <div class="casilla">
+            <label for="tx-type-{index}">{t.labelType}</label>
+            <select id="tx-type-{index}" bind:value={row.type}>
+              <option value="buy">{t.typeBuy}</option>
+              <option value="sell">{t.typeSell}</option>
+              <option value="dividend">{t.typeDividend}</option>
+            </select>
+          </div>
+          <div class="casilla">
+            <label for="tx-shares-{index}">{t.labelShares}</label>
+            <input id="tx-shares-{index}" type="number" bind:value={row.shares} min="0" step="any" />
+          </div>
+          <div class="casilla precio">
+            <label for="tx-price-{index}">{t.labelPrice}</label>
+            <input id="tx-price-{index}" type="number" bind:value={row.price} min="0" step="any" />
+          </div>
+          <div class="casilla">
+            <label for="tx-fees-{index}">{t.labelFees}</label>
+            <input id="tx-fees-{index}" type="number" bind:value={row.fees} min="0" step="any" />
+          </div>
+          <button class="quitar" aria-label={t.deleteLabel} onclick={() => removeRow(index)}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
             </svg>
-            {t.addRow}
           </button>
         </div>
-
-        <div class="tx-list">
-          {#each rows as row, index}
-            <div class="tx-row">
-              <div class="input-group type-col">
-                <label for="tx-type-{index}">{t.labelType}</label>
-                <select id="tx-type-{index}" bind:value={row.type}>
-                  <option value="buy">{t.typeBuy}</option>
-                  <option value="sell">{t.typeSell}</option>
-                  <option value="dividend">{t.typeDividend}</option>
-                </select>
-              </div>
-              <div class="input-group num-col">
-                <label for="tx-shares-{index}">{t.labelShares}</label>
-                <input id="tx-shares-{index}" type="number" bind:value={row.shares} min="0" step="any" />
-              </div>
-              <div class="input-group num-col">
-                <label for="tx-price-{index}">{t.labelPrice}</label>
-                <input id="tx-price-{index}" type="number" bind:value={row.price} min="0" step="any" />
-              </div>
-              <div class="input-group num-col">
-                <label for="tx-fees-{index}">{t.labelFees}</label>
-                <input id="tx-fees-{index}" type="number" bind:value={row.fees} min="0" step="any" />
-              </div>
-              <button class="btn-delete" aria-label={t.deleteLabel} onclick={() => removeRow(index)}>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="3 6 5 6 21 6"></polyline>
-                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-                </svg>
-              </button>
-            </div>
-          {/each}
-        </div>
-
-        {#if position.oversell}
-          <div class="validation-warning">
-            <svg class="warning-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-              <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
-            </svg>
-            {t.oversellWarning}
-          </div>
-        {/if}
-
-        <p class="panel-hint">{t.orderHint}</p>
-        <p class="panel-hint">{t.divHint}</p>
-      </section>
-
-      <!-- PANEL DERECHO: Posición y P&L -->
-      <section class="right-panel">
-        <div class="avg-result-card card-glass">
-          <h3>{t.avgResultTitle}</h3>
-          <p class="big-number metric-value">{fmtPrice(position.avgCost)} €</p>
-          <p class="card-desc">{t.avgResultDesc}</p>
-        </div>
-
-        <div class="position-card card-glass">
-          <h2>{t.resultsTitle}</h2>
-          <div class="breakdown-rows">
-            <div class="breakdown-row">
-              <span>{t.labelTotalShares}</span>
-              <span class="value-highlight metric-value">{fmtShares(position.shares)}</span>
-            </div>
-            <div class="breakdown-row">
-              <span>{t.labelTotalCost}</span>
-              <span class="value-highlight metric-value">{fmtMoney(position.totalCost)} €</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="pnl-card card-glass">
-          <h2>{t.pnlTitle}</h2>
-          <div class="input-group">
-            <label for="current-price">{t.labelCurrentPrice}</label>
-            <input id="current-price" type="number" bind:value={currentPrice} min="0" step="any" />
-          </div>
-          {#if pnl}
-            <div class="breakdown-rows pnl-rows">
-              <div class="breakdown-row">
-                <span>{t.rowMarketValue}</span>
-                <span class="value-highlight metric-value">{fmtMoney(pnl.marketValue)} €</span>
-              </div>
-              <div class="breakdown-row">
-                <span>{t.rowPnlAbs}</span>
-                <span class="metric-value" class:pnl-positive={pnl.abs >= 0} class:pnl-negative={pnl.abs < 0}>
-                  {pnl.abs >= 0 ? '+' : ''}{fmtMoney(pnl.abs)} €
-                </span>
-              </div>
-              {#if pnl.pct !== null}
-                <div class="breakdown-row">
-                  <span>{t.rowPnlPct}</span>
-                  <span class="metric-value" class:pnl-positive={pnl.pct >= 0} class:pnl-negative={pnl.pct < 0}>
-                    {pnl.pct >= 0 ? '+' : ''}{pnl.pct.toLocaleString(numLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%
-                  </span>
-                </div>
-              {/if}
-            </div>
-          {:else}
-            <p class="card-desc pnl-placeholder">{t.pnlPlaceholder}</p>
-          {/if}
-        </div>
-      </section>
-    </div>
-
-    <!-- CONTENIDO EDUCATIVO -->
-    <section class="edu-content">
-      {#each t.sections as section}
-        <article class="edu-section">
-          <h2>{section.heading}</h2>
-          {#each section.paragraphs as paragraph}
-            <p>{paragraph}</p>
-          {/each}
-        </article>
       {/each}
+
+      {#if position.oversell}
+        <p class="aviso">{t.oversellWarning}</p>
+      {/if}
+
+      <p class="pista">{t.orderHint}</p>
+      <p class="pista">{t.divHint}</p>
     </section>
 
-    <!-- Enlaces cruzados a las demás herramientas -->
-    <aside class="other-tools">
-      <h2>{t.otherToolsTitle}</h2>
-      <ul>
-        {#each t.otherTools as tool}
-          <li><a href={$link(tool.path)}>{tool.label}</a></li>
-        {/each}
-      </ul>
-    </aside>
+    <section class="resultado">
+      <h2>{t.avgResultTitle}</h2>
+      <p class="grande">{fmtPrice(position.avgCost)} €</p>
+      <p class="suave">{t.avgResultDesc}</p>
 
-    <!-- CTA final -->
-    <section class="avg-cta">
-      <div class="cta-inner">
-        <h2>{t.ctaTitle}</h2>
-        <p>{t.ctaDesc}</p>
-        <button class="btn-primary" onclick={() => goto($link('/dashboard'))}>{t.ctaBtn}</button>
+      <div class="parte">
+        <h2>{t.resultsTitle}</h2>
+        <div class="desglose">
+          <div>
+            <span>{t.labelTotalShares}</span>
+            <span>{fmtShares(position.shares)}</span>
+          </div>
+          <div>
+            <span>{t.labelTotalCost}</span>
+            <span>{fmtMoney(position.totalCost)} €</span>
+          </div>
+        </div>
       </div>
     </section>
-  </main>
 
-  <RelatedReading items={data.relatedReading} {lang} />
-
-  <LandingFooter />
-</div>
+    <section class="panel">
+      <h2>{t.pnlTitle}</h2>
+      <div class="casilla actual">
+        <label for="current-price">{t.labelCurrentPrice}</label>
+        <input id="current-price" type="number" bind:value={currentPrice} min="0" step="any" />
+      </div>
+      {#if pnl}
+        <div class="desglose">
+          <div>
+            <span>{t.rowMarketValue}</span>
+            <span>{fmtMoney(pnl.marketValue)} €</span>
+          </div>
+          <div>
+            <span>{t.rowPnlAbs}</span>
+            <span class={pnl.abs >= 0 ? 'sube' : 'baja'}>{pnl.abs >= 0 ? '+' : ''}{fmtMoney(pnl.abs)} €</span>
+          </div>
+          {#if pnl.pct !== null}
+            <div>
+              <span>{t.rowPnlPct}</span>
+              <span class={pnl.pct >= 0 ? 'sube' : 'baja'}>
+                {pnl.pct >= 0 ? '+' : ''}{pnl.pct.toLocaleString(numLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%
+              </span>
+            </div>
+          {/if}
+        </div>
+      {:else}
+        <p class="pista">{t.pnlPlaceholder}</p>
+      {/if}
+    </section>
+  </div>
+</MarcoHerramienta>
 
 <style>
-  .avg-page {
-    background: var(--bg-primary);
-    color: var(--text-primary);
-    min-height: 100vh;
-    position: relative;
-    overflow-x: hidden;
+  .fila {
+    grid-template-columns: 1fr 1fr 2.9rem;
   }
 
-  .avg-container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 140px 1.5rem 80px;
+  .precio {
+    grid-column: 1;
   }
 
-  .avg-header {
-    text-align: center;
-    margin-bottom: 4rem;
+  .actual {
+    max-width: 18rem;
+    margin-bottom: 1rem;
   }
 
-  .category-badge {
-    font-size: var(--texto-s);
-    font-weight: 700;
-    text-transform: uppercase;
-    color: var(--accent-blue-ink);
-    background: rgba(59, 130, 246, 0.1);
-    padding: 0.35rem 0.85rem;
-    border-radius: var(--radio-full);
-    letter-spacing: 0.05em;
-    display: inline-block;
-    margin-bottom: 1.5rem;
+  .sube {
+    color: var(--state-positive);
   }
 
-  .gradient-text {
-    font-size: var(--titulo-xl);
-    font-weight: 800;
-    line-height: 1.15;
-    margin-bottom: 1.5rem;
-    letter-spacing: -0.03em;
-    color: var(--text-primary);
-  }
-
-  @media (max-width: 768px) {
-    .gradient-text {
-      font-size: var(--titulo-l);
-    }
-  }
-
-  .subtitle {
-    color: var(--text-muted);
-    font-size: var(--texto-l);
-    max-width: 700px;
-    margin: 0 auto;
-    line-height: 1.6;
-  }
-
-  .calculator-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 2.5rem;
-    margin-bottom: 5rem;
-  }
-
-  @media (max-width: 900px) {
-    .calculator-grid {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
-  }
-
-  .card-glass {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radio-l);
-    padding: 2.5rem;
-  }
-
-  .panel-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 2rem;
-  }
-
-  .panel-header h2 {
-    font-size: var(--texto-xl);
-    font-weight: 800;
-    margin: 0;
-  }
-
-  .btn-add {
-    background: rgba(59, 130, 246, 0.1);
-    border: 1px solid rgba(59, 130, 246, 0.2);
-    color: var(--accent-blue-ink);
-    padding: 0.5rem 1rem;
-    border-radius: var(--radio-m);
-    font-weight: 700;
-    font-size: var(--texto-m);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    transition: all 0.2s ease;
-  }
-
-  .btn-add:hover {
-    background: rgba(59, 130, 246, 0.15);
-    border-color: rgba(59, 130, 246, 0.3);
-  }
-
-  .tx-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .tx-row {
-    display: flex;
-    align-items: flex-end;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-  }
-
-  .input-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .input-group label {
-    font-size: var(--texto-s);
-    font-weight: 600;
-    color: var(--text-muted);
-  }
-
-  .input-group input,
-  .input-group select {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radio-m);
-    padding: 0.75rem 1rem;
-    color: var(--text-primary);
-    font-size: var(--texto-base);
-    width: 100%;
-    outline: none;
-    transition: border-color 0.2s ease;
-  }
-
-  /*
-   * El fondo del `<option>` lo pone ahora `layout.css` para todos los `<select>`;
-   * ver el docblock de `select option` allí. Aquí estaba con estos mismos valores.
-   */
-
-  .input-group input:focus,
-  .input-group select:focus {
-    border-color: var(--accent-blue-ink);
-  }
-
-  .type-col { width: 130px; flex-grow: 1; }
-  .num-col { width: 105px; flex-grow: 1; }
-
-  .btn-delete {
-    background: none;
-    border: none;
-    color: var(--state-negative);
-    padding: 0.75rem;
-    cursor: pointer;
-    border-radius: var(--radio-m);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s ease;
-  }
-
-  .btn-delete:hover {
-    background: rgba(239, 68, 68, 0.1);
+  .baja {
     color: var(--state-negative);
   }
 
-  .validation-warning {
-    background: rgba(245, 158, 11, 0.08);
-    border: 1px solid rgba(245, 158, 11, 0.2);
-    border-radius: var(--radio-m);
-    padding: 1rem 1.25rem;
-    color: var(--accent-orange-ink);
-    font-size: var(--texto-m);
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 1.25rem;
+  @media (min-width: 640px) {
+    .fila {
+      grid-template-columns: repeat(4, minmax(0, 1fr)) 2.9rem;
+    }
+
+    .precio {
+      grid-column: auto;
+    }
   }
-
-  .warning-icon { width: 18px; height: 18px; flex-shrink: 0; }
-
-  .panel-hint {
-    color: var(--text-muted);
-    font-size: var(--texto-m);
-    line-height: 1.5;
-    margin: 0 0 0.5rem;
-  }
-
-  .right-panel { display: flex; flex-direction: column; gap: 2rem; }
-
-  .avg-result-card {
-    text-align: center;
-    background: rgba(59, 130, 246, 0.06);
-    border-color: rgba(59, 130, 246, 0.15);
-  }
-
-  .avg-result-card h3 {
-    font-size: var(--texto-l);
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-top: 0;
-    margin-bottom: 0.5rem;
-  }
-
-  .big-number {
-    font-size: var(--titulo-xl);
-    font-weight: 800;
-    margin: 0;
-    letter-spacing: -0.04em;
-    color: var(--accent-blue-ink);
-  }
-
-  .card-desc { color: var(--text-muted); font-size: var(--texto-m); margin: 0.5rem 0 0; }
-
-  .position-card h2,
-  .pnl-card h2 { font-size: var(--texto-xl); font-weight: 800; margin-top: 0; margin-bottom: 1.5rem; }
-
-  .breakdown-rows {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    border-top: 1px solid var(--border-subtle);
-    padding-top: 1.25rem;
-  }
-
-  .position-card .breakdown-rows { border-top: none; padding-top: 0; }
-
-  .pnl-rows { margin-top: 1.5rem; }
-
-  .breakdown-row { display: flex; justify-content: space-between; font-size: var(--texto-m); color: var(--text-muted); }
-
-  .value-highlight { color: var(--text-primary); font-weight: 600; }
-  .pnl-positive { color: var(--accent-green-ink); font-weight: 600; }
-  .pnl-negative { color: var(--state-negative); font-weight: 600; }
-
-  .pnl-card {
-    background: rgba(16, 185, 129, 0.05);
-    border-color: rgba(16, 185, 129, 0.2);
-  }
-
-  .pnl-placeholder { margin-top: 1.25rem; }
-
-  /* Contenido educativo */
-  .edu-content {
-    max-width: 760px;
-    margin: 0 auto 5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 3rem;
-  }
-
-  .edu-section h2 {
-    font-size: var(--titulo-s);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.3;
-    margin: 0 0 1rem;
-  }
-
-  .edu-section p {
-    color: var(--text-secondary);
-    font-size: var(--texto-base);
-    line-height: 1.75;
-    margin: 0 0 1rem;
-  }
-
-  .edu-section p:last-child { margin-bottom: 0; }
-
-  /* Otras herramientas */
-  .other-tools {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radio-l);
-    padding: 1.5rem 2rem;
-    margin: 0 auto 3rem;
-    max-width: 760px;
-  }
-  .other-tools h2 {
-    font-size: var(--texto-base);
-    font-weight: 800;
-    margin: 0 0 1rem;
-  }
-  .other-tools ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 1.75rem;
-  }
-  .other-tools a {
-    color: var(--accent-blue-ink);
-    text-decoration: none;
-    font-weight: 600;
-    font-size: var(--texto-base);
-    transition: color 0.2s ease;
-  }
-  .other-tools a:hover { color: var(--accent-blue-ink); text-decoration: underline; }
-
-  .avg-cta {
-    background: rgba(139, 92, 246, 0.1);
-    border: 1px solid rgba(139, 92, 246, 0.2);
-    border-radius: var(--radio-l);
-    padding: 3.5rem 2rem;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .cta-inner { position: relative; z-index: 2; max-width: 600px; margin: 0 auto; }
-
-  .avg-cta h2 { font-size: var(--titulo-m); font-weight: 800; margin-top: 0; margin-bottom: 1rem; letter-spacing: -0.02em; }
-
-  .avg-cta p { color: var(--text-secondary); line-height: 1.6; margin-bottom: 2rem; font-size: var(--texto-base); }
-
-  .btn-primary {
-    background: var(--accent-blue);
-    color: var(--text-on-accent);
-    border: none;
-    padding: 0.85rem 2rem;
-    border-radius: var(--radio-m);
-    font-weight: 700;
-    font-size: var(--texto-base);
-    cursor: pointer;
-    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
-    transition: all 0.2s ease;
-  }
-
-  .btn-primary:hover { filter: brightness(1.1);box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35); }
-  .btn-primary:active { transform: scale(0.98); }
-
-  /* Breadcrumb */
-  .breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: var(--texto-s);
-    margin-bottom: 1.5rem;
-    flex-wrap: wrap;
-  }
-  .breadcrumb a {
-    color: var(--text-muted);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .breadcrumb a:hover { color: var(--text-primary); }
-  .breadcrumb-sep { color: var(--text-faint); }
-  .breadcrumb span[aria-current="page"] { color: var(--text-secondary); font-weight: 500; }
 </style>

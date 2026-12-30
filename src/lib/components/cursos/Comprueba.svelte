@@ -92,7 +92,11 @@
 					onkeydown={(e) => teclas(e, i)}
 				>
 					<span class="marca" aria-hidden="true">
-						{#if elegida !== null}{o.correcta ? '✓' : '✕'}{/if}
+						{#if elegida !== null}
+							<svg viewBox="0 0 24 24" width="1.1em" height="1.1em">
+								<path d={o.correcta ? 'm5 12.5 4.5 4.5L19 7.5' : 'm6.5 6.5 11 11m0-11-11 11'} />
+							</svg>
+						{/if}
 					</span>
 					<span class="texto">{o.texto}</span>
 				</button>
@@ -129,29 +133,15 @@
 </noscript>
 
 <style>
-	/*
-	 * ⚠️ **El tinte iba a fuego y estaba calibrado solo para fondo oscuro.**
-	 *
-	 * `rgba(37,99,235,0.05)` sobre negro es un panel encendido; sobre el `#f4f4f9` del
-	 * tema claro, medido, daba **1,07 de fondo y 1,47 de borde** — o sea la caja que
-	 * más veces se ve en todo el área (una por lección, las 34) era un rectángulo casi
-	 * blanco. Es el mismo defecto que ya se arregló para el aviso y el resumen cuando
-	 * nacieron `--tint-warn` y `--tint-ok`; este se quedó fuera por estar dentro de un
-	 * componente en vez de en la página.
-	 */
 	.comprueba {
 		margin: 2.5rem 0;
-		padding: 1.4rem 1.5rem;
-		border: 1px solid var(--tint-info-line);
-		border-radius: var(--radio-l);
-		background: var(--tint-info);
+		padding-top: 1.1rem;
+		border-top: 3px solid var(--accent-blue-ink);
 	}
 	.eyebrow {
 		margin: 0 0 0.6rem;
-		font-size: var(--text-micro);
-		font-weight: 800;
-		letter-spacing: 0.09em;
-		text-transform: uppercase;
+		font-size: var(--texto-m);
+		font-weight: 700;
 		color: var(--accent-blue-ink);
 	}
 	.pregunta {
@@ -180,7 +170,7 @@
 		/* 44 px de alto mínimo: es un objetivo de toque, no un enlace de texto. */
 		min-height: 44px;
 		padding: 0.7rem 0.9rem;
-		border: 1px solid var(--border-subtle);
+		border: 1px solid var(--border-strong);
 		border-radius: var(--radio-m);
 		background: var(--bg-card);
 		color: var(--text-primary);
@@ -190,9 +180,8 @@
 		text-align: left;
 		cursor: pointer;
 	}
-	/* Blanco al 28 % era hover solo en oscuro: sobre fondo claro no pasaba nada. */
 	button:hover:not(:disabled) {
-		border-color: var(--border-strong);
+		background: var(--bg-card-hover);
 	}
 	button:disabled {
 		cursor: default;
@@ -200,8 +189,15 @@
 	.marca {
 		flex-shrink: 0;
 		width: 1.1em;
-		font-weight: 800;
 		color: var(--text-muted);
+	}
+	.marca svg {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2.5;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		vertical-align: -0.15em;
 	}
 	/*
 	 * El color va siempre con el símbolo al lado, nunca solo: `--state-positive` y
@@ -245,6 +241,7 @@
 	 * después de un clic.
 	 */
 	.respondida .opcion:not(.elegida):not(.correcta) button {
+		border-color: var(--border-subtle);
 		color: var(--text-muted);
 		background: transparent;
 	}

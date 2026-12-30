@@ -172,7 +172,7 @@
 		padding: 0.5rem 2rem 0.5rem 0.75rem;
 		border: 1px solid var(--border-strong);
 		border-radius: var(--radio-m);
-		background: var(--bg-primary);
+		background: var(--bg-card);
 		color: var(--text-primary);
 		font: inherit;
 		font-size: var(--texto-xl);
@@ -260,9 +260,9 @@
 
 	.btn-apuntar {
 		align-self: flex-start;
-		padding: 0.7rem 1rem;
-		border: 0;
-		border-radius: var(--radio-m);
+		padding: 0.65rem 1.1rem;
+		border: 1px solid transparent;
+		border-radius: var(--radio-full);
 		background: var(--accent-blue);
 		color: var(--text-on-accent);
 		font: inherit;
@@ -272,8 +272,12 @@
 	}
 
 	.btn-apuntar.otra {
-		border: 1px solid var(--border-strong);
-		background: var(--bg-card);
+		border-color: var(--border-strong);
+		background: none;
 		color: var(--text-primary);
+	}
+
+	.btn-apuntar.otra:hover {
+		background: var(--bg-card-hover);
 	}
 </style>

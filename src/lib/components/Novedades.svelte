@@ -129,6 +129,7 @@
 		background: var(--bg-overlay);
 		border: 1px solid var(--border-strong);
 		border-radius: var(--radio-l);
+		box-shadow: var(--card-shadow);
 	}
 
 	/* Si no cabe, se desplaza el texto y el botón sigue a la vista. */
@@ -147,10 +148,12 @@
 
 	h2 {
 		margin: 0;
-		font-size: var(--titulo-m);
-		font-weight: 800;
-		line-height: 1.1;
-		letter-spacing: -0.03em;
+		font-family: var(--fuente-titular);
+		font-size: var(--titulo-l);
+		font-stretch: 75%;
+		font-weight: 700;
+		line-height: 1;
+		letter-spacing: -0.02em;
 		text-wrap: balance;
 		color: var(--text-primary);
 	}
@@ -173,9 +176,11 @@
 	}
 
 	.muestra-frase {
-		font-size: var(--texto-xl);
-		font-weight: 800;
-		line-height: 1.2;
+		font-family: var(--fuente-titular);
+		font-size: var(--titulo-s);
+		font-stretch: 75%;
+		font-weight: 700;
+		line-height: 1.1;
 		letter-spacing: -0.02em;
 		text-wrap: balance;
 		background: var(--papel);
@@ -217,7 +222,7 @@
 
 	footer button {
 		min-height: 2.75rem;
-		border-radius: var(--radio-m);
+		border-radius: var(--radio-full);
 		font: inherit;
 		font-size: var(--texto-m);
 		font-weight: 700;
@@ -225,7 +230,7 @@
 	}
 
 	.seguir {
-		padding: 0 1.25rem;
+		padding: 0 1.4rem;
 		border: 0;
 		background: var(--accent-blue);
 		color: var(--text-on-accent);
@@ -241,6 +246,10 @@
 	}
 
 	@media (max-width: 640px) {
+		h2 {
+			font-size: var(--titulo-m);
+		}
+
 		.cuerpo {
 			padding: 1.5rem 1.25rem 1rem;
 		}

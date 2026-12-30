@@ -411,23 +411,6 @@
 		initial_balance: $LL.ledger.type_initial_balance()
 	});
 
-	/*
-	 * ⚠️ **Las dos patas de un traspaso comparten hue, y es a propósito.** Un
-	 * traspaso es **un** evento; dos colores dirían que son dos hechos sin relación,
-	 * que es justo lo que este cambio viene a arreglar. La dirección la llevan la
-	 * flecha y el signo de las participaciones — codificación redundante, y ninguna
-	 * de las dos depende de distinguir tonos.
-	 */
-	const typeColors: Record<TransactionType, string> = {
-		buy: '#10b981',
-		sell: '#ef4444',
-		dividend: '#f59e0b',
-		transfer_in: '#3b82f6',
-		transfer_out: '#3b82f6',
-		transfer: '#3b82f6',
-		initial_balance: '#a78bfa'
-	};
-
 	// ------------------------------------------------------------------
 	// Traspaso a otro fondo
 	// ------------------------------------------------------------------
@@ -669,7 +652,9 @@
 					<p class="asset-ticker">{asset.ticker}</p>
 				</div>
 			</div>
-			<button class="close-btn" onclick={onClose}>✕</button>
+			<button class="close-btn" onclick={onClose} aria-label={$LL.common.close()}>
+				<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+			</button>
 		</div>
 
 		<div class="pestanas" role="tablist">
@@ -780,7 +765,7 @@
 								</div>
 
 								<div class="ruta-flecha" aria-hidden="true">
-									<span class="flecha-glifo">↓</span>
+									<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
 									{#if planTraspaso && planTraspaso.importe > 0}
 										<span class="flecha-importe privacy-blur">{enEuros(planTraspaso.importe)}</span>
 									{/if}
@@ -928,7 +913,8 @@
 									porque el valor liquidativo de reembolso también puede no ser el de hoy.
 								-->
 								<button class="precios-toggle" onclick={() => (mostrarPrecios = !mostrarPrecios)}>
-									{mostrarPrecios ? '▾' : '▸'} {$LL.ledger.ajustar_precios()}
+									<svg class:abierto={mostrarPrecios} viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+									{$LL.ledger.ajustar_precios()}
 								</button>
 								{#if mostrarPrecios}
 									<div class="form-group" transition:slide>
@@ -1054,11 +1040,11 @@
 
 											{#if pickerStep === 'day'}
 												<div class="picker-header">
-													<button onclick={() => { pickerViewDate = new Date(pickerViewDate.getFullYear(), pickerViewDate.getMonth() - 1, 1); }}>‹</button>
+													<button onclick={() => { pickerViewDate = new Date(pickerViewDate.getFullYear(), pickerViewDate.getMonth() - 1, 1); }} aria-label={$LL.tour.btn_prev()}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
 													<button class="picker-title" onclick={() => pickerStep = 'month'}>
 														{pickerViewDate.toLocaleDateString($locale === 'es' ? 'es-ES' : 'en-US', { month: 'long', year: 'numeric' })}
 													</button>
-													<button onclick={() => { pickerViewDate = new Date(pickerViewDate.getFullYear(), pickerViewDate.getMonth() + 1, 1); }}>›</button>
+													<button onclick={() => { pickerViewDate = new Date(pickerViewDate.getFullYear(), pickerViewDate.getMonth() + 1, 1); }} aria-label={$LL.tour.btn_next()}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
 												</div>
 												<div class="picker-weekdays">
 													{#each ($locale === 'es' ? ['L','M','X','J','V','S','D'] : ['M','T','W','T','F','S','S']) as d}<span>{d}</span>{/each}
@@ -1078,9 +1064,9 @@
 
 											{:else if pickerStep === 'month'}
 												<div class="picker-header">
-													<button onclick={() => { pickerViewDate = new Date(pickerViewDate.getFullYear() - 1, pickerViewDate.getMonth(), 1); }}>‹</button>
+													<button onclick={() => { pickerViewDate = new Date(pickerViewDate.getFullYear() - 1, pickerViewDate.getMonth(), 1); }} aria-label={$LL.tour.btn_prev()}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg></button>
 													<button class="picker-title" onclick={() => pickerStep = 'year'}>{pickerViewDate.getFullYear()}</button>
-													<button onclick={() => { pickerViewDate = new Date(pickerViewDate.getFullYear() + 1, pickerViewDate.getMonth(), 1); }}>›</button>
+													<button onclick={() => { pickerViewDate = new Date(pickerViewDate.getFullYear() + 1, pickerViewDate.getMonth(), 1); }} aria-label={$LL.tour.btn_next()}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></button>
 												</div>
 												<div class="picker-months">
 													{#each Array(12).fill(0).map((_, i) => new Date(2026, i, 1).toLocaleDateString($locale === 'es' ? 'es-ES' : 'en-US', { month: 'short' })) as m, i}
@@ -1165,7 +1151,6 @@
 								<!-- svelte-ignore a11y_click_events_have_key_events -->
 								<!-- svelte-ignore a11y_no_static_element_interactions -->
 								<div class="tx-item" class:tx-item-editing={editingTxId === tx.id} onclick={() => startEdit(tx)} in:slide>
-									<div class="tx-type-dot" style="background: {typeColors[tx.type]}"></div>
 									<div class="tx-main">
 										<span class="tx-type-label">{typeLabels[tx.type]}</span>
 										<!--
@@ -1192,7 +1177,9 @@
 										<span class="tx-shares privacy-blur">{esSalida ? '−' : '+'}{tx.shares.toLocaleString($locale === 'es' ? 'es-ES' : 'en-US', { maximumFractionDigits: 3 })}</span>
 										<span class="tx-price privacy-blur">{formatCurrency(tx.price, tx.currency)}</span>
 									</div>
-									<button class="tx-delete" onclick={(e) => { e.stopPropagation(); removeTx(tx.id); }}>✕</button>
+									<button class="tx-delete" onclick={(e) => { e.stopPropagation(); removeTx(tx.id); }} aria-label={$LL.common.delete()}>
+										<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+									</button>
 								</div>
 							{/each}
 						{/if}
@@ -1200,7 +1187,6 @@
 				</div>
 			{:else}
 				<div class="manual-notice">
-					<div class="notice-icon">ℹ️</div>
 					<p>{@html $LL.ledger.notice_manual({ bold: `<b>${$LL.ledger.notice_manual_bold()}</b>` })}</p>
 					<p class="notice-sub">{@html $LL.ledger.notice_manual_sub({ bold: `<b>${$LL.ledger.notice_manual_sub_bold()}</b>` })}</p>
 				</div>
@@ -1235,29 +1221,29 @@
 		width: 100%;
 		max-width: 500px;
 		background: var(--bg-overlay);
-		border: 1px solid var(--border-subtle);
+		border: 1px solid var(--border-strong);
 		border-radius: var(--radio-l);
 		overflow: hidden;
-		box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+		box-shadow: var(--card-shadow);
 		display: flex;
 		flex-direction: column;
 		max-height: 90vh;
 	}
 
 	.ledger-header {
-		padding: 1.5rem;
-		border-bottom: 1px solid var(--border-subtle);
+		padding: 1.25rem 1.5rem 0.75rem;
 		display: flex;
-		align-items: center;
+		align-items: flex-start;
 		justify-content: space-between;
-		background: rgba(255,255,255,0.02);
+		gap: 1rem;
 		border-top: 4px solid var(--accent);
 	}
 
 	.asset-brand {
 		display: flex;
-		align-items: center;
-		gap: 1rem;
+		align-items: flex-start;
+		gap: 0.85rem;
+		min-width: 0;
 	}
 
 	.asset-icon {
@@ -1265,32 +1251,44 @@
 	}
 
 	.asset-name {
-		font-size: var(--texto-l);
-		font-weight: 700;
-		color: var(--text-primary);
 		margin: 0;
+		font-family: var(--fuente-titular);
+		font-size: var(--titulo-s);
+		font-stretch: 75%;
+		font-weight: 700;
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+		color: var(--text-primary);
 	}
 
 	.asset-ticker {
+		margin: 0.25rem 0 0;
 		font-size: var(--texto-s);
-		color: var(--text-faint);
-		margin: 0;
-		font-family: monospace;
+		color: var(--text-muted);
 	}
 
 	.close-btn {
-		background: var(--bg-card-hover);
+		display: grid;
+		place-items: center;
+		flex-shrink: 0;
+		width: 2.5rem;
+		height: 2.5rem;
+		padding: 0;
 		border: 1px solid var(--border-subtle);
-		color: var(--text-primary);
-		width: 32px;
-		height: 32px;
 		border-radius: var(--radio-m);
+		background: none;
+		color: var(--text-secondary);
 		cursor: pointer;
+	}
+
+	.close-btn:hover {
+		background: var(--bg-card-hover);
+		color: var(--text-primary);
 	}
 
 	.pestanas {
 		display: flex;
-		gap: 0.25rem;
+		gap: 1.25rem;
 		padding: 0 1.5rem;
 		border-bottom: 1px solid var(--border-subtle);
 		/* No se encoge: es el control que decide qué se ve debajo. */
@@ -1298,20 +1296,20 @@
 	}
 
 	.pestana {
-		background: none;
+		min-height: 2.75rem;
+		padding: 0;
 		border: none;
 		border-bottom: 2px solid transparent;
-		padding: 0.7rem 0.9rem;
+		background: none;
 		font: inherit;
-		font-size: var(--texto-s);
+		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--text-muted);
 		cursor: pointer;
-		transition: color 0.2s, border-color 0.2s;
 	}
 
 	.pestana:hover {
-		color: var(--text-secondary);
+		color: var(--text-primary);
 	}
 
 	/*
@@ -1333,20 +1331,10 @@
 	}
 
 	.mode-selector {
-		background: var(--bg-card);
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-l);
-		padding: 1rem;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
-		transition: all 0.3s;
-	}
-
-	.mode-selector.active {
-		background: rgba(16, 185, 129, 0.05);
-		border-color: rgba(16, 185, 129, 0.2);
 	}
 
 	.mode-title {
@@ -1357,51 +1345,62 @@
 	}
 
 	.mode-desc {
-		font-size: var(--texto-s);
-		color: var(--text-faint);
 		margin: 0.2rem 0 0;
+		font-size: var(--texto-s);
+		line-height: 1.5;
+		color: var(--text-muted);
 	}
 
 	.toggle-btn {
+		min-height: 2.5rem;
+		padding: 0 1rem;
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radio-full);
+		background: none;
+		color: var(--text-primary);
+		font: inherit;
+		font-size: var(--texto-s);
+		font-weight: 700;
+		white-space: nowrap;
+		cursor: pointer;
+		flex-shrink: 0;
+	}
+
+	.toggle-btn:hover {
+		background: var(--bg-card-hover);
+	}
+
+	/* Sin libro, abrirlo es lo único que se puede hacer aquí. */
+	.mode-selector:not(.active) .toggle-btn {
+		border-color: var(--accent-blue);
 		background: var(--accent-blue);
 		color: var(--text-on-accent);
-		border: none;
-		padding: 0.5rem 0.8rem;
-		border-radius: var(--radio-m);
-		font-size: var(--texto-s);
-		font-weight: 600;
-		cursor: pointer;
-		white-space: nowrap;
-		flex-shrink: 0;
 	}
 
 	/* Con ajuste y no tres columnas fijas: a 390 px un importe largo sacaba la tercera. */
 	.stats-grid {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.75rem;
+		gap: 0.75rem 1.25rem;
+		padding: 1rem 0;
+		border-block: 1px solid var(--border-subtle);
 	}
 
 	.stat-card {
 		flex: 1 1 5.5rem;
-		background: var(--bg-card);
-		border: 1px solid var(--border-subtle);
-		padding: 0.75rem;
-		border-radius: var(--radio-m);
-		text-align: center;
 	}
 
 	.stat-label {
 		display: block;
-		font-size: var(--texto-xs);
-		color: var(--text-faint);
-		text-transform: uppercase;
-		margin-bottom: 0.2rem;
+		margin-bottom: 0.15rem;
+		font-size: var(--texto-s);
+		color: var(--text-muted);
 	}
 
 	.stat-value {
+		font-size: var(--texto-l);
 		font-weight: 700;
-		font-size: var(--texto-m);
+		font-variant-numeric: tabular-nums;
 		color: var(--text-primary);
 	}
 
@@ -1413,60 +1412,57 @@
 
 	.section-header {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
+		gap: 0.6rem 1rem;
 	}
 
 	.section-header h3 {
-		font-size: var(--texto-m);
 		margin: 0;
+		font-size: var(--texto-base);
+		font-weight: 700;
 		color: var(--text-primary);
 	}
 
 	.section-actions {
 		display: flex;
-		gap: 0.4rem;
+		gap: 0.5rem;
 		flex-wrap: wrap;
-		justify-content: flex-end;
 	}
 
-	/* El borde era `rgba(255,255,255,0.2)` a mano, que sobre una superficie clara no
-	   es nada: el mismo defecto que dejó las tarjetas de métricas sin caja. */
-	.add-tx-btn {
-		background: var(--bg-card-hover);
-		border: 1px dashed var(--border-subtle);
-		color: var(--text-primary);
-		padding: 0.3rem 0.6rem;
-		border-radius: var(--radio-s);
-		font-size: var(--texto-s);
-		cursor: pointer;
-	}
-
+	.add-tx-btn,
 	.transfer-btn {
-		background: var(--bg-card-hover);
-		border: 1px solid var(--border-subtle);
+		min-height: 2.5rem;
+		padding: 0 1rem;
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radio-full);
+		background: none;
 		color: var(--text-primary);
-		padding: 0.3rem 0.6rem;
-		border-radius: var(--radio-s);
+		font: inherit;
 		font-size: var(--texto-s);
-		font-weight: 600;
+		font-weight: 700;
+		white-space: nowrap;
 		cursor: pointer;
+	}
+
+	.add-tx-btn:hover,
+	.transfer-btn:hover {
+		background: var(--bg-card-hover);
 	}
 
 	/* ---------------- Traspaso a otro fondo ---------------- */
 
 	.transfer-form {
-		background: var(--bg-card);
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-l);
-		padding: 1rem;
+		padding-top: 1.1rem;
+		border-top: 2px solid var(--text-primary);
 		display: flex;
 		flex-direction: column;
-		gap: 0.9rem;
+		gap: 1rem;
 	}
 
 	/*
-	 * La tarjeta de la ruta: los dos fondos apilados con la flecha en medio. Es lo
+	 * La ruta: los dos fondos apilados con la flecha en medio. Es lo
 	 * primero y lo más grande del formulario a propósito — el requisito es que se vea
 	 * de qué fondo a qué fondo, y eso no lo cumple un campo rotulado «destino».
 	 */
@@ -1474,10 +1470,6 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.4rem;
-		background: var(--bg-card-hover);
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-m);
-		padding: 0.75rem;
 	}
 
 	.ruta-lado {
@@ -1490,11 +1482,9 @@
 	}
 
 	.ruta-rotulo {
-		font-size: var(--text-micro);
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--text-faint);
-		font-weight: 700;
+		font-size: var(--texto-s);
+		font-weight: 600;
+		color: var(--text-muted);
 	}
 
 	.ruta-activo {
@@ -1528,33 +1518,34 @@
 	}
 
 	.ruta-posicion {
-		font-size: var(--text-micro);
+		font-size: var(--texto-xs);
 		color: var(--text-muted);
 	}
 
 	.ruta-cambiar {
-		background: none;
+		flex-shrink: 0;
+		min-height: 2.5rem;
+		padding: 0 0.25rem;
 		border: none;
+		background: none;
 		color: var(--accent-blue-ink);
-		font-size: var(--text-micro);
+		font: inherit;
+		font-size: var(--texto-s);
 		font-weight: 700;
 		cursor: pointer;
-		flex-shrink: 0;
-		padding: 0.25rem;
+	}
+
+	.ruta-cambiar:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
 	}
 
 	.ruta-flecha {
 		display: flex;
 		align-items: center;
-		justify-content: center;
 		gap: 0.5rem;
 		padding: 0.15rem 0;
-	}
-
-	.flecha-glifo {
 		color: var(--text-muted);
-		font-size: var(--texto-base);
-		line-height: 1;
 	}
 
 	/* El importe vive en la flecha: es la respuesta a «cuánto muevo» justo donde ya
@@ -1568,18 +1559,15 @@
 	.destino-lista {
 		display: flex;
 		flex-direction: column;
-		gap: 0.2rem;
 		max-height: 220px;
 		overflow-y: auto;
 	}
 
 	.destino-grupo {
-		font-size: var(--text-micro);
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		padding: 0.4rem 0 0.25rem;
+		font-size: var(--texto-s);
+		font-weight: 600;
 		color: var(--accent-green-ink);
-		padding: 0.4rem 0.2rem 0.15rem;
 	}
 
 	.destino-grupo-tributa {
@@ -1589,18 +1577,21 @@
 	.destino-op {
 		display: flex;
 		align-items: center;
-		gap: 0.5rem;
-		background: var(--bg-card);
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-m);
-		padding: 0.45rem 0.55rem;
-		cursor: pointer;
-		text-align: left;
+		gap: 0.6rem;
 		min-width: 0;
+		min-height: 2.75rem;
+		flex-shrink: 0;
+		padding: 0.4rem 0;
+		border: 0;
+		border-top: 1px solid var(--border-subtle);
+		background: none;
+		font: inherit;
+		text-align: left;
+		cursor: pointer;
 	}
 
 	.destino-op:hover {
-		border-color: var(--border-strong);
+		background: var(--bg-card-hover);
 	}
 
 	.destino-nombre {
@@ -1615,21 +1606,21 @@
 	}
 
 	.destino-tipo {
-		font-size: var(--text-micro);
-		color: var(--text-faint);
-		flex-shrink: 0;
-	}
-
-	.destino-valor {
-		font-size: var(--text-micro);
+		font-size: var(--texto-xs);
 		color: var(--text-muted);
 		flex-shrink: 0;
 	}
 
-	.grupo-rotulo {
+	.destino-valor {
 		font-size: var(--texto-xs);
-		color: var(--text-faint);
+		color: var(--text-secondary);
+		flex-shrink: 0;
+	}
+
+	.grupo-rotulo {
+		font-size: var(--texto-s);
 		font-weight: 600;
+		color: var(--text-secondary);
 	}
 
 	.cuanto-switch {
@@ -1638,44 +1629,51 @@
 	}
 
 	.cuanto-switch button {
-		flex: 1;
-		min-width: 0;
-		background: var(--bg-card-hover);
-		border: 1px solid var(--border-subtle);
-		color: var(--text-muted);
+		flex: 1 1 auto;
+		min-height: 2.5rem;
+		padding: 0.3rem 0.5rem;
+		border: 1px solid var(--border-strong);
 		border-radius: var(--radio-m);
-		padding: 0.45rem 0.3rem;
+		background: none;
+		color: var(--text-secondary);
+		font: inherit;
 		font-size: var(--texto-s);
 		font-weight: 600;
 		cursor: pointer;
 	}
 
 	.cuanto-switch button.active {
-		background: var(--accent-blue);
+		background: var(--tint-info);
 		border-color: var(--accent-blue);
-		color: var(--text-on-accent);
+		color: var(--accent-blue-ink);
 	}
 
 	.precios-toggle {
-		background: none;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		align-self: flex-start;
+		padding: 0.4rem 0;
 		border: none;
-		color: var(--text-muted);
+		background: none;
+		color: var(--text-secondary);
+		font: inherit;
 		font-size: var(--texto-s);
 		font-weight: 600;
 		cursor: pointer;
-		align-self: flex-start;
-		padding: 0.2rem 0;
+	}
+
+	.precios-toggle .abierto {
+		transform: rotate(90deg);
 	}
 
 	/* Tres frases y no una tabla: cada línea contesta a algo distinto. */
 	.resumen {
 		display: flex;
 		flex-direction: column;
-		gap: 0.45rem;
-		background: var(--bg-card-hover);
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-m);
-		padding: 0.7rem 0.8rem;
+		gap: 0.5rem;
+		padding-top: 0.9rem;
+		border-top: 1px solid var(--border-subtle);
 	}
 
 	.resumen-linea {
@@ -1690,15 +1688,12 @@
 		font-weight: 600;
 	}
 
-	.resumen-coste {
+	.resumen-coste,
+	.resumen-dos-costes {
 		color: var(--text-muted);
 	}
 
-	.resumen-dos-costes {
-		color: var(--accent-orange-ink);
-	}
-
-	/* Va dentro de la tarjeta de la ruta, pegado a la fila del destino, porque es lo
+	/* Va dentro de la ruta, pegado a la fila del destino, porque es lo
 	   que declara ese fondo y no un campo suelto del formulario. */
 	.estado-destino {
 		display: flex;
@@ -1711,24 +1706,24 @@
 
 	.estado-nota {
 		margin: 0;
-		font-size: var(--text-micro);
-		line-height: 1.45;
+		font-size: var(--texto-xs);
+		line-height: 1.5;
 		color: var(--text-muted);
 	}
 
 	.aviso-manual {
 		margin: 0;
-		font-size: var(--text-micro);
-		line-height: 1.45;
-		color: var(--accent-orange-ink);
-		background: var(--tint-warn);
+		padding: 0.6rem 0.75rem;
 		border: 1px solid var(--tint-warn-line);
 		border-radius: var(--radio-m);
-		padding: 0.5rem 0.7rem;
+		background: var(--tint-warn);
+		font-size: var(--texto-s);
+		line-height: 1.5;
+		color: var(--accent-orange-ink);
 	}
 
 	.tx-contraparte {
-		font-size: var(--text-micro);
+		font-size: var(--texto-xs);
 		color: var(--text-muted);
 		overflow: hidden;
 		text-overflow: ellipsis;
@@ -1736,20 +1731,18 @@
 	}
 
 	.add-tx-form {
-		background: var(--bg-card);
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-l);
-		padding: 1rem;
+		padding-top: 1.1rem;
+		border-top: 2px solid var(--text-primary);
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
 	}
 
 	.form-title {
-		font-size: var(--texto-m);
+		margin: 0;
+		font-size: var(--texto-base);
 		font-weight: 700;
-		color: var(--accent-blue-ink);
-		margin: 0 0 0.25rem 0;
+		color: var(--text-primary);
 	}
 
 	/*
@@ -1778,22 +1771,22 @@
 	}
 
 	.form-group label {
-		font-size: var(--texto-xs);
-		color: var(--text-faint);
+		font-size: var(--texto-s);
 		font-weight: 600;
+		color: var(--text-secondary);
 	}
 
 	.form-group input, .form-group select {
-		background: var(--bg-card-hover);
-		border: 1px solid var(--border-subtle);
+		background: var(--bg-card);
+		border: 1px solid var(--border-strong);
 		border-radius: var(--radio-m);
-		padding: 0.5rem;
+		padding: 0.6rem 0.7rem;
 		color: var(--text-primary);
 		font-size: var(--texto-m);
 		/*
 		 * Que el campo ocupe su columna en vez de su ancho intrínseco, y `border-box`
-		 * para que el relleno y el borde no lo saquen de ella. `.currency-input` lleva su
-		 * ancho con `!important` y sigue ganando.
+		 * para que el relleno y el borde no lo saquen de ella. `.currency-input` lleva el
+		 * suyo con un selector más específico.
 		 */
 		width: 100%;
 		box-sizing: border-box;
@@ -1805,56 +1798,47 @@
 		gap: 0.25rem;
 	}
 
-	.currency-input { width: 45px !important; text-align: center; }
+	.fx-group .currency-input { flex: 0 0 3.4rem; width: 3.4rem; padding-inline: 0.25rem; text-align: center; }
 	.fx-input { flex: 1; }
 
 	.submit-tx-btn {
-		background: var(--surface-green);
+		min-height: 2.75rem;
+		padding: 0 1.4rem;
+		border: 0;
+		border-radius: var(--radio-full);
+		background: var(--accent-blue);
 		color: var(--text-on-accent);
-		border: none;
-		padding: 0.75rem;
-		border-radius: var(--radio-m);
+		font: inherit;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		cursor: pointer;
-		margin-top: 0.5rem;
 	}
 
 	.tx-list {
 		display: flex;
 		flex-direction: column;
-		gap: 0.5rem;
 	}
 
 	.tx-item {
-		background: var(--bg-card);
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-m);
-		padding: 0.75rem;
 		display: flex;
 		align-items: center;
 		gap: 0.75rem;
+		padding: 0.6rem 0;
+		border-top: 1px solid var(--border-subtle);
 		cursor: pointer;
-		transition: all 0.2s ease;
 	}
 
 	.tx-item:hover {
 		background: var(--bg-card-hover);
-		border-color: rgba(255,255,255,0.15);
 	}
 
 	.tx-item.tx-item-editing {
-		background: rgba(59, 130, 246, 0.15);
-		border-color: rgba(59, 130, 246, 0.4);
-	}
-
-	.tx-type-dot {
-		width: 8px;
-		height: 8px;
-		border-radius: 50%;
+		background: var(--tint-info);
 	}
 
 	.tx-main {
 		flex: 1;
+		min-width: 0;
 		display: flex;
 		flex-direction: column;
 	}
@@ -1867,7 +1851,7 @@
 
 	.tx-date {
 		font-size: var(--texto-xs);
-		color: var(--text-faint);
+		color: var(--text-muted);
 	}
 
 	.tx-details {
@@ -1884,50 +1868,50 @@
 
 	.tx-price {
 		font-size: var(--texto-xs);
-		color: var(--text-faint);
+		color: var(--text-muted);
 	}
 
 	.tx-delete {
-		background: transparent;
+		display: grid;
+		place-items: center;
+		flex-shrink: 0;
+		width: 2.5rem;
+		height: 2.5rem;
+		padding: 0;
 		border: none;
-		color: var(--state-negative);
+		border-radius: var(--radio-m);
+		background: none;
+		color: var(--text-muted);
 		cursor: pointer;
-		padding: 0.5rem;
 	}
 
-	.tx-delete:hover { color: var(--state-negative); }
+	.tx-delete:hover {
+		color: var(--state-negative);
+	}
 
 	.empty-state {
-		text-align: center;
-		padding: 2rem;
-		color: var(--text-faint);
+		padding: 1rem 0;
+		border-top: 1px solid var(--border-subtle);
+		color: var(--text-muted);
 		font-size: var(--texto-m);
-		font-style: italic;
 	}
 
 	.manual-notice {
-		text-align: center;
-		padding: 2rem 1rem;
-		background: var(--bg-card);
-		border-radius: var(--radio-l);
-		border: 1px dashed rgba(255,255,255,0.1);
-	}
-
-	.notice-icon {
-		font-size: var(--titulo-l);
-		margin-bottom: 1rem;
+		padding-top: 1.1rem;
+		border-top: 1px solid var(--border-subtle);
 	}
 
 	.manual-notice p {
+		margin: 0;
 		font-size: var(--texto-m);
-		color: var(--text-secondary);
 		line-height: 1.5;
+		color: var(--text-secondary);
 	}
 
-	.notice-sub {
-		font-size: var(--texto-s) !important;
-		color: var(--text-faint) !important;
-		margin-top: 1rem;
+	.manual-notice .notice-sub {
+		margin-top: 0.75rem;
+		font-size: var(--texto-s);
+		color: var(--text-muted);
 	}
 
 	.date-picker {
@@ -1936,11 +1920,11 @@
 		left: 0;
 		z-index: 11;
 		background: var(--bg-overlay);
-		border: 1px solid rgba(255,255,255,0.15);
+		border: 1px solid var(--border-strong);
 		border-radius: var(--radio-m);
 		padding: 0.75rem;
 		width: 240px;
-		box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+		box-shadow: var(--card-shadow);
 	}
 	.picker-header {
 		display: flex;
@@ -1958,7 +1942,8 @@
 		font-size: var(--texto-base);
 	}
 	.picker-header button:hover { background: var(--bg-card-hover); }
-	.picker-title { font-weight: 600; font-size: var(--texto-m); text-transform: capitalize; flex: 1; text-align: center; }
+	.picker-header .picker-title { flex: 1; font: inherit; font-size: var(--texto-m); font-weight: 700; text-align: center; }
+	.picker-title::first-letter { text-transform: uppercase; }
 	.picker-weekdays {
 		display: grid;
 		grid-template-columns: repeat(7, 1fr);
@@ -1981,8 +1966,8 @@
 		border: none;
 		cursor: pointer;
 	}
-	.day-btn:hover { background: rgba(255,255,255,0.1); }
-	.day-btn.selected { background: var(--accent-blue); color: var(--text-on-accent); font-weight: 700; }
+	.day-btn:hover { background: var(--bg-card-hover); }
+	.day-btn.selected { background: var(--tint-info); color: var(--accent-blue-ink); box-shadow: inset 0 0 0 1px var(--accent-blue); font-weight: 700; }
 	.picker-months, .picker-years {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
@@ -1998,6 +1983,6 @@
 		cursor: pointer;
 		text-align: center;
 	}
-	.month-btn:hover, .year-btn:hover { background: rgba(255,255,255,0.1); }
-	.month-btn.selected, .year-btn.selected { background: var(--accent-blue); color: var(--text-on-accent); font-weight: 700; }
+	.month-btn:hover, .year-btn:hover { background: var(--bg-card-hover); }
+	.month-btn.selected, .year-btn.selected { background: var(--tint-info); color: var(--accent-blue-ink); box-shadow: inset 0 0 0 1px var(--accent-blue); font-weight: 700; }
 </style>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0a0a16" />
+    <meta name="theme-color" content="#05050a" />
     <!--
       Esta página se sirve con 200 en /offline y en /offline.html, y su contenido dice que
       algo ha fallado: para un buscador es la definición de «soft 404». No está en el
@@ -15,108 +15,143 @@
     -->
     <meta name="robots" content="noindex, nofollow" />
     <title>Sin conexión — CoreBalance</title>
+    <!-- El tema guardado, con la misma clave que `src/app.html`. Sin guion manda el del sistema. -->
+    <script>
+        try {
+            document.documentElement.dataset.theme =
+                localStorage.getItem('corebalance_theme') === 'light' ? 'light' : 'dark';
+        } catch (e) {}
+    </script>
     <style>
+        /* Página suelta, sin las hojas de la app: valores copiados de `src/routes/layout.css`. */
+        @font-face {
+            font-family: 'Instrument Sans';
+            font-weight: 400 700;
+            font-stretch: 75% 100%;
+            font-display: swap;
+            src: url('/fonts/instrument-sans-latin-wdth-normal.woff2') format('woff2');
+        }
+        @font-face {
+            font-family: 'Plus Jakarta Sans';
+            font-weight: 400;
+            font-display: swap;
+            src: url('/fonts/plus-jakarta-sans-latin-400-normal.woff2') format('woff2');
+        }
+        @font-face {
+            font-family: 'Plus Jakarta Sans';
+            font-weight: 700;
+            font-display: swap;
+            src: url('/fonts/plus-jakarta-sans-latin-700-normal.woff2') format('woff2');
+        }
+
+        :root {
+            color-scheme: dark;
+            --fondo: #05050a;
+            --texto: #ffffff;
+            --apoyo: #d7d7e6;
+            --acento: #2563eb;
+            --pieza-1: #f04a37;
+            --pieza-2: #4f7df5;
+        }
+
+        :root[data-theme='light'] {
+            color-scheme: light;
+            --fondo: #f4f4f9;
+            --texto: #111118;
+            --apoyo: #3a3a4d;
+            --acento: #1d4ed8;
+            --pieza-1: #d62f1f;
+            --pieza-2: #1f4fd8;
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root:not([data-theme]) {
+                color-scheme: light;
+                --fondo: #f4f4f9;
+                --texto: #111118;
+                --apoyo: #3a3a4d;
+                --acento: #1d4ed8;
+                --pieza-1: #d62f1f;
+                --pieza-2: #1f4fd8;
+            }
+        }
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-            background: #05050a;
-            color: #fff;
+            display: grid;
+            align-content: center;
+            gap: 2.5rem;
+            max-width: 1320px;
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 2rem;
+            margin: 0 auto;
+            padding: 6rem 1.5rem 3rem;
+            overflow-x: hidden;
+            background: var(--fondo);
+            color: var(--texto);
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
         }
 
-        .glow {
-            position: fixed;
-            inset: 0;
-            background:
-                radial-gradient(at 20% 20%, rgba(59, 130, 246, 0.12) 0, transparent 50%),
-                radial-gradient(at 80% 80%, rgba(16, 185, 129, 0.08) 0, transparent 50%);
-            pointer-events: none;
-        }
+        html { background: var(--fondo); }
 
-        .card {
-            position: relative;
-            z-index: 1;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 24px;
-            padding: 3rem 2.5rem;
-            max-width: 420px;
-            width: 100%;
-        }
-
-        .icon-wrap {
-            width: 72px;
-            height: 72px;
-            margin: 0 auto 1.75rem;
-            background: rgba(59, 130, 246, 0.1);
-            border: 1px solid rgba(59, 130, 246, 0.2);
-            border-radius: 20px;
+        .marca {
+            position: absolute;
+            top: 1.5rem;
             display: flex;
             align-items: center;
-            justify-content: center;
+            gap: 0.75rem;
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
         }
 
-        .icon-wrap svg {
-            width: 36px;
-            height: 36px;
-            color: #60a5fa;
-            stroke: currentColor;
-        }
+        .marca img { width: 36px; height: 36px; }
 
         h1 {
-            font-size: 1.75rem;
-            font-weight: 800;
-            margin-bottom: 0.75rem;
-            letter-spacing: -0.03em;
-            background: linear-gradient(135deg, #fff 60%, rgba(255,255,255,0.5));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            font-family: 'Instrument Sans', 'Plus Jakarta Sans', system-ui, sans-serif;
+            font-size: clamp(3.4rem, 9vw, 7.5rem);
+            font-stretch: 75%;
+            font-weight: 700;
+            line-height: 0.95;
+            letter-spacing: -0.025em;
         }
 
         p {
-            color: rgba(255, 255, 255, 0.45);
-            font-size: 0.95rem;
-            line-height: 1.65;
-            margin-bottom: 2rem;
+            max-width: 34rem;
+            margin: 1.5rem 0 2rem;
+            color: var(--apoyo);
+            font-size: 1.15rem;
+            line-height: 1.55;
         }
 
         button {
-            background: linear-gradient(135deg, #3b82f6, #2563eb);
-            color: #fff;
-            border: none;
-            padding: 0.85rem 2.25rem;
-            border-radius: 12px;
-            font-size: 0.95rem;
-            font-weight: 600;
+            padding: 1rem 1.75rem;
+            border: 2px solid var(--texto);
+            border-radius: 999px;
+            background: var(--texto);
+            color: var(--fondo);
+            font: inherit;
+            font-weight: 700;
             cursor: pointer;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-            box-shadow: 0 4px 24px rgba(59, 130, 246, 0.3);
-            letter-spacing: 0.01em;
         }
 
         button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 32px rgba(59, 130, 246, 0.4);
+            border-color: var(--acento);
+            background: var(--acento);
+            color: #ffffff;
         }
 
-        button:active {
-            transform: translateY(0);
-        }
+        .caido { display: block; width: 100%; max-width: 460px; }
 
-        .logo {
-            display: block;
-            width: 32px;
-            height: 32px;
-            margin: 2rem auto 0;
-            opacity: 0.25;
+        @media (min-width: 1024px) {
+            body {
+                grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+                align-items: center;
+                padding: 6rem 2.5rem 3rem;
+            }
+
+            /* El hilo sube hasta el borde de la ventana. */
+            .caido { overflow: visible; }
         }
     </style>
 </head>
@@ -129,21 +164,9 @@
     el copy de abajo ya se reescribió una vez.
 -->
 <body data-offline-fallback>
-    <div class="glow"></div>
+    <div class="marca"><img src="/logo.webp" alt="" />CoreBalance</div>
 
-    <div class="card">
-        <div class="icon-wrap">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M1 1l22 22"/>
-                <path d="M16.72 11.06A10.94 10.94 0 0119 12.55"/>
-                <path d="M5 12.55a10.94 10.94 0 015.17-2.39"/>
-                <path d="M10.71 5.05A16 16 0 0122.56 9"/>
-                <path d="M1.42 9a15.91 15.91 0 014.7-2.88"/>
-                <path d="M8.53 16.11a6 6 0 016.95 0"/>
-                <path d="M12 20h.01"/>
-            </svg>
-        </div>
-
+    <div>
         <!--
             ⚠️ Este texto **no** puede afirmar que el problema es la red del
             usuario, porque desde aquí no se sabe. Esta página la sirve el
@@ -165,6 +188,14 @@
         </button>
     </div>
 
-    <img src="/logo.webp" alt="CoreBalance" class="logo" />
+    <!-- El móvil de la portada, con el hilo cortado. -->
+    <svg class="caido" viewBox="0 0 460 340" fill="none" stroke="var(--texto)" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M232 -900V74q0 10 7 15" />
+        <path d="M226 158q-9 -12 0 -24t-4 -20" />
+        <path d="M62 112 408 210" stroke-width="4" />
+        <path d="M66 113V160M404 209V262" />
+        <circle cx="66" cy="222" r="62" fill="var(--pieza-1)" stroke="none" />
+        <path d="M404 262 444 326H364Z" fill="var(--pieza-2)" stroke="none" />
+    </svg>
 </body>
 </html>

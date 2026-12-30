@@ -383,28 +383,31 @@
 	/* El título, el subtítulo y el botón de ampliar los pone `MapFrame`. */
 	.mode-switch {
 		display: flex;
-		gap: 0.25rem;
-		background: var(--bg-card-hover);
-		border-radius: var(--radio-full);
-		padding: 0.2rem;
-		align-self: flex-start;
+		padding: 3px;
+		border: 1px solid var(--border-subtle);
+		border-radius: var(--radio-m);
+		background: var(--bg-card);
 	}
 
 	.mode-btn {
-		font-size: var(--texto-xs);
-		font-weight: 700;
-		padding: 0.3rem 0.7rem;
-		border-radius: var(--radio-full);
+		padding: 0.4rem 0.7rem;
 		border: none;
+		border-radius: var(--radio-s);
 		background: none;
 		color: var(--text-muted);
+		font-size: var(--texto-xs);
+		font-weight: 700;
+		white-space: nowrap;
 		cursor: pointer;
-		transition: all 0.2s ease;
+	}
+
+	.mode-btn:hover {
+		color: var(--text-primary);
 	}
 
 	.mode-btn.active {
-		background: rgba(255, 255, 255, 0.1);
-		color: var(--text-primary);
+		background: var(--text-primary);
+		color: var(--bg-primary);
 	}
 
 	.map {
@@ -423,12 +426,13 @@
 	}
 
 	.cell-pct {
-		fill: rgba(255, 255, 255, 0.97);
+		fill: var(--text-on-accent);
 		font-weight: 700;
 	}
 
 	.cell-label {
-		fill: rgba(255, 255, 255, 0.8);
+		fill: var(--text-on-accent);
+		fill-opacity: 0.8;
 		font-weight: 600;
 	}
 
@@ -500,28 +504,10 @@
 	}
 
 	.notes-summary {
+		padding: 0.25rem 0;
 		font-size: var(--texto-xs);
 		color: var(--text-muted);
 		cursor: pointer;
-		list-style: none;
-		display: flex;
-		align-items: center;
-		gap: 0.35rem;
-		padding: 0.25rem 0;
-	}
-
-	.notes-summary::-webkit-details-marker {
-		display: none;
-	}
-
-	.notes-summary::before {
-		content: '▸';
-		font-size: var(--text-micro);
-		transition: transform 0.2s ease;
-	}
-
-	.notes[open] .notes-summary::before {
-		transform: rotate(90deg);
 	}
 
 	.notes-body {
@@ -540,16 +526,12 @@
 
 	.note.estimated {
 		color: var(--accent-orange-ink);
-		opacity: 0.85;
 	}
 
 	.empty {
+		margin: 0;
 		font-size: var(--texto-s);
 		color: var(--text-muted);
-		margin: 0;
-		padding: 1rem;
-		background: var(--bg-card-hover);
-		border-radius: var(--radio-m);
 	}
 
 	@media (max-width: 640px) {

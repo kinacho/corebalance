@@ -114,16 +114,8 @@
 
 	<article>
 		<!--
-			La portada de la lección. Es una placa y no texto suelto sobre la página
-			porque una lección tenía la misma presencia que un párrafo cualquiera: tres
-			líneas y una raya de 3 px.
-
-			⚠️ **No lleva ni un elemento enfocable, y es deliberado.**
-			`e2e/cursos-navegacion.spec.ts` exige alcanzar `.accion-cta` en 60
-			tabulaciones desde el principio del documento; todo lo que se enfoque aquí
-			arriba se come ese presupuesto. Los `span` del paso no cuestan nada. Y hay una
-			segunda razón, medida: `--border-strong` —el color del anillo de foco global—
-			da 2,77 sobre esta placa, por debajo del 3:1 de WCAG 1.4.11.
+			⚠️ La portada no lleva ni un elemento enfocable: `e2e/cursos-navegacion.spec.ts`
+			exige alcanzar `.accion-cta` en 60 tabulaciones desde el principio del documento.
 		-->
 		<header class="cabecera">
 			<!--
@@ -145,7 +137,8 @@
 					rato va a ser.
 				-->
 				<span>{ARQUETIPO_ETIQUETA[l.arquetipo]}</span>
-				<span class="paso-gratis">gratis</span>
+				<span class="paso-sep" aria-hidden="true">·</span>
+				<span>gratis</span>
 			</p>
 			<div class="titular">
 				<!-- El ordinal como numeral y no como frase: da portada sin gastar color,
@@ -158,11 +151,7 @@
 			</div>
 			<p class="gancho">{l.gancho}</p>
 
-			<!--
-				El progreso del curso, dibujado sin contar nada a nadie. Va como canto
-				inferior de la placa en vez de flotando entre bloques: ahí era un elemento
-				más de la pila y aquí cierra la portada.
-			-->
+			<!-- El progreso del curso, sin contar nada a nadie: el filete que cierra la portada. -->
 			<div class="barra" role="img" aria-label={`Lección ${l.orden} de ${data.total}`}>
 				<span style={`width:${(l.orden / data.total) * 100}%`}></span>
 			</div>
@@ -179,7 +168,7 @@
 		<section class="accion">
 			<p class="accion-eyebrow">Hazlo ahora</p>
 			<p class="accion-texto">{l.accion.texto}</p>
-			<a class="accion-cta" href={l.accion.href}>{l.accion.cta}</a>
+			<a class="accion-cta pub-boton se-invierte" href={l.accion.href}>{l.accion.cta}</a>
 		</section>
 
 		{#if l.lecturas?.length}
@@ -249,17 +238,17 @@
 	.leccion {
 		max-width: 760px;
 		margin: 0 auto;
-		padding: 5.5rem 1.25rem 4rem;
+		padding: 7.5rem 1.5rem 5rem;
 	}
 
 	.miga {
 		display: flex;
-		gap: 0.5rem;
-		font-size: var(--text-micro);
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
+		flex-wrap: wrap;
+		align-items: center;
+		column-gap: 0.5rem;
+		margin-bottom: 1.25rem;
+		font-size: var(--texto-m);
 		color: var(--text-muted);
-		margin-bottom: 2rem;
 	}
 	/*
 	 * ⚠️ El relleno vertical es el objetivo de toque, no aire decorativo. Medido a 390 px
@@ -276,49 +265,27 @@
 	}
 	.miga a:hover {
 		color: var(--text-primary);
+		text-decoration: underline;
+		text-underline-offset: 0.25em;
 	}
 
-	/* La placa. Ver el docblock de `--surface-quiet`: en oscuro sube y en claro baja,
-	   que es lo que la separa de una tarjeta más en una página casi blanca. */
 	.cabecera {
-		position: relative;
 		margin: 0 0 2.75rem;
-		padding: 2.25rem 1.75rem 2.25rem;
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-l);
-		background: var(--surface-quiet);
-		overflow: hidden; /* recorta la barra contra la esquina redondeada */
 	}
 
 	.paso {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
 		gap: 0.45rem;
 		margin: 0 0 1rem;
-		font-size: var(--text-micro);
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		/* El conjunto se apaga y solo el ordinal es tinta: antes iba todo en azul,
-		   incluidos «7 min» y «gratis», y tres cosas destacadas no destacan ninguna. */
+		font-size: var(--texto-m);
 		color: var(--text-muted);
 	}
 	.paso-n {
-		color: var(--accent-blue-ink);
+		color: var(--text-primary);
 	}
 	.paso-sep {
 		color: var(--text-faint);
-	}
-	/* La promesa, como píldora: es lo que más se repite en todo el área y lo que más
-	   vale decir, así que deja de ser una palabra más de la línea. */
-	.paso-gratis {
-		margin-left: auto;
-		padding: 0.2rem 0.5rem;
-		border: 1px solid var(--tint-ok-line);
-		border-radius: var(--radio-full);
-		background: var(--tint-ok);
-		color: var(--accent-green-ink);
 	}
 
 	/* El numeral y el título comparten fila en escritorio y se apilan en móvil, donde
@@ -364,21 +331,14 @@
 	}
 
 	.barra {
-		position: absolute;
-		left: 0;
-		right: 0;
-		bottom: 0;
 		height: 3px;
-		margin: 0;
+		margin-top: 2rem;
 		background: var(--border-subtle);
-		overflow: hidden;
 	}
 	.barra span {
 		display: block;
 		height: 100%;
-		/* Tinta y no marca: `--accent-blue` sobre la placa oscura da 3,22, que pasa el
-		   3:1 de WCAG 1.4.11 sin ningún margen. `--accent-blue-ink` va holgado. */
-		background: var(--accent-blue-ink);
+		background: var(--text-primary);
 	}
 
 	/*
@@ -392,9 +352,8 @@
 	 */
 	.leccion :global(.bloque) {
 		margin: 2.5rem 0;
-		padding: 1.4rem 1.5rem;
-		border-radius: var(--radio-l);
-		border: 1px solid var(--border-subtle);
+		padding-top: 1.1rem;
+		border-top: 3px solid var(--border-strong);
 	}
 	.leccion :global(.bloque h2) {
 		margin: 0 0 0.9rem;
@@ -402,6 +361,10 @@
 		font-weight: 800;
 		letter-spacing: 0.09em;
 		text-transform: uppercase;
+	}
+	/* El `h2` del cuerpo trae su margen de sección; aquí lo separa ya el filete. */
+	.leccion :global(.bloque > h2:first-child) {
+		margin-top: 0;
 	}
 	.leccion :global(.bloque > :last-child) {
 		margin-bottom: 0;
@@ -431,8 +394,7 @@
 
 	/* La advertencia: ámbar, que es el color de «ojo con esto» en el resto de la app. */
 	.leccion :global(.bloque.aviso) {
-		background: var(--tint-warn);
-		border-color: var(--tint-warn-line);
+		border-color: var(--accent-orange-ink);
 	}
 	.leccion :global(.bloque.aviso h2) {
 		color: var(--accent-orange-ink);
@@ -440,10 +402,7 @@
 
 	/* El resumen: cierra la lección, así que se lee como una ficha y no como más texto. */
 	.leccion :global(.bloque.retener) {
-		/* Tinte verde, a juego con su encabezado: en claro `--bg-card` es blanco puro
-		   sobre una página casi blanca y la ficha de resumen dejaba de leerse como ficha. */
-		background: var(--tint-ok);
-		border-color: var(--tint-ok-line);
+		border-color: var(--accent-green-ink);
 	}
 	.leccion :global(.bloque.retener h2) {
 		color: var(--accent-green-ink);
@@ -456,9 +415,8 @@
 
 	/* Pie de las calculadoras embebidas. */
 	.leccion :global(.pie-calc) {
-		margin: -1rem 0 2rem;
+		margin: -1.5rem 0 2.5rem;
 		font-size: var(--texto-s);
-		text-align: center;
 		color: var(--text-muted);
 	}
 
@@ -580,42 +538,31 @@
 		text-align: left;
 	}
 	.leccion :global(.markdown-body thead th) {
-		font-size: var(--texto-xs);
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
-		color: var(--text-muted);
+		border-bottom: 2px solid var(--text-primary);
+		font-weight: 700;
 	}
 	.leccion :global(.markdown-body blockquote) {
 		margin: 1.75rem 0;
 		padding: 0.2rem 0 0.2rem 1.2rem;
-		border-left: 3px solid var(--accent-blue);
+		border-left: 3px solid var(--text-primary);
 		font-size: var(--texto-l);
 		line-height: 1.6;
 		color: var(--text-primary);
 	}
 
 	/*
-	 * ⚠️ **El ejercicio sube de nivel: pide algo, no se mira.**
-	 *
-	 * La regla del área es que una pieza sube de nivel cuando **pide algo al lector**,
-	 * no cuando es importante. Con ese criterio, azul = comprueba, ámbar = cuidado y
-	 * verde = haz / retén. `.accion` iba sobre `--bg-card`, o sea al mismo nivel que
-	 * una `Cifra`, cuando es —dice su propio comentario— «lo que separa un curso de
-	 * siete artículos seguidos». Ahora lleva el verde que su eyebrow ya usaba.
+	 * Los filetes de color dicen qué te pide cada pieza: azul comprueba, ámbar cuidado, verde haz o
+	 * retén.
 	 */
 	.accion {
 		margin: 3.5rem 0 2rem;
-		padding: 1.6rem 1.5rem;
-		border: 1px solid var(--tint-ok-line);
-		border-radius: var(--radio-l);
-		background: var(--tint-ok);
+		padding-top: 1.1rem;
+		border-top: 3px solid var(--accent-green-ink);
 	}
 	.accion-eyebrow {
 		margin: 0 0 0.6rem;
-		font-size: var(--text-micro);
-		font-weight: 800;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
+		font-size: var(--texto-m);
+		font-weight: 700;
 		color: var(--accent-green-ink);
 	}
 	.accion-texto {
@@ -624,16 +571,6 @@
 		font-size: var(--texto-l);
 		line-height: 1.55;
 		color: var(--text-primary);
-	}
-	.accion-cta {
-		display: inline-block;
-		padding: 0.7rem 1.15rem;
-		border-radius: var(--radio-m);
-		background: var(--accent-blue);
-		color: var(--text-on-accent);
-		font-weight: 700;
-		font-size: var(--texto-m);
-		text-decoration: none;
 	}
 
 	.extras {
@@ -649,12 +586,21 @@
 	.extras ul {
 		margin: 0;
 		padding-left: 1.1rem;
-		line-height: 1.9;
+		line-height: 1.5;
+		list-style: disc;
 	}
 	/* Mismo motivo que la miga: 21 px medidos, y son enlaces que se pulsan con el dedo. */
+	.extras li + li {
+		margin-top: 1.2rem;
+	}
 	.extras li a {
-		display: inline-block;
 		padding: 0.6rem 0;
+		text-decoration: underline;
+		text-decoration-color: var(--border-strong);
+		text-underline-offset: 0.25em;
+	}
+	.extras li a:hover {
+		text-decoration-color: currentColor;
 	}
 	.fuentes {
 		font-size: var(--texto-m);
@@ -666,49 +612,36 @@
 		gap: 1rem;
 		margin: 3rem 0 2rem;
 	}
-	/*
-	 * Nivel objeto: tarjeta con fondo y sombra. Iba con borde y sin fondo, que era un
-	 * cuarto nivel sin nombre. ⚠️ La sombra va en la regla **base** y no se anula en
-	 * ninguna media query — es la inversa del defecto que este repo ya tiene fichado,
-	 * sombras declaradas en base y puestas a `none` por encima de 1024 px, o sea
-	 * invisibles justo donde se medía.
-	 */
 	.vecina {
 		display: flex;
 		flex-direction: column;
 		gap: 0.3rem;
-		padding: 1rem 1.15rem;
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-m);
-		background: var(--bg-card);
-		box-shadow: var(--card-shadow);
-		text-decoration: none;
+		padding: 1rem 0;
+		border-top: 2px solid var(--text-primary);
 		color: var(--text-primary);
-		transition: border-color 0.18s ease, background 0.18s ease;
-	}
-	.vecina:hover {
-		border-color: var(--border-strong);
-		background: var(--bg-card-hover);
+		text-decoration: none;
 	}
 	.vecina.siguiente {
 		text-align: right;
 	}
 	.vecina-eyebrow {
-		font-size: var(--text-micro);
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
+		font-size: var(--texto-m);
 		color: var(--text-muted);
 	}
 	.vecina-titulo {
+		font-size: var(--texto-base);
 		font-weight: 700;
-		font-size: var(--texto-m);
 		line-height: 1.35;
+		text-decoration: underline transparent 1px;
+		text-underline-offset: 0.2em;
+	}
+	.vecina:hover .vecina-titulo {
+		text-decoration-color: currentColor;
 	}
 
 	.gratis {
-		padding: 1.25rem 1.4rem;
-		border: 1px dashed var(--border-subtle);
-		border-radius: var(--radio-m);
+		padding-top: 1rem;
+		border-top: 1px solid var(--border-subtle);
 		color: var(--text-muted);
 		font-size: var(--texto-m);
 	}
@@ -721,15 +654,13 @@
 		margin: 0 0 0.7rem;
 		padding-left: 1.1rem;
 		line-height: 1.7;
+		list-style: disc;
 	}
 	.gratis p {
 		margin: 0;
 	}
 
 	@media (max-width: 640px) {
-		.cabecera {
-			padding: 1.75rem 1.25rem;
-		}
 		/* El numeral encima del título: en 390 px una columna de cifra deja el titular
 		   en un canal demasiado estrecho y parte palabras. */
 		.titular {
@@ -737,11 +668,6 @@
 			align-items: flex-start;
 			gap: 0.35rem;
 		}
-		/* La píldora de «gratis» deja de irse al extremo cuando la línea envuelve. */
-		.paso-gratis {
-			margin-left: 0;
-		}
-
 		.vecinas {
 			grid-template-columns: 1fr;
 		}

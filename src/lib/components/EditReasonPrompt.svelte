@@ -52,7 +52,7 @@
 
 	<div class="actions">
 		{#if delta < 0}
-			<button class="choice sale" onclick={() => classify('sale')}>
+			<button class="choice" onclick={() => classify('sale')}>
 				{$LL.edits.btn_sold({ shares: movedShares })}
 			</button>
 			<button class="choice" onclick={() => classify('correction')}>
@@ -62,7 +62,7 @@
 				{$LL.edits.btn_transfer()}
 			</button>
 		{:else}
-			<button class="choice purchase" onclick={() => classify('purchase')}>
+			<button class="choice" onclick={() => classify('purchase')}>
 				{$LL.edits.btn_bought({ shares: movedShares })}
 			</button>
 			<button class="choice" onclick={() => classify('correction')}>
@@ -94,12 +94,11 @@
 	.edit-prompt {
 		display: flex;
 		flex-direction: column;
-		gap: 0.6rem;
+		gap: 0.65rem;
 		padding: 0.85rem;
 		margin-top: 0.75rem;
+		border: 1px solid var(--border-strong);
 		border-radius: var(--radio-m);
-		background: rgba(99, 102, 241, 0.08);
-		border: 1px solid rgba(99, 102, 241, 0.25);
 	}
 
 	.edit-prompt.compact {
@@ -122,29 +121,20 @@
 	}
 
 	.choice {
-		padding: 0.4rem 0.7rem;
-		border-radius: var(--radio-m);
-		font-size: var(--texto-xs);
-		font-weight: 700;
-		cursor: pointer;
-		background: var(--bg-card-hover);
-		border: 1px solid var(--border-subtle);
+		min-height: 2.5rem;
+		padding: 0.3rem 0.9rem;
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radio-full);
+		background: none;
 		color: var(--text-primary);
-		transition: all 0.15s ease;
+		font: inherit;
+		font-size: var(--texto-s);
+		font-weight: 600;
+		cursor: pointer;
 	}
 
 	.choice:hover {
-		background: rgba(255, 255, 255, 0.14);
-	}
-
-	.choice.sale {
-		background: rgba(245, 158, 11, 0.16);
-		border-color: rgba(245, 158, 11, 0.4);
-	}
-
-	.choice.purchase {
-		background: rgba(16, 185, 129, 0.16);
-		border-color: rgba(16, 185, 129, 0.4);
+		background: var(--bg-card-hover);
 	}
 
 	.date-toggle {
@@ -169,8 +159,8 @@
 	}
 
 	.date-field input {
-		background: var(--bg-card-hover);
-		border: 1px solid var(--border-subtle);
+		background: var(--bg-card);
+		border: 1px solid var(--border-strong);
 		border-radius: var(--radio-m);
 		padding: 0.25rem 0.45rem;
 		color: var(--text-primary);

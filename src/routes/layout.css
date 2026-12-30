@@ -365,14 +365,6 @@
 		--accent-orange-ink: #f59e0b;
 
 		/*
-		 * El violeta no es un acento del sistema —no hay `--accent-violet`— pero sí
-		 * aparece 23 veces como texto, siempre en literales pensados para fondo
-		 * oscuro (`#a78bfa`, `#c4b5fd`). Existe como tinta para que esos 23 sitios
-		 * tengan a dónde ir y conmuten con el tema. 6,11 en oscuro, 5,91 en claro.
-		 */
-		--accent-violet-ink: #a78bfa;
-
-		/*
 		 * Estado (sube/baja), espejo de `STATE_POSITIVE` / `STATE_NEGATIVE`. La
 		 * razón de que existan las dos copias es que el color entra tanto por CSS
 		 * como por JS —Chart.js recibe cadenas, no variables—; el docblock de
@@ -529,7 +521,6 @@
 		--accent-blue-ink: #1d4ed8;
 		--accent-green-ink: #046c4e;
 		--accent-orange-ink: #9a5408;
-		--accent-violet-ink: #6d28d9;
 
 		--state-positive: #03714f;
 		--state-negative: #be123c;
@@ -583,7 +574,8 @@
 	 * Un botón que cambia tinta y fondo a la vez los cambia de golpe. Con la transición de arriba
 	 * la letra saltaba y el fondo tardaba: dos décimas de blanco sobre blanco.
 	 */
-	button.se-invierte {
+	button.se-invierte,
+	a.se-invierte {
 		transition: none;
 	}
 
@@ -720,7 +712,7 @@
 	}
 
 	.market-dot.closed {
-		background: rgba(160, 160, 200, 0.5);
+		background: var(--text-faint);
 	}
 
 	.privacy-mode .privacy-blur {
@@ -840,6 +832,75 @@
 		color: var(--text-muted);
 		white-space: nowrap;
 		letter-spacing: 0.02em;
+	}
+
+	/*
+	 * El vocabulario del sitio público, el mismo de la portada. Cada página interior lo escribía a
+	 * su manera, y al cambiar la portada se quedaron todas en el diseño anterior.
+	 */
+	.pub-titular,
+	.pub-seccion {
+		margin: 0;
+		font-family: var(--fuente-titular);
+		font-stretch: 75%;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		text-wrap: balance;
+		color: var(--text-primary);
+	}
+
+	.pub-titular {
+		font-size: clamp(2.5rem, 5.4vw, 4.4rem);
+		line-height: 0.98;
+	}
+
+	.pub-seccion {
+		font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+		line-height: 1.02;
+	}
+
+	.pub-entradilla {
+		max-width: 42rem;
+		margin: 0;
+		font-size: var(--texto-l);
+		line-height: 1.55;
+		color: var(--text-secondary);
+	}
+
+	.pub-boton,
+	.pub-boton-borde {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		padding: 0.9rem 1.6rem;
+		border: 2px solid var(--text-primary);
+		border-radius: var(--radio-full);
+		font-size: var(--texto-base);
+		font-weight: 700;
+		line-height: 1.2;
+		text-decoration: none;
+		cursor: pointer;
+	}
+
+	.pub-boton {
+		background: var(--text-primary);
+		color: var(--bg-primary);
+	}
+
+	.pub-boton:hover {
+		border-color: var(--accent-blue);
+		background: var(--accent-blue);
+		color: var(--text-on-accent);
+	}
+
+	.pub-boton-borde {
+		background: none;
+		color: var(--text-primary);
+	}
+
+	.pub-boton-borde:hover {
+		background: var(--bg-card-hover);
 	}
 
 	/* Tabular nums para cifras financieras */

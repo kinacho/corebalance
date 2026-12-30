@@ -395,6 +395,7 @@
 			</div>
 		</div>
 
+		{#if montura || pildoras.length > 0}
 		<div class="hero-actions">
 			{#if montura}
 				<!-- Con cuatro o cinco, sin nombres y más pequeño: la respuesta de debajo se iba de la pantalla. -->
@@ -418,7 +419,7 @@
 					{/key}
 				</div>
 				<p class="movil-pie">{$LL.dashboard.movil_pie()}</p>
-			{:else if portfolio.hasAnyHoldings}
+			{:else}
 				<div class="asset-pills">
 					{#each pildoras as pos}
 						<div class="asset-pill" style="--accent: {pos.asset.color}">
@@ -429,6 +430,7 @@
 				</div>
 			{/if}
 		</div>
+		{/if}
 	</section>
 {/if}
 
@@ -487,45 +489,29 @@
 	}
 
 	.metric-card {
-		background: var(--bg-card);
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-l);
-		padding: 0.85rem;
+		position: relative;
 		display: flex;
 		flex-direction: column;
 		gap: 0.35rem;
-		transition:
-			background 0.2s ease,
-			border-color 0.2s ease;
 		min-width: 0;
-		/*
-		 * La que se puede abrir se dibuja como `<button>`, así que aquí va su reseteo:
-		 * sin él heredan el centrado y la tipografía del agente de usuario. `position` es
-		 * para el chevron, que se posiciona absoluto para no meterse en la columna del
-		 * rótulo.
-		 */
-		position: relative;
 		width: 100%;
+		padding: 0.75rem 0 0;
+		/* La que se abre es un `<button>`: esto le quita lo del agente de usuario. */
+		background: none;
+		border: 0;
+		border-top: 1px solid var(--border-strong);
+		border-radius: 0;
 		text-align: left;
 		font: inherit;
 		color: inherit;
 	}
 
-	.metric-card:hover {
-		background: var(--bg-card-hover);
-	}
-
-	/*
-	 * El borde solo se mueve en las cajas que se pueden abrir: es la señal de que hay
-	 * algo detrás. Antes `:hover` declaraba el mismo `border-color` que el reposo, o sea
-	 * que no hacía nada en ninguna.
-	 */
 	.metric-card.interactiva {
 		cursor: pointer;
 	}
 
 	.metric-card.interactiva:hover {
-		border-color: var(--border-strong);
+		border-color: var(--text-primary);
 	}
 
 	.metric-card.interactiva:focus-visible {
@@ -591,25 +577,17 @@
 	}
 
 	.metric-badge {
-		font-size: var(--texto-xs);
-		font-weight: 800;
-		padding: 0.1rem 0.35rem;
-		border-radius: var(--radio-s);
-		background: var(--bg-card-hover);
+		font-size: var(--texto-s);
+		font-weight: 700;
+		color: var(--text-muted);
 		white-space: nowrap;
 	}
 
 	.metric-card.positive .metric-value { color: var(--state-positive); }
-	.metric-card.positive .metric-badge { color: var(--state-positive); background: var(--state-positive-soft); }
+	.metric-card.positive .metric-badge { color: var(--state-positive); }
 
 	.metric-card.negative .metric-value { color: var(--state-negative); }
-	.metric-card.negative .metric-badge { color: var(--state-negative); background: var(--state-negative-soft); }
-
-	.metric-card.efficiency .metric-badge.neutral {
-		color: var(--text-muted);
-		background: var(--bg-card-hover);
-		font-weight: 600;
-	}
+	.metric-card.negative .metric-badge { color: var(--state-negative); }
 
 	/*
 	 * El plegado va con `grid-template-rows: 1fr → 0fr` y no con un `max-height` mágico,
@@ -635,11 +613,9 @@
 	}
 
 	.cajon-content {
-		margin-top: 0.6rem;
-		padding: 0.85rem;
-		background: var(--bg-card);
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-l);
+		margin-top: 1rem;
+		padding-top: 0.85rem;
+		border-top: 1px solid var(--border-subtle);
 		display: flex;
 		flex-direction: column;
 		gap: 0.7rem;
@@ -666,16 +642,13 @@
 	.cajon-bloques {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-		gap: 0.5rem;
+		gap: 0.75rem 1.5rem;
 	}
 
 	.cajon-bloque {
 		display: flex;
 		flex-direction: column;
 		gap: 0.15rem;
-		padding: 0.5rem 0.65rem;
-		background: var(--bg-card-hover);
-		border-radius: var(--radio-m);
 		min-width: 0;
 	}
 
@@ -759,17 +732,13 @@
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
-		gap: 0.4rem;
+		gap: 0.4rem 1rem;
 	}
 
 	.asset-pill {
 		display: flex;
 		align-items: center;
 		gap: 0.35rem;
-		padding: 0.3rem 0.6rem;
-		background: var(--bg-card-hover);
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-m);
 	}
 
 	.pill-dot {
@@ -795,13 +764,7 @@
 		gap: 0.5rem 0.8rem;
 		margin-top: 0.5rem;
 		font-size: var(--texto-xs);
-		color: var(--text-faint);
-		padding: 0.35rem 0.6rem;
-		background: var(--bg-card);
-		border-radius: var(--radio-m);
-		width: auto;
-		max-width: 100%;
-		border: 1px solid var(--border-subtle);
+		color: var(--text-muted);
 	}
 
 	.breakdown-item {
@@ -869,12 +832,9 @@
 			gap: 0.9rem;
 		}
 
-		.metric-card,
-		.metric-card:hover {
+		.metric-card {
 			padding: 0;
 			border: 0;
-			border-radius: 0;
-			background: none;
 		}
 
 		.metric-value {
@@ -898,14 +858,6 @@
 			gap: 1rem;
 		}
 
-		.metric-card {
-			padding: 1.25rem;
-		}
-
-		.cajon-content {
-			margin-top: 1rem;
-			padding: 1.1rem 1.25rem;
-		}
 	}
 
 	/* Large Desktop */
@@ -930,6 +882,10 @@
 			padding: 0;
 			min-width: 280px;
 			grid-row: 2;
+		}
+
+		.capital-breakdown {
+			justify-content: flex-start;
 		}
 
 		.hero-metrics-col {

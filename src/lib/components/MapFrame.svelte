@@ -168,16 +168,15 @@
 		align-items: center;
 		justify-content: center;
 		padding: 7px;
-		background: var(--bg-card-hover);
+		background: none;
 		border: 1px solid var(--border-subtle);
 		border-radius: var(--radio-m);
 		color: var(--text-muted);
 		cursor: pointer;
-		transition: all 0.18s ease;
 	}
 
 	.toggle:hover {
-		background: rgba(255, 255, 255, 0.1);
+		background: var(--bg-card-hover);
 		color: var(--text-primary);
 	}
 

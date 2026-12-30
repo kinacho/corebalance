@@ -108,6 +108,25 @@ describe('la respuesta', () => {
 		expect(ics).not.toMatch(/Mundo|Emergentes|€/);
 	});
 
+	it.each([
+		['es', /Hasta enero/],
+		['en', /until January/]
+	] as const)('en %s el mes que viene se escribe como toca en ese idioma', (idioma, esperado) => {
+		vi.useFakeTimers({ toFake: ['Date'] });
+		vi.setSystemTime(new Date(2026, 11, 15, 12));
+		loadLocale(idioma);
+		setLocale(idioma);
+		try {
+			portfolio.transactions = [
+				{ id: 'x', ticker: 'B', type: 'buy', date: Date.UTC(2026, 11, 10), shares: 30, price: 10, currency: 'EUR', fees: 0, fxRate: 1 }
+			];
+			expect(texto(panel().querySelector('.porque'))).toMatch(esperado);
+		} finally {
+			setLocale('es');
+			vi.useRealTimers();
+		}
+	});
+
 	it('sin objetivos pide ponerlos y abre dónde, sin enseñar un reparto de ceros', async () => {
 		portfolio.coreAssets = portfolio.coreAssets.map((a) => ({ ...a, targetWeight: 0 }));
 		const c = panel();

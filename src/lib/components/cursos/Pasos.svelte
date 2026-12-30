@@ -49,11 +49,9 @@
 	}
 	.titulo {
 		margin: 0 0 1rem;
-		font-size: var(--texto-s);
+		font-size: var(--texto-base);
 		font-weight: 700;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--text-muted);
+		color: var(--text-primary);
 	}
 	ol {
 		list-style: none;
@@ -89,10 +87,8 @@
 		width: 27px;
 		height: 27px;
 		border-radius: 50%;
-		/* Mismo par que `Comprueba`: es el mismo azul y el mismo problema de alfa. */
-		border: 1px solid var(--tint-info-line);
-		background: var(--tint-info);
-		color: var(--accent-blue-ink);
+		border: 1px solid var(--border-strong);
+		color: var(--text-primary);
 		font-size: var(--texto-s);
 		font-weight: 800;
 		font-variant-numeric: tabular-nums;

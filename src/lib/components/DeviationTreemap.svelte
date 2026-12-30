@@ -746,12 +746,9 @@
 	}
 
 	.empty {
+		margin: 0;
 		font-size: var(--texto-s);
 		color: var(--text-muted);
-		margin: 0;
-		padding: 1rem;
-		background: var(--bg-card-hover);
-		border-radius: var(--radio-m);
 	}
 
 	@media (max-width: 640px) {

@@ -501,7 +501,6 @@ import { formatCompactCurrency } from "$lib/chart-format";
             portfolioState={portfolio.stockState}
             loading={portfolio.loading}
             skeletonCount={portfolio.stockActivos.length || 2}
-            marginTop={true}
           />
 
           <PortfolioSection
@@ -509,7 +508,6 @@ import { formatCompactCurrency } from "$lib/chart-format";
             portfolioState={portfolio.satelliteState}
             loading={portfolio.loading}
             skeletonCount={portfolio.satelliteActivos.length || 2}
-            marginTop={true}
           />
 
           {#if portfolio.activosCerrados.length > 0}
@@ -567,12 +565,10 @@ import { formatCompactCurrency } from "$lib/chart-format";
       </div>
 
       <footer class="app-footer">
-        <div class="footer-divider"></div>
-        
         <div class="footer-main">
           <div class="footer-brand">
             <div class="footer-logo-group">
-              <Logo size={36} clase="footer-logo" />
+              <Logo size={32} />
               <span class="footer-title">CoreBalance</span>
             </div>
             <p class="footer-tagline">{$LL.db.footer_tagline()}</p>
@@ -583,7 +579,6 @@ import { formatCompactCurrency } from "$lib/chart-format";
               >
                 {$LL.footer.report_bug()}
               </button>
-              <span class="link-separator">•</span>
               <button 
                 class="footer-link-btn" 
                 onclick={() => { ui.supportType = 'contact'; ui.showSupportModal = true; }}
@@ -604,7 +599,8 @@ import { formatCompactCurrency } from "$lib/chart-format";
         </div>
 
         <div class="footer-copyright">
-          <p>© {new Date().getFullYear()} CoreBalance · {$LL.db.footer_made_with()} · <button class="changelog-badge-btn" onclick={() => ui.showChangelog = true}>{$LL.db.changelog_trigger()}</button> · <button class="tour-repeat-btn" onclick={restartTour}>{$LL.db.tutorial_trigger()}</button></p>
+          <p>© {new Date().getFullYear()} CoreBalance · {$LL.db.footer_made_with()}</p>
+          <p><button class="footer-link-btn" onclick={() => ui.showChangelog = true}>{$LL.db.changelog_trigger()}</button> · <button class="footer-link-btn" onclick={restartTour}>{$LL.db.tutorial_trigger()}</button></p>
         </div>
       </footer>
     </main>
@@ -616,34 +612,6 @@ import { formatCompactCurrency } from "$lib/chart-format";
 <style>
   :global(body) {
     color: var(--text-primary);
-  }
-
-  .tour-repeat-btn {
-    background: rgba(59, 130, 246, 0.08);
-    border: 1px solid rgba(59, 130, 246, 0.15);
-    color: var(--accent-blue-ink);
-    font-size: var(--texto-xs);
-    font-weight: 700;
-    padding: 0.12rem 0.45rem;
-    border-radius: var(--radio-full);
-    cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    margin-left: 0.35rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    vertical-align: middle;
-  }
-
-  .tour-repeat-btn:hover {
-    background: rgba(59, 130, 246, 0.18);
-    border-color: rgba(59, 130, 246, 0.35);
-    color: var(--accent-blue-ink);
-    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.15);
-  }
-
-  .tour-repeat-btn:active {
-    transform: translateY(0);
   }
 
   .app-container {
@@ -673,8 +641,8 @@ import { formatCompactCurrency } from "$lib/chart-format";
     align-items: center;
     gap: 0.75rem;
     padding: 1rem;
-    background: rgba(239, 68, 68, 0.1);
-    border: 1px solid rgba(239, 68, 68, 0.2);
+    background: var(--state-negative-soft);
+    border: 1px solid var(--state-negative);
     border-radius: var(--radio-m);
     color: var(--state-negative);
   }
@@ -686,18 +654,18 @@ import { formatCompactCurrency } from "$lib/chart-format";
   .error-text p {
     margin: 0;
     font-size: var(--texto-s);
-    opacity: 0.7;
+    color: var(--text-secondary);
   }
 
   .error-retry {
     margin-left: auto;
-    padding: 0.5rem 0.85rem;
-    background: rgba(239, 68, 68, 0.15);
-    border: 1px solid rgba(239, 68, 68, 0.3);
-    border-radius: var(--radio-m);
-    color: inherit;
+    padding: 0.5rem 1rem;
+    background: none;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radio-full);
+    color: var(--text-primary);
     font-size: var(--texto-s);
-    font-weight: 700;
+    font-weight: 600;
     cursor: pointer;
   }
 
@@ -706,17 +674,9 @@ import { formatCompactCurrency } from "$lib/chart-format";
     position: sticky;
     top: calc(4rem + var(--alto-cinta)); /* Debajo del header */
     z-index: 90;
-    /*
-     * ⚠️ **Era `#05050a` a fuego, que es el valor de `--bg-primary` del tema
-     * oscuro.** Esta barra es `sticky` y va por encima del contenido, así que en
-     * tema claro dejaba una banda casi negra pegada bajo la cabecera. Y solo
-     * existe por debajo de 1024 px, de modo que ningún barrido a 1440 la había
-     * pintado — el mismo defecto que `.landing-page`, escondido tras el corte.
-     */
-    background: linear-gradient(to bottom, var(--bg-primary) 60%, transparent);
-    margin: -0.5rem -0.75rem 1.5rem -0.75rem;
-    padding: 0.75rem 0.75rem 1.5rem 0.75rem;
-    pointer-events: none; /* Dejar pasar clics fuera de los botones */
+    background: var(--bg-primary);
+    margin: -0.5rem -0.75rem 0.5rem;
+    padding: 0.75rem;
   }
 
   @media (min-width: 1024px) {
@@ -726,19 +686,12 @@ import { formatCompactCurrency } from "$lib/chart-format";
   }
 
   .mobile-tabs {
-    pointer-events: auto;
     display: flex;
     gap: 0.35rem;
     background: var(--bg-overlay);
     padding: 0.5rem;
     border: 1px solid var(--border-subtle);
     border-radius: var(--radio-l);
-    /*
-     * La sombra va por token: negro al 50 % da profundidad sobre fondo oscuro y
-     * una mancha sucia sobre claro, y el filete `inset` blanco al 5 % sobre una
-     * superficie clara no es nada. Misma razón que `--mockup-shadow`.
-     */
-    box-shadow: var(--pill-shadow);
   }
 
   .tab-btn {
@@ -753,12 +706,9 @@ import { formatCompactCurrency } from "$lib/chart-format";
     border-radius: var(--radio-m);
     background: transparent;
     color: var(--text-faint);
-    font-size: var(--texto-xs);
+    font-size: var(--texto-s);
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .tab-icon {
@@ -773,8 +723,8 @@ import { formatCompactCurrency } from "$lib/chart-format";
   }
 
   .tab-btn.active {
-    background: rgba(37, 99, 235, 0.16);
-    color: var(--accent-blue-ink);
+    background: var(--text-primary);
+    color: var(--bg-primary);
   }
 
   /* --- Layout Grid --- */
@@ -845,23 +795,21 @@ import { formatCompactCurrency } from "$lib/chart-format";
     border: 1px solid var(--border-subtle);
     border-radius: var(--radio-l);
     margin-bottom: 2rem;
-    box-shadow: var(--card-shadow);
   }
 
-  /*
-   * `.section-title` no tenía ningún estilo aquí: el que existe vive dentro de
-   * `PortfolioSection.svelte` y los estilos de Svelte están encapsulados, así
-   * que esta cabecera se dibujaba con el `h3` por defecto del navegador.
-   */
   .section-header {
     margin-bottom: 0.9rem;
   }
 
-  .section-title {
+  .section-title,
+  .maps-fold-title {
     margin: 0;
-    font-size: var(--texto-base);
+    font-family: var(--fuente-titular);
+    font-stretch: 75%;
+    font-size: var(--titulo-s);
     font-weight: 700;
-    letter-spacing: -0.01em;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
     color: var(--text-primary);
   }
 
@@ -870,7 +818,6 @@ import { formatCompactCurrency } from "$lib/chart-format";
     background: var(--bg-card);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radio-l);
-    box-shadow: var(--card-shadow);
     margin-bottom: 1.5rem;
     overflow: visible;
   }
@@ -887,9 +834,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
     -ms-overflow-style: none;
   }
 
-  /* Los mapas necesitan todo el ancho del carril; los donuts van centrados. */
   .map-box {
-    align-items: stretch;
     min-width: 0;
   }
 
@@ -907,46 +852,28 @@ import { formatCompactCurrency } from "$lib/chart-format";
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    align-items: center;
     scroll-snap-align: center;
     padding: 0 1rem;
   }
 
   .chart-label {
-    font-size: var(--texto-s);
-    color: var(--text-faint);
-    text-transform: uppercase;
     margin: 0;
+    font-size: var(--texto-l);
     font-weight: 700;
-    letter-spacing: 0.05em;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
   }
 
   .chart-sub {
-    margin: -0.6rem 0 0;
-    font-size: var(--texto-xs);
+    margin: -0.7rem 0 0;
+    font-size: var(--texto-s);
     color: var(--text-muted);
-    text-align: center;
-  }
-
-  /* El panel de composición es una lista, no una figura centrada. */
-  .chart-box.is-composition {
-    align-items: stretch;
-  }
-
-  .chart-box.is-composition .chart-label,
-  .chart-box.is-composition .chart-sub {
-    text-align: left;
   }
 
   .charts-mobile-hint {
-    display: flex;
-    justify-content: center;
     margin-bottom: 1rem;
-    opacity: 0.5;
     font-size: var(--texto-xs);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    color: var(--text-muted);
   }
 
   /*
@@ -967,21 +894,14 @@ import { formatCompactCurrency } from "$lib/chart-format";
     .charts-mobile-hint {
       display: none;
     }
-    /*
-     * El histórico manda: a ancho completo, sin tarjeta y con el rótulo un
-     * punto mayor que los tres paneles de abajo. Lo que lo separa de la fila
-     * de gráficos es una línea, no un borde con sombra.
-     */
+    /* En escritorio el histórico no lleva tarjeta: lo abre un filete, como a las demás secciones. */
     .history-section {
-      padding: 0 0 2rem;
+      padding: 1.25rem 0 0;
       background: none;
       border: 0;
-      border-bottom: 1px solid var(--border-subtle);
+      border-top: 2px solid var(--text-primary);
       border-radius: 0;
-      box-shadow: none;
-    }
-    .history-section .section-title {
-      font-size: var(--texto-base);
+      margin-bottom: 0;
     }
     /*
      * En escritorio la fila de gráficos pierde su tarjeta.
@@ -998,7 +918,6 @@ import { formatCompactCurrency } from "$lib/chart-format";
       background: none;
       border: 0;
       border-radius: 0;
-      box-shadow: none;
     }
     .charts-grid {
       /*
@@ -1014,14 +933,6 @@ import { formatCompactCurrency } from "$lib/chart-format";
     }
     .chart-box {
       padding: 0;
-      align-items: flex-start;
-    }
-    .chart-box.is-drift {
-      align-items: stretch;
-    }
-    .chart-box.is-drift .chart-label,
-    .chart-box.is-drift .chart-sub {
-      text-align: left;
     }
     /* Aquí vivía `.map-box.is-lookthrough:not(.is-wide) { grid-column: span 2 }`.
        Se quitó al pasar `.maps-row` a dos carriles iguales: con dos columnas,
@@ -1046,8 +957,8 @@ import { formatCompactCurrency } from "$lib/chart-format";
       flex-direction: column;
       gap: 1.5rem;
       grid-column: 1 / -1;
-      padding-top: 1.75rem;
-      border-top: 1px solid var(--border-subtle);
+      padding-top: 1.25rem;
+      border-top: 2px solid var(--text-primary);
     }
     .maps-row {
       display: grid;
@@ -1078,39 +989,29 @@ import { formatCompactCurrency } from "$lib/chart-format";
     }
     .maps-fold-head {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       gap: 1rem;
       width: 100%;
-      padding: 0.85rem 1.1rem;
+      padding: 0;
       background: none;
-      border: 1px dashed rgba(255, 255, 255, 0.12);
-      border-radius: var(--radio-l);
+      border: 0;
       color: inherit;
       font: inherit;
       text-align: left;
       cursor: pointer;
-      transition:
-        border-color 0.18s ease,
-        background 0.18s ease;
     }
-    .maps-fold-head:hover {
-      background: var(--bg-card);
-      border-color: rgba(255, 255, 255, 0.2);
-    }
+
     .maps-fold-head:focus-visible {
       outline: 2px solid var(--accent-blue);
       outline-offset: 2px;
     }
     .maps-fold-title {
-      font-size: var(--texto-s);
-      font-weight: 700;
-      color: var(--text-secondary);
       flex-shrink: 0;
     }
     .maps-fold-sub {
       flex: 1;
       min-width: 0;
-      font-size: var(--texto-xs);
+      font-size: var(--texto-s);
       color: var(--text-muted);
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1121,9 +1022,14 @@ import { formatCompactCurrency } from "$lib/chart-format";
       align-items: center;
       gap: 0.3rem;
       flex-shrink: 0;
-      font-size: var(--texto-xs);
+      font-size: var(--texto-m);
       font-weight: 700;
-      color: var(--accent-blue-ink);
+      color: var(--text-primary);
+    }
+
+    .maps-fold-head:hover .maps-fold-cta {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
     }
     .maps-fold-cta svg {
       width: 14px;
@@ -1141,172 +1047,89 @@ import { formatCompactCurrency } from "$lib/chart-format";
 
   /* --- Footer --- */
   .app-footer {
-    padding: 4rem 1rem 6rem;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 3rem;
-    max-width: 1140px;
-    margin: 0 auto;
-  }
-
-  .footer-divider {
-    width: 100%;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05) 50%, transparent);
+    gap: 2rem;
+    margin-top: 3rem;
+    padding: 2rem 0 4rem;
+    border-top: 1px solid var(--border-strong);
   }
 
   .footer-main {
-    width: 100%;
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-    text-align: center;
-  }
-
-  @media (min-width: 768px) {
-    .footer-main {
-      grid-template-columns: 1.5fr 1fr;
-      text-align: left;
-      align-items: center;
-    }
+    gap: 2rem;
   }
 
   .footer-logo-group {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    margin-bottom: 1rem;
-    justify-content: center;
-  }
-
-  @media (min-width: 768px) {
-    .footer-logo-group {
-      justify-content: flex-start;
-    }
-  }
-
-  .footer-logo-group :global(.footer-logo) {
-    width: 32px;
-    height: 32px;
-    filter: grayscale(0.5) opacity(0.8);
-  }
-
-  @media (min-width: 768px) {
-    .footer-logo-group :global(.footer-logo) {
-      width: 36px;
-      height: 36px;
-    }
+    margin-bottom: 0.75rem;
   }
 
   .footer-title {
-    font-size: var(--texto-xl);
+    font-size: var(--texto-l);
     font-weight: 800;
     letter-spacing: -0.02em;
     color: var(--text-primary);
   }
 
   .footer-tagline {
+    margin: 0;
+    max-width: 26rem;
     font-size: var(--texto-m);
-    color: var(--text-faint);
     line-height: 1.5;
-    max-width: 400px;
-    margin: 0 auto;
-  }
-
-  @media (min-width: 768px) {
-    .footer-tagline {
-      margin: 0;
-    }
+    color: var(--text-muted);
   }
 
   .footer-links {
     display: flex;
-    align-items: center;
-    gap: 0.75rem;
+    gap: 1.25rem;
     margin-top: 1rem;
-    justify-content: center;
-  }
-
-  @media (min-width: 768px) {
-    .footer-links {
-      justify-content: flex-start;
-    }
   }
 
   .footer-link-btn {
-    font-size: var(--texto-s);
-    color: var(--text-faint);
-    text-decoration: none;
-    transition: all 0.2s ease;
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    background: transparent;
-    border: none;
-    cursor: pointer;
     padding: 0;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: var(--texto-s);
+    font-weight: 600;
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 0.25em;
+    cursor: pointer;
   }
 
   .footer-link-btn:hover {
-    color: var(--accent-blue-ink);
-  }
-
-  .link-separator {
-    color: var(--text-faint);
-    font-size: var(--texto-s);
-  }
-
-  .footer-legal {
-    width: 100%;
-    max-width: 800px;
-    padding: 1.5rem;
-    background: var(--bg-card);
-    border-radius: var(--radio-l);
-    border: 1px solid var(--border-subtle);
+    text-decoration-color: currentColor;
   }
 
   .footer-legal p {
-    font-size: var(--texto-xs);
-    line-height: 1.6;
-    color: var(--text-faint);
     margin: 0;
-    text-align: center;
+    max-width: 46rem;
+    font-size: var(--texto-s);
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  .footer-copyright {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
   }
 
   .footer-copyright p {
-    font-size: var(--texto-s);
-    font-weight: 600;
-    color: var(--text-faint);
     margin: 0;
+    font-size: var(--texto-s);
+    color: var(--text-muted);
   }
 
-  .changelog-badge-btn {
-    background: rgba(16, 185, 129, 0.08);
-    border: 1px solid rgba(16, 185, 129, 0.15);
-    color: var(--accent-green-ink);
-    font-size: var(--texto-xs);
-    font-weight: 700;
-    padding: 0.12rem 0.45rem;
-    border-radius: var(--radio-full);
-    cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    margin-left: 0.35rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    vertical-align: middle;
-  }
-
-  .changelog-badge-btn:hover {
-    background: rgba(16, 185, 129, 0.18);
-    border-color: rgba(16, 185, 129, 0.35);
-    color: var(--state-positive);
-    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.15);
-  }
-
-  .changelog-badge-btn:active {
-    transform: translateY(0);
+  @media (min-width: 768px) {
+    .footer-main {
+      grid-template-columns: 1fr auto;
+    }
   }
 
   /* --- Responsive Magic --- */

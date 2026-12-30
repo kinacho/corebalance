@@ -30,62 +30,51 @@
 
 <style>
   .demo-ribbon {
-    /*
-		 * El extremo claro del degradado (#8b5cf6) deja el blanco en 4,23:1, por
-		 * debajo de AA. Un paso más oscuro en los dos topes lo sube sin cambiar el
-		 * tono, que es lo que identifica a la cinta de demo.
-		 */
-		background: linear-gradient(90deg, #7c3aed 0%, #4f46e5 100%);
-    color: var(--text-on-accent);
-    padding: 0.5rem 1rem;
     position: sticky;
     top: 0;
     z-index: 2000;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    padding: 0.5rem 1rem;
+    background: var(--bloque-azul);
+    color: var(--bloque-tinta);
   }
 
   .demo-content {
-    max-width: 1140px;
-    margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
+    max-width: 1140px;
+    margin: 0 auto;
   }
 
   .demo-badge {
-    background: rgba(255, 255, 255, 0.2);
-    padding: 0.2rem 0.6rem;
-    border-radius: var(--radio-s);
-    font-size: var(--texto-xs);
+    font-size: var(--texto-m);
     font-weight: 800;
-    letter-spacing: 0.05em;
   }
 
   p {
+    flex: 1;
     margin: 0;
     font-size: var(--texto-m);
-    flex: 1;
   }
 
   .exit-demo-btn {
-    background: white;
-    color: var(--accent-blue);
+    padding: 0.35rem 1rem;
     border: none;
-    padding: 0.35rem 0.75rem;
-    border-radius: var(--radio-m);
+    border-radius: var(--radio-full);
+    background: var(--bloque-tinta);
+    color: var(--bloque-negro);
     font-size: var(--texto-s);
     font-weight: 700;
     cursor: pointer;
-    transition: all 0.2s ease;
   }
 
   .exit-demo-btn:hover {
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background: var(--bloque-negro);
+    color: var(--bloque-tinta);
   }
 
   @media (max-width: 640px) {
     p { display: none; }
-    .demo-content { justify-content: space-between; }
   }
 </style>

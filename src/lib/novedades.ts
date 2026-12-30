@@ -1,5 +1,6 @@
 /** Las versiones del historial, de la más nueva a la más vieja. */
 export const VERSIONES = [
+	'v1_26_1',
 	'v1_26_0',
 	'v1_25_0',
 	'v1_24_2',

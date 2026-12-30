@@ -4,6 +4,9 @@
   import { goto } from '$app/navigation';
   import LandingNavBar from '$lib/components/landing/LandingNavBar.svelte';
   import LandingFooter from '$lib/components/landing/LandingFooter.svelte';
+  import CabeceraPagina from '$lib/components/publico/CabeceraPagina.svelte';
+  import Cierre from '$lib/components/publico/Cierre.svelte';
+  import RelatedReading from './RelatedReading.svelte';
   import SeoHead from '$lib/components/seo/SeoHead.svelte';
   import { AUTHOR } from '$lib/seo/author';
   import { SITE_URL, absoluteUrl, localizePath } from '$lib/i18n/routing';
@@ -221,112 +224,69 @@
 />
 
 <div class="blog-post-page">
-
   <LandingNavBar onStart={() => goto(homePath)} />
 
-  <main class="post-container">
-    <!-- Breadcrumb de navegación -->
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href={homePath}>{t.breadcrumbHome}</a>
-      <span class="separator">/</span>
-      <a href={blogPath}>{t.breadcrumbBlog}</a>
-      <span class="separator">/</span>
-      <span class="current" aria-current="page">{post.title}</span>
-    </nav>
-
-    <article class="post-article">
-      <header class="post-header">
-        <div class="post-meta">
+  <main>
+    <article class="post-container">
+      <CabeceraPagina
+        titulo={post.title}
+        migas={[
+          { texto: t.breadcrumbHome, href: homePath },
+          { texto: t.breadcrumbBlog, href: blogPath },
+          { texto: post.title }
+        ]}
+      >
+        <p class="post-meta">
           <time datetime={post.publishDate}>{formatPostDate(post.publishDate)}</time>
-          <span class="separator-dot">·</span>
           <span>{t.readTime(readingMinutes)}</span>
-          <span class="separator-dot">·</span>
-          <span class="author">
+          <span>
             {t.authorPrefix}
             <a href={localizePath(AUTHOR.path, currentLang)} rel="author">{post.author}</a>
           </span>
-        </div>
+          {#if wasUpdated}
+            <!-- Visible, no sólo en el schema: la frescura que se ve es la que
+                 premian tanto Google como los buscadores generativos. -->
+            <span>
+              {t.updatedOn} <time datetime={post.updatedDate}>{formatPostDate(post.updatedDate)}</time>
+            </span>
+          {/if}
+        </p>
+      </CabeceraPagina>
 
-        <h1 class="post-title">{post.title}</h1>
-
-        {#if wasUpdated}
-          <!-- Visible, no sólo en el schema: la frescura que se ve es la que
-               premian tanto Google como los buscadores generativos. -->
-          <p class="post-updated">
-            {t.updatedOn} <time datetime={post.updatedDate}>{formatPostDate(post.updatedDate)}</time>
-          </p>
+      <div class="columnas">
+        {#if post.summary?.length}
+          <!-- Resumen answer-first: es el primer bloque que responde directo a la
+               pregunta del artículo, que es justo lo que citan los buscadores
+               generativos. -->
+          <aside class="post-summary" aria-labelledby="summary-heading">
+            <h2 id="summary-heading">{t.summaryTitle}</h2>
+            <ul>
+              {#each post.summary as point}
+                <li>{point}</li>
+              {/each}
+            </ul>
+          </aside>
         {/if}
 
-        <div class="post-tags">
-          {#each post.tags as tag}
-            <span class="tag-badge">#{tag}</span>
-          {/each}
+        <div class="cuerpo">
+          <!-- Cuerpo del post (Markdown renderizado) -->
+          <div class="markdown-body">
+            <Content />
+          </div>
+          <p class="post-tags">{post.tags.join(', ')}</p>
+          <a href={blogPath} class="btn-back">← {t.back}</a>
         </div>
-      </header>
-
-      {#if post.summary?.length}
-        <!-- Resumen answer-first: es el primer bloque que responde directo a la
-             pregunta del artículo, que es justo lo que citan los buscadores
-             generativos. -->
-        <aside class="post-summary" aria-labelledby="summary-heading">
-          <h2 id="summary-heading">{t.summaryTitle}</h2>
-          <ul>
-            {#each post.summary as point}
-              <li>{point}</li>
-            {/each}
-          </ul>
-        </aside>
-      {/if}
-
-      <!-- Cuerpo del post (Markdown renderizado) -->
-      <div class="markdown-body">
-        <Content />
       </div>
-
-      <!-- CTA integrado al final del artículo -->
-      <section class="post-cta">
-        <div class="cta-mesh"></div>
-        <div class="cta-content">
-          <h3>{t.ctaTitle}</h3>
-          <p>{t.ctaDesc}</p>
-          <button class="btn-cta" onclick={() => goto(homePath)}>
-            {t.ctaBtn}
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="cta-arrow">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </button>
-        </div>
-      </section>
     </article>
 
-    {#if related.length > 0}
-      <section class="related" aria-labelledby="related-heading">
-        <h2 id="related-heading">{t.relatedTitle}</h2>
-        <p class="related-subtitle">{t.relatedSubtitle}</p>
-        <ul class="related-grid">
-          {#each related as item}
-            <li>
-              <a class="related-card" href={`/blog/${item.slug}`}>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-                <span class="related-meta">{t.readTime(item.readingMinutes ?? 3)}</span>
-              </a>
-            </li>
-          {/each}
-        </ul>
-      </section>
-    {/if}
+    <RelatedReading
+      items={related}
+      lang={currentLang}
+      titulo={t.relatedTitle}
+      subtitulo={t.relatedSubtitle}
+    />
 
-    <div class="post-back-nav">
-      <a href={blogPath} class="btn-back">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="back-arrow">
-          <line x1="19" y1="12" x2="5" y2="12"></line>
-          <polyline points="12 19 5 12 12 5"></polyline>
-        </svg>
-        {t.back}
-      </a>
-    </div>
+    <Cierre titulo={t.ctaTitle} texto={t.ctaDesc} boton={t.ctaBtn} href={homePath} />
   </main>
 
   <LandingFooter />
@@ -334,311 +294,149 @@
 
 <style>
   .blog-post-page {
+    min-height: 100vh;
     background: var(--bg-primary);
     color: var(--text-primary);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    overflow-x: hidden;
   }
 
   .post-container {
-    max-width: 800px;
-    width: 100%;
+    max-width: 1320px;
     margin: 0 auto;
-    padding: 130px 1.5rem 80px;
-    flex-grow: 1;
-    z-index: 10;
-  }
-
-  .breadcrumb {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: var(--texto-m);
-    color: var(--text-muted);
-    margin-bottom: 2.5rem;
-  }
-
-  .breadcrumb a {
-    color: var(--text-muted);
-    text-decoration: none;
-    transition: color 0.2s ease;
-  }
-
-  .breadcrumb a:hover {
-    color: var(--text-primary);
-  }
-
-  .breadcrumb .separator {
-    color: var(--text-faint);
-  }
-
-  .breadcrumb .current {
-    color: var(--text-primary);
-    font-weight: 500;
-    max-width: 300px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  @media (max-width: 600px) {
-    .breadcrumb .current {
-      max-width: 150px;
-    }
-  }
-
-  .post-article {
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radio-l);
-    padding: 3rem;
-    margin-bottom: 3rem;
-  }
-
-  @media (max-width: 768px) {
-    .post-article {
-      padding: 1.75rem;
-      border-radius: var(--radio-l);
-    }
-  }
-
-  .post-header {
-    margin-bottom: 3rem;
-    border-bottom: 1px solid var(--border-subtle);
-    padding-bottom: 2rem;
+    padding: 7.5rem 1.5rem 5rem;
   }
 
   .post-meta {
-    font-size: var(--texto-m);
-    color: var(--text-muted);
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
+    gap: 0.25rem 1.5rem;
+    margin: 0;
+    font-size: var(--texto-m);
+    line-height: 1.6;
+    color: var(--text-muted);
   }
 
-  .separator-dot {
-    color: var(--text-faint);
-  }
-
-  .post-title {
-    font-size: var(--titulo-l);
-    font-weight: 800;
-    line-height: 1.25;
-    margin: 0 0 1.5rem;
-    letter-spacing: -0.02em;
+  .post-meta a {
     color: var(--text-primary);
-  }
-
-  @media (max-width: 768px) {
-    .post-title {
-      font-size: var(--titulo-m);
-    }
-  }
-
-  .post-meta .author a {
-    color: inherit;
     text-decoration: underline;
-    text-decoration-color: rgba(255, 255, 255, 0.2);
-    text-underline-offset: 3px;
+    text-underline-offset: 0.25em;
   }
 
-  .post-meta .author a:hover {
-    color: var(--text-primary);
-    text-decoration-color: var(--accent-blue);
-  }
-
-  .post-updated {
-    font-size: var(--texto-m);
-    color: var(--accent-green-ink);
-    margin: -0.75rem 0 1.5rem;
-    font-weight: 600;
-  }
-
-  .post-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  /* ── Posts relacionados ─────────────────────────────────── */
-  .related {
-    margin-bottom: 3rem;
-  }
-
-  .related h2 {
-    font-size: var(--titulo-s);
-    font-weight: 800;
-    color: var(--text-primary);
-    margin: 0 0 0.35rem;
-    letter-spacing: -0.02em;
-  }
-
-  .related-subtitle {
-    color: var(--text-muted);
-    font-size: var(--texto-m);
-    margin: 0 0 1.5rem;
-  }
-
-  .related-grid {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 1rem;
-  }
-
-  .related-card {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    gap: 0.5rem;
-    padding: 1.25rem;
-    border-radius: var(--radio-l);
-    border: 1px solid var(--border-subtle);
-    background: var(--bg-card);
-    text-decoration: none;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .related-card:hover {
-    border-color: rgba(139, 92, 246, 0.25);
-    background: var(--bg-card);
-  }
-
-  .related-card h3 {
-    font-size: var(--texto-base);
-    font-weight: 700;
-    color: var(--text-primary);
-    margin: 0;
-    line-height: 1.4;
-  }
-
-  .related-card p {
-    font-size: var(--texto-m);
-    line-height: 1.55;
-    color: var(--text-muted);
-    margin: 0;
-    flex-grow: 1;
-  }
-
-  .related-meta {
-    font-size: var(--texto-s);
-    font-weight: 600;
-    color: var(--accent-violet-ink);
-  }
-
-  .tag-badge {
-    font-size: var(--texto-s);
-    font-weight: 600;
+  .post-meta a:hover {
     color: var(--accent-blue-ink);
-    background: rgba(59, 130, 246, 0.1);
-    padding: 0.3rem 0.75rem;
-    border-radius: var(--radio-full);
   }
 
-  /* ── Resumen rápido (TL;DR) ─────────────────────────────── */
+  .columnas {
+    display: grid;
+    gap: 3rem;
+  }
+
   .post-summary {
-    background: rgba(16, 185, 129, 0.07);
-    border: 1px solid rgba(16, 185, 129, 0.2);
-    border-radius: var(--radio-l);
-    padding: 1.5rem 1.75rem;
-    margin-bottom: 2.5rem;
+    align-self: start;
+    padding-top: 1.25rem;
+    border-top: 3px solid var(--text-primary);
   }
 
   .post-summary h2 {
-    font-size: var(--texto-s);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--state-positive);
     margin: 0 0 1rem;
+    font-family: var(--fuente-titular);
+    font-stretch: 75%;
+    font-size: var(--titulo-s);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
   }
 
   .post-summary ul {
+    display: grid;
+    gap: 0.75rem;
     margin: 0;
-    padding-left: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
+    padding-left: 1.1rem;
+    list-style: disc;
   }
 
   .post-summary li {
+    line-height: 1.55;
+  }
+
+  .cuerpo {
+    min-width: 0;
+    max-width: 46rem;
+  }
+
+  .post-tags {
+    margin: 3rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-subtle);
+    font-size: var(--texto-m);
+    color: var(--text-muted);
+  }
+
+  .btn-back {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 0.6rem 0;
+    font-weight: 700;
     color: var(--text-primary);
-    line-height: 1.65;
-    font-size: var(--texto-base);
+    text-decoration: none;
   }
 
-  .post-summary li::marker {
-    color: var(--state-positive);
-  }
-
-  @media (max-width: 768px) {
-    .post-summary {
-      padding: 1.25rem 1.35rem;
-    }
-
-    .post-summary li {
-      font-size: var(--texto-base);
-    }
+  .btn-back:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
 
   .markdown-body {
-    line-height: 1.8;
     font-size: var(--texto-l);
+    line-height: 1.7;
     color: var(--text-secondary);
+    overflow-wrap: break-word;
   }
 
+  .markdown-body > :global(:first-child) { margin-top: 0; }
   .markdown-body :global(p) { margin-bottom: 1.5rem; }
-  .markdown-body :global(h2) { font-size: var(--titulo-s); font-weight: 700; margin: 2.5rem 0 1rem; color: var(--text-primary); }
-  .markdown-body :global(h3) { font-size: var(--texto-xl); font-weight: 700; margin: 2rem 0 1rem; color: var(--text-primary); }
+  .markdown-body :global(strong) { color: var(--text-primary); }
+  .markdown-body :global(:is(h2, h3)) { font-family: var(--fuente-titular); font-stretch: 75%; font-weight: 700; text-wrap: balance; color: var(--text-primary); }
+  .markdown-body :global(h2) { margin: 4rem 0 1.25rem; font-size: clamp(1.9rem, 3.2vw, 2.5rem); line-height: 1.05; letter-spacing: -0.02em; }
+  .markdown-body :global(h3) { margin: 2.5rem 0 0.75rem; font-size: var(--titulo-s); line-height: 1.1; letter-spacing: -0.01em; }
+  /* Casi todos los `---` van pegados a un título, que ya abre sección él solo. */
+  .markdown-body :global(hr) { margin: 3rem 0; border: 0; border-top: 1px solid var(--border-subtle); }
+  .markdown-body :global(hr:has(+ :is(h2, h3))) { display: none; }
   /* El reinicio de Tailwind quita viñetas y números: los pasos de una guía salían sin numerar. */
   .markdown-body :global(ul), .markdown-body :global(ol) { padding-left: 1.5rem; margin-bottom: 1.5rem; }
   .markdown-body :global(ul) { list-style: disc; }
   .markdown-body :global(ol) { list-style: decimal; }
   .markdown-body :global(li) { margin-bottom: 0.4rem; }
   .markdown-body :global(li)::marker { color: var(--text-muted); }
+  .markdown-body :global(blockquote) { margin: 2rem 0; padding-left: 1.25rem; border-left: 4px solid var(--border-strong); color: var(--text-primary); }
+  .markdown-body :global(blockquote.aviso) { border-left-color: var(--accent-blue); }
+  .markdown-body :global(blockquote > :last-child) { margin-bottom: 0; }
+  .markdown-body :global(pre) { overflow-x: auto; margin: 2rem 0; padding: 1rem 1.25rem; border: 1px solid var(--border-strong); border-radius: var(--radio-m); font-size: var(--texto-m); line-height: 1.6; }
   /* Solo las tablas escritas en Markdown: las de los componentes traen clase y estilo propios. */
-  .markdown-body :global(table:not([class])) { display: block; overflow-x: auto; border-collapse: collapse; margin-bottom: 1.5rem; font-size: var(--texto-base); line-height: 1.5; }
-  .markdown-body :global(table:not([class]) th), .markdown-body :global(table:not([class]) td) { padding: 0.65rem 0.9rem; min-width: 7.5rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border-subtle); }
-  .markdown-body :global(table:not([class]) th) { color: var(--text-primary); font-weight: 700; }
-  .markdown-body :global(a) { color: var(--accent-blue-ink); text-decoration: underline; font-weight: 600; }
+  .markdown-body :global(table:not([class])) { display: block; overflow-x: auto; border-collapse: collapse; margin: 2rem 0; font-size: var(--texto-base); line-height: 1.5; }
+  .markdown-body :global(table:not([class]) :is(th, td)) { min-width: 7.5rem; padding: 0.75rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border-subtle); }
+  .markdown-body :global(table:not([class]) th) { border-bottom: 2px solid var(--text-primary); color: var(--text-primary); font-weight: 700; }
+  .markdown-body :global(a) { color: var(--accent-blue-ink); text-decoration: underline; text-underline-offset: 0.2em; font-weight: 600; }
 
-  .post-cta {
-    margin-top: 4rem;
-    background: rgba(139, 92, 246, 0.1);
-    border: 1px solid rgba(139, 92, 246, 0.2);
-    border-radius: var(--radio-l);
-    padding: 2.5rem;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+  @media (min-width: 768px) {
+    .markdown-body :global(table:not([class])) { display: table; width: 100%; }
+    .markdown-body :global(table:not([class]) :is(th, td)) { min-width: 0; }
   }
 
-  .btn-cta {
-    background: var(--accent-blue);
-    color: var(--text-on-accent);
-    border: none;
-    padding: 0.75rem 1.75rem;
-    border-radius: var(--radio-m);
-    font-weight: 700;
-    font-size: var(--texto-base);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  @media (min-width: 1024px) {
+    .post-container {
+      padding: 9rem 2.5rem 7rem;
+    }
   }
 
-  .post-back-nav { display: flex; justify-content: flex-start; margin-top: 2rem;}
-  .btn-back { color: var(--text-muted); text-decoration: none; font-size: var(--texto-base); font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; transition: color 0.2s ease; }
-  .btn-back:hover { color: var(--text-primary); }
+  @media (min-width: 1200px) {
+    .columnas {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 46rem);
+      gap: 4rem;
+    }
+
+    .post-summary {
+      position: sticky;
+      top: 6.5rem;
+    }
+  }
 </style>

@@ -180,7 +180,7 @@ const en: Translation = {
     total_value_label: 'Global Capital',
     invested_label: 'Invested',
     returns_label: 'Returns',
-    efficiency_label: 'Efficiency (TER)',
+    efficiency_label: 'Cost (TER)',
     summary_aria: 'Summary of your global capital',
     breakdown_returns_title: 'Returns by portfolio',
     movil_aria: 'Your portfolio hanging in balance. {lista}',
@@ -350,6 +350,7 @@ const en: Translation = {
     thanks_feedback: 'Thank you for your feedback. We will get in touch with you soon at {email}.',
     subtitle: 'Tell us what you need and we will respond as soon as possible.',
     label_email: 'Your Email',
+    placeholder_email: 'you@example.com',
     label_subject: 'Subject',
     placeholder_subject_bug: 'What bug did you find?',
     placeholder_subject_contact: 'How can we help you?',
@@ -846,7 +847,7 @@ const en: Translation = {
     timing_period_note: 'Measured over the {days} days with real data, not annualised.',
     legal_disclaimer: '<strong>Legal Disclaimer:</strong> CoreBalance is a purely informative and educational tool. It does not constitute financial, investment, or tax advice. The data displayed may be subject to delays or inaccuracies. The developer is not responsible for any financial losses resulting from the use of this application. Always invest at your own risk.',
     footer_tagline: 'Your control center for smart and balanced asset management.',
-    changelog_trigger: 'v1.26.0',
+    changelog_trigger: 'v1.26.1',
     tutorial_trigger: 'Tutorial',
     footer_made_with: 'Made by and for index investors',
     reclassify_stocks: 'Individual Stocks',
@@ -867,6 +868,10 @@ const en: Translation = {
     avg_cost_tooltip: 'Average Cost',
     target_tooltip_value: 'Target: {target}',
     target_tooltip_none: 'No target weight',
+    cash_yield: 'Yield',
+    perf_tooltip: 'Switch between YTD, MTD and 1M',
+    shares_short: 'Units',
+    cost_short: 'Cost',
     interest_tooltip: 'Annual Interest Rate',
     ter_tooltip: 'Total Expense Ratio',
     perf_filter_tooltip: 'Click to switch between YTD, MTD, and 1M',
@@ -1242,6 +1247,17 @@ const en: Translation = {
     close_aria: 'Close modal',
     btn_understand: 'Got it',
     releases: {
+      v1_26_1: {
+        date: 'December 30, 2026',
+        badge: 'One look across the whole site',
+        changes: [
+          '**The blog, tools, comparisons and legal pages have a new design**, the same one as the home page. Gone are the purple, the gradients and the boxes inside boxes.',
+          '**The calculator follows suit**: the ledger, the importer, the manage panel and the notices share the same buttons and headings.',
+          '**Tips in articles read properly.** They used to show “[!TIP]” before the text.',
+          '**Tables fit on a phone.** On the home page and in the comparisons, some columns were left off the screen.',
+          '**A loss is shown in red** in the tax-aware plan. It used to be green.'
+        ]
+      },
       v1_26_0: {
         date: 'December 30, 2026',
         badge: 'What to do this month',
@@ -1698,6 +1714,8 @@ const en: Translation = {
   },
   // Header dropdown & settings
   header: {
+    toggle_privacy: 'Hide or show amounts',
+    go_home: 'Go to the home page',
     title_config: 'App Settings',
     user_settings: 'Settings',
     base_currency: 'Base Currency',

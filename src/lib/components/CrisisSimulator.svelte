@@ -295,7 +295,8 @@
 						<div class="presets">
 							{#each HISTORIC_CRISES as crisis}
 								<button class="preset-btn" class:active={dropPercent === crisis.drop} onclick={() => dropPercent = crisis.drop}>
-									{crisis.name.split(' ')[0]} (-{crisis.drop}%)
+									<span>{crisis.name.split(' ')[0]}</span>
+									<span>-{crisis.drop}%</span>
 								</button>
 							{/each}
 						</div>
@@ -377,7 +378,7 @@
 
 					<div class="stat-card">
 						<span class="stat-label">{$LL.crisis_simulator.time_saved()}</span>
-						<span class="stat-value text-green">{ahorrados === null ? '—' : plazo(ahorrados)}</span>
+						<span class="stat-value a-favor">{ahorrados === null ? '—' : plazo(ahorrados)}</span>
 					</div>
 				</div>
 
@@ -393,10 +394,6 @@
 	.controls-grid {
 		display: grid;
 		gap: 1.5rem;
-		padding: 1.25rem;
-		background: var(--bg-card-hover);
-		border-radius: var(--radio-l);
-		border: 1px solid var(--border-subtle);
 	}
 
 	.control-item {
@@ -422,7 +419,7 @@
 	.control-value {
 		font-size: var(--texto-m);
 		font-weight: 700;
-		color: var(--accent-blue-ink);
+		color: var(--text-primary);
 	}
 
 	.control-value.highlight {
@@ -448,8 +445,6 @@
 		background: var(--accent-blue);
 		border-radius: 50%;
 		cursor: pointer;
-		border: 2px solid #05050a;
-		box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
 	}
 
 	.presets {
@@ -459,34 +454,25 @@
 	}
 
 	.preset-btn {
-		background: var(--bg-card-hover);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		background: none;
 		border: 1px solid var(--border-subtle);
 		border-radius: var(--radio-m);
 		padding: 0.45rem 0.2rem;
 		color: var(--text-muted);
 		font-size: var(--texto-xs);
 		font-weight: 700;
+		line-height: 1.35;
 		cursor: pointer;
-		transition: all 0.2s;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
 	}
 
-	.preset-btn:hover { background: color-mix(in srgb, var(--text-primary) 10%, transparent); }
+	.preset-btn:hover { background: var(--bg-card-hover); }
 	.preset-btn.active {
-		background: rgba(59, 130, 246, 0.2);
-		border-color: var(--accent-blue);
-		color: var(--accent-blue-ink);
-	}
-
-	/* Educational persistent card */
-	.crisis-edu-card {
-		background: var(--bg-card);
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-m);
-		padding: 0.75rem 1rem;
-		margin-bottom: 1.25rem;
+		background: var(--text-primary);
+		border-color: var(--text-primary);
+		color: var(--bg-primary);
 	}
 
 	.edu-header {
@@ -570,16 +556,12 @@
 		margin: 0;
 	}
 
-	/* Dynamic detailed info toast */
 	.crisis-detail-toast {
-		background: rgba(59, 130, 246, 0.06);
-		border: 1px solid rgba(59, 130, 246, 0.15);
-		border-radius: var(--radio-m);
-		padding: 0.75rem;
-		margin-top: 0.75rem;
 		display: flex;
 		flex-direction: column;
 		gap: 0.4rem;
+		padding-top: 0.75rem;
+		border-top: 1px solid var(--border-subtle);
 	}
 
 	.detail-header {
@@ -593,17 +575,12 @@
 	.detail-title {
 		font-size: var(--texto-s);
 		font-weight: 700;
-		color: var(--accent-blue-ink);
+		color: var(--text-primary);
 	}
 
 	.recovery-badge {
 		font-size: var(--texto-xs);
-		font-weight: 700;
-		background: rgba(52, 211, 153, 0.1);
-		color: var(--state-positive);
-		padding: 0.15rem 0.4rem;
-		border-radius: var(--radio-s);
-		border: 1px solid rgba(52, 211, 153, 0.15);
+		color: var(--text-muted);
 	}
 
 	.detail-desc {
@@ -621,14 +598,12 @@
 	.stats-grid {
 		display: grid;
 		grid-template-columns: repeat(2, 1fr);
-		gap: 0.75rem;
+		gap: 0 1rem;
 	}
 
 	.stat-card {
-		padding: 1rem;
-		background: var(--bg-card);
-		border-radius: var(--radio-l);
-		border: 1px solid var(--border-subtle);
+		padding: 0.85rem 0;
+		border-top: 1px solid var(--border-subtle);
 		display: flex;
 		flex-direction: column;
 		gap: 0.25rem;
@@ -648,23 +623,16 @@
 		color: var(--text-primary);
 	}
 
-	.stat-value small {
-		font-size: var(--texto-s);
-		color: var(--text-faint);
-	}
-
 	.stat-sub {
 		font-size: var(--texto-xs);
 		color: var(--text-muted);
 	}
 
-	.highlight-red { border-left: 3px solid var(--state-negative); }
-	.highlight-green { border-left: 3px solid var(--state-positive); }
-	.text-green { color: var(--state-positive); }
+	.highlight-red .stat-value { color: var(--state-negative); }
+	.stat-value.a-favor { color: var(--state-positive); }
 
 	.legal-footer {
 		font-size: var(--texto-xs);
 		color: var(--text-faint);
-		text-align: center;
 	}
 </style>

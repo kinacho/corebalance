@@ -148,12 +148,9 @@
 	<button class="search-backdrop" onclick={onClose} aria-label={$LL.common.cancel()}></button>
 	<div class="search-panel" use:focusTrap>
 		<div class="search-header">
-			<div class="search-title-row">
-				<span class="search-icon"><Icono nombre="buscar" /></span>
-				<div>
-					<h2 class="search-title">{$LL.search.title()}</h2>
-					<p class="search-subtitle">{$LL.search.subtitle({ category: categoryLabels[category] })}</p>
-				</div>
+			<div>
+				<h2 class="search-title">{$LL.search.title()}</h2>
+				<p class="search-subtitle">{$LL.search.subtitle({ category: categoryLabels[category] })}</p>
 			</div>
 			<button class="close-btn" onclick={onClose} aria-label={$LL.common.cancel()}>
 				<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -213,22 +210,25 @@
 							<span class="result-meta">
 								<span class="result-ticker">{result.ticker}</span>
 								<span class="result-dot">•</span>
-								<span class="result-type">{result.type}</span>
+								<span>{result.type}</span>
 								<span class="result-dot">•</span>
-								<span class="result-exchange">{result.exchange}</span>
+								<span>{result.exchange}</span>
 								{#if result.currency}
 									<span class="result-dot">•</span>
-									<span class="result-currency">{result.currency}</span>
+									<span>{result.currency}</span>
 								{/if}
 							</span>
 						</div>
 						<div class="result-action">
 							{#if alreadyAdded}
-								<span class="already-badge"
-									>{portfolio.activosCerrados.some((a) => a.ticker === result.ticker)
-										? $LL.search.badge_closed()
-										: `✓ ${$LL.search.badge_added()}`}</span
-								>
+								<span class="already-badge">
+									{#if portfolio.activosCerrados.some((a) => a.ticker === result.ticker)}
+										{$LL.search.badge_closed()}
+									{:else}
+										<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+										{$LL.search.badge_added()}
+									{/if}
+								</span>
 							{:else}
 								<span class="add-badge">+ {$LL.search.badge_add()}</span>
 							{/if}
@@ -253,9 +253,6 @@
 
 		<div class="search-footer">
 			<button class="btn-done" onclick={onClose}>
-				<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
-					<polyline points="20 6 9 17 4 12"></polyline>
-				</svg>
 				{$LL.search.btn_done()}
 			</button>
 		</div>
@@ -271,12 +268,11 @@
 		align-items: flex-start;
 		justify-content: center;
 		padding-top: 8vh;
-		animation: fadeIn 0.15s ease;
+		animation: aparecer 0.15s ease;
 	}
 
-	@keyframes fadeIn {
+	@keyframes aparecer {
 		from { opacity: 0; }
-		to { opacity: 1; }
 	}
 
 	.search-backdrop {
@@ -289,67 +285,56 @@
 
 	.search-panel {
 		position: relative;
-		width: 90%;
+		width: 92%;
 		max-width: 560px;
 		max-height: 75vh;
 		background: var(--bg-overlay);
-		border: 1px solid var(--border-subtle);
+		border: 1px solid var(--border-strong);
 		border-radius: var(--radio-l);
 		overflow: hidden;
 		display: flex;
 		flex-direction: column;
-		box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
-		animation: slideUp 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-	}
-
-	@keyframes slideUp {
-		from { transform: translateY(20px) scale(0.97); opacity: 0; }
-		to { transform: translateY(0) scale(1); opacity: 1; }
+		box-shadow: var(--card-shadow);
 	}
 
 	.search-header {
 		display: flex;
-		align-items: center;
+		align-items: flex-start;
 		justify-content: space-between;
-		padding: 1.25rem 1.5rem;
+		gap: 1rem;
+		padding: 1.25rem 1.5rem 1rem;
 		border-bottom: 1px solid var(--border-subtle);
 	}
 
-	.search-title-row {
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-	}
-
-	.search-icon {
-		font-size: var(--titulo-s);
-	}
-
 	.search-title {
-		font-size: var(--texto-l);
-		font-weight: 700;
-		color: var(--text-primary);
 		margin: 0;
+		font-family: var(--fuente-titular);
+		font-stretch: 75%;
+		font-size: var(--titulo-m);
+		font-weight: 700;
+		line-height: 1;
+		letter-spacing: -0.02em;
+		color: var(--text-primary);
 	}
 
 	.search-subtitle {
-		font-size: var(--texto-xs);
+		margin: 0.4rem 0 0;
+		font-size: var(--texto-s);
 		color: var(--text-muted);
-		margin: 0;
 	}
 
 	.close-btn {
+		flex-shrink: 0;
 		width: 36px;
 		height: 36px;
 		border-radius: var(--radio-m);
 		border: 1px solid var(--border-subtle);
-		background: var(--bg-card);
+		background: none;
 		color: var(--text-muted);
 		cursor: pointer;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		transition: all 0.2s;
 	}
 
 	.close-btn:hover {
@@ -361,33 +346,32 @@
 		position: relative;
 		display: flex;
 		align-items: center;
-		padding: 0.75rem 1.5rem;
+		padding: 1rem 1.5rem;
 		border-bottom: 1px solid var(--border-subtle);
 	}
 
 	.input-icon {
 		position: absolute;
-		left: 1.75rem;
-		color: var(--text-faint);
+		left: 2.3rem;
+		color: var(--text-muted);
 		pointer-events: none;
 	}
 
 	.search-input {
 		width: 100%;
-		padding: 0.75rem 2.5rem 0.75rem 2.25rem;
-		background: var(--bg-card-hover);
-		border: 1.5px solid color-mix(in srgb, var(--text-primary) 8%, transparent);
+		min-height: 2.75rem;
+		padding: 0 2.5rem;
+		background: var(--bg-card);
+		border: 1px solid var(--border-strong);
 		border-radius: var(--radio-m);
 		color: var(--text-primary);
 		font-size: var(--texto-base);
 		font-weight: 500;
 		outline: none;
-		transition: all 0.2s;
 	}
 
 	.search-input:focus {
-		border-color: var(--accent-blue);
-		box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+		border-color: var(--accent-blue-ink);
 	}
 
 	.search-input::placeholder {
@@ -396,11 +380,11 @@
 
 	.search-spinner {
 		position: absolute;
-		right: 2rem;
+		right: 2.3rem;
 		width: 18px;
 		height: 18px;
-		border: 2px solid rgba(59, 130, 246, 0.2);
-		border-top-color: var(--accent-blue);
+		border: 2px solid var(--track);
+		border-top-color: var(--accent-blue-ink);
 		border-radius: 50%;
 		animation: spin 0.8s linear infinite;
 	}
@@ -412,8 +396,16 @@
 	.search-results {
 		flex: 1;
 		overflow-y: auto;
-		padding: 0.5rem;
 		max-height: 45vh;
+	}
+
+	.search-results::-webkit-scrollbar {
+		width: 6px;
+	}
+
+	.search-results::-webkit-scrollbar-thumb {
+		background: var(--track);
+		border-radius: var(--radio-s);
 	}
 
 	.result-row {
@@ -421,28 +413,28 @@
 		align-items: center;
 		gap: 0.75rem;
 		width: 100%;
-		padding: 0.85rem 1rem;
-		background: transparent;
-		border: 1px solid transparent;
-		border-radius: var(--radio-m);
+		padding: 0.85rem 1.5rem;
+		background: none;
+		border: 0;
 		cursor: pointer;
-		transition: all 0.15s ease;
 		text-align: left;
 		color: inherit;
 	}
 
-	.result-row:hover:not(.disabled) {
-		background: rgba(59, 130, 246, 0.08);
-		border-color: rgba(59, 130, 246, 0.15);
+	.result-row + .result-row {
+		border-top: 1px solid var(--border-subtle);
 	}
 
-	.result-row:active:not(.disabled) {
-		transform: scale(0.98);
+	.result-row:hover:not(.disabled) {
+		background: var(--bg-card-hover);
 	}
 
 	.result-row.disabled {
-		opacity: 0.4;
-		cursor: not-allowed;
+		cursor: default;
+	}
+
+	.result-row.disabled .result-name {
+		color: var(--text-muted);
 	}
 
 	.result-icon {
@@ -476,7 +468,6 @@
 	}
 
 	.result-ticker {
-		font-family: 'Monaco', 'Menlo', monospace;
 		font-weight: 600;
 		color: var(--text-secondary);
 	}
@@ -485,154 +476,99 @@
 		color: var(--text-faint);
 	}
 
-	.result-type {
-		padding: 0.1rem 0.35rem;
-		background: rgba(99, 102, 241, 0.15);
-		border-radius: var(--radio-s);
-		color: var(--accent-violet-ink);
-		font-weight: 600;
-	}
-
 	.result-action {
 		flex-shrink: 0;
 	}
 
-	.add-badge {
-		display: flex;
-		align-items: center;
-		gap: 0.3rem;
-		padding: 0.4rem 0.8rem;
-		background: rgba(59, 130, 246, 0.15);
-		border: 1px solid rgba(59, 130, 246, 0.3);
-		border-radius: var(--radio-m);
-		font-size: var(--texto-xs);
-		font-weight: 700;
-		color: var(--accent-blue-ink);
-		white-space: nowrap;
-		transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-		box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
-	}
-
-	.result-row:hover:not(.disabled) .add-badge {
-		background: rgba(59, 130, 246, 0.25);
-		border-color: rgba(59, 130, 246, 0.5);
-		box-shadow: 0 6px 16px rgba(59, 130, 246, 0.2);
-	}
-
+	.add-badge,
 	.already-badge {
 		display: flex;
 		align-items: center;
 		gap: 0.3rem;
-		padding: 0.4rem 0.8rem;
-		background: rgba(16, 185, 129, 0.15);
-		border: 1px solid rgba(16, 185, 129, 0.3);
-		border-radius: var(--radio-m);
+		min-height: 2rem;
 		font-size: var(--texto-xs);
 		font-weight: 700;
-		color: var(--accent-green-ink);
 		white-space: nowrap;
-		box-shadow: 0 4px 12px rgba(16, 185, 129, 0.1);
-		animation: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 	}
 
-	@keyframes scaleIn {
-		0% { transform: scale(0.8); opacity: 0; }
-		100% { transform: scale(1); opacity: 1; }
+	.add-badge {
+		padding: 0 0.85rem;
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radio-full);
+		color: var(--text-primary);
+	}
+
+	.already-badge {
+		color: var(--text-muted);
 	}
 
 	.search-footer {
 		padding: 1rem 1.5rem;
 		border-top: 1px solid var(--border-subtle);
-		background: var(--bg-overlay);
-		display: flex;
-		justify-content: center;
 	}
 
 	.btn-done {
 		width: 100%;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 0.5rem;
-		padding: 0.85rem;
+		min-height: 2.75rem;
+		padding: 0 1.25rem;
 		background: var(--accent-blue);
-		border: none;
-		border-radius: var(--radio-m);
+		border: 0;
+		border-radius: var(--radio-full);
 		color: var(--text-on-accent);
-		font-size: var(--texto-base);
+		font: inherit;
+		font-size: var(--texto-m);
 		font-weight: 700;
 		cursor: pointer;
-		transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-		box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 	}
 
-	.btn-done:hover {
-		box-shadow: 0 12px 25px rgba(59, 130, 246, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-		background: #4f46e5;
+	.search-empty,
+	.search-hint {
+		padding: 1.5rem;
+		color: var(--text-secondary);
 	}
 
-	.btn-done:active {
-		transform: translateY(0);
-		box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
-	}
-
-	.search-empty, .search-hint {
-		text-align: center;
-		padding: 2.5rem 1rem;
-		color: var(--text-muted);
-	}
-
-	.search-empty p, .search-hint p {
+	.search-empty p,
+	.search-hint p {
 		margin: 0;
 		font-size: var(--texto-m);
 	}
 
-	.empty-hint, .hint-examples {
-		font-size: var(--texto-xs) !important;
-		margin-top: 0.35rem !important;
-		opacity: 0.6;
+	.search-empty .empty-hint,
+	.search-hint .hint-examples {
+		margin-top: 0.35rem;
+		font-size: var(--texto-s);
+		color: var(--text-muted);
 	}
 
 	.btn-manual-add {
-		margin-top: 1.5rem;
-		width: 100%;
-		padding: 0.75rem;
-		background: rgba(59, 130, 246, 0.05);
-		border: 1px dashed rgba(59, 130, 246, 0.3);
-		border-radius: var(--radio-m);
-		color: var(--accent-blue-ink);
-		font-size: var(--texto-s);
-		font-weight: 600;
-		cursor: pointer;
-		transition: all 0.2s;
-		display: flex;
+		display: inline-flex;
 		align-items: center;
 		justify-content: center;
 		gap: 0.5rem;
+		min-height: 2.5rem;
+		padding: 0 1.1rem;
+		background: none;
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radio-full);
+		color: var(--text-primary);
+		font: inherit;
+		font-size: var(--texto-s);
+		font-weight: 700;
+		cursor: pointer;
+		margin-top: 1.25rem;
 	}
 
 	.btn-manual-add:hover {
-		background: rgba(59, 130, 246, 0.1);
-		border-color: var(--accent-blue);
-		color: var(--text-primary);
+		background: var(--bg-card-hover);
+	}
+
+	.search-error :global(svg) {
+		display: inline-block;
 	}
 
 	.search-error {
-		text-align: center;
 		padding: 1.5rem;
 		color: var(--state-negative);
 		font-size: var(--texto-m);
-	}
-
-	/* Scrollbar */
-	.search-results::-webkit-scrollbar {
-		width: 6px;
-	}
-	.search-results::-webkit-scrollbar-track {
-		background: transparent;
-	}
-	.search-results::-webkit-scrollbar-thumb {
-		background: color-mix(in srgb, var(--text-primary) 10%, transparent);
-		border-radius: 3px;
 	}
 </style>

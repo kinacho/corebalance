@@ -140,10 +140,7 @@
 		role="presentation"
 	>
 		<button class="close-btn" onclick={onClose} aria-label={$LL.common.close()}>
-			<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-				<line x1="18" y1="6" x2="6" y2="18"></line>
-				<line x1="6" y1="6" x2="18" y2="18"></line>
-			</svg>
+			<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
 		</button>
 		
 		<h2 class="modal-title">{$LL.sync.title()}</h2>
@@ -158,7 +155,7 @@
 			</button>
 		</div>
 
-		<div class="tab-content">
+		<div>
 			{#if activeTab === 'file'}
 				<div class="file-section" in:slide={{ duration: 200 }}>
 					<p class="section-desc">{$LL.sync.desc_json()}</p>
@@ -173,7 +170,7 @@
 							{$LL.sync.btn_download()}
 						</button>
  
-						<button class="action-btn import-btn" onclick={() => fileInput?.click()}>
+						<button class="action-btn" onclick={() => fileInput?.click()}>
 							<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
 								<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
 								<polyline points="17 8 12 3 7 8"></polyline>
@@ -205,7 +202,7 @@
 					{/if}
 				</div>
 			{:else if activeTab === 'p2p'}
-				<div class="p2p-section" in:slide={{ duration: 200 }}>
+				<div in:slide={{ duration: 200 }}>
 					<p class="section-desc">{$LL.sync.desc_p2p()}</p>
 					
 					<div class="qr-container">
@@ -244,7 +241,7 @@
 
 					{#if qrState === 'error'}
 						<div class="p2p-actions">
-							<button class="action-btn retry-btn" onclick={generateSyncQR}>
+							<button class="action-btn" onclick={generateSyncQR}>
 								{$LL.common.retry()}
 							</button>
 						</div>
@@ -272,11 +269,8 @@
 <style>
 	.modal-backdrop {
 		position: fixed;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		background: var(--bg-overlay);
+		inset: 0;
+		background: var(--bg-scrim);
 		z-index: 1000;
 		display: flex;
 		align-items: flex-start;
@@ -288,222 +282,167 @@
 
 	.modal-content {
 		background: var(--bg-overlay);
-		border: 1px solid var(--border-subtle);
+		border: 1px solid var(--border-strong);
 		border-radius: var(--radio-l);
 		width: 100%;
 		max-width: 500px;
-		padding: 2rem;
+		padding: 1.5rem;
 		position: relative;
-		box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-		margin-top: auto;
-		margin-bottom: auto;
-	}
-
-	@media (max-width: 480px) {
-		.modal-content {
-			padding: 1.5rem 1.5rem 3rem 1.5rem;
-			border-radius: var(--radio-l) var(--radio-l) 0 0;
-			margin-top: 2rem;
-			margin-bottom: 0;
-			min-height: calc(100% - 2rem);
-		}
-
-		.close-btn {
-			top: 1rem !important;
-			right: 1rem !important;
-			width: 36px !important;
-			height: 36px !important;
-		}
-
-		.modal-title {
-			font-size: var(--texto-xl) !important;
-			margin-top: 0.5rem;
-		}
+		box-shadow: var(--card-shadow);
+		margin: auto 0;
 	}
 
 	.close-btn {
 		position: absolute;
-		top: 1.5rem;
-		right: 1.5rem;
-		background: var(--bg-card-hover);
-		border: none;
-		color: var(--text-muted);
-		width: 32px;
-		height: 32px;
-		border-radius: 50%;
-		font-size: var(--titulo-s);
-		line-height: 0;
+		top: 1.25rem;
+		right: 1.25rem;
+		display: grid;
+		place-items: center;
+		flex-shrink: 0;
+		width: 2.5rem;
+		height: 2.5rem;
+		padding: 0;
+		border: 1px solid var(--border-subtle);
+		border-radius: var(--radio-m);
+		background: none;
+		color: var(--text-secondary);
 		cursor: pointer;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		transition: all 0.2s;
-	}
-
-	.close-btn svg {
-		width: 18px;
-		height: 18px;
-		display: block;
 	}
 
 	.close-btn:hover {
-		background: rgba(255, 255, 255, 0.1);
+		background: var(--bg-card-hover);
 		color: var(--text-primary);
 	}
 
 	.modal-title {
+		margin: 0;
+		padding-right: 3.25rem;
+		font-family: var(--fuente-titular);
 		font-size: var(--titulo-s);
+		font-stretch: 75%;
 		font-weight: 700;
-		margin: 0 0 0.5rem 0;
+		line-height: 1.1;
+		letter-spacing: -0.02em;
 		color: var(--text-primary);
 	}
 
 	.modal-subtitle {
+		margin: 0.4rem 0 1.25rem;
+		padding-right: 3.25rem;
 		font-size: var(--texto-m);
-		color: var(--text-secondary);
-		margin: 0 0 2rem 0;
+		line-height: 1.5;
+		color: var(--text-muted);
 	}
 
 	.tabs {
 		display: flex;
-		background: var(--bg-card-hover);
-		padding: 0.35rem;
-		border-radius: var(--radio-m);
-		margin-bottom: 1.5rem;
+		gap: 1.25rem;
+		margin-bottom: 1.25rem;
+		border-bottom: 1px solid var(--border-subtle);
 	}
 
 	.tab-btn {
-		flex: 1;
-		background: transparent;
-		border: none;
-		padding: 0.6rem;
-		color: var(--text-secondary);
-		font-weight: 600;
+		min-height: 2.75rem;
+		padding: 0;
+		border: 0;
+		border-bottom: 2px solid transparent;
+		background: none;
+		color: var(--text-muted);
+		font: inherit;
 		font-size: var(--texto-m);
-		border-radius: var(--radio-m);
+		font-weight: 700;
 		cursor: pointer;
-		transition: all 0.2s;
+	}
+
+	.tab-btn:hover {
+		color: var(--text-primary);
 	}
 
 	.tab-btn.active {
-		background: var(--accent-blue);
-		color: var(--text-on-accent);
-		box-shadow: 0 2px 10px rgba(59, 130, 246, 0.3);
-	}
-
-	.tab-content {
-		min-height: 250px;
+		border-bottom-color: var(--accent-blue);
+		color: var(--text-primary);
 	}
 
 	.section-desc {
+		margin: 0 0 1.25rem;
 		font-size: var(--texto-m);
 		color: var(--text-secondary);
 		line-height: 1.5;
-		margin-bottom: 1.5rem;
 	}
 
 	.actions-grid,
 	.copias {
 		display: grid;
-		gap: 1rem;
+		gap: 0.75rem;
 	}
 
 	.copias {
 		margin-top: 1.5rem;
-		padding-top: 1.5rem;
-		border-top: 1px solid var(--border-glass);
-	}
-
-	.copias h3,
-	.copias .section-desc {
-		margin: 0;
-	}
-
-	.copias .action-btn {
-		padding: 0.75rem;
-		font-size: var(--texto-m);
-		background: var(--bg-card-hover);
-		color: var(--text-primary);
-		border-color: var(--border-subtle);
-	}
-
-	.copias .action-btn:hover {
-		border-color: var(--border-strong);
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--border-subtle);
 	}
 
 	.copias h3 {
+		margin: 0;
 		font-size: var(--texto-base);
 		color: var(--text-primary);
+	}
+
+	.copias .section-desc {
+		margin: 0;
 	}
 
 	.action-btn {
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		gap: 0.75rem;
+		gap: 0.6rem;
 		width: 100%;
-		padding: 1rem;
-		border-radius: var(--radio-m);
-		font-size: var(--texto-base);
-		font-weight: 600;
+		min-height: 2.75rem;
+		padding: 0.4rem 1.25rem;
+		border: 1px solid var(--border-strong);
+		border-radius: var(--radio-full);
+		background: none;
+		color: var(--text-primary);
+		font: inherit;
+		font-size: var(--texto-m);
+		font-weight: 700;
 		cursor: pointer;
-		transition: all 0.2s;
-		border: 1px solid transparent;
 	}
 
-	.export-btn {
-		background: rgba(16, 185, 129, 0.1);
-		color: var(--accent-green-ink);
-		border-color: rgba(16, 185, 129, 0.2);
+	.action-btn:hover {
+		background: var(--bg-card-hover);
 	}
 
+	.export-btn,
 	.export-btn:hover {
-		background: rgba(16, 185, 129, 0.2);
-	}
-
-	.import-btn {
-		background: rgba(59, 130, 246, 0.1);
-		color: var(--accent-blue-ink);
-		border-color: rgba(59, 130, 246, 0.2);
-	}
-
-	.import-btn:hover {
-		background: rgba(59, 130, 246, 0.2);
+		border-color: var(--accent-blue);
+		background: var(--accent-blue);
+		color: var(--text-on-accent);
 	}
 
 	.status-msg {
-		margin-top: 1.5rem;
-		padding: 1rem;
-		background: var(--bg-card-hover);
-		border-radius: var(--radio-m);
+		margin-top: 1.25rem;
 		font-size: var(--texto-m);
-		text-align: center;
-		color: var(--text-muted);
+		color: var(--text-secondary);
 	}
 
+	/* Blanco en los dos temas: la cámara necesita el contraste del código. */
 	.qr-container {
 		background: white;
 		padding: 1rem;
-		border-radius: var(--radio-l);
+		border-radius: var(--radio-m);
 		display: flex;
 		justify-content: center;
 		align-items: center;
 		min-height: 280px;
-		margin-bottom: 1.5rem;
-	}
-
-	@media (max-width: 480px) {
-		.qr-container {
-			min-height: 240px;
-			padding: 0.75rem;
-		}
+		margin-bottom: 1.25rem;
 	}
 
 	.qr-image {
 		width: 100%;
 		max-width: 320px;
 		height: auto;
-		border-radius: var(--radio-s);
 		image-rendering: pixelated;
 		display: block;
 	}
@@ -522,24 +461,19 @@
 	.p2p-status {
 		display: flex;
 		align-items: center;
-		justify-content: center;
 		gap: 0.5rem;
+		margin-bottom: 0.75rem;
 		font-size: var(--texto-m);
-		color: var(--accent-blue-ink);
-		background: rgba(59, 130, 246, 0.1);
-		padding: 0.75rem;
-		border-radius: var(--radio-m);
-		margin-bottom: 1rem;
+		font-weight: 600;
+		color: var(--text-secondary);
 	}
 
 	.p2p-status.success {
 		color: var(--accent-green-ink);
-		background: rgba(16, 185, 129, 0.1);
 	}
 
 	.p2p-status.error {
 		color: var(--state-negative);
-		background: rgba(239, 68, 68, 0.1);
 	}
 
 	.pulse-dot {
@@ -547,83 +481,47 @@
 		height: 8px;
 		border-radius: 50%;
 		background: currentColor;
-		animation: pulse-dot 1s infinite;
+		animation: pulse 1s infinite;
 	}
-
-	@keyframes pulse-dot {
-		0%, 100% { transform: scale(1); opacity: 1; }
-		50% { transform: scale(1.5); opacity: 0.5; }
-	}
-
-	.p2p-actions {
-		margin-top: 1.5rem;
-	}
-
-
-	/* `.divider` y `.receive-btn` vivían aquí, y eran el separador «o también» y el
-	   botón de escanear que se han quitado del marcado: sin ellos son CSS muerto. */
 
 	.qr-note {
-		margin: 0 0 1.25rem;
-		font-size: var(--texto-xs);
+		margin: 0;
+		font-size: var(--texto-s);
 		line-height: 1.5;
 		color: var(--text-muted);
-		text-align: left;
 	}
 
 	.qr-instructions {
-		display: flex;
-		flex-direction: column;
-		gap: 0.75rem;
-		margin-bottom: 1.5rem;
-		padding: 1rem;
-		background: var(--bg-card-hover);
-		border-radius: var(--radio-l);
-		border: 1px solid var(--border-subtle);
+		margin-bottom: 1.25rem;
 	}
 
 	.qr-step {
 		display: flex;
-		align-items: center;
+		align-items: baseline;
 		gap: 0.75rem;
+		padding: 0.6rem 0;
 		font-size: var(--texto-m);
 		color: var(--text-secondary);
-		text-align: left;
+	}
+
+	.qr-step + .qr-step {
+		border-top: 1px solid var(--border-subtle);
 	}
 
 	.step-num {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		min-width: 20px;
-		height: 20px;
-		background: var(--accent-blue);
-		color: var(--text-on-accent);
-		border-radius: 50%;
-		font-size: var(--texto-xs);
+		min-width: 1ch;
 		font-weight: 800;
+		color: var(--text-primary);
 	}
 
-	.p2p-status.success {
-		color: var(--accent-green-ink);
-		background: rgba(16, 185, 129, 0.1);
+	@media (max-width: 480px) {
+		.modal-content {
+			padding: 1.25rem 1.25rem 2.5rem;
+		}
+
+		.qr-container {
+			min-height: 240px;
+			padding: 0.75rem;
+		}
 	}
-
-	.p2p-status.error {
-		color: var(--state-negative);
-		background: rgba(239, 68, 68, 0.1);
-	}
-
-	.retry-btn {
-		background: rgba(239, 68, 68, 0.1);
-		color: var(--state-negative);
-		border: 1px solid rgba(239, 68, 68, 0.2);
-		margin-bottom: 1rem;
-	}
-
-	.retry-btn:hover {
-		background: rgba(239, 68, 68, 0.2);
-	}
-
-
 </style>

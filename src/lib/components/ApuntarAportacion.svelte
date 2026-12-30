@@ -135,10 +135,8 @@
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
-		padding: 1rem;
-		border: 1px solid var(--border-strong);
-		border-radius: var(--radio-m);
-		background: var(--bg-primary);
+		padding-top: 1rem;
+		border-top: 2px solid var(--text-primary);
 	}
 
 	.explica {
@@ -187,6 +185,14 @@
 		font-variant-numeric: tabular-nums;
 	}
 
+	input[type='number'] {
+		appearance: textfield;
+	}
+
+	input::-webkit-inner-spin-button {
+		appearance: none;
+	}
+
 	input:focus-visible {
 		outline: 2px solid var(--accent-blue);
 		outline-offset: 1px;
@@ -212,8 +218,8 @@
 
 	.botones button {
 		min-height: 2.75rem;
-		padding: 0 1rem;
-		border-radius: var(--radio-m);
+		padding: 0 1.1rem;
+		border-radius: var(--radio-full);
 		font: inherit;
 		font-size: var(--texto-m);
 		font-weight: 700;
@@ -232,8 +238,12 @@
 	}
 
 	.cancelar {
-		border: 1px solid var(--border-subtle);
+		border: 1px solid var(--border-strong);
 		background: none;
-		color: var(--text-secondary);
+		color: var(--text-primary);
+	}
+
+	.cancelar:hover {
+		background: var(--bg-card-hover);
 	}
 </style>

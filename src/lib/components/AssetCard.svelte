@@ -125,8 +125,8 @@
 {/if}
 
 <div class="asset-card" style="--accent: {position.asset.color}">
-	<div class="card-header" style="display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 1rem;">
-		<div class="asset-identity" style="min-width: 0;">
+	<div class="card-header">
+		<div class="asset-identity">
 			<!--
 				⚠️ **El icono abre el libro, y no es un adorno nuevo: es lo que
 				`CompactAssetRow` ya hacía.** Aquí el único abridor estaba dentro de
@@ -149,65 +149,50 @@
 					<span class="market-dot" class:open={isMarketOpen(position.asset.ticker, position.marketState)} class:closed={!isMarketOpen(position.asset.ticker, position.marketState)} title={position.marketState || $LL.dashboard.market_state_unknown()}></span>
 				{/if}
 			</button>
-			<div class="asset-info" style="min-width: 0; flex: 1;">
-				<div class="header-main" style="min-width: 0;">
-					<div class="ticker-row" style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; width: 100%;">
-						<!--
-							⚠️ Por `tickerLabel()` y no crudo. Para un ETF o una acción no cambia
-							nada —devuelve el ticker, que es el mejor rótulo corto que hay—, pero
-							el ticker de un **fondo** es su ISIN o su código `0P…` de Yahoo, así
-							que el titular de la tarjeta era literalmente `0P0001XF40.F` con el
-							nombre de verdad debajo en pequeño. La función existía, documentada y
-							con tests, y solo la llamaba `DriftChart`: era invisible porque la
-							cartera de ejemplo no tenía ni un fondo.
-						-->
-						<span class="ticker" title={position.asset.ticker} style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; max-width: 75%;">
-							{tickerLabel(position.asset)}
-						</span>
-						<div class="ticker-badges">
-							{#if useLedger}
-								<button class="ledger-badge active" onclick={() => showLedger = true} title="{$LL.ledger.active()} — {$LL.ledger.title_history()}">
-									<Icono nombre="libro" />
-								</button>
-							{/if}
-						</div>
-					</div>
-					<h3 class="asset-name" title={position.asset.name}>{position.asset.name}</h3>
-				</div>
-				<div class="asset-meta">
-					{#if isCash}
-						<span class="asset-ter" title={$LL.db.interest_tooltip()}>{$LL.dashboard.percent(position.asset.manualInterestRate ?? 0)} TIN</span>
-					{:else}
-						<span class="asset-isin">{position.asset.isin}</span>
-						<span class="asset-divider">•</span>
-						<span class="asset-ter" title="Total Expense Ratio">{$LL.dashboard.percent(position.asset.ter)} TER</span>
-					{/if}
-					{#if position.lastUpdate && !isCash}
-						<span class="asset-divider">•</span>
-						<span class="asset-time">{$LL.dashboard.last_update({ date: new Date(position.lastUpdate) })}</span>
-					{/if}
-				</div>
+			<div class="asset-info">
+				<!--
+					⚠️ Por `tickerLabel()` y no crudo. Para un ETF o una acción no cambia
+					nada —devuelve el ticker, que es el mejor rótulo corto que hay—, pero
+					el ticker de un **fondo** es su ISIN o su código `0P…` de Yahoo, así
+					que el titular de la tarjeta era literalmente `0P0001XF40.F` con el
+					nombre de verdad debajo en pequeño. La función existía, documentada y
+					con tests, y solo la llamaba `DriftChart`: era invisible porque la
+					cartera de ejemplo no tenía ni un fondo.
+				-->
+				<span class="ticker" title={position.asset.ticker}>{tickerLabel(position.asset)}</span>
+				<h3 class="asset-name" title={position.asset.name}>{position.asset.name}</h3>
 			</div>
 		</div>
-		<div class="header-right-info" style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem;">
-			<div class="target-badge">
-				{position.asset.targetWeight * 100 % 1 === 0 ? $LL.dashboard.percent(position.asset.targetWeight) : $LL.dashboard.percent(position.asset.targetWeight)}
-			</div>
+		<div class="header-right-info">
+			{#if useLedger}
+				<button class="ledger-badge active" onclick={() => showLedger = true} title="{$LL.ledger.active()} — {$LL.ledger.title_history()}">
+					<Icono nombre="libro" />
+				</button>
+			{/if}
+			<div class="target-badge">{$LL.dashboard.percent(position.asset.targetWeight)}</div>
+		</div>
+		<div class="asset-meta">
+			{#if isCash}
+				<span class="asset-ter" title={$LL.db.interest_tooltip()}>{$LL.dashboard.percent(position.asset.manualInterestRate ?? 0)} TIN</span>
+			{:else}
+				{#if position.asset.isin}<span class="asset-isin">{position.asset.isin}</span>{/if}
+				<span class="asset-ter" title="Total Expense Ratio">{$LL.dashboard.percent(position.asset.ter)} TER</span>
+			{/if}
+			{#if position.lastUpdate && !isCash}
+				<span class="asset-time">{$LL.dashboard.last_update({ date: new Date(position.lastUpdate) })}</span>
+			{/if}
 			{#if isCrypto && portfolio.btcPrice > 0}
-				<div class="btc-spot-price" class:eth={position.asset.ticker.includes('ETH')}>
-					<span class="live-dot"></span>
-					<span class="btc-label">{position.asset.ticker.includes('ETH') ? 'ETH' : 'BTC'}:</span>
-					<span class="btc-value">
-						{$LL.dashboard.currency(position.asset.ticker.includes('ETH') ? portfolio.prices['ETH-EUR']?.price || 0 : portfolio.btcPrice)}
-					</span>
-				</div>
+				<span class="btc-spot-price">
+					{position.asset.ticker.includes('ETH') ? 'ETH' : 'BTC'}
+					<span class="btc-value">{$LL.dashboard.currency(position.asset.ticker.includes('ETH') ? portfolio.prices['ETH-EUR']?.price || 0 : portfolio.btcPrice)}</span>
+				</span>
 			{/if}
 		</div>
 	</div>
 
 	<div class="card-body">
-		<div class="inputs-grid" style={isCash ? 'grid-template-columns: 1fr;' : ''}>
-			<div class="input-field" style={isCash ? 'grid-column: span 2;' : ''}>
+		<div class="inputs-grid" class:is-cash={isCash}>
+			<div class="input-field">
 				<label class="field-label" for="holdings-{position.asset.ticker}">
 					{isCash ? $LL.dashboard.cash_balance() : $LL.dashboard.holdings()}
 				</label>
@@ -261,7 +246,7 @@
 		{/if}
 
 		<!-- Compact stats -->
-		<div class="metrics-row" style={isCash ? 'grid-template-columns: repeat(3, 1fr);' : ''}>
+		<div class="metrics-row">
 			{#if !isCash}
 				<div class="metric">
 					<span class="metric-label">{$LL.dashboard.price()}</span>
@@ -286,7 +271,7 @@
 				</div>
 			{/if}
 			<div class="metric">
-				<span class="metric-label">{isCash ? $LL.dashboard.value_total() : $LL.dashboard.value_total()}</span>
+				<span class="metric-label">{$LL.dashboard.value_total()}</span>
 				<div class="metric-content">
 					<span class="metric-value highlight privacy-blur">{$LL.dashboard.currency(position.totalValue)}</span>
 				</div>
@@ -302,10 +287,10 @@
 					else perfFilter = 'YTD';
 				}}
 				style={isCash ? 'cursor: default' : ''}
-				title={isCash ? 'Interés Anual' : 'Haz clic para cambiar entre YTD, MTD y 1M'}
+				title={isCash ? $LL.db.interest_tooltip() : $LL.db.perf_tooltip()}
 			>
 				<span class="metric-label">
-					{isCash ? 'Rendimiento' : perfFilter}
+					{isCash ? $LL.db.cash_yield() : perfFilter}
 					{#if !isCash}
 						<svg class="perf-icon" viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="3">
 							<path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
@@ -313,7 +298,7 @@
 					{/if}
 				</span>
 				<div class="metric-content">
-					<span class="profit-tag" style="margin-left: 0;">
+					<span class="profit-tag">
 						{currentPerfValue !== undefined 
 							? ((currentPerfValue ?? 0) > 0 ? '+' : '') + $LL.dashboard.percent(currentPerfValue ?? 0) 
 							: '--'}
@@ -351,12 +336,11 @@
 		<!-- Weight progress -->
 		<div class="weight-track-wrapper">
 			<div class="weight-info">
-				<span class="current-weight" data-level={deviationLevel}>
+				<span class="current-weight">
 					{$LL.dashboard.percent(position.currentWeight)}
 				</span>
 				{#if position.asset.targetWeight > 0}
 					<span class="deviation-tag" data-level={deviationLevel}>
-						{position.deviation > 0.001 ? '▴' : position.deviation < -0.001 ? '▾' : ''}
 						{deviationSign}{$LL.dashboard.percent(position.deviation)}
 					</span>
 				{/if}
@@ -370,7 +354,9 @@
 					<div
 						class="target-marker"
 						style="left: {(position.asset.targetWeight > 0 ? position.asset.targetWeight : position.currentWeight) * 100}%"
-						title={position.asset.targetWeight > 0 ? `Objetivo: ${$LL.dashboard.percent(position.asset.targetWeight)}` : 'Sin objetivo'}
+						title={position.asset.targetWeight > 0
+							? $LL.db.target_tooltip_value({ target: $LL.dashboard.percent(position.asset.targetWeight) })
+							: $LL.db.target_tooltip_none()}
 					></div>
 				</div>
 			</div>
@@ -380,71 +366,20 @@
 
 <style>
 	.asset-card {
-		background: color-mix(in srgb, var(--text-primary) 2.5%, transparent);
-		border: 1px solid var(--border-subtle);
-		border-radius: var(--radio-l);
-		padding: 1.25rem;
 		display: flex;
 		flex-direction: column;
-		gap: 1.25rem;
-		position: relative;
-		overflow: hidden;
-		transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s, box-shadow 0.2s;
-	}
-
-	.asset-card::before {
-		content: '';
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 2px;
-		background: linear-gradient(90deg, transparent, var(--accent), transparent);
-		opacity: 0.4;
-	}
-
-	.asset-card:hover {
-		border-color: color-mix(in srgb, var(--text-primary) 15%, transparent);
-		box-shadow: var(--card-shadow);
+		gap: 1.1rem;
+		padding: 1.25rem;
 		background: var(--bg-card);
-	}
-
-	.asset-card:active {
-		transform: scale(0.985);
-	}
-
-	@media (min-width: 768px) {
-		.asset-card {
-			padding: 1.25rem;
-			gap: 1rem;
-			border-radius: var(--radio-l);
-		}
-	}
-
-	.asset-card:hover {
-		background: var(--bg-card-hover);
-		border-color: color-mix(in srgb, var(--text-primary) 20%, transparent);
-		box-shadow: var(--card-shadow);
-	}
-
-	.asset-card::before {
-		content: '';
-		position: absolute;
-		inset: 0;
+		border: 1px solid var(--border-subtle);
 		border-radius: var(--radio-l);
-		padding: 1px;
-		background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent 50%, rgba(255,255,255,0.05));
-		-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-		mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-		-webkit-mask-composite: xor;
-		mask-composite: exclude;
-		pointer-events: none;
 	}
 
 	.card-header {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: start;
+		gap: 0.75rem;
 	}
 
 	.asset-identity {
@@ -452,7 +387,11 @@
 		align-items: center;
 		gap: 0.85rem;
 		min-width: 0;
+	}
+
+	.asset-info {
 		flex: 1;
+		min-width: 0;
 	}
 
 	.asset-icon-wrapper {
@@ -470,12 +409,6 @@
 		font-size: calc(44px / 2.1);
 		color: inherit;
 		cursor: pointer;
-		transition: border-color 0.2s, background 0.2s;
-	}
-
-	.asset-icon-wrapper:hover {
-		border-color: var(--border-strong);
-		background: var(--bg-overlay);
 	}
 
 	.asset-icon-wrapper :global(.market-dot) {
@@ -488,86 +421,48 @@
 		height: 12px;
 	}
 
+	.ticker,
 	.asset-name {
-		font-size: var(--texto-base);
-		font-weight: 700;
-		color: var(--text-primary);
-		margin: 0;
-		letter-spacing: -0.01em;
+		display: block;
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
 	}
 
-	.asset-isin, .asset-ter, .asset-time {
-		/* ⚠️ El `clamp()` tenía el suelo justo donde no hay que tenerlo: a 390 px de
-		   ancho, `2.5vw` son 9,75 px y ahí es donde caía siempre. Ver `--text-micro`. */
-		font-size: clamp(var(--text-micro), 2.5vw, 0.65rem);
+	.ticker {
+		font-weight: 700;
+		color: var(--text-primary);
+	}
+
+	.asset-name {
+		margin: 0;
+		font-size: var(--texto-s);
+		font-weight: 500;
 		color: var(--text-muted);
-		font-family: 'Monaco', 'Menlo', monospace;
-	}
-
-	.asset-time {
-		/*
-		 * ⚠️ Mezclaba el acento del activo con `rgba(160,160,200,0.5)` — el literal
-		 * que este proyecto tiene fichado a 2,70:1, o sea el peor de todos. En claro
-		 * la mezcla daba **2,06:1**. Se tiñe sobre la tinta de apoyo del tema, que
-		 * sigue dando el matiz por activo sin arrastrar el valor malo.
-		 */
-		color: color-mix(in srgb, var(--accent) 40%, var(--text-muted));
-	}
-
-	.asset-meta {
-		display: flex;
-		align-items: center;
-		gap: 0.4rem;
-	}
-
-	.asset-divider {
-		color: var(--text-faint);
-		font-size: var(--texto-xs);
-	}
-
-	.asset-ter {
-		font-weight: 600;
 	}
 
 	.header-right-info {
 		display: flex;
-		flex-direction: column;
-		align-items: flex-end;
+		align-items: center;
 		gap: 0.4rem;
 	}
 
-	.btc-spot-price {
+	.asset-meta {
+		grid-column: 1 / -1;
 		display: flex;
-		align-items: center;
-		gap: 0.25rem;
-		padding: 0.15rem 0.4rem;
-		background: rgba(245, 158, 11, 0.1);
-		border-radius: var(--radio-s);
-		border: 1px solid rgba(245, 158, 11, 0.2);
+		flex-wrap: wrap;
+		gap: 0.1rem 0.9rem;
+		font-size: var(--texto-xs);
+		color: var(--text-muted);
 	}
 
-	.live-dot {
-		width: 6px;
-		height: 6px;
-		background: var(--accent-orange);
-		border-radius: 50%;
-	}
-
-	.btc-label {
-		font-size: var(--text-micro);
-		font-weight: 700;
-		color: var(--accent-orange-ink);
-		text-transform: uppercase;
+	.asset-meta > span {
+		white-space: nowrap;
 	}
 
 	.btc-value {
-		font-size: var(--texto-s);
-		font-weight: 800;
-		color: var(--accent-orange-ink);
-		font-family: 'Monaco', monospace;
+		font-weight: 700;
+		color: var(--text-primary);
 	}
 
 	.target-badge {
@@ -585,46 +480,34 @@
 		 */
 		background: color-mix(in srgb, var(--accent) 15%, transparent);
 		color: color-mix(in srgb, var(--accent) 62%, var(--text-primary));
-		padding: 0.15rem 0.5rem;
+		padding: 0.25rem 0.5rem;
 		border-radius: var(--radio-s);
 		font-size: var(--texto-xs);
 		font-weight: 800;
-		border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
 		line-height: 1;
 	}
 
-	.ticker-badges {
-		display: flex;
-		align-items: center;
-		gap: 0.4rem;
-	}
-
 	.ledger-badge {
-		background: rgba(167, 139, 250, 0.1);
-		color: var(--accent-violet-ink);
-		border: 1px solid rgba(167, 139, 250, 0.2);
-		padding: 0.15rem 0.35rem;
-		border-radius: var(--radio-s);
-		font-size: var(--texto-xs);
+		display: grid;
+		place-items: center;
+		padding: 0.25rem;
+		background: none;
+		border: 1px solid var(--border-subtle);
+		border-radius: var(--radio-m);
+		color: var(--text-secondary);
+		font-size: var(--texto-m);
 		cursor: pointer;
-		transition: all 0.2s;
-		display: flex;
-		align-items: center;
-		justify-content: center;
 	}
 
 	.ledger-badge:hover {
-		background: rgba(167, 139, 250, 0.2);
-	}
-
-	.ledger-badge.active {
-		box-shadow: none;
+		background: var(--bg-card-hover);
+		border-color: var(--border-strong);
 	}
 
 	.card-body {
 		display: flex;
 		flex-direction: column;
-		gap: 1rem;
+		gap: 1.1rem;
 	}
 
 	.inputs-grid {
@@ -633,18 +516,21 @@
 		gap: 0.75rem;
 	}
 
+	.inputs-grid.is-cash {
+		grid-template-columns: 1fr;
+	}
+
 	.input-field {
 		display: flex;
 		flex-direction: column;
 		gap: 0.4rem;
 	}
 
-	.field-label {
+	.field-label,
+	.metric-label {
 		font-size: var(--texto-xs);
 		font-weight: 600;
 		color: var(--text-muted);
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
 	}
 
 	.input-wrapper {
@@ -655,47 +541,47 @@
 
 	.modern-input {
 		width: 100%;
-		background: var(--bg-card-hover);
-		border: 1.5px solid color-mix(in srgb, var(--text-primary) 8%, transparent);
+		background: var(--bg-card);
+		border: 1px solid var(--border-strong);
 		border-radius: var(--radio-m);
-		padding: 0.65rem 0.85rem;
+		padding: 0.6rem 0.8rem;
 		color: var(--text-primary);
 		font-size: var(--texto-base);
 		font-weight: 600;
-		transition: all 0.2s;
 		outline: none;
 	}
 
-	:global(.modern-input[readonly]) {
-		opacity: 0.5;
-		cursor: default;
-		background: rgba(167, 139, 250, 0.05) !important;
-		border-color: rgba(167, 139, 250, 0.1) !important;
-		color: var(--accent-violet-ink) !important;
+	.modern-input:focus {
+		border-color: var(--accent-blue);
+		box-shadow: 0 0 0 1px var(--accent-blue);
 	}
 
-	.modern-input:focus {
-		background: var(--bg-scrim);
-		border-color: var(--accent);
-		box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent);
+	/* Lo que manda el libro se lee, no se escribe: pierde la caja. */
+	.modern-input[readonly] {
+		width: auto;
+		min-width: 0;
+		field-sizing: content;
+		appearance: textfield;
+		padding-inline: 0;
+		background: none;
+		border-color: transparent;
+		cursor: default;
 	}
 
 	.input-suffix {
 		position: absolute;
 		right: 0.85rem;
 		font-size: var(--texto-m);
-		color: var(--text-faint);
+		color: var(--text-muted);
 		font-weight: 700;
 		pointer-events: none;
 	}
 
-	/**
-	 * ⚠️ **Era `style="opacity: 1; color: #fff"` en el marcado**, el mismo defecto
-	 * que las tres cifras del desglose de `HeroSummary`: en tema claro daba
-	 * **1,10:1** contra el `#f4f4f9` del campo, es decir el símbolo de la moneda
-	 * desaparecía justo en la tarjeta de efectivo. El `opacity: 1` era además
-	 * defensivo contra nada — `.input-suffix` no declara opacidad en ninguna regla.
-	 */
+	.modern-input[readonly] + .input-suffix {
+		position: static;
+		margin-left: 0.3rem;
+	}
+
 	.input-suffix.is-cash {
 		color: var(--text-primary);
 	}
@@ -703,178 +589,122 @@
 	.metrics-row {
 		display: grid;
 		grid-template-columns: repeat(2, 1fr);
-		gap: 0.4rem;
-		padding: 0.6rem;
-		background: var(--bg-card-hover);
-		border-radius: var(--radio-m);
-	}
-
-	@media (max-width: 380px) {
-		.metrics-row {
-			grid-template-columns: 1fr;
-		}
 	}
 
 	.metric {
 		display: flex;
 		flex-direction: column;
-		gap: 0.2rem;
+		align-items: flex-start;
+		gap: 0.15rem;
+		min-width: 0;
+		padding: 0.6rem 0.5rem 0.6rem 0;
+		border: 0;
+		border-top: 1px solid var(--border-subtle);
+	}
+
+	.metric:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
+
+	.metric-label {
+		display: flex;
+		align-items: center;
+		gap: 0.3rem;
 	}
 
 	.metric-content {
 		display: flex;
 		align-items: baseline;
-		gap: 0.4rem;
-	}
-
-	.metric-label {
-		display: block;
-		font-size: var(--texto-xs);
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.02em;
-		color: var(--text-faint);
-		margin-bottom: 0.25rem;
+		flex-wrap: wrap;
+		gap: 0 0.4rem;
 	}
 
 	.clickable-metric {
-		background: transparent;
-		border: 1px solid transparent;
+		background: none;
 		cursor: pointer;
-		padding: 0.25rem;
-		margin: -0.25rem;
-		border-radius: var(--radio-m);
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
 		text-align: left;
-		width: 100%;
-		transition: all 0.2s;
 		color: inherit;
-		font-family: inherit;
+		font: inherit;
 	}
 
-	.clickable-metric:hover .perf-icon {
-		transform: rotate(180deg);
+	.clickable-metric:hover .metric-label {
 		color: var(--text-primary);
-	}
-
-	.perf-icon {
-		margin-left: 0.25rem;
-		opacity: 0.4;
-		transition: all 0.4s ease;
-		vertical-align: middle;
 	}
 
 	.metric-value {
-		font-size: var(--texto-s);
+		font-size: var(--texto-m);
 		font-weight: 700;
 		color: var(--text-primary);
 		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
 	}
-
-	.metric-value.highlight {
-		color: var(--text-primary);
-	}
-
-	.pnl-metric.positive .metric-value { color: var(--state-positive); }
-	.pnl-metric.negative .metric-value { color: var(--state-negative); }
 
 	.profit-tag {
-		font-size: var(--texto-xs);
-		font-weight: 800;
-		padding: 0.15rem 0.4rem;
-		border-radius: var(--radio-s);
-		background: var(--bg-card-hover);
-		margin-left: 0.4rem;
+		font-size: var(--texto-s);
+		font-weight: 700;
 	}
 
-	.pnl-metric.positive .profit-tag { 
-		background: rgba(52, 211, 153, 0.15); 
-		color: var(--state-positive);
-	}
-
-	.pnl-metric.negative .profit-tag { 
-		background: rgba(244, 63, 94, 0.15); 
-		color: var(--state-negative);
-	}
-
-	.cost-metric .metric-value {
-		color: var(--text-secondary);
-	}
+	.pnl-metric.positive :is(.metric-value, .profit-tag) { color: var(--state-positive); }
+	.pnl-metric.negative :is(.metric-value, .profit-tag) { color: var(--state-negative); }
 
 	.cost-period {
-		font-size: var(--text-micro);
-		color: var(--text-faint);
-		margin-left: 0.2rem;
-		font-weight: 600;
-		text-transform: uppercase;
+		font-size: var(--texto-xs);
+		color: var(--text-muted);
 	}
 
 	.price-ghost-input {
 		background: transparent;
 		border: none;
-		border-bottom: 1px dashed color-mix(in srgb, var(--text-primary) 20%, transparent);
+		border-bottom: 1px dashed var(--border-strong);
 		width: 100%;
-		color: var(--state-positive);
+		color: var(--text-primary);
 		font-size: var(--texto-m);
 		padding: 0;
 		outline: none;
 	}
 
+	.price-ghost-input:focus {
+		border-bottom-color: var(--accent-blue);
+	}
+
 	.weight-track-wrapper {
 		display: flex;
 		flex-direction: column;
-		gap: 0.4rem;
+		gap: 0.5rem;
 	}
 
 	.weight-info {
 		display: flex;
 		justify-content: space-between;
-		align-items: flex-end;
+		align-items: baseline;
 	}
 
 	.current-weight {
-		font-size: var(--texto-m);
 		font-weight: 800;
+		color: var(--text-primary);
 	}
 
 	.deviation-tag {
-		font-size: var(--texto-xs);
-		font-weight: 800;
-		padding: 0.15rem 0.5rem;
-		border-radius: var(--radio-s);
-		background: var(--bg-card-hover);
-		display: flex;
-		align-items: center;
-		gap: 0.2rem;
+		font-size: var(--texto-s);
+		font-weight: 700;
 	}
 
+	/* Los mismos tonos que la desviación en Composición: pesar de más no es ganar. */
 	[data-level='ok'] { color: var(--text-muted); }
-	[data-level='above'] { color: var(--state-positive); }
-	[data-level='below'] { color: var(--state-negative); }
-
-	.progress-container {
-		height: 8px;
-		position: relative;
-	}
+	[data-level='above'] { color: var(--accent-orange-ink); }
+	[data-level='below'] { color: var(--accent-blue-ink); }
 
 	.progress-bg {
-		width: 100%;
-		height: 100%;
+		position: relative;
+		height: 8px;
 		background: var(--bg-card-hover);
 		border-radius: var(--radio-s);
-		position: relative;
-		overflow: visible;
 	}
 
 	.progress-fill {
 		height: 100%;
 		background: var(--accent);
 		border-radius: var(--radio-s);
-		transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+		transition: width 0.4s ease;
 	}
 
 	.target-marker {
@@ -885,7 +715,6 @@
 		background: var(--text-primary);
 		border-radius: 2px;
 		transform: translateX(-50%);
-		z-index: 2;
 	}
 
 	@media (min-width: 1024px) {

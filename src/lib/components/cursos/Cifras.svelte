@@ -42,13 +42,11 @@
 	.fila {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-		gap: 0.9rem;
+		gap: 1.25rem;
 	}
 	.procedencia {
 		margin: 0.7rem 0 0;
-		font-size: var(--text-micro);
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		font-size: var(--texto-s);
 		color: var(--text-muted);
 	}
 </style>
