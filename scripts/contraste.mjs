@@ -65,7 +65,7 @@ export const FONDOS = {
  * ejecutar un navegador para resolver `var()`. `contraste.test.ts` la vigila
  * comparándola con el fichero real.
  */
-const TOKENS = {
+export const TOKENS = {
 	dark: {
 		'--text-primary': '#ffffff',
 		'--text-secondary': '#d7d7e6',
@@ -84,7 +84,9 @@ const TOKENS = {
 		'--accent-violet-ink': '#a78bfa',
 		'--state-positive': '#34d399',
 		'--state-negative': '#f43f5e',
-		'--border-strong': '#61617a'
+		'--border-strong': '#61617a',
+		'--bg-primary': '#05050a',
+		'--bloque-negro': '#14141a'
 	},
 	light: {
 		'--text-primary': '#111118',
@@ -104,7 +106,30 @@ const TOKENS = {
 		'--accent-violet-ink': '#6d28d9',
 		'--state-positive': '#03714f',
 		'--state-negative': '#be123c',
-		'--border-strong': '#8a8aa0'
+		'--border-strong': '#8a8aa0',
+		'--bg-primary': '#f4f4f9',
+		'--bloque-negro': '#14141a'
+	}
+};
+
+/**
+ * Tintas que solo existen encima de una superficie concreta, con las que les tocan.
+ *
+ * El color lo pone el hijo y el fondo su padre, y contra la página daban 1:1. Se miden contra
+ * todas las superficies de su lista: la excepción es de dónde está el fondo, no de medir.
+ */
+export const TINTAS = {
+	'--bloque-tinta': {
+		valor: { dark: '#ffffff', light: '#ffffff' },
+		sobre: { dark: ['#1f4fd8', '#c62a1b'], light: ['#1f4fd8', '#c62a1b'] }
+	},
+	'--tinta': {
+		valor: { dark: '#101014', light: '#ffffff' },
+		sobre: { dark: ['#f2f1ec'], light: ['#14141a'] }
+	},
+	'--tinta-suave': {
+		valor: { dark: '#4b4b57', light: '#c4c4d2' },
+		sobre: { dark: ['#f2f1ec'], light: ['#14141a'] }
 	}
 };
 
@@ -269,6 +294,12 @@ const FONDOS_TOKEN = {
 		'--surface-green': '#047857',
 		'--surface-orange': '#b45309',
 		'--surface-danger': '#b91c1c',
+		'--papel': '#f2f1ec',
+		'--text-primary': '#ffffff',
+		'--bloque-tinta': '#ffffff',
+		'--bloque-negro': '#14141a',
+		'--bloque-azul': '#1f4fd8',
+		'--bloque-rojo': '#c62a1b',
 		// `--bg-overlay` es casi opaco (alfa .95/.96); se resuelve a su tono.
 		'--bg-overlay': '#0f0f14',
 		'--bg-scrim': '#05050a'
@@ -285,6 +316,12 @@ const FONDOS_TOKEN = {
 		'--surface-green': '#046c4e',
 		'--surface-orange': '#9a5408',
 		'--surface-danger': '#b91c1c',
+		'--papel': '#14141a',
+		'--text-primary': '#111118',
+		'--bloque-tinta': '#ffffff',
+		'--bloque-negro': '#14141a',
+		'--bloque-azul': '#1f4fd8',
+		'--bloque-rojo': '#c62a1b',
 		'--bg-overlay': '#ffffff',
 		'--bg-scrim': '#f4f4f9'
 	}
@@ -379,6 +416,7 @@ function analizarBloque(css, tema, fondoPropio) {
 
 		let rgb = null;
 		let alfa = 1;
+		let contra = fondos;
 
 		// Un token se resuelve a su valor y se mide como cualquier otro color. Ver
 		// la nota de `TOKENS`: saltárselos es lo que escondió un fallo real.
@@ -410,7 +448,9 @@ function analizarBloque(css, tema, fondoPropio) {
 				}
 			}
 
-			const hex = TOKENS[tema][varM[1]];
+			const tinta = TINTAS[varM[1]];
+			if (tinta && !fondoPropio) contra = tinta.sobre[tema].map(aRgb);
+			const hex = tinta ? tinta.valor[tema] : TOKENS[tema][varM[1]];
 			if (!hex) {
 				hallazgos.push({ valor, tipo: 'token-desconocido', ratio: null });
 				continue;
@@ -427,7 +467,7 @@ function analizarBloque(css, tema, fondoPropio) {
 
 		// El peor de los fondos posibles: si falla contra uno, falla.
 		let peor = Infinity;
-		for (const fondoRgb of fondos) {
+		for (const fondoRgb of contra) {
 			peor = Math.min(peor, ratio(componer(rgb, alfa, fondoRgb), fondoRgb));
 		}
 

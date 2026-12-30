@@ -70,14 +70,14 @@
         <LanguageSwitcher />
       </div>
       {#if portfolio.user && portfolio.hasAnyHoldings}
-        <button class="btn-primary" onclick={() => goto('/dashboard')} aria-label={$LL.nav.aria_dashboard()}>
+        <button class="se-invierte btn-primary" onclick={() => goto('/dashboard')} aria-label={$LL.nav.aria_dashboard()}>
           {$LL.nav.dashboard()}
         </button>
       {:else}
         <button class="btn-demo" onclick={() => startDemo()} aria-label={$LL.nav.aria_demo()}>
           {$LL.nav.demo()}
         </button>
-        <button class="btn-primary" onclick={() => onStart()} aria-label={$LL.nav.aria_start_free()}>
+        <button class="se-invierte btn-primary" onclick={() => onStart()} aria-label={$LL.nav.aria_start_free()}>
           {$LL.nav.start_free()}
         </button>
       {/if}
@@ -112,14 +112,14 @@
         <LanguageSwitcher />
       </div>
       {#if portfolio.user && portfolio.hasAnyHoldings}
-        <button class="btn-primary w-full" onclick={() => { isMobileMenuOpen = false; goto('/dashboard'); }} aria-label={$LL.nav.aria_dashboard()}>
+        <button class="se-invierte btn-primary w-full" onclick={() => { isMobileMenuOpen = false; goto('/dashboard'); }} aria-label={$LL.nav.aria_dashboard()}>
           {$LL.nav.dashboard()}
         </button>
       {:else}
         <button class="btn-demo w-full" onclick={() => { isMobileMenuOpen = false; startDemo(); }} aria-label={$LL.nav.aria_demo()}>
           {$LL.nav.demo()}
         </button>
-        <button class="btn-primary w-full" onclick={() => { isMobileMenuOpen = false; onStart(); }} aria-label={$LL.nav.aria_start_free()}>
+        <button class="se-invierte btn-primary w-full" onclick={() => { isMobileMenuOpen = false; onStart(); }} aria-label={$LL.nav.aria_start_free()}>
           {$LL.nav.start_free()}
         </button>
       {/if}
@@ -287,43 +287,34 @@
     }
   }
 
-  /* COLOR ORIGINAL RESTAURADO (Azul) con acabados más pulidos */
-  .btn-primary {
-    background: var(--accent-blue);
-    color: var(--text-on-accent);
-    border: none;
+  .btn-primary,
+  .btn-demo {
     padding: 0.6rem 1.35rem;
-    border-radius: var(--radio-m);
-    font-weight: 600;
+    border: 2px solid var(--text-primary);
+    border-radius: var(--radio-full);
+    font-weight: 700;
     font-size: var(--texto-m);
     cursor: pointer;
-    transition: all 0.2s ease;
-    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+  }
+
+  .btn-primary {
+    background: var(--text-primary);
+    color: var(--bg-primary);
   }
 
   .btn-primary:hover {
-    filter: brightness(1.1);
-    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
+    border-color: var(--accent-blue);
+    background: var(--accent-blue);
+    color: var(--text-on-accent);
   }
 
-  /* COLOR ORIGINAL RESTAURADO (Violeta semi-transparente) */
   .btn-demo {
-    background: rgba(139, 92, 246, 0.1);
-    color: var(--accent-violet-ink);
-    border: 1px solid rgba(139, 92, 246, 0.25);
-    padding: 0.6rem 1.35rem;
-    border-radius: var(--radio-m);
-    font-weight: 600;
-    font-size: var(--texto-m);
-    cursor: pointer;
-    transition: all 0.2s ease;
+    background: none;
+    color: var(--text-primary);
   }
 
   .btn-demo:hover {
-    background: rgba(139, 92, 246, 0.18);
-    color: var(--accent-violet-ink);
-    border-color: rgba(139, 92, 246, 0.45);
-    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.15);
+    background: var(--bg-card-hover);
   }
 
   /* Hamburguesa Menú */

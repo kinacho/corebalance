@@ -1,0 +1,50 @@
+{
+	"que-hago-es-claro": {
+		"ancho": 406,
+		"alto": 776
+	},
+	"donde-es-claro": {
+		"ancho": 356,
+		"alto": 693
+	},
+	"rumbo-es-claro": {
+		"ancho": 356,
+		"alto": 379
+	},
+	"que-hago-es-oscuro": {
+		"ancho": 406,
+		"alto": 776
+	},
+	"donde-es-oscuro": {
+		"ancho": 356,
+		"alto": 693
+	},
+	"rumbo-es-oscuro": {
+		"ancho": 356,
+		"alto": 379
+	},
+	"que-hago-en-claro": {
+		"ancho": 406,
+		"alto": 746
+	},
+	"donde-en-claro": {
+		"ancho": 356,
+		"alto": 693
+	},
+	"rumbo-en-claro": {
+		"ancho": 356,
+		"alto": 355
+	},
+	"que-hago-en-oscuro": {
+		"ancho": 406,
+		"alto": 746
+	},
+	"donde-en-oscuro": {
+		"ancho": 356,
+		"alto": 693
+	},
+	"rumbo-en-oscuro": {
+		"ancho": 356,
+		"alto": 355
+	}
+}

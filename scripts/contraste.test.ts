@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import { analizarCss, auditar, ratio, FONDOS, UMBRAL_AA, EXCEPCIONES } from './contraste.mjs';
+import { analizarCss, auditar, ratio, FONDOS, TINTAS, TOKENS, UMBRAL_AA, EXCEPCIONES } from './contraste.mjs';
 
 /**
  * Los tests de la guarda de contraste.
@@ -146,13 +146,36 @@ describe('los tokens', () => {
 	 * se ha quedado atrás — que es exactamente cómo 128 literales de `#3b82f6`
 	 * sobrevivieron a la migración de `--accent-blue`.
 	 */
-	it('los valores que la guarda cree que tienen los tokens son los de layout.css', () => {
-		const css = fs.readFileSync(path.join(RAIZ, 'src/routes/layout.css'), 'utf8');
-		for (const token of ['--text-primary', '--text-muted', '--text-faint', '--accent-blue-ink']) {
-			const h = analizarCss(`.x { color: var(${token}); }`);
-			expect(h.filter((x) => x.tipo === 'token-desconocido')).toHaveLength(0);
-			expect(css, `${token} no está definido en layout.css`).toContain(`${token}:`);
+	const css = fs.readFileSync(path.join(RAIZ, 'src/routes/layout.css'), 'utf8');
+	const claro = css.indexOf(":root[data-theme='light'] {");
+	/** Lo que vale un token en cada tema. En claro, lo que no se redefine es lo de `:root`. */
+	const enElCss = (token: string, tema: string) => {
+		const valor = (trozo: string) =>
+			trozo.match(new RegExp(`[^-\\w]${token}:\\s*(#[0-9a-fA-F]{6})`))?.[1].toLowerCase();
+		const deClaro = valor(css.slice(claro));
+		return (tema === 'light' && deClaro) || valor(css.slice(0, claro));
+	};
+
+	it('⚠️ los valores que la guarda cree que tienen los tokens son los de layout.css', () => {
+		expect(claro).toBeGreaterThan(0);
+		for (const [tema, tokens] of Object.entries(TOKENS)) {
+			for (const [token, valor] of Object.entries(tokens)) {
+				expect(enElCss(token, tema), `${token} en ${tema}`).toBe(valor);
+			}
 		}
+		for (const [token, { valor }] of Object.entries(TINTAS)) {
+			expect(enElCss(token, 'dark')).toBe(valor.dark);
+			expect(enElCss(token, 'light')).toBe(valor.light);
+		}
+	});
+
+	it('una tinta de bloque se mide contra su bloque, y contra el que lleve si lleva uno', () => {
+		const bloques = ['--bloque-azul', '--bloque-rojo'].map((t) => enElCss(t, 'dark'));
+		expect(TINTAS['--bloque-tinta'].sobre.dark).toEqual(bloques);
+		expect(TINTAS['--tinta'].sobre.light).toEqual([enElCss('--papel', 'light')]);
+		expect(analizarCss('.x { color: var(--bloque-tinta); }', 'light')).toEqual([]);
+		const enUnBoton = '.x { background: #ffffff; color: var(--bloque-tinta); }';
+		expect(analizarCss(enUnBoton, 'light')[0]?.ratio).toBeCloseTo(1, 1);
 	});
 });
 

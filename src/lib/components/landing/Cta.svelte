@@ -1,124 +1,123 @@
 <script lang="ts">
-  import { portfolio } from '$lib/stores/portfolio.svelte';
-  import { goto } from '$app/navigation';
-  import { LL } from '$lib/i18n/i18n-svelte';
-  let { onStart = () => {} } = $props();
+	import { portfolio } from '$lib/stores/portfolio.svelte';
+	import { goto } from '$app/navigation';
+	import { LL } from '$lib/i18n/i18n-svelte';
+	import Movil from '$lib/components/Movil.svelte';
 
-  function startDemo() {
-    portfolio.loadDemoData();
-    goto('/dashboard');
-  }
+	let { onStart = () => {} } = $props();
+
+	/** El mismo móvil del principio, ya en equilibrio. */
+	const piezas = [
+		{ clave: 'a', nombre: '', cifra: '', peso: 70, objetivo: 70, color: 'var(--bloque-tinta)' },
+		{ clave: 'b', nombre: '', cifra: '', peso: 20, objetivo: 20, color: 'var(--bloque-negro)' },
+		{ clave: 'c', nombre: '', cifra: '', peso: 10, objetivo: 10, color: 'var(--bloque-tinta)' }
+	];
 </script>
 
-<section class="cta-section">
-  <div class="container">
-    <div class="cta-card">
-      <h2>{$LL.cta.title()} <span class="text-gradient">{$LL.cta.title_gradient()}</span></h2>
-      <p>{$LL.cta.subtitle()}</p>
-      <div class="cta-actions">
-        <button class="btn-primary btn-lg" onclick={() => onStart()} aria-label={$LL.nav.aria_start_free()}>
-          {$LL.landing.cta_primary()}
-        </button>
-        <button class="btn-demo-cta" onclick={() => startDemo()}>
-          {$LL.landing.cta_demo()}
-        </button>
-        <span class="no-credit">{$LL.cta.no_credit()}</span>
-      </div>
-    </div>
-  </div>
+<section class="cierre">
+	<div class="dentro">
+		<div>
+			<h2>{$LL.cta.title()}</h2>
+			<div class="botones">
+				<button class="principal se-invierte" onclick={() => onStart()} aria-label={$LL.nav.aria_start_free()}>
+					{$LL.landing.cta_primary()}
+				</button>
+				<button
+					class="ejemplo se-invierte"
+					onclick={() => {
+						portfolio.loadDemoData();
+						goto('/dashboard');
+					}}
+				>
+					{$LL.landing.cta_demo()}
+				</button>
+			</div>
+			<p>{$LL.landing.cta_note()}</p>
+		</div>
+		<div class="colgado"><Movil {piezas} conNombres={false} /></div>
+	</div>
 </section>
 
 <style>
-  .cta-section {
-    padding: 100px 1.5rem;
-  }
+	.cierre {
+		overflow: hidden;
+		background: var(--bloque-rojo);
+		color: var(--bloque-tinta);
+	}
 
-  .container {
-    max-width: 1000px;
-    margin: 0 auto;
-  }
+	.dentro {
+		display: grid;
+		gap: 3rem;
+		max-width: 1320px;
+		margin: 0 auto;
+		padding: 5rem 1.5rem 3rem;
+	}
 
-  .cta-card {
-    background: rgba(59, 130, 246, 0.1);
-    border: 1px solid rgba(59, 130, 246, 0.2);
-    padding: 4rem 2rem;
-    border-radius: var(--radio-l);
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
+	.cierre h2 {
+		margin: 0 0 2rem;
+		color: var(--bloque-tinta);
+	}
 
-  h2 {
-    font-size: clamp(2rem, 5vw, 3rem);
-    font-weight: 800;
-    margin-bottom: 1.5rem;
-    color: var(--text-primary);
-    position: relative;
-    z-index: 1;
-    letter-spacing: -0.02em;
-  }
+	.botones {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
 
-  .text-gradient {
-    color: var(--accent-blue-ink);
-  }
+	button {
+		padding: 1rem 1.75rem;
+		border: 2px solid var(--bloque-tinta);
+		border-radius: var(--radio-full);
+		font-size: var(--texto-base);
+		font-weight: 700;
+		cursor: pointer;
+	}
 
-  p {
-    color: var(--text-secondary);
-    font-size: var(--texto-l);
-    margin-bottom: 3rem;
-    position: relative;
-    z-index: 1;
-  }
+	.principal {
+		background: var(--bloque-tinta);
+		color: var(--bloque-negro);
+	}
 
-  .cta-actions {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-    position: relative;
-    z-index: 1;
-  }
+	.principal:hover {
+		border-color: var(--bloque-negro);
+		background: var(--bloque-negro);
+		color: var(--bloque-tinta);
+	}
 
-  .btn-lg {
-    padding: 1.25rem 3rem;
-    font-size: var(--texto-l);
-  }
+	.ejemplo {
+		background: none;
+		color: var(--bloque-tinta);
+	}
 
-  .btn-primary {
-    background: var(--accent-blue);
-    color: var(--text-on-accent);
-    border: none;
-    border-radius: var(--radio-l);
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
+	.ejemplo:hover {
+		background: var(--bloque-negro);
+		border-color: var(--bloque-negro);
+	}
 
-  .btn-primary:hover {
-    box-shadow: 0 12px 32px rgba(59, 130, 246, 0.4);
-  }
+	p {
+		margin: 1rem 0 0;
+		font-size: var(--texto-m);
+		color: var(--bloque-tinta);
+	}
 
-  .btn-demo-cta {
-    background: rgba(139, 92, 246, 0.1);
-    color: var(--accent-violet-ink);
-    border: 1px solid rgba(139, 92, 246, 0.3);
-    padding: 0.8rem 2rem;
-    border-radius: var(--radio-m);
-    font-weight: 700;
-    font-size: var(--texto-base);
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
+	.colgado {
+		--movil-tinta: var(--bloque-tinta);
+		max-width: 420px;
+	}
 
-  .btn-demo-cta:hover {
-    background: rgba(139, 92, 246, 0.2);
-    color: var(--accent-violet-ink);
-    border-color: rgba(139, 92, 246, 0.5);
-    box-shadow: 0 8px 20px rgba(139, 92, 246, 0.2);
-  }
+	/* En un teléfono el hilo cruzaría los botones. */
+	@media (max-width: 1023px) {
+		.colgado {
+			border-top: 2px solid var(--bloque-tinta);
+			overflow-y: clip;
+		}
+	}
 
-  .no-credit {
-    font-size: var(--texto-m);
-    color: var(--text-faint);
-  }
+	@media (min-width: 1024px) {
+		.dentro {
+			grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+			align-items: center;
+			padding: 4rem 2.5rem 2rem;
+		}
+	}
 </style>

@@ -1,141 +1,135 @@
 <script lang="ts">
-  import { LL } from '$lib/i18n/i18n-svelte';
+	import { LL } from '$lib/i18n/i18n-svelte';
+	import { page } from '$app/state';
+	import { absoluteUrl } from '$lib/i18n/routing';
+	import type { Locales } from '$lib/i18n/i18n-types';
 
-  const steps = $derived([
-    {
-      number: "01",
-      title: $LL.how_it_works.step1_title(),
-      description: $LL.how_it_works.step1_desc()
-    },
-    {
-      number: "02",
-      title: $LL.how_it_works.step2_title(),
-      description: $LL.how_it_works.step2_desc()
-    },
-    {
-      number: "03",
-      title: $LL.how_it_works.step3_title(),
-      description: $LL.how_it_works.step3_desc()
-    }
-  ]);
+	/**
+	 * Cómo se usa, contado una vez. Eran tres secciones (tres pasos, cuatro pasos y tres
+	 * tarjetas) diciendo lo mismo con palabras distintas.
+	 */
+	const lang = $derived((page.data.locale ?? 'es') as Locales);
+
+	const pasos = $derived([
+		{ titulo: $LL.how_it_works.step1_title(), texto: $LL.how_it_works.step1_desc() },
+		{ titulo: $LL.how_it_works.step2_title(), texto: $LL.how_it_works.step2_desc() },
+		{ titulo: $LL.how_it_works.step3_title(), texto: $LL.how_it_works.step3_desc() }
+	]);
+
+	const esquema = $derived(
+		JSON.stringify({
+			'@context': 'https://schema.org',
+			'@type': 'HowTo',
+			name: $LL.how_it_works.title(),
+			description: $LL.how_it_works.subtitle(),
+			totalTime: 'PT5M',
+			inLanguage: lang,
+			step: pasos.map((paso, i) => ({
+				'@type': 'HowToStep',
+				position: i + 1,
+				name: paso.titulo,
+				text: paso.texto,
+				url: `${absoluteUrl(page.url.pathname)}#how-it-works`
+			}))
+		})
+	);
 </script>
 
-<section id="how-it-works" class="how-it-works">
-  <div class="container">
-    <div class="section-header">
-      <span class="eyebrow">{$LL.how_it_works.eyebrow()}</span>
-      <h2>{$LL.how_it_works.title()} <span class="text-gradient">{$LL.how_it_works.title_gradient()}</span></h2>
-      <p>{$LL.how_it_works.subtitle()}</p>
-    </div>
+<svelte:head>
+	{@html `<script type="application/ld+json">${esquema}</script>`}
+</svelte:head>
 
-    <div class="steps-grid">
-      {#each steps as step}
-        <div class="step-card">
-          <div class="step-number">{step.number}</div>
-          <h3>{step.title}</h3>
-          <p>{step.description}</p>
-        </div>
-      {/each}
-    </div>
-  </div>
+<section id="how-it-works" class="pasos">
+	<div class="cabeza">
+		<h2>{$LL.how_it_works.title()}</h2>
+		<p>{$LL.how_it_works.subtitle()}</p>
+	</div>
+
+	<ol>
+		{#each pasos as paso, i (i)}
+			<li>
+				<span class="numero" aria-hidden="true">{i + 1}</span>
+				<div>
+					<h3>{paso.titulo}</h3>
+					<p>{paso.texto}</p>
+				</div>
+			</li>
+		{/each}
+	</ol>
+
+	<p class="nota">{$LL.how_it_works.nota()}</p>
 </section>
 
 <style>
-  .how-it-works {
-    padding: 100px 1.5rem;
-  }
+	.pasos {
+		max-width: 1320px;
+		margin: 0 auto;
+		padding: 5rem 1.5rem;
+	}
 
-  .container {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
+	h2 {
+		margin: 0 0 1rem;
+	}
 
-  .section-header {
-    text-align: center;
-    margin-bottom: 5rem;
-  }
+	p {
+		margin: 0;
+		line-height: 1.6;
+		color: var(--text-secondary);
+	}
 
-  .eyebrow {
-    color: var(--accent-blue-ink);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-size: var(--texto-s);
-    margin-bottom: 1rem;
-    display: block;
-  }
+	.cabeza p {
+		max-width: 34rem;
+		font-size: var(--texto-l);
+	}
 
-  h2 {
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 800;
-    margin-bottom: 1.5rem;
-    color: var(--text-primary);
-  }
+	ol {
+		list-style: none;
+		margin: 2.5rem 0 0;
+		padding: 0;
+	}
 
-  .text-gradient {
-    color: var(--accent-blue-ink);
-  }
+	li {
+		display: grid;
+		grid-template-columns: 3.5rem minmax(0, 1fr);
+		padding: 1.5rem 0;
+		border-top: 2px solid var(--text-primary);
+	}
 
-  .section-header p {
-    color: var(--text-muted);
-    font-size: var(--texto-l);
-    max-width: 600px;
-    margin: 0 auto;
-  }
+	.numero {
+		font-family: var(--fuente-titular);
+		font-stretch: 75%;
+		font-size: var(--titulo-l);
+		font-weight: 700;
+		line-height: 0.9;
+		color: var(--text-primary);
+	}
 
-  .steps-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 3rem;
-    position: relative;
-  }
+	h3 {
+		margin: 0 0 0.4rem;
+		font-size: var(--texto-l);
+		font-weight: 700;
+		color: var(--text-primary);
+	}
 
-  /* Línea conectora en desktop */
-  @media (min-width: 1024px) {
-    .steps-grid::before {
-      content: '';
-      position: absolute;
-      top: 40px;
-      left: 10%;
-      right: 10%;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.2) 50%, transparent);
-      z-index: 0;
-    }
-  }
+	.nota {
+		padding-top: 1.5rem;
+		border-top: 2px solid var(--text-primary);
+	}
 
-  .step-card {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-  }
+	@media (min-width: 1024px) {
+		.pasos {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+			column-gap: 4rem;
+			padding: 7rem 2.5rem;
+		}
 
-  .step-number {
-    width: 80px;
-    height: 80px;
-    background: var(--bg-elevated);
-    border: 2px solid rgba(59, 130, 246, 0.3);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: var(--titulo-s);
-    font-weight: 800;
-    color: var(--accent-blue-ink);
-    margin: 0 auto 2rem;
-    box-shadow: 0 0 30px rgba(59, 130, 246, 0.1);
-  }
+		ol {
+			margin: 0;
+		}
 
-  h3 {
-    font-size: var(--titulo-s);
-    font-weight: 700;
-    margin-bottom: 1.25rem;
-    color: var(--text-primary);
-  }
-
-  .step-card p {
-    color: var(--text-muted);
-    line-height: 1.6;
-    font-size: var(--texto-base);
-  }
+		.nota {
+			grid-column: 2;
+		}
+	}
 </style>

@@ -74,8 +74,6 @@
 		 * fondo oscuro apenas se ve y da profundidad; sobre fondo claro sería una
 		 * mancha sucia, así que en claro es mucho más suave y con menos alcance.
 		 */
-		--mockup-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 24px 48px rgba(0, 0, 0, 0.6),
-			0 8px 16px rgba(0, 0, 0, 0.3);
 
 		--bg-elevated: #0f0f14;
 		--bg-scrim: rgba(5, 5, 10, 0.75);
@@ -163,6 +161,19 @@
 		--border-subtle: rgba(255, 255, 255, 0.08);
 
 		/* La respuesta del mes: la única superficie invertida, clara sobre oscuro y al revés. */
+		/* El móvil: colores planos de taller, uno por pieza. No son estado ni categoría. */
+		--movil-1: #f04a37;
+		--movil-2: #4f7df5;
+		--movil-3: #f2f1ec;
+
+		/* Bloques de color plano de la portada. Iguales en los dos temas: llevan su propia tinta. */
+		--bloque-azul: #1f4fd8;
+		--bloque-rojo: #c62a1b;
+		--bloque-negro: #14141a;
+		--bloque-tinta: #ffffff;
+
+		--fuente-titular: 'Instrument Sans', 'Plus Jakarta Sans', system-ui, sans-serif;
+
 		--papel: #f2f1ec;
 		--tinta: #101014;
 		--tinta-suave: #4b4b57;
@@ -447,8 +458,6 @@
 		 * claro» sino blanco puro, igual que la tarjeta.
 		 */
 		--bg-card-hover: rgba(17, 17, 24, 0.05);
-		--mockup-shadow: 0 0 0 1px rgba(17, 17, 24, 0.05), 0 20px 40px rgba(17, 17, 24, 0.12),
-			0 6px 12px rgba(17, 17, 24, 0.06);
 		--bg-elevated: #ffffff;
 
 		/* Ver el docblock del tema oscuro: aquí la placa **baja**, que es lo que la
@@ -477,6 +486,10 @@
 		 * no va de texto.
 		 */
 		--border-subtle: rgba(17, 17, 24, 0.16);
+
+		--movil-1: #d62f1f;
+		--movil-2: #1f4fd8;
+		--movil-3: #14141a;
 
 		--papel: #14141a;
 		--tinta: #ffffff;
@@ -564,6 +577,14 @@
 			opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1),
 			transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
 			filter 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+	}
+
+	/*
+	 * Un botón que cambia tinta y fondo a la vez los cambia de golpe. Con la transición de arriba
+	 * la letra saltaba y el fondo tardaba: dos décimas de blanco sobre blanco.
+	 */
+	button.se-invierte {
+		transition: none;
 	}
 
 	.asset-card {

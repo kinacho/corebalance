@@ -1,12 +1,11 @@
 <script lang="ts">
   import LandingNavBar from './LandingNavBar.svelte';
   import Hero from './Hero.svelte';
-  import Features from './Features.svelte';
+  import Respuestas from './Respuestas.svelte';
   import Comparison from './Comparison.svelte';
   import WhyUs from './WhyUs.svelte';
-  import HowToRebalance from './HowToRebalance.svelte';
   import HowItWorks from './HowItWorks.svelte';
-  import EducationalFAQ from './EducationalFAQ.svelte';
+  import PreguntasFrecuentes from './PreguntasFrecuentes.svelte';
   import Cursos from './Cursos.svelte';
   import Cta from './Cta.svelte';
   import LandingFooter from './LandingFooter.svelte';
@@ -81,12 +80,23 @@
     jsonLd={schemaData}
   />
 
+<svelte:head>
+  <!-- La letra del titular es lo primero que se ve: sin esto llega tarde y todo salta. -->
+  <link
+    rel="preload"
+    href="/fonts/instrument-sans-latin-wdth-normal.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin="anonymous"
+  />
+</svelte:head>
+
 <div class="landing-page">
   <LandingNavBar {onStart} />
   
   <main>
     <Hero {onStart} />
-    <Features />
+    <Respuestas />
     <!--
       Los cursos solo existen en español, así que la sección solo se ofrece ahí.
       Enseñarla en `/en` llevaría a páginas en español, que es peor que no ofrecerla.
@@ -94,17 +104,16 @@
       ⚠️ Va en tercer lugar y no la séptima, que es donde estaba. Antes quedaba por
       debajo de cuatro bloques de producto: quien entra desde una búsqueda informativa
       —que es de dónde viene la mayor parte del tráfico— se iba sin llegar a verla nunca.
-      Después de `Features` porque primero hay que saber qué es esto; antes del resto
+      Después de `Respuestas` porque primero hay que saber qué es esto; antes del resto
       porque los cursos son lo nuevo y lo que se puede consumir sin registrarse.
     -->
     {#if lang === 'es'}
       <Cursos />
     {/if}
-    <Comparison />
     <HowItWorks />
+    <Comparison />
     <WhyUs />
-    <HowToRebalance />
-    <EducationalFAQ />
+    <PreguntasFrecuentes />
     <Cta {onStart} />
   </main>
 
@@ -125,5 +134,17 @@
 
   main {
     overflow-x: hidden;
+  }
+
+  /* Todos los titulares de la portada, iguales. */
+  main :global(h2) {
+    font-family: var(--fuente-titular);
+    font-stretch: 75%;
+    font-size: clamp(2.2rem, 4.6vw, 3.9rem);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    color: var(--text-primary);
   }
 </style>

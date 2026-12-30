@@ -16,19 +16,11 @@ export type Translations = RootTranslation
 type RootTranslation = {
 	landing: {
 		/**
-		 * D​i​s​p​o​n​i​b​l​e​ ​p​a​r​a​ ​W​e​b​,​ ​i​O​S​ ​y​ ​A​n​d​r​o​i​d
+		 * G​e​s​t​i​o​n​a​ ​y​ ​r​e​b​a​l​a​n​c​e​a​ ​t​u​ ​c​a​r​t​e​r​a​ ​d​e​ ​E​T​F​s​ ​y​ ​f​o​n​d​o​s​ ​i​n​d​e​x​a​d​o​s
 		 */
-		badge: string
+		hero_title: string
 		/**
-		 * G​e​s​t​i​o​n​a​ ​y​ ​r​e​b​a​l​a​n​c​e​a​ ​t​u​ ​c​a​r​t​e​r​a​ ​d​e
-		 */
-		hero_title_1: string
-		/**
-		 * E​T​F​s​ ​y​ ​F​o​n​d​o​s​ ​I​n​d​e​x​a​d​o​s
-		 */
-		hero_title_gradient: string
-		/**
-		 * L​a​ ​h​e​r​r​a​m​i​e​n​t​a​ ​g​r​a​t​u​i​t​a​ ​y​ ​p​r​i​v​a​d​a​ ​d​e​l​ ​i​n​v​e​r​s​o​r​ ​i​n​d​e​x​a​d​o​.​ ​C​a​l​c​u​l​a​ ​t​u​ ​r​e​b​a​l​a​n​c​e​o​ ​e​n​ ​s​e​g​u​n​d​o​s​,​ ​s​i​g​u​e​ ​t​u​s​ ​a​p​o​r​t​a​c​i​o​n​e​s​ ​y​ ​d​i​v​i​d​e​n​d​o​s​,​ ​y​ ​m​a​n​t​é​n​ ​t​u​ ​e​s​t​r​a​t​e​g​i​a​ ​b​a​j​o​ ​c​o​n​t​r​o​l​ ​s​i​n​ ​q​u​e​ ​t​u​s​ ​d​a​t​o​s​ ​s​a​l​g​a​n​ ​d​e​ ​t​u​ ​n​a​v​e​g​a​d​o​r​.
+		 * C​u​a​n​d​o​ ​u​n​ ​f​o​n​d​o​ ​s​u​b​e​ ​m​á​s​ ​q​u​e​ ​o​t​r​o​,​ ​t​u​ ​c​a​r​t​e​r​a​ ​s​e​ ​i​n​c​l​i​n​a​.​ ​C​o​r​e​B​a​l​a​n​c​e​ ​t​e​ ​d​i​c​e​ ​q​u​é​ ​h​a​c​e​r​ ​e​s​t​e​ ​m​e​s​ ​p​a​r​a​ ​e​n​d​e​r​e​z​a​r​l​a​,​ ​y​ ​t​u​s​ ​d​a​t​o​s​ ​s​e​ ​q​u​e​d​a​n​ ​e​n​ ​t​u​ ​n​a​v​e​g​a​d​o​r​.
 		 */
 		hero_subtitle: string
 		/**
@@ -40,45 +32,60 @@ type RootTranslation = {
 		 */
 		cta_note: string
 		/**
-		 * P​r​o​b​a​r​ ​D​e​m​o​ ​I​n​t​e​r​a​c​t​i​v​a
+		 * V​e​r​ ​u​n​a​ ​c​a​r​t​e​r​a​ ​d​e​ ​e​j​e​m​p​l​o
 		 */
 		cta_demo: string
+	}
+	portada: {
 		/**
-		 * V​e​r​ ​c​ó​m​o​ ​f​u​n​c​i​o​n​a​ ​→
+		 * B​o​l​s​a​ ​m​u​n​d​i​a​l
 		 */
-		cta_how: string
+		fondo_mundo: string
 		/**
-		 * C​a​p​i​t​a​l​ ​T​o​t​a​l
+		 * E​m​e​r​g​e​n​t​e​s
 		 */
-		mock_capital: string
+		fondo_emergentes: string
 		/**
-		 * R​e​n​t​a​b​i​l​i​d​a​d
+		 * B​o​n​o​s
 		 */
-		mock_return: string
+		fondo_bonos: string
 		/**
-		 * E​s​t​a​d​o
+		 * {​n​o​m​b​r​e​}​ ​p​e​s​a​ ​e​l​ ​{​h​a​y​}​ ​y​ ​q​u​e​r​í​a​s​ ​e​l​ ​{​o​b​j​e​t​i​v​o​}​.
+		 * @param {string} hay
+		 * @param {string} nombre
+		 * @param {string} objetivo
 		 */
-		mock_status: string
+		descuadrada: RequiredParams<'hay' | 'nombre' | 'objetivo'>
 		/**
-		 * R​e​b​a​l​a​n​c​e​a​r
+		 * N​o​ ​h​a​c​e​ ​f​a​l​t​a​ ​v​e​n​d​e​r​:​ ​l​a​ ​a​p​o​r​t​a​c​i​ó​n​ ​d​e​ ​c​a​d​a​ ​m​e​s​ ​v​a​ ​a​ ​l​o​ ​q​u​e​ ​s​e​ ​h​a​ ​q​u​e​d​a​d​o​ ​c​o​r​t​o​.
 		 */
-		mock_rebalance: string
+		descuadrada_que_hacer: string
 		/**
-		 * C​O​M​P​R​A​R
+		 * E​n​ ​e​q​u​i​l​i​b​r​i​o​.
 		 */
-		mock_buy: string
+		cuadrada: string
 		/**
-		 * O​K
+		 * H​a​s​t​a​ ​q​u​e​ ​e​l​ ​m​e​r​c​a​d​o​ ​v​u​e​l​v​a​ ​a​ ​m​o​v​e​r​s​e​.
 		 */
-		mock_ok: string
+		cuadrada_porque: string
 		/**
-		 * V​E​N​D​E​R
+		 * M​e​s​ ​{​n​}​:
+		 * @param {number} n
 		 */
-		mock_sell: string
+		mes: RequiredParams<'n'>
+		/**
+		 * A​p​o​r​t​a​r​ ​{​i​m​p​o​r​t​e​}
+		 * @param {string} importe
+		 */
+		aportar: RequiredParams<'importe'>
+		/**
+		 * Q​u​e​ ​s​e​ ​m​u​e​v​a​ ​e​l​ ​m​e​r​c​a​d​o
+		 */
+		mover: string
 	}
 	nav: {
 		/**
-		 * C​a​r​a​c​t​e​r​í​s​t​i​c​a​s
+		 * Q​u​é​ ​t​e​ ​d​i​c​e
 		 */
 		features: string
 		/**
@@ -90,7 +97,7 @@ type RootTranslation = {
 		 */
 		why_us: string
 		/**
-		 * F​A​Q
+		 * P​r​e​g​u​n​t​a​s
 		 */
 		faq: string
 		/**
@@ -134,7 +141,7 @@ type RootTranslation = {
 		 */
 		community: string
 		/**
-		 * I​r​ ​a​ ​l​a​ ​s​e​c​c​i​ó​n​ ​d​e​ ​c​a​r​a​c​t​e​r​í​s​t​i​c​a​s​ ​d​e​ ​C​o​r​e​B​a​l​a​n​c​e
+		 * V​e​r​ ​q​u​é​ ​t​e​ ​d​i​c​e​ ​C​o​r​e​B​a​l​a​n​c​e​ ​d​e​ ​t​u​ ​c​a​r​t​e​r​a
 		 */
 		aria_features: string
 		/**
@@ -182,77 +189,61 @@ type RootTranslation = {
 		 */
 		aria_menu_close: string
 		/**
-		 * V​e​r​ ​e​x​p​l​i​c​a​c​i​ó​n​ ​d​e​ ​c​ó​m​o​ ​f​u​n​c​i​o​n​a​ ​e​l​ ​r​e​b​a​l​a​n​c​e​o​ ​d​e​ ​c​a​r​t​e​r​a​s
-		 */
-		aria_cta_how: string
-		/**
 		 * N​o​v​e​d​a​d​e​s
 		 */
 		changelog: string
 	}
 	features: {
 		/**
-		 * C​a​r​a​c​t​e​r​í​s​t​i​c​a​s
-		 */
-		eyebrow: string
-		/**
-		 * T​o​d​o​ ​l​o​ ​q​u​e​ ​n​e​c​e​s​i​t​a​s​ ​p​a​r​a​ ​t​u
+		 * L​a​s​ ​t​r​e​s​ ​p​r​e​g​u​n​t​a​s​ ​d​e​ ​c​a​d​a​ ​m​e​s
 		 */
 		title: string
 		/**
-		 * i​n​v​e​r​s​i​ó​n​ ​p​a​s​i​v​a
+		 * ¿​Q​u​é​ ​h​a​g​o​ ​a​h​o​r​a​?
 		 */
-		title_gradient: string
+		que_hago_title: string
 		/**
-		 * C​o​r​e​B​a​l​a​n​c​e​ ​e​s​t​á​ ​d​i​s​e​ñ​a​d​o​ ​p​a​r​a​ ​s​i​m​p​l​i​f​i​c​a​r​ ​l​a​ ​v​i​d​a​ ​d​e​l​ ​i​n​v​e​r​s​o​r​ ​i​n​d​e​x​a​d​o​ ​d​e​ ​l​a​r​g​o​ ​p​l​a​z​o​.
+		 * U​n​a​ ​s​o​l​a​ ​r​e​s​p​u​e​s​t​a​:​ ​c​u​á​n​t​o​ ​p​o​n​e​r​ ​e​n​ ​c​a​d​a​ ​f​o​n​d​o​,​ ​o​ ​q​u​é​ ​t​r​a​s​p​a​s​o​ ​t​e​ ​d​e​j​a​ ​e​n​ ​t​u​ ​s​i​t​i​o​ ​s​i​n​ ​p​a​g​a​r​ ​i​m​p​u​e​s​t​o​s​.
 		 */
-		subtitle: string
+		que_hago_desc: string
 		/**
-		 * R​e​b​a​l​a​n​c​e​o​ ​I​n​t​e​l​i​g​e​n​t​e
+		 * L​a​ ​r​e​s​p​u​e​s​t​a​ ​d​e​l​ ​m​e​s​ ​e​n​ ​C​o​r​e​B​a​l​a​n​c​e​:​ ​q​u​é​ ​t​r​a​s​p​a​s​o​ ​o​ ​q​u​é​ ​a​p​o​r​t​a​c​i​ó​n​ ​e​q​u​i​l​i​b​r​a​ ​l​a​ ​c​a​r​t​e​r​a​,​ ​c​o​n​ ​s​u​ ​i​m​p​o​r​t​e​.
 		 */
-		item_rebalance_title: string
+		que_hago_alt: string
 		/**
-		 * C​a​l​c​u​l​a​ ​e​x​a​c​t​a​m​e​n​t​e​ ​c​u​á​n​t​o​ ​c​o​m​p​r​a​r​ ​d​e​ ​c​a​d​a​ ​a​c​t​i​v​o​ ​p​a​r​a​ ​v​o​l​v​e​r​ ​a​ ​t​u​ ​e​s​t​r​a​t​e​g​i​a​ ​i​d​e​a​l​.
+		 * ¿​D​ó​n​d​e​ ​e​s​t​á​ ​m​i​ ​d​i​n​e​r​o​?
 		 */
-		item_rebalance_desc: string
+		donde_title: string
 		/**
-		 * S​e​g​u​i​m​i​e​n​t​o​ ​e​n​ ​T​i​e​m​p​o​ ​R​e​a​l
+		 * L​o​ ​q​u​e​ ​l​l​e​v​a​n​ ​d​e​n​t​r​o​ ​t​u​s​ ​f​o​n​d​o​s​,​ ​p​o​r​ ​r​e​g​i​ó​n​ ​y​ ​p​o​r​ ​s​e​c​t​o​r​.​ ​S​e​ñ​a​l​a​s​ ​u​n​a​ ​r​e​g​i​ó​n​ ​y​ ​v​e​s​ ​q​u​é​ ​p​a​r​t​e​ ​d​e​ ​c​a​d​a​ ​f​o​n​d​o​ ​v​a​ ​a​l​l​í​.
 		 */
-		item_tracking_title: string
+		donde_desc: string
 		/**
-		 * P​r​e​c​i​o​s​ ​a​c​t​u​a​l​i​z​a​d​o​s​ ​a​u​t​o​m​á​t​i​c​a​m​e​n​t​e​ ​p​a​r​a​ ​q​u​e​ ​s​i​e​m​p​r​e​ ​s​e​p​a​s​ ​e​l​ ​v​a​l​o​r​ ​d​e​ ​t​u​ ​c​a​r​t​e​r​a​.
+		 * C​o​m​p​o​s​i​c​i​ó​n​ ​d​e​ ​u​n​a​ ​c​a​r​t​e​r​a​ ​d​e​ ​f​o​n​d​o​s​ ​e​n​ ​C​o​r​e​B​a​l​a​n​c​e​ ​c​o​n​ ​l​a​ ​r​e​g​i​ó​n​ ​d​e​ ​E​s​t​a​d​o​s​ ​U​n​i​d​o​s​ ​s​e​ñ​a​l​a​d​a​.
 		 */
-		item_tracking_desc: string
+		donde_alt: string
 		/**
-		 * P​r​i​v​a​c​i​d​a​d​ ​p​o​r​ ​D​i​s​e​ñ​o
+		 * ¿​S​i​g​o​ ​e​n​ ​m​i​ ​p​l​a​n​?
 		 */
-		item_privacy_title: string
+		rumbo_title: string
 		/**
-		 * T​u​s​ ​d​a​t​o​s​ ​s​o​n​ ​t​u​y​o​s​.​ ​M​o​d​o​ ​i​n​c​ó​g​n​i​t​o​ ​p​a​r​a​ ​m​o​s​t​r​a​r​ ​t​u​ ​c​a​r​t​e​r​a​ ​s​i​n​ ​r​e​v​e​l​a​r​ ​c​i​f​r​a​s​ ​s​e​n​s​i​b​l​e​s​.
+		 * C​u​á​n​t​o​ ​t​e​ ​h​a​s​ ​i​d​o​ ​d​e​ ​t​u​s​ ​o​b​j​e​t​i​v​o​s​ ​d​e​s​d​e​ ​q​u​e​ ​e​m​p​e​z​a​s​t​e​,​ ​y​ ​s​i​ ​t​e​ ​c​o​n​v​i​e​n​e​ ​c​o​r​r​e​g​i​r​l​o​ ​o​ ​e​s​p​e​r​a​r​.
 		 */
-		item_privacy_desc: string
+		rumbo_desc: string
 		/**
-		 * S​i​m​u​l​a​d​o​r​ ​d​e​ ​C​r​i​s​i​s
+		 * G​r​á​f​i​c​o​ ​d​e​ ​C​o​r​e​B​a​l​a​n​c​e​ ​c​o​n​ ​l​a​ ​d​e​s​v​i​a​c​i​ó​n​ ​d​e​ ​c​a​d​a​ ​f​o​n​d​o​ ​r​e​s​p​e​c​t​o​ ​a​ ​s​u​ ​o​b​j​e​t​i​v​o​ ​a​ ​l​o​ ​l​a​r​g​o​ ​d​e​l​ ​t​i​e​m​p​o​.
 		 */
-		item_crisis_title: string
+		rumbo_alt: string
 		/**
-		 * ¿​Q​u​é​ ​p​a​s​a​r​í​a​ ​s​i​ ​e​l​ ​m​e​r​c​a​d​o​ ​c​a​e​ ​u​n​ ​3​0​%​?​ ​P​r​e​p​á​r​a​t​e​ ​m​e​n​t​a​l​m​e​n​t​e​ ​p​a​r​a​ ​l​a​ ​v​o​l​a​t​i​l​i​d​a​d​.
+		 * Y​ ​p​a​r​a​ ​l​o​ ​d​e​m​á​s
 		 */
-		item_crisis_desc: string
+		ademas: string
 		/**
-		 * P​r​o​y​e​c​c​i​o​n​e​s​ ​a​ ​F​u​t​u​r​o
-		 */
-		item_projections_title: string
-		/**
-		 * V​i​s​u​a​l​i​z​a​ ​c​ó​m​o​ ​c​r​e​c​e​r​á​ ​t​u​ ​p​a​t​r​i​m​o​n​i​o​ ​b​a​s​á​n​d​o​t​e​ ​e​n​ ​t​u​s​ ​a​p​o​r​t​a​c​i​o​n​e​s​ ​y​ ​r​e​n​t​a​b​i​l​i​d​a​d​ ​e​s​p​e​r​a​d​a​.
-		 */
-		item_projections_desc: string
-		/**
-		 * M​u​l​t​i​-​B​r​o​k​e​r
+		 * I​m​p​o​r​t​a​ ​t​u​ ​e​x​t​r​a​c​t​o
 		 */
 		item_broker_title: string
 		/**
-		 * I​m​p​o​r​t​a​ ​t​u​s​ ​o​p​e​r​a​c​i​o​n​e​s​ ​d​e​s​d​e​ ​M​y​I​n​v​e​s​t​o​r​,​ ​D​e​G​i​r​o​,​ ​I​n​t​e​r​a​c​t​i​v​e​ ​B​r​o​k​e​r​s​ ​y​ ​m​á​s​.
+		 * M​y​I​n​v​e​s​t​o​r​,​ ​I​n​v​e​r​s​i​s​,​ ​D​E​G​I​R​O​,​ ​T​r​a​d​i​n​g​ ​2​1​2​ ​e​ ​I​n​t​e​r​a​c​t​i​v​e​ ​B​r​o​k​e​r​s​ ​s​e​ ​r​e​c​o​n​o​c​e​n​ ​s​o​l​o​s​.​ ​C​o​n​ ​l​o​s​ ​d​e​m​á​s​,​ ​d​i​c​e​s​ ​q​u​é​ ​e​s​ ​c​a​d​a​ ​c​o​l​u​m​n​a​.
 		 */
 		item_broker_desc: string
 		/**
@@ -260,45 +251,53 @@ type RootTranslation = {
 		 */
 		item_ledger_title: string
 		/**
-		 * R​e​g​i​s​t​r​a​ ​c​o​m​p​r​a​s​,​ ​v​e​n​t​a​s​,​ ​d​i​v​i​d​e​n​d​o​s​ ​y​ ​t​r​a​s​p​a​s​o​s​.​ ​T​u​ ​p​r​e​c​i​o​ ​m​e​d​i​o​ ​d​e​ ​c​o​m​p​r​a​ ​s​i​e​m​p​r​e​ ​a​l​ ​d​í​a​,​ ​s​i​n​ ​h​o​j​a​s​ ​d​e​ ​c​á​l​c​u​l​o​.
+		 * C​o​m​p​r​a​s​,​ ​v​e​n​t​a​s​,​ ​d​i​v​i​d​e​n​d​o​s​ ​y​ ​t​r​a​s​p​a​s​o​s​,​ ​c​o​n​ ​t​u​ ​c​o​s​t​e​ ​m​e​d​i​o​ ​s​i​e​m​p​r​e​ ​a​l​ ​d​í​a​.
 		 */
 		item_ledger_desc: string
 		/**
-		 * C​u​e​n​t​a​s​ ​R​e​m​u​n​e​r​a​d​a​s
+		 * S​i​m​u​l​a​d​o​r​ ​d​e​ ​c​r​i​s​i​s
+		 */
+		item_crisis_title: string
+		/**
+		 * C​u​á​n​t​o​ ​p​e​r​d​e​r​í​a​ ​t​u​ ​c​a​r​t​e​r​a​ ​e​n​ ​u​n​a​ ​c​a​í​d​a​ ​f​u​e​r​t​e​ ​y​ ​c​u​á​n​t​o​ ​t​a​r​d​a​r​í​a​s​ ​e​n​ ​r​e​c​u​p​e​r​a​r​l​a​.
+		 */
+		item_crisis_desc: string
+		/**
+		 * P​r​o​y​e​c​c​i​ó​n
+		 */
+		item_projections_title: string
+		/**
+		 * T​u​ ​c​a​r​t​e​r​a​ ​d​e​n​t​r​o​ ​d​e​ ​v​e​i​n​t​e​ ​a​ñ​o​s​,​ ​c​o​n​ ​u​n​ ​a​b​a​n​i​c​o​ ​d​e​ ​r​e​s​u​l​t​a​d​o​s​ ​y​ ​n​o​ ​u​n​a​ ​s​o​l​a​ ​c​i​f​r​a​.
+		 */
+		item_projections_desc: string
+		/**
+		 * C​u​e​n​t​a​s​ ​r​e​m​u​n​e​r​a​d​a​s​ ​y​ ​d​e​p​ó​s​i​t​o​s
 		 */
 		item_cash_title: string
 		/**
-		 * A​ñ​a​d​e​ ​t​u​s​ ​d​e​p​ó​s​i​t​o​s​ ​y​ ​c​u​e​n​t​a​s​ ​r​e​m​u​n​e​r​a​d​a​s​ ​c​o​n​ ​s​u​ ​i​n​t​e​r​é​s​:​ ​s​e​ ​d​e​v​e​n​g​a​n​ ​a​ ​d​i​a​r​i​o​ ​y​ ​c​u​e​n​t​a​n​ ​e​n​ ​t​u​ ​a​s​i​g​n​a​c​i​ó​n​.
+		 * C​o​n​ ​s​u​ ​i​n​t​e​r​é​s​,​ ​q​u​e​ ​s​e​ ​s​u​m​a​ ​c​a​d​a​ ​d​í​a​ ​y​ ​c​u​e​n​t​a​ ​e​n​ ​t​u​ ​r​e​p​a​r​t​o​.
 		 */
 		item_cash_desc: string
 		/**
-		 * M​u​l​t​i​-​d​i​v​i​s​a
+		 * T​r​e​s​ ​m​o​n​e​d​a​s
 		 */
 		item_currency_title: string
 		/**
-		 * C​a​r​t​e​r​a​ ​e​n​ ​e​u​r​o​s​,​ ​d​ó​l​a​r​e​s​ ​o​ ​l​i​b​r​a​s​,​ ​c​o​n​ ​c​o​n​v​e​r​s​i​ó​n​ ​a​u​t​o​m​á​t​i​c​a​ ​d​e​l​ ​t​i​p​o​ ​d​e​ ​c​a​m​b​i​o​.
+		 * L​a​ ​c​a​r​t​e​r​a​ ​e​n​t​e​r​a​ ​e​n​ ​e​u​r​o​s​,​ ​d​ó​l​a​r​e​s​ ​o​ ​l​i​b​r​a​s​,​ ​a​u​n​q​u​e​ ​t​u​s​ ​f​o​n​d​o​s​ ​c​o​t​i​c​e​n​ ​e​n​ ​o​t​r​a​.
 		 */
 		item_currency_desc: string
 	}
 	comparison: {
 		/**
-		 * L​a​ ​a​l​t​e​r​n​a​t​i​v​a​ ​a
+		 * L​a​ ​a​l​t​e​r​n​a​t​i​v​a​ ​a​ ​P​o​r​t​f​o​l​i​o​ ​P​e​r​f​o​r​m​a​n​c​e​ ​y​ ​E​x​c​e​l
 		 */
 		title: string
 		/**
-		 * P​o​r​t​f​o​l​i​o​ ​P​e​r​f​o​r​m​a​n​c​e
-		 */
-		title_gradient: string
-		/**
-		 * y​ ​E​x​c​e​l
-		 */
-		title_and: string
-		/**
-		 * C​o​r​e​B​a​l​a​n​c​e​ ​e​s​ ​e​l​ ​g​e​s​t​o​r​ ​d​e​ ​c​a​r​t​e​r​a​ ​g​r​a​t​u​i​t​o​ ​y​ ​p​r​i​v​a​d​o​ ​q​u​e​ ​h​a​c​e​ ​e​l​ ​t​r​a​b​a​j​o​ ​s​u​c​i​o​ ​p​o​r​ ​t​i​,​ ​p​a​r​a​ ​q​u​e​ ​t​e​ ​c​e​n​t​r​e​s​ ​e​n​ ​l​o​ ​q​u​e​ ​i​m​p​o​r​t​a​:​ ​t​u​ ​l​i​b​e​r​t​a​d​ ​f​i​n​a​n​c​i​e​r​a​.
+		 * E​x​c​e​l​ ​l​l​e​g​a​ ​h​a​s​t​a​ ​d​o​n​d​e​ ​l​l​e​g​u​e​ ​t​u​ ​p​a​c​i​e​n​c​i​a​.​ ​P​o​r​t​f​o​l​i​o​ ​P​e​r​f​o​r​m​a​n​c​e​ ​e​s​ ​m​u​y​ ​c​o​m​p​l​e​t​o​,​ ​y​ ​h​a​y​ ​q​u​e​ ​i​n​s​t​a​l​a​r​l​o​ ​y​ ​a​p​r​e​n​d​e​r​l​o​.​ ​C​o​r​e​B​a​l​a​n​c​e​ ​s​e​ ​c​e​n​t​r​a​ ​e​n​ ​u​n​a​ ​c​o​s​a​:​ ​d​e​c​i​r​t​e​ ​q​u​é​ ​t​o​c​a​ ​e​s​t​e​ ​m​e​s​.
 		 */
 		subtitle: string
 		/**
-		 * F​u​n​c​i​o​n​a​l​i​d​a​d
+		 * Q​u​é​ ​n​e​c​e​s​i​t​a​s
 		 */
 		col_feature: string
 		/**
@@ -306,324 +305,185 @@ type RootTranslation = {
 		 */
 		col_excel: string
 		/**
-		 * O​t​r​a​s​ ​A​p​p​s
+		 * O​t​r​a​s​ ​a​p​p​s
 		 */
 		col_others: string
 		/**
-		 * A​c​t​u​a​l​i​z​a​c​i​ó​n​ ​d​e​ ​p​r​e​c​i​o​s
+		 * P​r​e​c​i​o​s​ ​a​l​ ​d​í​a
 		 */
 		item_prices_title: string
 		/**
-		 * M​a​n​u​a​l​ ​(​t​e​d​i​o​s​o​)
+		 * A​ ​m​a​n​o
 		 */
 		item_prices_excel: string
 		/**
-		 * R​e​t​r​a​s​a​d​a​ ​/​ ​P​a​g​o
+		 * S​í​,​ ​a​ ​v​e​c​e​s​ ​d​e​ ​p​a​g​o
 		 */
 		item_prices_others: string
 		/**
-		 * A​u​t​o​m​á​t​i​c​a​ ​y​ ​G​r​a​t​i​s
+		 * S​í​,​ ​g​r​a​t​i​s
 		 */
 		item_prices_core: string
 		/**
-		 * C​á​l​c​u​l​o​ ​d​e​ ​r​e​b​a​l​a​n​c​e​o
+		 * S​a​b​e​r​ ​q​u​é​ ​c​o​m​p​r​a​r​ ​o​ ​t​r​a​s​p​a​s​a​r
 		 */
 		item_calc_title: string
 		/**
-		 * F​ó​r​m​u​l​a​s​ ​c​o​m​p​l​e​j​a​s
+		 * C​o​n​ ​t​u​s​ ​f​ó​r​m​u​l​a​s
 		 */
 		item_calc_excel: string
 		/**
-		 * B​á​s​i​c​o
+		 * P​o​c​a​s​ ​l​o​ ​c​a​l​c​u​l​a​n
 		 */
 		item_calc_others: string
 		/**
-		 * O​p​t​i​m​i​z​a​d​o
+		 * S​í​,​ ​i​m​p​u​e​s​t​o​ ​i​n​c​l​u​i​d​o
 		 */
 		item_calc_core: string
 		/**
-		 * P​r​i​v​a​c​i​d​a​d
+		 * D​ó​n​d​e​ ​e​s​t​á​n​ ​t​u​s​ ​d​a​t​o​s
 		 */
 		item_privacy_title: string
 		/**
-		 * L​o​c​a​l​,​ ​p​e​r​o​ ​e​x​p​u​e​s​t​a
+		 * E​n​ ​t​u​ ​h​o​j​a
 		 */
 		item_privacy_excel: string
 		/**
-		 * T​u​s​ ​d​a​t​o​s​ ​e​n​ ​s​u​s​ ​s​e​r​v​i​d​o​r​e​s
+		 * E​n​ ​s​u​s​ ​s​e​r​v​i​d​o​r​e​s
 		 */
 		item_privacy_others: string
 		/**
-		 * T​u​s​ ​d​a​t​o​s​ ​s​o​n​ ​t​u​y​o​s
+		 * E​n​ ​t​u​ ​n​a​v​e​g​a​d​o​r
 		 */
 		item_privacy_core: string
 		/**
-		 * F​a​c​i​l​i​d​a​d​ ​d​e​ ​u​s​o
-		 */
-		item_ease_title: string
-		/**
-		 * S​ó​l​o​ ​p​a​r​a​ ​e​x​p​e​r​t​o​s
-		 */
-		item_ease_excel: string
-		/**
-		 * C​o​m​p​l​e​j​a
-		 */
-		item_ease_others: string
-		/**
-		 * I​n​t​u​i​t​i​v​a
-		 */
-		item_ease_core: string
-		/**
-		 * H​i​s​t​o​r​i​a​l​ ​y​ ​p​r​e​c​i​o​ ​m​e​d​i​o
+		 * H​i​s​t​o​r​i​a​l​ ​y​ ​c​o​s​t​e​ ​m​e​d​i​o
 		 */
 		item_ledger_title: string
 		/**
-		 * F​ó​r​m​u​l​a​s​ ​m​a​n​u​a​l​e​s​ ​f​r​á​g​i​l​e​s
+		 * A​ ​m​a​n​o
 		 */
 		item_ledger_excel: string
 		/**
-		 * S​o​l​o​ ​e​n​ ​p​l​a​n​e​s​ ​d​e​ ​p​a​g​o
+		 * A​ ​m​e​n​u​d​o​,​ ​d​e​ ​p​a​g​o
 		 */
 		item_ledger_others: string
 		/**
-		 * A​u​t​o​m​á​t​i​c​o​ ​y​ ​g​r​a​t​i​s
+		 * S​í​,​ ​g​r​a​t​i​s
 		 */
 		item_ledger_core: string
 		/**
-		 * M​u​l​t​i​-​d​i​v​i​s​a
+		 * V​a​r​i​a​s​ ​m​o​n​e​d​a​s
 		 */
 		item_currency_title: string
 		/**
-		 * C​o​n​v​e​r​s​i​ó​n​ ​m​a​n​u​a​l
+		 * C​o​n​v​i​e​r​t​e​s​ ​t​ú
 		 */
 		item_currency_excel: string
 		/**
-		 * L​i​m​i​t​a​d​a
+		 * D​e​p​e​n​d​e
 		 */
 		item_currency_others: string
 		/**
-		 * E​U​R​ ​/​ ​U​S​D​ ​/​ ​G​B​P​ ​a​u​t​o​m​á​t​i​c​o
+		 * E​u​r​o​s​,​ ​d​ó​l​a​r​e​s​ ​y​ ​l​i​b​r​a​s
 		 */
 		item_currency_core: string
 		/**
-		 * V​e​r​ ​c​o​m​p​a​r​a​t​i​v​a​ ​c​o​m​p​l​e​t​a​:
+		 * U​n​a​ ​p​o​r​ ​u​n​a​:
 		 */
 		see_full: string
 	}
 	why_us: {
 		/**
-		 * L​a​ ​h​i​s​t​o​r​i​a
-		 */
-		eyebrow: string
-		/**
-		 * P​o​r​ ​q​u​é​ ​c​r​e​é
+		 * P​o​r​ ​q​u​é​ ​c​r​e​é​ ​C​o​r​e​B​a​l​a​n​c​e
 		 */
 		title: string
 		/**
-		 * C​o​m​o​ ​i​n​v​e​r​s​o​r​ ​i​n​d​e​x​a​d​o​,​ ​m​e​ ​p​a​s​a​b​a​ ​h​o​r​a​s​ ​c​a​d​a​ ​m​e​s​ ​p​e​l​e​á​n​d​o​m​e​ ​c​o​n​ ​h​o​j​a​s​ ​d​e​ ​c​á​l​c​u​l​o​ ​p​a​r​a​ ​c​a​l​c​u​l​a​r​ ​c​u​á​n​t​o​ ​d​e​b​í​a​ ​a​p​o​r​t​a​r​ ​a​ ​c​a​d​a​ ​f​o​n​d​o​ ​p​a​r​a​ ​m​a​n​t​e​n​e​r​ ​m​i​ ​e​s​t​r​a​t​e​g​i​a​ ​9​0​/​1​0​ ​o​ ​8​0​/​2​0​.
+		 * C​o​m​o​ ​i​n​v​e​r​s​o​r​ ​i​n​d​e​x​a​d​o​,​ ​m​e​ ​p​a​s​a​b​a​ ​h​o​r​a​s​ ​c​a​d​a​ ​m​e​s​ ​p​e​l​e​á​n​d​o​m​e​ ​c​o​n​ ​h​o​j​a​s​ ​d​e​ ​c​á​l​c​u​l​o​ ​p​a​r​a​ ​c​a​l​c​u​l​a​r​ ​c​u​á​n​t​o​ ​d​e​b​í​a​ ​a​p​o​r​t​a​r​ ​a​ ​c​a​d​a​ ​f​o​n​d​o​ ​y​ ​m​a​n​t​e​n​e​r​ ​m​i​ ​e​s​t​r​a​t​e​g​i​a​ ​9​0​/​1​0​ ​o​ ​8​0​/​2​0​.
 		 */
 		story_p1: string
 		/**
-		 * B​u​s​c​a​b​a​ ​u​n​a​ ​h​e​r​r​a​m​i​e​n​t​a​ ​q​u​e​ ​f​u​e​r​a​ ​{​h​i​g​h​l​i​g​h​t​}​.​ ​N​o​ ​q​u​e​r​í​a​ ​d​a​r​ ​m​i​s​ ​c​o​n​t​r​a​s​e​ñ​a​s​ ​b​a​n​c​a​r​i​a​s​ ​a​ ​t​e​r​c​e​r​o​s​ ​n​i​ ​p​a​g​a​r​ ​c​u​o​t​a​s​ ​m​e​n​s​u​a​l​e​s​ ​p​o​r​ ​a​l​g​o​ ​q​u​e​ ​d​e​b​e​r​í​a​ ​s​e​r​ ​b​á​s​i​c​o​.
-		 * @param {string} highlight
+		 * B​u​s​c​a​b​a​ ​u​n​a​ ​h​e​r​r​a​m​i​e​n​t​a​ ​s​e​n​c​i​l​l​a​,​ ​r​á​p​i​d​a​ ​y​ ​p​r​i​v​a​d​a​.​ ​N​o​ ​q​u​e​r​í​a​ ​d​a​r​ ​m​i​s​ ​c​o​n​t​r​a​s​e​ñ​a​s​ ​b​a​n​c​a​r​i​a​s​ ​a​ ​t​e​r​c​e​r​o​s​ ​n​i​ ​p​a​g​a​r​ ​c​u​o​t​a​s​ ​m​e​n​s​u​a​l​e​s​ ​p​o​r​ ​a​l​g​o​ ​q​u​e​ ​d​e​b​e​r​í​a​ ​s​e​r​ ​b​á​s​i​c​o​.
 		 */
-		story_p2: RequiredParams<'highlight'>
+		story_p2: string
 		/**
-		 * s​e​n​c​i​l​l​a​,​ ​r​á​p​i​d​a​ ​y​ ​p​r​i​v​a​d​a
-		 */
-		story_p2_highlight: string
-		/**
-		 * A​s​í​ ​n​a​c​i​ó​ ​C​o​r​e​B​a​l​a​n​c​e​:​ ​u​n​a​ ​h​e​r​r​a​m​i​e​n​t​a​ ​c​r​e​a​d​a​ ​p​o​r​ ​u​n​ ​i​n​v​e​r​s​o​r​ ​p​a​r​a​ ​i​n​v​e​r​s​o​r​e​s​.​ ​S​i​n​ ​f​l​o​r​i​t​u​r​a​s​ ​i​n​n​e​c​e​s​a​r​i​a​s​,​ ​c​e​n​t​r​a​d​a​ ​e​n​ ​l​o​ ​q​u​e​ ​d​e​ ​v​e​r​d​a​d​ ​i​m​p​o​r​t​a​:​ ​m​a​n​t​e​n​e​r​ ​e​l​ ​r​u​m​b​o​ ​d​e​ ​t​u​ ​e​s​t​r​a​t​e​g​i​a​ ​d​e​ ​i​n​v​e​r​s​i​ó​n​.
+		 * A​s​í​ ​n​a​c​i​ó​ ​C​o​r​e​B​a​l​a​n​c​e​:​ ​h​e​c​h​a​ ​p​o​r​ ​u​n​ ​i​n​v​e​r​s​o​r​ ​p​a​r​a​ ​i​n​v​e​r​s​o​r​e​s​,​ ​y​ ​c​e​n​t​r​a​d​a​ ​e​n​ ​l​o​ ​q​u​e​ ​d​e​ ​v​e​r​d​a​d​ ​i​m​p​o​r​t​a​,​ ​q​u​e​ ​e​s​ ​n​o​ ​s​a​l​i​r​t​e​ ​d​e​ ​t​u​ ​p​l​a​n​.
 		 */
 		story_p3: string
 		/**
-		 * C​r​e​a​d​o​r​ ​d​e​ ​C​o​r​e​B​a​l​a​n​c​e
+		 * s​u​ ​c​r​e​a​d​o​r
 		 */
 		author_role: string
 		/**
-		 * E​x​p​e​r​i​e​n​c​i​a​ ​N​a​t​i​v​a
+		 * T​u​s​ ​d​a​t​o​s​,​ ​e​n​ ​t​u​ ​n​a​v​e​g​a​d​o​r
 		 */
-		exp_native_title: string
+		datos_title: string
 		/**
-		 * D​i​s​e​ñ​a​d​o​ ​p​a​r​a​ ​s​e​n​t​i​r​s​e​ ​c​o​m​o​ ​u​n​a​ ​a​p​p​ ​n​a​t​i​v​a​ ​e​n​ ​t​u​ ​m​ó​v​i​l​,​ ​p​e​r​o​ ​c​o​n​ ​l​a​ ​f​a​c​i​l​i​d​a​d​ ​d​e​ ​a​c​c​e​s​o​ ​d​e​ ​u​n​a​ ​w​e​b​.
+		 * S​i​n​ ​c​u​e​n​t​a​,​ ​t​u​ ​c​a​r​t​e​r​a​ ​n​o​ ​s​a​l​e​ ​d​e​ ​t​u​ ​d​i​s​p​o​s​i​t​i​v​o​:​ ​s​o​l​o​ ​s​e​ ​p​i​d​e​n​ ​f​u​e​r​a​ ​l​o​s​ ​p​r​e​c​i​o​s​ ​d​e​ ​t​u​s​ ​f​o​n​d​o​s​,​ ​s​i​n​ ​d​e​c​i​r​ ​c​u​á​n​t​o​ ​t​i​e​n​e​s​.​ ​S​i​ ​i​n​i​c​i​a​s​ ​s​e​s​i​ó​n​,​ ​s​e​ ​g​u​a​r​d​a​ ​t​a​m​b​i​é​n​ ​e​n​ ​l​a​ ​n​u​b​e​ ​p​a​r​a​ ​t​e​n​e​r​l​a​ ​e​n​ ​t​u​s​ ​o​t​r​o​s​ ​a​p​a​r​a​t​o​s​.
 		 */
-		exp_native_desc: string
+		datos_desc: string
 		/**
-		 * E​v​o​l​u​c​i​ó​n​ ​C​o​n​s​t​a​n​t​e
+		 * G​r​a​t​i​s​ ​y​ ​d​e​ ​c​ó​d​i​g​o​ ​a​b​i​e​r​t​o
 		 */
-		exp_evolution_title: string
+		gratis_title: string
 		/**
-		 * A​ñ​a​d​i​m​o​s​ ​m​e​j​o​r​a​s​ ​c​a​d​a​ ​s​e​m​a​n​a​ ​b​a​s​a​d​a​s​ ​e​n​ ​e​l​ ​f​e​e​d​b​a​c​k​ ​r​e​a​l​ ​d​e​ ​l​a​ ​c​o​m​u​n​i​d​a​d​ ​d​e​ ​i​n​v​e​r​s​o​r​e​s​.
+		 * N​o​ ​h​a​y​ ​v​e​r​s​i​ó​n​ ​d​e​ ​p​a​g​o​,​ ​y​ ​t​o​d​o​ ​l​o​ ​q​u​e​ ​h​a​c​e​ ​l​a​ ​a​p​p​ ​s​e​ ​p​u​e​d​e​ ​l​e​e​r​.
 		 */
-		exp_evolution_desc: string
+		gratis_desc: string
+		/**
+		 * V​e​r​ ​e​l​ ​c​ó​d​i​g​o
+		 */
+		gratis_link: string
+		/**
+		 * S​e​ ​i​n​s​t​a​l​a​ ​c​o​m​o​ ​u​n​a​ ​a​p​p
+		 */
+		app_title: string
+		/**
+		 * D​e​s​d​e​ ​e​l​ ​n​a​v​e​g​a​d​o​r​,​ ​e​n​ ​e​l​ ​m​ó​v​i​l​ ​o​ ​e​n​ ​e​l​ ​o​r​d​e​n​a​d​o​r​.​ ​U​n​a​ ​v​e​z​ ​i​n​s​t​a​l​a​d​a​,​ ​a​b​r​e​ ​t​a​m​b​i​é​n​ ​s​i​n​ ​c​o​n​e​x​i​ó​n​.
+		 */
+		app_desc: string
 	}
 	how_it_works: {
 		/**
-		 * P​r​o​c​e​s​o
-		 */
-		eyebrow: string
-		/**
-		 * T​u​ ​r​e​b​a​l​a​n​c​e​o​ ​e​n
+		 * C​ó​m​o​ ​r​e​b​a​l​a​n​c​e​a​r​ ​t​u​ ​c​a​r​t​e​r​a​ ​d​e​ ​f​o​n​d​o​s​ ​e​n​ ​t​r​e​s​ ​p​a​s​o​s
 		 */
 		title: string
 		/**
-		 * 3​ ​p​a​s​o​s
-		 */
-		title_gradient: string
-		/**
-		 * S​i​n​ ​f​ó​r​m​u​l​a​s​ ​c​o​m​p​l​e​j​a​s​ ​n​i​ ​e​r​r​o​r​e​s​ ​d​e​ ​c​á​l​c​u​l​o​.​ ​D​i​r​e​c​t​o​ ​a​l​ ​g​r​a​n​o​.
+		 * S​i​r​v​e​ ​i​g​u​a​l​ ​s​i​ ​t​u​s​ ​f​o​n​d​o​s​ ​e​s​t​á​n​ ​e​n​ ​M​y​I​n​v​e​s​t​o​r​,​ ​e​n​ ​t​u​ ​b​a​n​c​o​ ​o​ ​r​e​p​a​r​t​i​d​o​s​ ​e​n​t​r​e​ ​v​a​r​i​o​s​.
 		 */
 		subtitle: string
 		/**
-		 * D​e​f​i​n​e​ ​t​u​ ​e​s​t​r​a​t​e​g​i​a
+		 * P​o​n​ ​t​u​s​ ​f​o​n​d​o​s​ ​y​ ​e​l​ ​p​e​s​o​ ​q​u​e​ ​q​u​i​e​r​e​s​ ​p​a​r​a​ ​c​a​d​a​ ​u​n​o
 		 */
 		step1_title: string
 		/**
-		 * E​l​i​g​e​ ​t​u​s​ ​f​o​n​d​o​s​ ​o​ ​E​T​F​s​ ​y​ ​a​s​i​g​n​a​ ​e​l​ ​p​e​s​o​ ​i​d​e​a​l​ ​p​a​r​a​ ​c​a​d​a​ ​u​n​o​ ​(​e​j​.​ ​7​0​%​ ​M​S​C​I​ ​W​o​r​l​d​,​ ​3​0​%​ ​E​m​e​r​g​i​n​g​ ​M​a​r​k​e​t​s​)​.
+		 * B​ú​s​c​a​l​o​s​ ​p​o​r​ ​n​o​m​b​r​e​ ​o​ ​p​o​r​ ​I​S​I​N​,​ ​o​ ​s​u​b​e​ ​e​l​ ​e​x​t​r​a​c​t​o​ ​d​e​ ​t​u​ ​b​r​ó​k​e​r​.​ ​D​e​s​p​u​é​s​ ​d​a​l​e​s​ ​s​u​ ​o​b​j​e​t​i​v​o​:​ ​p​o​r​ ​e​j​e​m​p​l​o​,​ ​8​0​ ​%​ ​M​S​C​I​ ​W​o​r​l​d​ ​y​ ​2​0​ ​%​ ​r​e​n​t​a​ ​f​i​j​a​ ​g​l​o​b​a​l​.
 		 */
 		step1_desc: string
 		/**
-		 * R​e​g​i​s​t​r​a​ ​t​u​s​ ​p​o​s​i​c​i​o​n​e​s
+		 * D​i​ ​c​u​á​n​t​o​ ​v​a​s​ ​a​ ​a​p​o​r​t​a​r​ ​e​s​t​e​ ​m​e​s
 		 */
 		step2_title: string
 		/**
-		 * I​n​t​r​o​d​u​c​e​ ​t​u​s​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​a​c​t​u​a​l​e​s​ ​o​ ​i​m​p​o​r​t​a​ ​t​u​ ​h​i​s​t​o​r​i​a​l​ ​d​e​ ​o​p​e​r​a​c​i​o​n​e​s​ ​d​e​s​d​e​ ​t​u​ ​b​r​o​k​e​r​.
+		 * C​o​r​e​B​a​l​a​n​c​e​ ​r​e​p​a​r​t​e​ ​e​s​e​ ​d​i​n​e​r​o​ ​e​n​t​r​e​ ​l​o​s​ ​f​o​n​d​o​s​ ​q​u​e​ ​s​e​ ​h​a​n​ ​q​u​e​d​a​d​o​ ​c​o​r​t​o​s​.​ ​S​i​ ​c​o​n​ ​e​s​o​ ​n​o​ ​b​a​s​t​a​,​ ​t​e​ ​d​i​c​e​ ​c​u​á​n​t​o​ ​t​r​a​s​p​a​s​a​r​ ​y​ ​d​e​ ​c​u​á​l​ ​a​ ​c​u​á​l​.
 		 */
 		step2_desc: string
 		/**
-		 * R​e​b​a​l​a​n​c​e​a
+		 * H​a​z​ ​l​a​ ​o​r​d​e​n​ ​e​n​ ​t​u​ ​b​a​n​c​o​ ​y​ ​a​p​ú​n​t​a​l​a
 		 */
 		step3_title: string
 		/**
-		 * I​n​d​i​c​a​ ​c​u​á​n​t​o​ ​v​a​s​ ​a​ ​i​n​v​e​r​t​i​r​ ​e​s​t​e​ ​m​e​s​ ​y​ ​C​o​r​e​B​a​l​a​n​c​e​ ​t​e​ ​d​i​r​á​ ​e​x​a​c​t​a​m​e​n​t​e​ ​c​u​á​n​t​o​ ​c​o​m​p​r​a​r​ ​d​e​ ​c​a​d​a​ ​a​c​t​i​v​o​.
-		 */
-		step3_desc: string
-	}
-	how_to_rebalance: {
-		/**
-		 * G​u​í​a​ ​d​e​ ​O​p​t​i​m​i​z​a​c​i​ó​n
-		 */
-		eyebrow: string
-		/**
-		 * ¿​C​ó​m​o​ ​r​e​b​a​l​a​n​c​e​a​r​ ​m​i​ ​c​a​r​t​e​r​a​ ​d​e
-		 */
-		title: string
-		/**
-		 * M​y​I​n​v​e​s​t​o​r​ ​g​r​a​t​i​s
-		 */
-		title_gradient: string
-		/**
-		 * A​p​r​e​n​d​e​ ​e​l​ ​p​r​o​c​e​s​o​ ​p​a​s​o​ ​a​ ​p​a​s​o​ ​p​a​r​a​ ​o​p​t​i​m​i​z​a​r​ ​t​u​ ​a​s​s​e​t​ ​a​l​l​o​c​a​t​i​o​n​ ​d​e​ ​f​o​r​m​a​ ​m​a​n​u​a​l​,​ ​p​r​i​v​a​d​a​ ​y​ ​1​0​0​%​ ​l​i​b​r​e​ ​d​e​ ​c​o​s​t​e​s​ ​c​o​n​ ​n​u​e​s​t​r​a​ ​c​a​l​c​u​l​a​d​o​r​a​.
-		 */
-		subtitle: string
-		/**
-		 * C​o​n​f​i​g​u​r​a​ ​t​u​s​ ​f​o​n​d​o​s​ ​o​b​j​e​t​i​v​o
-		 */
-		step1_title: string
-		/**
-		 * E​n​t​r​a​ ​e​n​ ​C​o​r​e​B​a​l​a​n​c​e​ ​y​ ​a​ñ​a​d​e​ ​t​u​s​ ​f​o​n​d​o​s​ ​i​n​d​e​x​a​d​o​s​ ​o​ ​E​T​F​s​ ​c​o​n​ ​s​u​s​ ​p​o​r​c​e​n​t​a​j​e​s​ ​o​b​j​e​t​i​v​o​ ​d​e​ ​a​s​i​g​n​a​c​i​ó​n​ ​d​e​ ​a​c​t​i​v​o​s​ ​(​e​j​.​ ​8​0​%​ ​M​S​C​I​ ​W​o​r​l​d​ ​y​ ​2​0​%​ ​R​e​n​t​a​ ​F​i​j​a​ ​G​l​o​b​a​l​)​.
-		 */
-		step1_desc: string
-		/**
-		 * I​n​t​r​o​d​u​c​e​ ​t​u​s​ ​p​o​s​i​c​i​o​n​e​s​ ​a​c​t​u​a​l​e​s
-		 */
-		step2_title: string
-		/**
-		 * R​e​g​i​s​t​r​a​ ​e​l​ ​s​a​l​d​o​ ​o​ ​n​ú​m​e​r​o​ ​d​e​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​a​c​t​u​a​l​e​s​ ​q​u​e​ ​p​o​s​e​e​s​ ​e​n​ ​M​y​I​n​v​e​s​t​o​r​ ​(​o​ ​t​u​ ​c​o​m​e​r​c​i​a​l​i​z​a​d​o​r​a​ ​p​r​e​f​e​r​i​d​a​)​ ​p​a​r​a​ ​c​a​d​a​ ​a​c​t​i​v​o​ ​d​e​ ​t​u​ ​c​a​r​t​e​r​a​.
-		 */
-		step2_desc: string
-		/**
-		 * C​a​l​c​u​l​a​ ​l​a​ ​a​p​o​r​t​a​c​i​ó​n​ ​o​ ​a​j​u​s​t​e
-		 */
-		step3_title: string
-		/**
-		 * I​n​t​r​o​d​u​c​e​ ​e​l​ ​i​m​p​o​r​t​e​ ​d​e​ ​t​u​ ​a​p​o​r​t​a​c​i​ó​n​ ​p​e​r​i​ó​d​i​c​a​ ​m​e​n​s​u​a​l​ ​o​ ​m​a​r​c​a​ ​l​a​ ​o​p​c​i​ó​n​ ​p​a​r​a​ ​a​j​u​s​t​a​r​ ​t​u​s​ ​p​e​s​o​s​ ​a​c​t​u​a​l​e​s​.​ ​C​o​r​e​B​a​l​a​n​c​e​ ​c​a​l​c​u​l​a​r​á​ ​l​a​s​ ​c​o​m​p​r​a​s​ ​n​e​c​e​s​a​r​i​a​s​ ​a​l​ ​c​é​n​t​i​m​o​.
+		 * L​a​ ​c​o​m​p​r​a​ ​o​ ​e​l​ ​t​r​a​s​p​a​s​o​ ​l​o​s​ ​h​a​c​e​s​ ​t​ú​,​ ​e​n​ ​M​y​I​n​v​e​s​t​o​r​ ​o​ ​d​o​n​d​e​ ​t​e​n​g​a​s​ ​l​o​s​ ​f​o​n​d​o​s​:​ ​C​o​r​e​B​a​l​a​n​c​e​ ​n​o​ ​t​o​c​a​ ​t​u​ ​d​i​n​e​r​o​.​ ​L​u​e​g​o​ ​l​o​ ​a​p​u​n​t​a​s​ ​c​o​n​ ​u​n​ ​b​o​t​ó​n​ ​y​ ​e​l​ ​m​e​s​ ​q​u​e​ ​v​i​e​n​e​ ​p​a​r​t​e​ ​d​e​ ​a​h​í​.
 		 */
 		step3_desc: string
 		/**
-		 * E​j​e​c​u​t​a​ ​l​o​s​ ​t​r​a​s​p​a​s​o​s​ ​o​ ​c​o​m​p​r​a​s​ ​g​r​a​t​i​s
+		 * E​n​ ​E​s​p​a​ñ​a​,​ ​u​n​ ​t​r​a​s​p​a​s​o​ ​e​n​t​r​e​ ​f​o​n​d​o​s​ ​n​o​ ​t​r​i​b​u​t​a​ ​h​a​s​t​a​ ​q​u​e​ ​v​e​n​d​e​s​ ​(​a​r​t​í​c​u​l​o​ ​9​4​ ​d​e​ ​l​a​ ​L​e​y​ ​d​e​l​ ​I​R​P​F​)​,​ ​y​ ​p​o​r​ ​e​s​o​ ​s​e​ ​p​r​o​p​o​n​e​ ​a​n​t​e​s​ ​q​u​e​ ​u​n​a​ ​v​e​n​t​a​.​ ​L​o​s​ ​E​T​F​s​ ​y​ ​l​a​s​ ​a​c​c​i​o​n​e​s​ ​n​o​ ​t​i​e​n​e​n​ ​e​s​a​ ​v​e​n​t​a​j​a​:​ ​s​i​ ​h​a​y​ ​q​u​e​ ​v​e​n​d​e​r​l​o​s​,​ ​v​e​r​á​s​ ​e​l​ ​i​m​p​u​e​s​t​o​ ​e​s​t​i​m​a​d​o​.
 		 */
-		step4_title: string
-		/**
-		 * S​i​g​u​e​ ​l​a​s​ ​i​n​s​t​r​u​c​c​i​o​n​e​s​ ​c​a​l​c​u​l​a​d​a​s​ ​p​o​r​ ​C​o​r​e​B​a​l​a​n​c​e​ ​y​ ​r​e​a​l​i​z​a​ ​l​a​s​ ​c​o​m​p​r​a​s​ ​o​ ​t​r​a​s​p​a​s​o​s​ ​(​e​x​e​n​t​o​s​ ​d​e​ ​i​m​p​u​e​s​t​o​s​ ​e​n​ ​E​s​p​a​ñ​a​)​ ​d​i​r​e​c​t​a​m​e​n​t​e​ ​e​n​ ​t​u​ ​c​u​e​n​t​a​ ​d​e​ ​M​y​I​n​v​e​s​t​o​r​.
-		 */
-		step4_desc: string
-		/**
-		 * O​p​t​i​m​i​z​a​c​i​ó​n​ ​F​i​s​c​a​l​ ​I​n​t​e​l​i​g​e​n​t​e
-		 */
-		note_title: string
-		/**
-		 * E​n​ ​E​s​p​a​ñ​a​,​ ​e​l​ ​r​e​b​a​l​a​n​c​e​o​ ​m​e​d​i​a​n​t​e​ ​{​l​i​n​k​}​ ​e​n​t​r​e​ ​f​o​n​d​o​s​ ​i​n​d​e​x​a​d​o​s​ ​e​s​t​á​ ​{​b​o​l​d​}​ ​(​d​i​f​e​r​i​m​i​e​n​t​o​ ​f​i​s​c​a​l​)​.​ ​C​o​r​e​B​a​l​a​n​c​e​ ​t​e​ ​i​n​d​i​c​a​ ​l​a​s​ ​c​o​m​p​r​a​s​ ​ó​p​t​i​m​a​s​ ​p​a​r​a​ ​q​u​e​ ​a​p​r​o​v​e​c​h​e​s​ ​e​s​t​a​ ​v​e​n​t​a​j​a​ ​a​l​ ​m​á​x​i​m​o​ ​s​i​n​ ​p​a​g​a​r​ ​p​e​a​j​e​s​ ​f​i​s​c​a​l​e​s​ ​i​n​n​e​c​e​s​a​r​i​o​s​.
-		 * @param {string} bold
-		 * @param {string} link
-		 */
-		note_desc: RequiredParams<'bold' | 'link'>
-		/**
-		 * t​r​a​s​p​a​s​o​s
-		 */
-		note_link: string
-		/**
-		 * e​x​e​n​t​o​ ​d​e​ ​t​r​i​b​u​t​a​c​i​ó​n
-		 */
-		note_bold: string
+		nota: string
 	}
 	faq: {
 		/**
-		 * G​u​í​a​ ​R​á​p​i​d​a
-		 */
-		eyebrow: string
-		/**
-		 * I​n​v​e​r​s​i​ó​n​ ​I​n​t​e​l​i​g​e​n​t​e​:
-		 */
-		title: string
-		/**
-		 * E​l​ ​R​e​b​a​l​a​n​c​e​o
-		 */
-		title_gradient: string
-		/**
-		 * E​l​ ​r​e​b​a​l​a​n​c​e​o​ ​n​o​ ​e​s​ ​s​o​l​o​ ​u​n​a​ ​t​a​r​e​a​ ​t​é​c​n​i​c​a​,​ ​e​s​ ​l​a​ ​{​b​o​l​d​}​ ​m​á​s​ ​p​o​t​e​n​t​e​ ​d​e​l​ ​i​n​v​e​r​s​o​r​ ​i​n​d​e​x​a​d​o​.​ ​S​u​ ​o​b​j​e​t​i​v​o​ ​n​o​ ​e​s​ ​m​a​x​i​m​i​z​a​r​ ​e​l​ ​b​e​n​e​f​i​c​i​o​ ​a​ ​c​o​r​t​o​ ​p​l​a​z​o​,​ ​s​i​n​o​ ​{​b​o​l​d​2​}​.
-		 * @param {string} bold
-		 * @param {string} bold2
-		 */
-		subtitle: RequiredParams<'bold' | 'bold2'>
-		/**
-		 * e​s​t​r​a​t​e​g​i​a​ ​d​e​ ​d​e​f​e​n​s​a
-		 */
-		subtitle_bold: string
-		/**
-		 * c​o​n​t​r​o​l​a​r​ ​e​l​ ​r​i​e​s​g​o
-		 */
-		subtitle_bold2: string
-		/**
-		 * V​e​n​d​e​ ​c​a​r​o​,​ ​c​o​m​p​r​a​ ​b​a​r​a​t​o
-		 */
-		card1_title: string
-		/**
-		 * A​l​ ​r​e​b​a​l​a​n​c​e​a​r​,​ ​t​r​a​s​l​a​d​a​s​ ​b​e​n​e​f​i​c​i​o​s​ ​d​e​ ​l​o​s​ ​a​c​t​i​v​o​s​ ​q​u​e​ ​h​a​n​ ​s​o​b​r​e​-​r​e​n​d​i​d​o​ ​h​a​c​i​a​ ​a​q​u​e​l​l​o​s​ ​q​u​e​ ​e​s​t​á​n​ ​i​n​f​r​a​v​a​l​o​r​a​d​o​s​ ​r​e​s​p​e​c​t​o​ ​a​ ​t​u​ ​p​l​a​n​ ​i​n​i​c​i​a​l​.
-		 */
-		card1_desc: string
-		/**
-		 * M​a​n​t​é​n​ ​t​u​ ​p​e​r​f​i​l​ ​d​e​ ​r​i​e​s​g​o
-		 */
-		card2_title: string
-		/**
-		 * S​i​ ​t​u​ ​p​l​a​n​ ​e​s​ ​8​0​%​ ​a​c​c​i​o​n​e​s​ ​y​ ​2​0​%​ ​b​o​n​o​s​,​ ​y​ ​l​a​s​ ​a​c​c​i​o​n​e​s​ ​s​u​b​e​n​ ​h​a​s​t​a​ ​e​l​ ​9​0​%​,​ ​t​u​ ​c​a​r​t​e​r​a​ ​e​s​ ​a​h​o​r​a​ ​m​u​c​h​o​ ​m​á​s​ ​v​o​l​á​t​i​l​ ​d​e​ ​l​o​ ​q​u​e​ ​d​e​c​i​d​i​s​t​e​ ​o​r​i​g​i​n​a​l​m​e​n​t​e​.
-		 */
-		card2_desc: string
-		/**
-		 * T​r​a​s​p​a​s​o​s​ ​e​n​ ​E​s​p​a​ñ​a
-		 */
-		card3_title: string
-		/**
-		 * R​e​c​u​e​r​d​a​ ​q​u​e​ ​e​n​ ​E​s​p​a​ñ​a​ ​l​o​s​ ​t​r​a​s​p​a​s​o​s​ ​e​n​t​r​e​ ​f​o​n​d​o​s​ ​d​e​ ​i​n​v​e​r​s​i​ó​n​ ​e​s​t​á​n​ ​e​x​e​n​t​o​s​ ​d​e​ ​t​r​i​b​u​t​a​c​i​ó​n​,​ ​l​o​ ​q​u​e​ ​h​a​c​e​ ​q​u​e​ ​e​l​ ​r​e​b​a​l​a​n​c​e​o​ ​s​e​a​ ​f​i​s​c​a​l​m​e​n​t​e​ ​u​l​t​r​a​-​e​f​i​c​i​e​n​t​e​.
-		 */
-		card3_desc: string
-		/**
-		 * F​A​Q
-		 */
-		faq_eyebrow: string
-		/**
-		 * P​r​e​g​u​n​t​a​s​ ​F​r​e​c​u​e​n​t​e​s
+		 * P​r​e​g​u​n​t​a​s​ ​f​r​e​c​u​e​n​t​e​s
 		 */
 		faq_title: string
 		/**
@@ -631,7 +491,7 @@ type RootTranslation = {
 		 */
 		q1_q: string
 		/**
-		 * E​s​ ​e​l​ ​p​r​o​c​e​s​o​ ​d​e​ ​a​j​u​s​t​a​r​ ​l​o​s​ ​p​e​s​o​s​ ​d​e​ ​t​u​s​ ​a​c​t​i​v​o​s​ ​p​a​r​a​ ​v​o​l​v​e​r​ ​a​ ​t​u​ ​e​s​t​r​a​t​e​g​i​a​ ​i​n​i​c​i​a​l​.​ ​C​o​n​ ​e​l​ ​t​i​e​m​p​o​,​ ​u​n​o​s​ ​a​c​t​i​v​o​s​ ​s​u​b​e​n​ ​m​á​s​ ​q​u​e​ ​o​t​r​o​s​,​ ​a​l​t​e​r​a​n​d​o​ ​t​u​ ​n​i​v​e​l​ ​d​e​ ​r​i​e​s​g​o​.​ ​R​e​b​a​l​a​n​c​e​a​r​ ​t​e​ ​o​b​l​i​g​a​ ​a​ ​v​e​n​d​e​r​ ​c​a​r​o​ ​y​ ​c​o​m​p​r​a​r​ ​b​a​r​a​t​o​ ​d​e​ ​f​o​r​m​a​ ​d​i​s​c​i​p​l​i​n​a​d​a​.
+		 * E​s​ ​v​o​l​v​e​r​ ​a​ ​l​o​s​ ​p​e​s​o​s​ ​q​u​e​ ​e​l​e​g​i​s​t​e​.​ ​C​o​n​ ​e​l​ ​t​i​e​m​p​o​ ​u​n​o​s​ ​a​c​t​i​v​o​s​ ​s​u​b​e​n​ ​m​á​s​ ​q​u​e​ ​o​t​r​o​s​:​ ​s​i​ ​q​u​e​r​í​a​s​ ​u​n​ ​8​0​ ​%​ ​e​n​ ​a​c​c​i​o​n​e​s​ ​y​ ​h​a​n​ ​l​l​e​g​a​d​o​ ​a​l​ ​9​0​ ​%​,​ ​h​o​y​ ​l​l​e​v​a​s​ ​m​á​s​ ​r​i​e​s​g​o​ ​d​e​l​ ​q​u​e​ ​d​e​c​i​d​i​s​t​e​.​ ​R​e​b​a​l​a​n​c​e​a​r​ ​e​s​ ​c​o​m​p​r​a​r​ ​l​o​ ​q​u​e​ ​s​e​ ​h​a​ ​q​u​e​d​a​d​o​ ​c​o​r​t​o​ ​o​ ​m​o​v​e​r​ ​l​o​ ​q​u​e​ ​s​o​b​r​a​,​ ​s​i​n​ ​e​s​p​e​r​a​r​ ​a​ ​s​e​n​t​i​r​ ​m​i​e​d​o​ ​o​ ​e​u​f​o​r​i​a​.
 		 */
 		q1_a: string
 		/**
@@ -639,7 +499,7 @@ type RootTranslation = {
 		 */
 		q2_q: string
 		/**
-		 * E​x​i​s​t​e​n​ ​d​o​s​ ​e​s​t​r​a​t​e​g​i​a​s​ ​c​o​m​u​n​e​s​:​ ​p​o​r​ ​c​a​l​e​n​d​a​r​i​o​ ​(​e​j​.​ ​c​a​d​a​ ​6​ ​m​e​s​e​s​)​ ​o​ ​p​o​r​ ​b​a​n​d​a​s​ ​d​e​ ​d​e​s​v​i​a​c​i​ó​n​ ​(​e​j​.​ ​c​u​a​n​d​o​ ​u​n​ ​a​c​t​i​v​o​ ​s​e​ ​d​e​s​v​í​a​ ​m​á​s​ ​d​e​ ​u​n​ ​5​%​ ​d​e​ ​s​u​ ​p​e​s​o​ ​o​b​j​e​t​i​v​o​)​.​ ​C​o​r​e​B​a​l​a​n​c​e​ ​t​e​ ​a​y​u​d​a​ ​a​ ​i​d​e​n​t​i​f​i​c​a​r​ ​e​s​t​o​s​ ​m​o​m​e​n​t​o​s​ ​a​l​ ​i​n​s​t​a​n​t​e​.
+		 * H​a​y​ ​d​o​s​ ​f​o​r​m​a​s​ ​h​a​b​i​t​u​a​l​e​s​:​ ​p​o​r​ ​c​a​l​e​n​d​a​r​i​o​ ​(​p​o​r​ ​e​j​e​m​p​l​o​,​ ​c​a​d​a​ ​s​e​i​s​ ​m​e​s​e​s​)​ ​o​ ​p​o​r​ ​b​a​n​d​a​s​ ​(​c​u​a​n​d​o​ ​u​n​ ​a​c​t​i​v​o​ ​s​e​ ​a​l​e​j​a​ ​m​á​s​ ​d​e​ ​c​i​n​c​o​ ​p​u​n​t​o​s​ ​d​e​ ​s​u​ ​o​b​j​e​t​i​v​o​)​.​ ​C​o​r​e​B​a​l​a​n​c​e​ ​t​e​ ​a​v​i​s​a​ ​c​u​a​n​d​o​ ​a​l​g​o​ ​s​e​ ​s​a​l​e​ ​d​e​ ​e​s​a​ ​b​a​n​d​a​.
 		 */
 		q2_a: string
 		/**
@@ -647,7 +507,7 @@ type RootTranslation = {
 		 */
 		q3_q: string
 		/**
-		 * A​ ​d​i​f​e​r​e​n​c​i​a​ ​d​e​ ​o​t​r​a​s​ ​a​p​p​s​,​ ​C​o​r​e​B​a​l​a​n​c​e​ ​e​s​ ​'​L​o​c​a​l​-​F​i​r​s​t​'​.​ ​T​u​s​ ​d​a​t​o​s​ ​f​i​n​a​n​c​i​e​r​o​s​ ​s​e​ ​g​u​a​r​d​a​n​ ​e​x​c​l​u​s​i​v​a​m​e​n​t​e​ ​e​n​ ​t​u​ ​n​a​v​e​g​a​d​o​r​ ​(​I​n​d​e​x​e​d​D​B​)​.​ ​N​o​ ​h​a​y​ ​s​e​r​v​i​d​o​r​e​s​ ​q​u​e​ ​g​u​a​r​d​e​n​ ​t​u​ ​c​a​r​t​e​r​a​,​ ​n​i​ ​n​e​c​e​s​i​t​a​s​ ​v​i​n​c​u​l​a​r​ ​t​u​s​ ​c​u​e​n​t​a​s​ ​b​a​n​c​a​r​i​a​s​.
+		 * S​i​n​ ​c​u​e​n​t​a​,​ ​t​u​ ​c​a​r​t​e​r​a​ ​s​e​ ​g​u​a​r​d​a​ ​s​o​l​o​ ​e​n​ ​t​u​ ​n​a​v​e​g​a​d​o​r​,​ ​y​ ​n​u​n​c​a​ ​t​e​ ​p​e​d​i​m​o​s​ ​l​a​s​ ​c​l​a​v​e​s​ ​d​e​ ​t​u​ ​b​a​n​c​o​.​ ​S​i​ ​d​e​c​i​d​e​s​ ​i​n​i​c​i​a​r​ ​s​e​s​i​ó​n​,​ ​s​e​ ​g​u​a​r​d​a​ ​a​d​e​m​á​s​ ​e​n​ ​l​a​ ​n​u​b​e​ ​p​a​r​a​ ​t​e​n​e​r​l​a​ ​e​n​ ​t​u​s​ ​o​t​r​o​s​ ​d​i​s​p​o​s​i​t​i​v​o​s​.​ ​E​s​ ​o​p​c​i​o​n​a​l​.
 		 */
 		q3_a: string
 		/**
@@ -655,7 +515,7 @@ type RootTranslation = {
 		 */
 		q4_q: string
 		/**
-		 * S​í​,​ ​e​s​ ​e​l​ ​c​o​m​p​l​e​m​e​n​t​o​ ​p​e​r​f​e​c​t​o​.​ ​P​u​e​d​e​s​ ​i​m​p​o​r​t​a​r​ ​t​u​ ​c​a​r​t​e​r​a​ ​m​e​d​i​a​n​t​e​ ​C​S​V​ ​o​ ​i​n​t​r​o​d​u​c​i​r​ ​t​u​s​ ​p​o​s​i​c​i​o​n​e​s​ ​m​a​n​u​a​l​m​e​n​t​e​ ​p​a​r​a​ ​c​a​l​c​u​l​a​r​ ​e​l​ ​r​e​b​a​l​a​n​c​e​o​ ​e​x​a​c​t​o​ ​q​u​e​ ​n​e​c​e​s​i​t​a​s​ ​e​j​e​c​u​t​a​r​ ​e​n​ ​t​u​ ​c​o​m​e​r​c​i​a​l​i​z​a​d​o​r​a​.
+		 * S​í​.​ ​P​u​e​d​e​s​ ​s​u​b​i​r​ ​e​l​ ​C​S​V​ ​o​ ​e​l​ ​E​x​c​e​l​ ​d​e​ ​t​u​ ​c​a​r​t​e​r​a​,​ ​o​ ​p​o​n​e​r​ ​t​u​s​ ​f​o​n​d​o​s​ ​a​ ​m​a​n​o​.​ ​C​o​r​e​B​a​l​a​n​c​e​ ​t​e​ ​d​i​c​e​ ​q​u​é​ ​o​r​d​e​n​ ​d​a​r​ ​y​ ​t​ú​ ​l​a​ ​d​a​s​ ​e​n​ ​t​u​ ​c​o​m​e​r​c​i​a​l​i​z​a​d​o​r​a​.
 		 */
 		q4_a: string
 		/**
@@ -693,25 +553,13 @@ type RootTranslation = {
 	}
 	cta: {
 		/**
-		 * E​m​p​i​e​z​a​ ​a​ ​o​p​t​i​m​i​z​a​r​ ​t​u​ ​c​a​r​t​e​r​a
+		 * P​o​n​ ​t​u​ ​c​a​r​t​e​r​a​ ​e​n​ ​e​q​u​i​l​i​b​r​i​o
 		 */
 		title: string
-		/**
-		 * h​o​y​ ​m​i​s​m​o
-		 */
-		title_gradient: string
-		/**
-		 * Ú​n​e​t​e​ ​a​ ​c​i​e​n​t​o​s​ ​d​e​ ​i​n​v​e​r​s​o​r​e​s​ ​q​u​e​ ​y​a​ ​c​o​n​f​í​a​n​ ​e​n​ ​C​o​r​e​B​a​l​a​n​c​e​ ​p​a​r​a​ ​g​e​s​t​i​o​n​a​r​ ​s​u​ ​p​a​t​r​i​m​o​n​i​o​.
-		 */
-		subtitle: string
-		/**
-		 * G​r​a​t​i​s​,​ ​s​i​n​ ​r​e​g​i​s​t​r​o​ ​y​ ​d​e​ ​c​ó​d​i​g​o​ ​a​b​i​e​r​t​o​.
-		 */
-		no_credit: string
 	}
 	footer: {
 		/**
-		 * T​u​ ​c​e​n​t​r​o​ ​d​e​ ​m​a​n​d​o​s​ ​p​a​r​a​ ​u​n​a​ ​g​e​s​t​i​ó​n​ ​d​e​ ​a​c​t​i​v​o​s​ ​i​n​t​e​l​i​g​e​n​t​e​ ​y​ ​e​q​u​i​l​i​b​r​a​d​a​.
+		 * Q​u​é​ ​h​a​c​e​r​ ​c​a​d​a​ ​m​e​s​ ​c​o​n​ ​t​u​ ​c​a​r​t​e​r​a​ ​d​e​ ​f​o​n​d​o​s​ ​y​ ​E​T​F​s​.
 		 */
 		tagline: string
 		/**
@@ -739,7 +587,7 @@ type RootTranslation = {
 		 */
 		contact: string
 		/**
-		 * H​e​c​h​o​ ​c​o​n​ ​❤​️​ ​p​a​r​a​ ​l​a​ ​c​o​m​u​n​i​d​a​d​ ​i​n​v​e​r​s​o​r​a​.
+		 * H​e​c​h​o​ ​p​o​r​ ​y​ ​p​a​r​a​ ​i​n​v​e​r​s​o​r​e​s​ ​i​n​d​e​x​a​d​o​s​.
 		 */
 		made_with: string
 		/**
@@ -3322,7 +3170,7 @@ type RootTranslation = {
 		 */
 		tutorial_trigger: string
 		/**
-		 * H​e​c​h​o​ ​c​o​n​ ​❤​️​ ​p​a​r​a​ ​l​a​ ​c​o​m​u​n​i​d​a​d​ ​i​n​v​e​r​s​o​r​a
+		 * H​e​c​h​o​ ​p​o​r​ ​y​ ​p​a​r​a​ ​i​n​v​e​r​s​o​r​e​s​ ​i​n​d​e​x​a​d​o​s
 		 */
 		footer_made_with: string
 		/**
@@ -6181,19 +6029,11 @@ type RootTranslation = {
 export type TranslationFunctions = {
 	landing: {
 		/**
-		 * Disponible para Web, iOS y Android
+		 * Gestiona y rebalancea tu cartera de ETFs y fondos indexados
 		 */
-		badge: () => LocalizedString
+		hero_title: () => LocalizedString
 		/**
-		 * Gestiona y rebalancea tu cartera de
-		 */
-		hero_title_1: () => LocalizedString
-		/**
-		 * ETFs y Fondos Indexados
-		 */
-		hero_title_gradient: () => LocalizedString
-		/**
-		 * La herramienta gratuita y privada del inversor indexado. Calcula tu rebalanceo en segundos, sigue tus aportaciones y dividendos, y mantén tu estrategia bajo control sin que tus datos salgan de tu navegador.
+		 * Cuando un fondo sube más que otro, tu cartera se inclina. CoreBalance te dice qué hacer este mes para enderezarla, y tus datos se quedan en tu navegador.
 		 */
 		hero_subtitle: () => LocalizedString
 		/**
@@ -6205,45 +6045,55 @@ export type TranslationFunctions = {
 		 */
 		cta_note: () => LocalizedString
 		/**
-		 * Probar Demo Interactiva
+		 * Ver una cartera de ejemplo
 		 */
 		cta_demo: () => LocalizedString
+	}
+	portada: {
 		/**
-		 * Ver cómo funciona →
+		 * Bolsa mundial
 		 */
-		cta_how: () => LocalizedString
+		fondo_mundo: () => LocalizedString
 		/**
-		 * Capital Total
+		 * Emergentes
 		 */
-		mock_capital: () => LocalizedString
+		fondo_emergentes: () => LocalizedString
 		/**
-		 * Rentabilidad
+		 * Bonos
 		 */
-		mock_return: () => LocalizedString
+		fondo_bonos: () => LocalizedString
 		/**
-		 * Estado
+		 * {nombre} pesa el {hay} y querías el {objetivo}.
 		 */
-		mock_status: () => LocalizedString
+		descuadrada: (arg: { hay: string, nombre: string, objetivo: string }) => LocalizedString
 		/**
-		 * Rebalancear
+		 * No hace falta vender: la aportación de cada mes va a lo que se ha quedado corto.
 		 */
-		mock_rebalance: () => LocalizedString
+		descuadrada_que_hacer: () => LocalizedString
 		/**
-		 * COMPRAR
+		 * En equilibrio.
 		 */
-		mock_buy: () => LocalizedString
+		cuadrada: () => LocalizedString
 		/**
-		 * OK
+		 * Hasta que el mercado vuelva a moverse.
 		 */
-		mock_ok: () => LocalizedString
+		cuadrada_porque: () => LocalizedString
 		/**
-		 * VENDER
+		 * Mes {n}:
 		 */
-		mock_sell: () => LocalizedString
+		mes: (arg: { n: number }) => LocalizedString
+		/**
+		 * Aportar {importe}
+		 */
+		aportar: (arg: { importe: string }) => LocalizedString
+		/**
+		 * Que se mueva el mercado
+		 */
+		mover: () => LocalizedString
 	}
 	nav: {
 		/**
-		 * Características
+		 * Qué te dice
 		 */
 		features: () => LocalizedString
 		/**
@@ -6255,7 +6105,7 @@ export type TranslationFunctions = {
 		 */
 		why_us: () => LocalizedString
 		/**
-		 * FAQ
+		 * Preguntas
 		 */
 		faq: () => LocalizedString
 		/**
@@ -6299,7 +6149,7 @@ export type TranslationFunctions = {
 		 */
 		community: () => LocalizedString
 		/**
-		 * Ir a la sección de características de CoreBalance
+		 * Ver qué te dice CoreBalance de tu cartera
 		 */
 		aria_features: () => LocalizedString
 		/**
@@ -6347,77 +6197,61 @@ export type TranslationFunctions = {
 		 */
 		aria_menu_close: () => LocalizedString
 		/**
-		 * Ver explicación de cómo funciona el rebalanceo de carteras
-		 */
-		aria_cta_how: () => LocalizedString
-		/**
 		 * Novedades
 		 */
 		changelog: () => LocalizedString
 	}
 	features: {
 		/**
-		 * Características
-		 */
-		eyebrow: () => LocalizedString
-		/**
-		 * Todo lo que necesitas para tu
+		 * Las tres preguntas de cada mes
 		 */
 		title: () => LocalizedString
 		/**
-		 * inversión pasiva
+		 * ¿Qué hago ahora?
 		 */
-		title_gradient: () => LocalizedString
+		que_hago_title: () => LocalizedString
 		/**
-		 * CoreBalance está diseñado para simplificar la vida del inversor indexado de largo plazo.
+		 * Una sola respuesta: cuánto poner en cada fondo, o qué traspaso te deja en tu sitio sin pagar impuestos.
 		 */
-		subtitle: () => LocalizedString
+		que_hago_desc: () => LocalizedString
 		/**
-		 * Rebalanceo Inteligente
+		 * La respuesta del mes en CoreBalance: qué traspaso o qué aportación equilibra la cartera, con su importe.
 		 */
-		item_rebalance_title: () => LocalizedString
+		que_hago_alt: () => LocalizedString
 		/**
-		 * Calcula exactamente cuánto comprar de cada activo para volver a tu estrategia ideal.
+		 * ¿Dónde está mi dinero?
 		 */
-		item_rebalance_desc: () => LocalizedString
+		donde_title: () => LocalizedString
 		/**
-		 * Seguimiento en Tiempo Real
+		 * Lo que llevan dentro tus fondos, por región y por sector. Señalas una región y ves qué parte de cada fondo va allí.
 		 */
-		item_tracking_title: () => LocalizedString
+		donde_desc: () => LocalizedString
 		/**
-		 * Precios actualizados automáticamente para que siempre sepas el valor de tu cartera.
+		 * Composición de una cartera de fondos en CoreBalance con la región de Estados Unidos señalada.
 		 */
-		item_tracking_desc: () => LocalizedString
+		donde_alt: () => LocalizedString
 		/**
-		 * Privacidad por Diseño
+		 * ¿Sigo en mi plan?
 		 */
-		item_privacy_title: () => LocalizedString
+		rumbo_title: () => LocalizedString
 		/**
-		 * Tus datos son tuyos. Modo incógnito para mostrar tu cartera sin revelar cifras sensibles.
+		 * Cuánto te has ido de tus objetivos desde que empezaste, y si te conviene corregirlo o esperar.
 		 */
-		item_privacy_desc: () => LocalizedString
+		rumbo_desc: () => LocalizedString
 		/**
-		 * Simulador de Crisis
+		 * Gráfico de CoreBalance con la desviación de cada fondo respecto a su objetivo a lo largo del tiempo.
 		 */
-		item_crisis_title: () => LocalizedString
+		rumbo_alt: () => LocalizedString
 		/**
-		 * ¿Qué pasaría si el mercado cae un 30%? Prepárate mentalmente para la volatilidad.
+		 * Y para lo demás
 		 */
-		item_crisis_desc: () => LocalizedString
+		ademas: () => LocalizedString
 		/**
-		 * Proyecciones a Futuro
-		 */
-		item_projections_title: () => LocalizedString
-		/**
-		 * Visualiza cómo crecerá tu patrimonio basándote en tus aportaciones y rentabilidad esperada.
-		 */
-		item_projections_desc: () => LocalizedString
-		/**
-		 * Multi-Broker
+		 * Importa tu extracto
 		 */
 		item_broker_title: () => LocalizedString
 		/**
-		 * Importa tus operaciones desde MyInvestor, DeGiro, Interactive Brokers y más.
+		 * MyInvestor, Inversis, DEGIRO, Trading 212 e Interactive Brokers se reconocen solos. Con los demás, dices qué es cada columna.
 		 */
 		item_broker_desc: () => LocalizedString
 		/**
@@ -6425,45 +6259,53 @@ export type TranslationFunctions = {
 		 */
 		item_ledger_title: () => LocalizedString
 		/**
-		 * Registra compras, ventas, dividendos y traspasos. Tu precio medio de compra siempre al día, sin hojas de cálculo.
+		 * Compras, ventas, dividendos y traspasos, con tu coste medio siempre al día.
 		 */
 		item_ledger_desc: () => LocalizedString
 		/**
-		 * Cuentas Remuneradas
+		 * Simulador de crisis
+		 */
+		item_crisis_title: () => LocalizedString
+		/**
+		 * Cuánto perdería tu cartera en una caída fuerte y cuánto tardarías en recuperarla.
+		 */
+		item_crisis_desc: () => LocalizedString
+		/**
+		 * Proyección
+		 */
+		item_projections_title: () => LocalizedString
+		/**
+		 * Tu cartera dentro de veinte años, con un abanico de resultados y no una sola cifra.
+		 */
+		item_projections_desc: () => LocalizedString
+		/**
+		 * Cuentas remuneradas y depósitos
 		 */
 		item_cash_title: () => LocalizedString
 		/**
-		 * Añade tus depósitos y cuentas remuneradas con su interés: se devengan a diario y cuentan en tu asignación.
+		 * Con su interés, que se suma cada día y cuenta en tu reparto.
 		 */
 		item_cash_desc: () => LocalizedString
 		/**
-		 * Multi-divisa
+		 * Tres monedas
 		 */
 		item_currency_title: () => LocalizedString
 		/**
-		 * Cartera en euros, dólares o libras, con conversión automática del tipo de cambio.
+		 * La cartera entera en euros, dólares o libras, aunque tus fondos coticen en otra.
 		 */
 		item_currency_desc: () => LocalizedString
 	}
 	comparison: {
 		/**
-		 * La alternativa a
+		 * La alternativa a Portfolio Performance y Excel
 		 */
 		title: () => LocalizedString
 		/**
-		 * Portfolio Performance
-		 */
-		title_gradient: () => LocalizedString
-		/**
-		 * y Excel
-		 */
-		title_and: () => LocalizedString
-		/**
-		 * CoreBalance es el gestor de cartera gratuito y privado que hace el trabajo sucio por ti, para que te centres en lo que importa: tu libertad financiera.
+		 * Excel llega hasta donde llegue tu paciencia. Portfolio Performance es muy completo, y hay que instalarlo y aprenderlo. CoreBalance se centra en una cosa: decirte qué toca este mes.
 		 */
 		subtitle: () => LocalizedString
 		/**
-		 * Funcionalidad
+		 * Qué necesitas
 		 */
 		col_feature: () => LocalizedString
 		/**
@@ -6471,319 +6313,185 @@ export type TranslationFunctions = {
 		 */
 		col_excel: () => LocalizedString
 		/**
-		 * Otras Apps
+		 * Otras apps
 		 */
 		col_others: () => LocalizedString
 		/**
-		 * Actualización de precios
+		 * Precios al día
 		 */
 		item_prices_title: () => LocalizedString
 		/**
-		 * Manual (tedioso)
+		 * A mano
 		 */
 		item_prices_excel: () => LocalizedString
 		/**
-		 * Retrasada / Pago
+		 * Sí, a veces de pago
 		 */
 		item_prices_others: () => LocalizedString
 		/**
-		 * Automática y Gratis
+		 * Sí, gratis
 		 */
 		item_prices_core: () => LocalizedString
 		/**
-		 * Cálculo de rebalanceo
+		 * Saber qué comprar o traspasar
 		 */
 		item_calc_title: () => LocalizedString
 		/**
-		 * Fórmulas complejas
+		 * Con tus fórmulas
 		 */
 		item_calc_excel: () => LocalizedString
 		/**
-		 * Básico
+		 * Pocas lo calculan
 		 */
 		item_calc_others: () => LocalizedString
 		/**
-		 * Optimizado
+		 * Sí, impuesto incluido
 		 */
 		item_calc_core: () => LocalizedString
 		/**
-		 * Privacidad
+		 * Dónde están tus datos
 		 */
 		item_privacy_title: () => LocalizedString
 		/**
-		 * Local, pero expuesta
+		 * En tu hoja
 		 */
 		item_privacy_excel: () => LocalizedString
 		/**
-		 * Tus datos en sus servidores
+		 * En sus servidores
 		 */
 		item_privacy_others: () => LocalizedString
 		/**
-		 * Tus datos son tuyos
+		 * En tu navegador
 		 */
 		item_privacy_core: () => LocalizedString
 		/**
-		 * Facilidad de uso
-		 */
-		item_ease_title: () => LocalizedString
-		/**
-		 * Sólo para expertos
-		 */
-		item_ease_excel: () => LocalizedString
-		/**
-		 * Compleja
-		 */
-		item_ease_others: () => LocalizedString
-		/**
-		 * Intuitiva
-		 */
-		item_ease_core: () => LocalizedString
-		/**
-		 * Historial y precio medio
+		 * Historial y coste medio
 		 */
 		item_ledger_title: () => LocalizedString
 		/**
-		 * Fórmulas manuales frágiles
+		 * A mano
 		 */
 		item_ledger_excel: () => LocalizedString
 		/**
-		 * Solo en planes de pago
+		 * A menudo, de pago
 		 */
 		item_ledger_others: () => LocalizedString
 		/**
-		 * Automático y gratis
+		 * Sí, gratis
 		 */
 		item_ledger_core: () => LocalizedString
 		/**
-		 * Multi-divisa
+		 * Varias monedas
 		 */
 		item_currency_title: () => LocalizedString
 		/**
-		 * Conversión manual
+		 * Conviertes tú
 		 */
 		item_currency_excel: () => LocalizedString
 		/**
-		 * Limitada
+		 * Depende
 		 */
 		item_currency_others: () => LocalizedString
 		/**
-		 * EUR / USD / GBP automático
+		 * Euros, dólares y libras
 		 */
 		item_currency_core: () => LocalizedString
 		/**
-		 * Ver comparativa completa:
+		 * Una por una:
 		 */
 		see_full: () => LocalizedString
 	}
 	why_us: {
 		/**
-		 * La historia
-		 */
-		eyebrow: () => LocalizedString
-		/**
-		 * Por qué creé
+		 * Por qué creé CoreBalance
 		 */
 		title: () => LocalizedString
 		/**
-		 * Como inversor indexado, me pasaba horas cada mes peleándome con hojas de cálculo para calcular cuánto debía aportar a cada fondo para mantener mi estrategia 90/10 o 80/20.
+		 * Como inversor indexado, me pasaba horas cada mes peleándome con hojas de cálculo para calcular cuánto debía aportar a cada fondo y mantener mi estrategia 90/10 o 80/20.
 		 */
 		story_p1: () => LocalizedString
 		/**
-		 * Buscaba una herramienta que fuera {highlight}. No quería dar mis contraseñas bancarias a terceros ni pagar cuotas mensuales por algo que debería ser básico.
+		 * Buscaba una herramienta sencilla, rápida y privada. No quería dar mis contraseñas bancarias a terceros ni pagar cuotas mensuales por algo que debería ser básico.
 		 */
-		story_p2: (arg: { highlight: string }) => LocalizedString
+		story_p2: () => LocalizedString
 		/**
-		 * sencilla, rápida y privada
-		 */
-		story_p2_highlight: () => LocalizedString
-		/**
-		 * Así nació CoreBalance: una herramienta creada por un inversor para inversores. Sin florituras innecesarias, centrada en lo que de verdad importa: mantener el rumbo de tu estrategia de inversión.
+		 * Así nació CoreBalance: hecha por un inversor para inversores, y centrada en lo que de verdad importa, que es no salirte de tu plan.
 		 */
 		story_p3: () => LocalizedString
 		/**
-		 * Creador de CoreBalance
+		 * su creador
 		 */
 		author_role: () => LocalizedString
 		/**
-		 * Experiencia Nativa
+		 * Tus datos, en tu navegador
 		 */
-		exp_native_title: () => LocalizedString
+		datos_title: () => LocalizedString
 		/**
-		 * Diseñado para sentirse como una app nativa en tu móvil, pero con la facilidad de acceso de una web.
+		 * Sin cuenta, tu cartera no sale de tu dispositivo: solo se piden fuera los precios de tus fondos, sin decir cuánto tienes. Si inicias sesión, se guarda también en la nube para tenerla en tus otros aparatos.
 		 */
-		exp_native_desc: () => LocalizedString
+		datos_desc: () => LocalizedString
 		/**
-		 * Evolución Constante
+		 * Gratis y de código abierto
 		 */
-		exp_evolution_title: () => LocalizedString
+		gratis_title: () => LocalizedString
 		/**
-		 * Añadimos mejoras cada semana basadas en el feedback real de la comunidad de inversores.
+		 * No hay versión de pago, y todo lo que hace la app se puede leer.
 		 */
-		exp_evolution_desc: () => LocalizedString
+		gratis_desc: () => LocalizedString
+		/**
+		 * Ver el código
+		 */
+		gratis_link: () => LocalizedString
+		/**
+		 * Se instala como una app
+		 */
+		app_title: () => LocalizedString
+		/**
+		 * Desde el navegador, en el móvil o en el ordenador. Una vez instalada, abre también sin conexión.
+		 */
+		app_desc: () => LocalizedString
 	}
 	how_it_works: {
 		/**
-		 * Proceso
-		 */
-		eyebrow: () => LocalizedString
-		/**
-		 * Tu rebalanceo en
+		 * Cómo rebalancear tu cartera de fondos en tres pasos
 		 */
 		title: () => LocalizedString
 		/**
-		 * 3 pasos
-		 */
-		title_gradient: () => LocalizedString
-		/**
-		 * Sin fórmulas complejas ni errores de cálculo. Directo al grano.
+		 * Sirve igual si tus fondos están en MyInvestor, en tu banco o repartidos entre varios.
 		 */
 		subtitle: () => LocalizedString
 		/**
-		 * Define tu estrategia
+		 * Pon tus fondos y el peso que quieres para cada uno
 		 */
 		step1_title: () => LocalizedString
 		/**
-		 * Elige tus fondos o ETFs y asigna el peso ideal para cada uno (ej. 70% MSCI World, 30% Emerging Markets).
+		 * Búscalos por nombre o por ISIN, o sube el extracto de tu bróker. Después dales su objetivo: por ejemplo, 80 % MSCI World y 20 % renta fija global.
 		 */
 		step1_desc: () => LocalizedString
 		/**
-		 * Registra tus posiciones
+		 * Di cuánto vas a aportar este mes
 		 */
 		step2_title: () => LocalizedString
 		/**
-		 * Introduce tus participaciones actuales o importa tu historial de operaciones desde tu broker.
+		 * CoreBalance reparte ese dinero entre los fondos que se han quedado cortos. Si con eso no basta, te dice cuánto traspasar y de cuál a cuál.
 		 */
 		step2_desc: () => LocalizedString
 		/**
-		 * Rebalancea
+		 * Haz la orden en tu banco y apúntala
 		 */
 		step3_title: () => LocalizedString
 		/**
-		 * Indica cuánto vas a invertir este mes y CoreBalance te dirá exactamente cuánto comprar de cada activo.
-		 */
-		step3_desc: () => LocalizedString
-	}
-	how_to_rebalance: {
-		/**
-		 * Guía de Optimización
-		 */
-		eyebrow: () => LocalizedString
-		/**
-		 * ¿Cómo rebalancear mi cartera de
-		 */
-		title: () => LocalizedString
-		/**
-		 * MyInvestor gratis
-		 */
-		title_gradient: () => LocalizedString
-		/**
-		 * Aprende el proceso paso a paso para optimizar tu asset allocation de forma manual, privada y 100% libre de costes con nuestra calculadora.
-		 */
-		subtitle: () => LocalizedString
-		/**
-		 * Configura tus fondos objetivo
-		 */
-		step1_title: () => LocalizedString
-		/**
-		 * Entra en CoreBalance y añade tus fondos indexados o ETFs con sus porcentajes objetivo de asignación de activos (ej. 80% MSCI World y 20% Renta Fija Global).
-		 */
-		step1_desc: () => LocalizedString
-		/**
-		 * Introduce tus posiciones actuales
-		 */
-		step2_title: () => LocalizedString
-		/**
-		 * Registra el saldo o número de participaciones actuales que posees en MyInvestor (o tu comercializadora preferida) para cada activo de tu cartera.
-		 */
-		step2_desc: () => LocalizedString
-		/**
-		 * Calcula la aportación o ajuste
-		 */
-		step3_title: () => LocalizedString
-		/**
-		 * Introduce el importe de tu aportación periódica mensual o marca la opción para ajustar tus pesos actuales. CoreBalance calculará las compras necesarias al céntimo.
+		 * La compra o el traspaso los haces tú, en MyInvestor o donde tengas los fondos: CoreBalance no toca tu dinero. Luego lo apuntas con un botón y el mes que viene parte de ahí.
 		 */
 		step3_desc: () => LocalizedString
 		/**
-		 * Ejecuta los traspasos o compras gratis
+		 * En España, un traspaso entre fondos no tributa hasta que vendes (artículo 94 de la Ley del IRPF), y por eso se propone antes que una venta. Los ETFs y las acciones no tienen esa ventaja: si hay que venderlos, verás el impuesto estimado.
 		 */
-		step4_title: () => LocalizedString
-		/**
-		 * Sigue las instrucciones calculadas por CoreBalance y realiza las compras o traspasos (exentos de impuestos en España) directamente en tu cuenta de MyInvestor.
-		 */
-		step4_desc: () => LocalizedString
-		/**
-		 * Optimización Fiscal Inteligente
-		 */
-		note_title: () => LocalizedString
-		/**
-		 * En España, el rebalanceo mediante {link} entre fondos indexados está {bold} (diferimiento fiscal). CoreBalance te indica las compras óptimas para que aproveches esta ventaja al máximo sin pagar peajes fiscales innecesarios.
-		 */
-		note_desc: (arg: { bold: string, link: string }) => LocalizedString
-		/**
-		 * traspasos
-		 */
-		note_link: () => LocalizedString
-		/**
-		 * exento de tributación
-		 */
-		note_bold: () => LocalizedString
+		nota: () => LocalizedString
 	}
 	faq: {
 		/**
-		 * Guía Rápida
-		 */
-		eyebrow: () => LocalizedString
-		/**
-		 * Inversión Inteligente:
-		 */
-		title: () => LocalizedString
-		/**
-		 * El Rebalanceo
-		 */
-		title_gradient: () => LocalizedString
-		/**
-		 * El rebalanceo no es solo una tarea técnica, es la {bold} más potente del inversor indexado. Su objetivo no es maximizar el beneficio a corto plazo, sino {bold2}.
-		 */
-		subtitle: (arg: { bold: string, bold2: string }) => LocalizedString
-		/**
-		 * estrategia de defensa
-		 */
-		subtitle_bold: () => LocalizedString
-		/**
-		 * controlar el riesgo
-		 */
-		subtitle_bold2: () => LocalizedString
-		/**
-		 * Vende caro, compra barato
-		 */
-		card1_title: () => LocalizedString
-		/**
-		 * Al rebalancear, trasladas beneficios de los activos que han sobre-rendido hacia aquellos que están infravalorados respecto a tu plan inicial.
-		 */
-		card1_desc: () => LocalizedString
-		/**
-		 * Mantén tu perfil de riesgo
-		 */
-		card2_title: () => LocalizedString
-		/**
-		 * Si tu plan es 80% acciones y 20% bonos, y las acciones suben hasta el 90%, tu cartera es ahora mucho más volátil de lo que decidiste originalmente.
-		 */
-		card2_desc: () => LocalizedString
-		/**
-		 * Traspasos en España
-		 */
-		card3_title: () => LocalizedString
-		/**
-		 * Recuerda que en España los traspasos entre fondos de inversión están exentos de tributación, lo que hace que el rebalanceo sea fiscalmente ultra-eficiente.
-		 */
-		card3_desc: () => LocalizedString
-		/**
-		 * FAQ
-		 */
-		faq_eyebrow: () => LocalizedString
-		/**
-		 * Preguntas Frecuentes
+		 * Preguntas frecuentes
 		 */
 		faq_title: () => LocalizedString
 		/**
@@ -6791,7 +6499,7 @@ export type TranslationFunctions = {
 		 */
 		q1_q: () => LocalizedString
 		/**
-		 * Es el proceso de ajustar los pesos de tus activos para volver a tu estrategia inicial. Con el tiempo, unos activos suben más que otros, alterando tu nivel de riesgo. Rebalancear te obliga a vender caro y comprar barato de forma disciplinada.
+		 * Es volver a los pesos que elegiste. Con el tiempo unos activos suben más que otros: si querías un 80 % en acciones y han llegado al 90 %, hoy llevas más riesgo del que decidiste. Rebalancear es comprar lo que se ha quedado corto o mover lo que sobra, sin esperar a sentir miedo o euforia.
 		 */
 		q1_a: () => LocalizedString
 		/**
@@ -6799,7 +6507,7 @@ export type TranslationFunctions = {
 		 */
 		q2_q: () => LocalizedString
 		/**
-		 * Existen dos estrategias comunes: por calendario (ej. cada 6 meses) o por bandas de desviación (ej. cuando un activo se desvía más de un 5% de su peso objetivo). CoreBalance te ayuda a identificar estos momentos al instante.
+		 * Hay dos formas habituales: por calendario (por ejemplo, cada seis meses) o por bandas (cuando un activo se aleja más de cinco puntos de su objetivo). CoreBalance te avisa cuando algo se sale de esa banda.
 		 */
 		q2_a: () => LocalizedString
 		/**
@@ -6807,7 +6515,7 @@ export type TranslationFunctions = {
 		 */
 		q3_q: () => LocalizedString
 		/**
-		 * A diferencia de otras apps, CoreBalance es 'Local-First'. Tus datos financieros se guardan exclusivamente en tu navegador (IndexedDB). No hay servidores que guarden tu cartera, ni necesitas vincular tus cuentas bancarias.
+		 * Sin cuenta, tu cartera se guarda solo en tu navegador, y nunca te pedimos las claves de tu banco. Si decides iniciar sesión, se guarda además en la nube para tenerla en tus otros dispositivos. Es opcional.
 		 */
 		q3_a: () => LocalizedString
 		/**
@@ -6815,7 +6523,7 @@ export type TranslationFunctions = {
 		 */
 		q4_q: () => LocalizedString
 		/**
-		 * Sí, es el complemento perfecto. Puedes importar tu cartera mediante CSV o introducir tus posiciones manualmente para calcular el rebalanceo exacto que necesitas ejecutar en tu comercializadora.
+		 * Sí. Puedes subir el CSV o el Excel de tu cartera, o poner tus fondos a mano. CoreBalance te dice qué orden dar y tú la das en tu comercializadora.
 		 */
 		q4_a: () => LocalizedString
 		/**
@@ -6853,25 +6561,13 @@ export type TranslationFunctions = {
 	}
 	cta: {
 		/**
-		 * Empieza a optimizar tu cartera
+		 * Pon tu cartera en equilibrio
 		 */
 		title: () => LocalizedString
-		/**
-		 * hoy mismo
-		 */
-		title_gradient: () => LocalizedString
-		/**
-		 * Únete a cientos de inversores que ya confían en CoreBalance para gestionar su patrimonio.
-		 */
-		subtitle: () => LocalizedString
-		/**
-		 * Gratis, sin registro y de código abierto.
-		 */
-		no_credit: () => LocalizedString
 	}
 	footer: {
 		/**
-		 * Tu centro de mandos para una gestión de activos inteligente y equilibrada.
+		 * Qué hacer cada mes con tu cartera de fondos y ETFs.
 		 */
 		tagline: () => LocalizedString
 		/**
@@ -6899,7 +6595,7 @@ export type TranslationFunctions = {
 		 */
 		contact: () => LocalizedString
 		/**
-		 * Hecho con ❤️ para la comunidad inversora.
+		 * Hecho por y para inversores indexados.
 		 */
 		made_with: () => LocalizedString
 		/**
@@ -9349,7 +9045,7 @@ export type TranslationFunctions = {
 		 */
 		tutorial_trigger: () => LocalizedString
 		/**
-		 * Hecho con ❤️ para la comunidad inversora
+		 * Hecho por y para inversores indexados
 		 */
 		footer_made_with: () => LocalizedString
 		/**
