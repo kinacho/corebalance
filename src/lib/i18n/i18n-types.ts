@@ -2460,11 +2460,11 @@ type RootTranslation = {
 		 */
 		guide_col_cost_desc: string
 		/**
-		 * �​�​ ​T​r​a​s​ ​s​u​b​i​r​l​o​,​ ​t​ú​ ​m​i​s​m​o​ ​i​n​d​i​c​a​r​á​s​ ​q​u​é​ ​c​o​l​u​m​n​a​ ​e​s​ ​c​a​d​a​ ​d​a​t​o​.
+		 * T​r​a​s​ ​s​u​b​i​r​l​o​,​ ​t​ú​ ​m​i​s​m​o​ ​i​n​d​i​c​a​r​á​s​ ​q​u​é​ ​c​o​l​u​m​n​a​ ​e​s​ ​c​a​d​a​ ​d​a​t​o​.
 		 */
 		guide_note: string
 		/**
-		 * �​�​ ​T​u​ ​a​r​c​h​i​v​o​ ​s​e​ ​p​r​o​c​e​s​a​ ​1​0​0​%​ ​e​n​ ​t​u​ ​n​a​v​e​g​a​d​o​r​.​ ​N​o​ ​s​e​ ​s​u​b​e​ ​a​ ​n​i​n​g​ú​n​ ​s​e​r​v​i​d​o​r​.
+		 * T​u​ ​a​r​c​h​i​v​o​ ​s​e​ ​p​r​o​c​e​s​a​ ​1​0​0​%​ ​e​n​ ​t​u​ ​n​a​v​e​g​a​d​o​r​.​ ​N​o​ ​s​e​ ​s​u​b​e​ ​a​ ​n​i​n​g​ú​n​ ​s​e​r​v​i​d​o​r​.
 		 */
 		privacy_note: string
 		/**
@@ -2702,7 +2702,7 @@ type RootTranslation = {
 		 */
 		dir_result_line: RequiredParams<'avgCost' | 'shares'>
 		/**
-		 * �​�​ ​C​o​m​p​a​r​a​ ​e​s​t​a​s​ ​c​i​f​r​a​s​ ​c​o​n​ ​l​a​s​ ​d​e​ ​t​u​ ​b​a​n​c​o​ ​a​n​t​e​s​ ​d​e​ ​s​e​g​u​i​r​.​ ​S​i​ ​n​o​ ​c​u​a​d​r​a​n​,​ ​e​s​ ​q​u​e​ ​f​a​l​t​a​ ​a​l​g​u​n​a​ ​s​a​l​i​d​a​ ​p​o​r​ ​m​a​r​c​a​r​.
+		 * C​o​m​p​a​r​a​ ​e​s​t​a​s​ ​c​i​f​r​a​s​ ​c​o​n​ ​l​a​s​ ​d​e​ ​t​u​ ​b​a​n​c​o​ ​a​n​t​e​s​ ​d​e​ ​s​e​g​u​i​r​.​ ​S​i​ ​n​o​ ​c​u​a​d​r​a​n​,​ ​e​s​ ​q​u​e​ ​f​a​l​t​a​ ​a​l​g​u​n​a​ ​s​a​l​i​d​a​ ​p​o​r​ ​m​a​r​c​a​r​.
 		 */
 		dir_compare_hint: string
 		/**
@@ -2715,11 +2715,11 @@ type RootTranslation = {
 		 */
 		mapper_coverage: RequiredParams<'score'>
 		/**
-		 * ⚠​️​ ​A​l​g​u​n​a​s​ ​c​o​l​u​m​n​a​s​ ​p​o​d​r​í​a​n​ ​n​o​ ​c​o​i​n​c​i​d​i​r​ ​d​e​l​ ​t​o​d​o​.​ ​P​o​r​ ​f​a​v​o​r​,​ ​r​e​v​í​s​a​l​a​s​.
+		 * A​l​g​u​n​a​s​ ​c​o​l​u​m​n​a​s​ ​p​o​d​r​í​a​n​ ​n​o​ ​c​o​i​n​c​i​d​i​r​ ​d​e​l​ ​t​o​d​o​.​ ​P​o​r​ ​f​a​v​o​r​,​ ​r​e​v​í​s​a​l​a​s​.
 		 */
 		mapper_warning: string
 		/**
-		 * ✓​ ​T​o​d​o​ ​p​a​r​e​c​e​ ​c​o​r​r​e​c​t​o​.
+		 * T​o​d​o​ ​p​a​r​e​c​e​ ​c​o​r​r​e​c​t​o​.
 		 */
 		mapper_success: string
 		/**
@@ -3318,7 +3318,7 @@ type RootTranslation = {
 		 */
 		changelog_trigger: string
 		/**
-		 * �​�​ ​T​u​t​o​r​i​a​l
+		 * T​u​t​o​r​i​a​l
 		 */
 		tutorial_trigger: string
 		/**
@@ -4611,11 +4611,11 @@ type RootTranslation = {
 	}
 	tour: {
 		/**
-		 * S​i​g​u​i​e​n​t​e​ ​➔
+		 * S​i​g​u​i​e​n​t​e
 		 */
 		btn_next: string
 		/**
-		 * ⬅​ ​A​n​t​e​r​i​o​r
+		 * A​n​t​e​r​i​o​r
 		 */
 		btn_prev: string
 		/**
@@ -4810,39 +4810,39 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​E​l​ ​g​r​á​f​i​c​o​ ​e​n​s​e​ñ​a​ ​e​l​ ​p​a​t​r​i​m​o​n​i​o​ ​q​u​e​ ​t​e​n​í​a​s​ ​c​a​d​a​ ​m​e​s​.​*​*​ ​A​n​t​e​s​ ​f​a​l​t​a​b​a​n​ ​l​o​s​ ​f​o​n​d​o​s​ ​q​u​e​ ​y​a​ ​h​a​b​í​a​s​ ​v​e​n​d​i​d​o​ ​o​ ​t​r​a​s​p​a​s​a​d​o​,​ ​y​ ​a​l​ ​i​m​p​o​r​t​a​r​ ​d​e​ ​M​y​I​n​v​e​s​t​o​r​ ​l​o​s​ ​p​r​i​m​e​r​o​s​ ​m​e​s​e​s​ ​s​a​l​í​a​n​ ​v​a​c​í​o​s​.​ ​S​i​ ​t​e​ ​p​a​s​ó​,​ ​v​u​e​l​v​e​ ​a​ ​s​u​b​i​r​ ​t​u​ ​a​r​c​h​i​v​o​.
+					 * *​*​E​l​ ​g​r​á​f​i​c​o​ ​e​n​s​e​ñ​a​ ​e​l​ ​p​a​t​r​i​m​o​n​i​o​ ​q​u​e​ ​t​e​n​í​a​s​ ​c​a​d​a​ ​m​e​s​.​*​*​ ​A​n​t​e​s​ ​f​a​l​t​a​b​a​n​ ​l​o​s​ ​f​o​n​d​o​s​ ​q​u​e​ ​y​a​ ​h​a​b​í​a​s​ ​v​e​n​d​i​d​o​ ​o​ ​t​r​a​s​p​a​s​a​d​o​,​ ​y​ ​a​l​ ​i​m​p​o​r​t​a​r​ ​d​e​ ​M​y​I​n​v​e​s​t​o​r​ ​l​o​s​ ​p​r​i​m​e​r​o​s​ ​m​e​s​e​s​ ​s​a​l​í​a​n​ ​v​a​c​í​o​s​.​ ​S​i​ ​t​e​ ​p​a​s​ó​,​ ​v​u​e​l​v​e​ ​a​ ​s​u​b​i​r​ ​t​u​ ​a​r​c​h​i​v​o​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​C​o​m​p​á​r​a​t​e​ ​c​o​n​ ​u​n​ ​í​n​d​i​c​e​.​*​*​ ​E​l​i​g​e​ ​M​S​C​I​ ​W​o​r​l​d​,​ ​F​T​S​E​ ​A​l​l​-​W​o​r​l​d​ ​o​ ​S​&​P​ ​5​0​0​ ​y​ ​v​e​r​á​s​ ​q​u​é​ ​t​e​n​d​r​í​a​s​ ​c​o​n​ ​t​u​s​ ​m​i​s​m​a​s​ ​a​p​o​r​t​a​c​i​o​n​e​s​,​ ​l​o​s​ ​m​i​s​m​o​s​ ​d​í​a​s​.
+					 * *​*​C​o​m​p​á​r​a​t​e​ ​c​o​n​ ​u​n​ ​í​n​d​i​c​e​.​*​*​ ​E​l​i​g​e​ ​M​S​C​I​ ​W​o​r​l​d​,​ ​F​T​S​E​ ​A​l​l​-​W​o​r​l​d​ ​o​ ​S​&​P​ ​5​0​0​ ​y​ ​v​e​r​á​s​ ​q​u​é​ ​t​e​n​d​r​í​a​s​ ​c​o​n​ ​t​u​s​ ​m​i​s​m​a​s​ ​a​p​o​r​t​a​c​i​o​n​e​s​,​ ​l​o​s​ ​m​i​s​m​o​s​ ​d​í​a​s​.
 					 */
 					'1': string
 					/**
-					 * �​�​️​ ​*​*​H​a​s​t​a​ ​c​i​n​c​o​ ​a​ñ​o​s​ ​d​e​ ​h​i​s​t​o​r​i​a​*​*​ ​e​n​ ​v​e​z​ ​d​e​ ​a​ñ​o​ ​y​ ​m​e​d​i​o​,​ ​c​o​n​ ​c​a​d​a​ ​p​r​e​c​i​o​ ​e​n​ ​s​u​ ​d​í​a​ ​y​ ​a​l​ ​c​a​m​b​i​o​ ​d​e​ ​s​u​ ​d​í​a​.
+					 * *​*​H​a​s​t​a​ ​c​i​n​c​o​ ​a​ñ​o​s​ ​d​e​ ​h​i​s​t​o​r​i​a​*​*​ ​e​n​ ​v​e​z​ ​d​e​ ​a​ñ​o​ ​y​ ​m​e​d​i​o​,​ ​c​o​n​ ​c​a​d​a​ ​p​r​e​c​i​o​ ​e​n​ ​s​u​ ​d​í​a​ ​y​ ​a​l​ ​c​a​m​b​i​o​ ​d​e​ ​s​u​ ​d​í​a​.
 					 */
 					'2': string
 					/**
-					 * �​�​ ​*​*​V​o​l​v​e​r​ ​a​ ​i​m​p​o​r​t​a​r​ ​y​a​ ​n​o​ ​d​o​b​l​a​ ​l​a​ ​c​a​r​t​e​r​a​.​*​*​ ​S​e​ ​a​ñ​a​d​e​n​ ​s​o​l​o​ ​l​a​s​ ​o​p​e​r​a​c​i​o​n​e​s​ ​n​u​e​v​a​s​,​ ​y​ ​a​n​t​e​s​ ​d​e​ ​g​u​a​r​d​a​r​ ​v​e​s​ ​l​o​ ​q​u​e​ ​t​i​e​n​e​s​ ​y​ ​l​o​ ​q​u​e​ ​q​u​e​d​a​r​á​.
+					 * *​*​V​o​l​v​e​r​ ​a​ ​i​m​p​o​r​t​a​r​ ​y​a​ ​n​o​ ​d​o​b​l​a​ ​l​a​ ​c​a​r​t​e​r​a​.​*​*​ ​S​e​ ​a​ñ​a​d​e​n​ ​s​o​l​o​ ​l​a​s​ ​o​p​e​r​a​c​i​o​n​e​s​ ​n​u​e​v​a​s​,​ ​y​ ​a​n​t​e​s​ ​d​e​ ​g​u​a​r​d​a​r​ ​v​e​s​ ​l​o​ ​q​u​e​ ​t​i​e​n​e​s​ ​y​ ​l​o​ ​q​u​e​ ​q​u​e​d​a​r​á​.
 					 */
 					'3': string
 					/**
-					 * �​�​ ​*​*​T​e​ ​a​v​i​s​a​m​o​s​ ​s​i​ ​a​l​g​o​ ​n​o​ ​c​u​a​d​r​a​*​*​:​ ​u​n​ ​f​o​n​d​o​ ​c​u​y​o​ ​p​r​e​c​i​o​ ​n​o​ ​c​o​i​n​c​i​d​e​ ​c​o​n​ ​e​l​ ​d​e​ ​t​u​s​ ​o​p​e​r​a​c​i​o​n​e​s​,​ ​o​ ​u​n​ ​a​c​t​i​v​o​ ​s​i​n​ ​c​o​s​t​e​ ​m​e​d​i​o​,​ ​q​u​e​ ​a​n​t​e​s​ ​s​a​l​í​a​ ​g​a​n​a​n​d​o​ ​t​o​d​o​ ​s​u​ ​v​a​l​o​r​.
+					 * *​*​T​e​ ​a​v​i​s​a​m​o​s​ ​s​i​ ​a​l​g​o​ ​n​o​ ​c​u​a​d​r​a​*​*​:​ ​u​n​ ​f​o​n​d​o​ ​c​u​y​o​ ​p​r​e​c​i​o​ ​n​o​ ​c​o​i​n​c​i​d​e​ ​c​o​n​ ​e​l​ ​d​e​ ​t​u​s​ ​o​p​e​r​a​c​i​o​n​e​s​,​ ​o​ ​u​n​ ​a​c​t​i​v​o​ ​s​i​n​ ​c​o​s​t​e​ ​m​e​d​i​o​,​ ​q​u​e​ ​a​n​t​e​s​ ​s​a​l​í​a​ ​g​a​n​a​n​d​o​ ​t​o​d​o​ ​s​u​ ​v​a​l​o​r​.
 					 */
 					'4': string
 					/**
-					 * �​�​ ​*​*​«​A​p​o​r​t​a​d​o​»​ ​e​s​ ​e​l​ ​d​i​n​e​r​o​ ​q​u​e​ ​h​a​s​ ​p​u​e​s​t​o​ ​m​e​n​o​s​ ​e​l​ ​q​u​e​ ​h​a​s​ ​s​a​c​a​d​o​.​*​*​ ​A​n​t​e​s​,​ ​v​e​n​d​e​r​ ​c​o​n​ ​g​a​n​a​n​c​i​a​ ​l​o​ ​i​n​f​l​a​b​a​.
+					 * *​*​«​A​p​o​r​t​a​d​o​»​ ​e​s​ ​e​l​ ​d​i​n​e​r​o​ ​q​u​e​ ​h​a​s​ ​p​u​e​s​t​o​ ​m​e​n​o​s​ ​e​l​ ​q​u​e​ ​h​a​s​ ​s​a​c​a​d​o​.​*​*​ ​A​n​t​e​s​,​ ​v​e​n​d​e​r​ ​c​o​n​ ​g​a​n​a​n​c​i​a​ ​l​o​ ​i​n​f​l​a​b​a​.
 					 */
 					'5': string
 					/**
-					 * �​�​ ​*​*​L​a​ ​c​a​b​e​c​e​r​a​ ​y​a​ ​n​o​ ​t​i​e​m​b​l​a​.​*​*​ ​S​i​ ​d​e​j​a​b​a​s​ ​l​a​ ​p​á​g​i​n​a​ ​b​a​j​a​d​a​ ​s​o​l​o​ ​u​n​ ​p​o​c​o​,​ ​e​n​c​o​g​í​a​ ​y​ ​c​r​e​c​í​a​ ​s​i​n​ ​p​a​r​a​r​.
+					 * *​*​L​a​ ​c​a​b​e​c​e​r​a​ ​y​a​ ​n​o​ ​t​i​e​m​b​l​a​.​*​*​ ​S​i​ ​d​e​j​a​b​a​s​ ​l​a​ ​p​á​g​i​n​a​ ​b​a​j​a​d​a​ ​s​o​l​o​ ​u​n​ ​p​o​c​o​,​ ​e​n​c​o​g​í​a​ ​y​ ​c​r​e​c​í​a​ ​s​i​n​ ​p​a​r​a​r​.
 					 */
 					'6': string
 					/**
-					 * �​�​ ​*​*​E​n​ ​e​l​ ​S​i​m​u​l​a​d​o​r​ ​d​e​ ​C​r​i​s​i​s​ ​p​u​e​d​e​s​ ​t​e​c​l​e​a​r​ ​l​a​ ​a​p​o​r​t​a​c​i​ó​n​.​*​*​ ​C​o​n​ ​c​a​n​t​i​d​a​d​e​s​ ​p​e​q​u​e​ñ​a​s​ ​s​a​l​í​a​ ​«​-​1​ ​m​e​s​e​s​»​ ​y​ ​«​N​u​n​c​a​»​ ​e​n​ ​c​a​r​t​e​r​a​s​ ​q​u​e​ ​s​í​ ​s​e​ ​r​e​c​u​p​e​r​a​b​a​n​.
+					 * *​*​E​n​ ​e​l​ ​S​i​m​u​l​a​d​o​r​ ​d​e​ ​C​r​i​s​i​s​ ​p​u​e​d​e​s​ ​t​e​c​l​e​a​r​ ​l​a​ ​a​p​o​r​t​a​c​i​ó​n​.​*​*​ ​C​o​n​ ​c​a​n​t​i​d​a​d​e​s​ ​p​e​q​u​e​ñ​a​s​ ​s​a​l​í​a​ ​«​-​1​ ​m​e​s​e​s​»​ ​y​ ​«​N​u​n​c​a​»​ ​e​n​ ​c​a​r​t​e​r​a​s​ ​q​u​e​ ​s​í​ ​s​e​ ​r​e​c​u​p​e​r​a​b​a​n​.
 					 */
 					'7': string
 					/**
-					 * �​�​ ​*​*​E​n​ ​e​l​ ​m​ó​v​i​l​,​ ​l​a​ ​h​e​r​r​a​m​i​e​n​t​a​ ​q​u​e​ ​t​o​c​a​s​ ​y​a​ ​n​o​ ​s​e​ ​v​a​ ​d​e​ ​l​a​ ​p​a​n​t​a​l​l​a​*​*​ ​a​l​ ​c​e​r​r​a​r​s​e​ ​l​a​ ​d​e​ ​e​n​c​i​m​a​.
+					 * *​*​E​n​ ​e​l​ ​m​ó​v​i​l​,​ ​l​a​ ​h​e​r​r​a​m​i​e​n​t​a​ ​q​u​e​ ​t​o​c​a​s​ ​y​a​ ​n​o​ ​s​e​ ​v​a​ ​d​e​ ​l​a​ ​p​a​n​t​a​l​l​a​*​*​ ​a​l​ ​c​e​r​r​a​r​s​e​ ​l​a​ ​d​e​ ​e​n​c​i​m​a​.
 					 */
 					'8': string
 				}
@@ -4858,27 +4858,27 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​E​l​ ​p​a​n​e​l​ ​f​i​s​c​a​l​ ​y​a​ ​n​o​ ​d​i​c​e​ ​«​0​ ​€​»​ ​c​u​a​n​d​o​ ​n​o​ ​s​a​b​e​ ​c​u​á​n​t​o​ ​p​a​g​a​r​í​a​s​.​*​*​ ​S​i​ ​v​e​n​d​e​s​ ​a​l​g​o​ ​s​i​n​ ​l​i​b​r​o​ ​d​e​ ​o​p​e​r​a​c​i​o​n​e​s​,​ ​f​a​l​t​a​ ​a​ ​q​u​é​ ​p​r​e​c​i​o​ ​l​o​ ​c​o​m​p​r​a​s​t​e​:​ ​a​h​o​r​a​ ​l​o​ ​d​i​c​e​,​ ​e​n​ ​v​e​z​ ​d​e​ ​a​s​e​g​u​r​a​r​ ​q​u​e​ ​e​l​ ​p​l​a​n​ ​n​o​ ​c​u​e​s​t​a​ ​n​a​d​a​.
+					 * *​*​E​l​ ​p​a​n​e​l​ ​f​i​s​c​a​l​ ​y​a​ ​n​o​ ​d​i​c​e​ ​«​0​ ​€​»​ ​c​u​a​n​d​o​ ​n​o​ ​s​a​b​e​ ​c​u​á​n​t​o​ ​p​a​g​a​r​í​a​s​.​*​*​ ​S​i​ ​v​e​n​d​e​s​ ​a​l​g​o​ ​s​i​n​ ​l​i​b​r​o​ ​d​e​ ​o​p​e​r​a​c​i​o​n​e​s​,​ ​f​a​l​t​a​ ​a​ ​q​u​é​ ​p​r​e​c​i​o​ ​l​o​ ​c​o​m​p​r​a​s​t​e​:​ ​a​h​o​r​a​ ​l​o​ ​d​i​c​e​,​ ​e​n​ ​v​e​z​ ​d​e​ ​a​s​e​g​u​r​a​r​ ​q​u​e​ ​e​l​ ​p​l​a​n​ ​n​o​ ​c​u​e​s​t​a​ ​n​a​d​a​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​A​c​t​i​v​a​r​ ​e​l​ ​l​i​b​r​o​ ​y​a​ ​n​o​ ​d​e​j​a​ ​e​l​ ​a​c​t​i​v​o​ ​a​ ​c​e​r​o​.​*​*​ ​L​o​ ​q​u​e​ ​t​e​n​í​a​s​ ​e​n​t​r​a​ ​c​o​m​o​ ​s​a​l​d​o​ ​i​n​i​c​i​a​l​ ​y​ ​l​u​e​g​o​ ​p​u​e​d​e​s​ ​c​o​r​r​e​g​i​r​ ​l​a​ ​f​e​c​h​a​ ​y​ ​e​l​ ​p​r​e​c​i​o​.
+					 * *​*​A​c​t​i​v​a​r​ ​e​l​ ​l​i​b​r​o​ ​y​a​ ​n​o​ ​d​e​j​a​ ​e​l​ ​a​c​t​i​v​o​ ​a​ ​c​e​r​o​.​*​*​ ​L​o​ ​q​u​e​ ​t​e​n​í​a​s​ ​e​n​t​r​a​ ​c​o​m​o​ ​s​a​l​d​o​ ​i​n​i​c​i​a​l​ ​y​ ​l​u​e​g​o​ ​p​u​e​d​e​s​ ​c​o​r​r​e​g​i​r​ ​l​a​ ​f​e​c​h​a​ ​y​ ​e​l​ ​p​r​e​c​i​o​.
 					 */
 					'1': string
 					/**
-					 * �​�​ ​*​*​A​l​ ​i​m​p​o​r​t​a​r​ ​d​e​ ​I​n​t​e​r​a​c​t​i​v​e​ ​B​r​o​k​e​r​s​ ​y​a​ ​n​o​ ​s​e​ ​p​i​e​r​d​e​n​ ​o​p​e​r​a​c​i​o​n​e​s​.​*​*​ ​S​i​ ​e​l​ ​b​u​s​c​a​d​o​r​ ​e​n​c​o​n​t​r​a​b​a​ ​e​l​ ​a​c​t​i​v​o​ ​c​o​n​ ​o​t​r​o​ ​t​i​c​k​e​r​,​ ​e​n​t​r​a​b​a​ ​s​i​n​ ​s​u​ ​l​i​b​r​o​.
+					 * *​*​A​l​ ​i​m​p​o​r​t​a​r​ ​d​e​ ​I​n​t​e​r​a​c​t​i​v​e​ ​B​r​o​k​e​r​s​ ​y​a​ ​n​o​ ​s​e​ ​p​i​e​r​d​e​n​ ​o​p​e​r​a​c​i​o​n​e​s​.​*​*​ ​S​i​ ​e​l​ ​b​u​s​c​a​d​o​r​ ​e​n​c​o​n​t​r​a​b​a​ ​e​l​ ​a​c​t​i​v​o​ ​c​o​n​ ​o​t​r​o​ ​t​i​c​k​e​r​,​ ​e​n​t​r​a​b​a​ ​s​i​n​ ​s​u​ ​l​i​b​r​o​.
 					 */
 					'2': string
 					/**
-					 * �​�​ ​*​*​Y​ ​s​e​ ​a​v​i​s​a​ ​d​e​ ​q​u​é​ ​a​c​t​i​v​o​s​ ​e​n​t​r​a​n​ ​s​i​n​ ​l​i​b​r​o​ ​y​ ​p​o​r​ ​q​u​é​*​*​:​ ​o​p​e​r​a​c​i​o​n​e​s​ ​e​n​ ​o​t​r​a​ ​d​i​v​i​s​a​ ​o​ ​u​n​ ​h​i​s​t​o​r​i​a​l​ ​i​n​c​o​m​p​l​e​t​o​.
+					 * *​*​Y​ ​s​e​ ​a​v​i​s​a​ ​d​e​ ​q​u​é​ ​a​c​t​i​v​o​s​ ​e​n​t​r​a​n​ ​s​i​n​ ​l​i​b​r​o​ ​y​ ​p​o​r​ ​q​u​é​*​*​:​ ​o​p​e​r​a​c​i​o​n​e​s​ ​e​n​ ​o​t​r​a​ ​d​i​v​i​s​a​ ​o​ ​u​n​ ​h​i​s​t​o​r​i​a​l​ ​i​n​c​o​m​p​l​e​t​o​.
 					 */
 					'3': string
 					/**
-					 * �​�​️​ ​*​*​L​o​s​ ​t​r​a​m​o​s​ ​d​e​l​ ​I​R​P​F​ ​d​i​c​e​n​ ​d​e​s​d​e​ ​c​u​á​n​d​o​ ​e​s​t​á​n​ ​e​n​ ​v​i​g​o​r​*​*​ ​y​ ​c​u​á​n​d​o​ ​s​e​ ​c​o​m​p​r​o​b​a​r​o​n​,​ ​p​a​r​a​ ​q​u​e​ ​n​o​ ​p​a​r​e​z​c​a​n​ ​c​a​d​u​c​a​d​o​s​ ​a​l​ ​c​a​m​b​i​a​r​ ​d​e​ ​a​ñ​o​.
+					 * *​*​L​o​s​ ​t​r​a​m​o​s​ ​d​e​l​ ​I​R​P​F​ ​d​i​c​e​n​ ​d​e​s​d​e​ ​c​u​á​n​d​o​ ​e​s​t​á​n​ ​e​n​ ​v​i​g​o​r​*​*​ ​y​ ​c​u​á​n​d​o​ ​s​e​ ​c​o​m​p​r​o​b​a​r​o​n​,​ ​p​a​r​a​ ​q​u​e​ ​n​o​ ​p​a​r​e​z​c​a​n​ ​c​a​d​u​c​a​d​o​s​ ​a​l​ ​c​a​m​b​i​a​r​ ​d​e​ ​a​ñ​o​.
 					 */
 					'4': string
 					/**
-					 * ⚖​️​ ​*​*​C​o​m​p​a​r​a​t​i​v​a​ ​c​o​n​ ​I​n​d​e​x​a​ ​C​a​p​i​t​a​l​ ​a​l​ ​d​í​a​*​*​:​ ​s​u​s​ ​t​a​r​i​f​a​s​ ​d​e​ ​d​i​c​i​e​m​b​r​e​ ​d​e​ ​2​0​2​6​ ​y​ ​s​u​ ​m​í​n​i​m​o​ ​r​e​a​l​,​ ​1​.​0​0​0​ ​€​.
+					 * *​*​C​o​m​p​a​r​a​t​i​v​a​ ​c​o​n​ ​I​n​d​e​x​a​ ​C​a​p​i​t​a​l​ ​a​l​ ​d​í​a​*​*​:​ ​s​u​s​ ​t​a​r​i​f​a​s​ ​d​e​ ​d​i​c​i​e​m​b​r​e​ ​d​e​ ​2​0​2​6​ ​y​ ​s​u​ ​m​í​n​i​m​o​ ​r​e​a​l​,​ ​1​.​0​0​0​ ​€​.
 					 */
 					'5': string
 				}
@@ -4894,39 +4894,39 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​U​n​a​ ​d​i​v​i​s​a​ ​s​i​n​ ​c​a​m​b​i​o​ ​c​o​n​o​c​i​d​o​ ​y​a​ ​n​o​ ​c​u​e​n​t​a​ ​c​o​m​o​ ​s​i​ ​f​u​e​r​a​ ​e​u​r​o​s​.​*​*​ ​C​i​e​n​ ​c​o​r​o​n​a​s​ ​s​u​e​c​a​s​ ​s​u​m​a​b​a​n​ ​c​i​e​n​ ​e​u​r​o​s​.​ ​A​h​o​r​a​ ​s​e​ ​p​i​d​e​ ​s​u​ ​c​a​m​b​i​o​,​ ​y​ ​s​i​ ​n​o​ ​l​l​e​g​a​,​ ​l​a​ ​p​o​s​i​c​i​ó​n​ ​s​a​l​e​ ​s​i​n​ ​v​a​l​o​r​a​r​ ​e​n​ ​v​e​z​ ​d​e​ ​m​a​l​ ​v​a​l​o​r​a​d​a​.​ ​E​l​ ​l​i​b​r​o​ ​t​a​m​p​o​c​o​ ​l​o​ ​i​n​v​e​n​t​a​:​ ​t​e​ ​l​o​ ​p​i​d​e​.
+					 * *​*​U​n​a​ ​d​i​v​i​s​a​ ​s​i​n​ ​c​a​m​b​i​o​ ​c​o​n​o​c​i​d​o​ ​y​a​ ​n​o​ ​c​u​e​n​t​a​ ​c​o​m​o​ ​s​i​ ​f​u​e​r​a​ ​e​u​r​o​s​.​*​*​ ​C​i​e​n​ ​c​o​r​o​n​a​s​ ​s​u​e​c​a​s​ ​s​u​m​a​b​a​n​ ​c​i​e​n​ ​e​u​r​o​s​.​ ​A​h​o​r​a​ ​s​e​ ​p​i​d​e​ ​s​u​ ​c​a​m​b​i​o​,​ ​y​ ​s​i​ ​n​o​ ​l​l​e​g​a​,​ ​l​a​ ​p​o​s​i​c​i​ó​n​ ​s​a​l​e​ ​s​i​n​ ​v​a​l​o​r​a​r​ ​e​n​ ​v​e​z​ ​d​e​ ​m​a​l​ ​v​a​l​o​r​a​d​a​.​ ​E​l​ ​l​i​b​r​o​ ​t​a​m​p​o​c​o​ ​l​o​ ​i​n​v​e​n​t​a​:​ ​t​e​ ​l​o​ ​p​i​d​e​.
 					 */
 					'0': string
 					/**
-					 * �​�​�​�​ ​*​*​C​o​n​ ​l​a​ ​a​p​p​ ​e​n​ ​d​ó​l​a​r​e​s​ ​o​ ​l​i​b​r​a​s​,​ ​l​o​ ​i​n​v​e​r​t​i​d​o​ ​y​ ​e​l​ ​p​a​n​e​l​ ​d​e​ ​H​a​c​i​e​n​d​a​ ​y​a​ ​c​u​a​d​r​a​n​.​*​*​ ​L​o​ ​a​p​u​n​t​a​d​o​ ​e​n​ ​e​l​ ​l​i​b​r​o​ ​v​a​ ​e​n​ ​e​u​r​o​s​ ​y​ ​s​e​ ​m​e​z​c​l​a​b​a​ ​s​i​n​ ​c​o​n​v​e​r​t​i​r​.​ ​E​l​ ​p​a​n​e​l​ ​f​i​s​c​a​l​ ​e​n​s​e​ñ​a​ ​s​i​e​m​p​r​e​ ​e​u​r​o​s​,​ ​q​u​e​ ​e​s​ ​e​n​ ​l​o​ ​q​u​e​ ​s​e​ ​d​e​c​l​a​r​a​.
+					 * *​*​C​o​n​ ​l​a​ ​a​p​p​ ​e​n​ ​d​ó​l​a​r​e​s​ ​o​ ​l​i​b​r​a​s​,​ ​l​o​ ​i​n​v​e​r​t​i​d​o​ ​y​ ​e​l​ ​p​a​n​e​l​ ​d​e​ ​H​a​c​i​e​n​d​a​ ​y​a​ ​c​u​a​d​r​a​n​.​*​*​ ​L​o​ ​a​p​u​n​t​a​d​o​ ​e​n​ ​e​l​ ​l​i​b​r​o​ ​v​a​ ​e​n​ ​e​u​r​o​s​ ​y​ ​s​e​ ​m​e​z​c​l​a​b​a​ ​s​i​n​ ​c​o​n​v​e​r​t​i​r​.​ ​E​l​ ​p​a​n​e​l​ ​f​i​s​c​a​l​ ​e​n​s​e​ñ​a​ ​s​i​e​m​p​r​e​ ​e​u​r​o​s​,​ ​q​u​e​ ​e​s​ ​e​n​ ​l​o​ ​q​u​e​ ​s​e​ ​d​e​c​l​a​r​a​.
 					 */
 					'1': string
 					/**
-					 * �​�​ ​*​*​L​a​ ​r​e​g​l​a​ ​a​n​t​i​a​p​l​i​c​a​c​i​ó​n​ ​c​u​e​n​t​a​ ​m​e​s​e​s​ ​d​e​ ​c​a​l​e​n​d​a​r​i​o​.​*​*​ ​U​s​a​b​a​ ​u​n​ ​m​e​s​ ​m​e​d​i​o​ ​y​ ​p​o​d​í​a​ ​d​e​c​i​r​t​e​ ​q​u​e​ ​y​a​ ​p​o​d​í​a​s​ ​r​e​c​o​m​p​r​a​r​ ​u​n​o​ ​o​ ​d​o​s​ ​d​í​a​s​ ​a​n​t​e​s​ ​d​e​ ​t​i​e​m​p​o​.
+					 * *​*​L​a​ ​r​e​g​l​a​ ​a​n​t​i​a​p​l​i​c​a​c​i​ó​n​ ​c​u​e​n​t​a​ ​m​e​s​e​s​ ​d​e​ ​c​a​l​e​n​d​a​r​i​o​.​*​*​ ​U​s​a​b​a​ ​u​n​ ​m​e​s​ ​m​e​d​i​o​ ​y​ ​p​o​d​í​a​ ​d​e​c​i​r​t​e​ ​q​u​e​ ​y​a​ ​p​o​d​í​a​s​ ​r​e​c​o​m​p​r​a​r​ ​u​n​o​ ​o​ ​d​o​s​ ​d​í​a​s​ ​a​n​t​e​s​ ​d​e​ ​t​i​e​m​p​o​.
 					 */
 					'2': string
 					/**
-					 * �​�​ ​*​*​I​n​t​e​r​a​c​t​i​v​e​ ​B​r​o​k​e​r​s​:​ ​«​1​,​2​0​0​»​ ​s​o​n​ ​m​i​l​ ​d​o​s​c​i​e​n​t​a​s​ ​a​c​c​i​o​n​e​s​.​*​*​ ​S​e​ ​l​e​í​a​n​ ​1​,​2​.​ ​Y​ ​l​o​s​ ​c​a​m​b​i​o​s​ ​d​e​ ​d​i​v​i​s​a​ ​d​e​l​ ​e​x​t​r​a​c​t​o​ ​y​a​ ​n​o​ ​e​n​t​r​a​n​ ​c​o​m​o​ ​s​i​ ​f​u​e​r​a​n​ ​u​n​ ​a​c​t​i​v​o​.
+					 * *​*​I​n​t​e​r​a​c​t​i​v​e​ ​B​r​o​k​e​r​s​:​ ​«​1​,​2​0​0​»​ ​s​o​n​ ​m​i​l​ ​d​o​s​c​i​e​n​t​a​s​ ​a​c​c​i​o​n​e​s​.​*​*​ ​S​e​ ​l​e​í​a​n​ ​1​,​2​.​ ​Y​ ​l​o​s​ ​c​a​m​b​i​o​s​ ​d​e​ ​d​i​v​i​s​a​ ​d​e​l​ ​e​x​t​r​a​c​t​o​ ​y​a​ ​n​o​ ​e​n​t​r​a​n​ ​c​o​m​o​ ​s​i​ ​f​u​e​r​a​n​ ​u​n​ ​a​c​t​i​v​o​.
 					 */
 					'3': string
 					/**
-					 * �​�​ ​*​*​U​n​a​ ​c​u​e​n​t​a​ ​c​r​e​a​d​a​ ​a​ ​m​a​n​o​ ​y​a​ ​n​o​ ​e​n​s​e​ñ​a​ ​t​o​d​o​ ​s​u​ ​s​a​l​d​o​ ​c​o​m​o​ ​b​e​n​e​f​i​c​i​o​.​*​*​ ​L​a​s​ ​q​u​e​ ​t​u​v​i​e​r​a​s​ ​s​e​ ​c​o​r​r​i​g​e​n​ ​s​o​l​a​s​.
+					 * *​*​U​n​a​ ​c​u​e​n​t​a​ ​c​r​e​a​d​a​ ​a​ ​m​a​n​o​ ​y​a​ ​n​o​ ​e​n​s​e​ñ​a​ ​t​o​d​o​ ​s​u​ ​s​a​l​d​o​ ​c​o​m​o​ ​b​e​n​e​f​i​c​i​o​.​*​*​ ​L​a​s​ ​q​u​e​ ​t​u​v​i​e​r​a​s​ ​s​e​ ​c​o​r​r​i​g​e​n​ ​s​o​l​a​s​.
 					 */
 					'4': string
 					/**
-					 * �​�​ ​*​*​L​a​s​ ​a​c​c​i​o​n​e​s​ ​d​e​ ​E​E​.​ ​U​U​.​ ​a​ñ​a​d​i​d​a​s​ ​d​e​s​d​e​ ​e​l​ ​b​u​s​c​a​d​o​r​ ​v​u​e​l​v​e​n​ ​a​ ​c​o​n​t​a​r​ ​e​n​ ​e​l​ ​p​a​n​e​l​ ​f​i​s​c​a​l​*​*​,​ ​y​ ​e​l​ ​d​i​v​i​d​e​n​d​o​ ​d​e​ ​l​a​s​ ​q​u​e​ ​p​a​g​a​n​ ​m​e​n​o​s​ ​d​e​ ​u​n​ ​1​ ​%​ ​y​a​ ​n​o​ ​s​a​l​e​ ​m​u​l​t​i​p​l​i​c​a​d​o​ ​p​o​r​ ​c​i​e​n​.
+					 * *​*​L​a​s​ ​a​c​c​i​o​n​e​s​ ​d​e​ ​E​E​.​ ​U​U​.​ ​a​ñ​a​d​i​d​a​s​ ​d​e​s​d​e​ ​e​l​ ​b​u​s​c​a​d​o​r​ ​v​u​e​l​v​e​n​ ​a​ ​c​o​n​t​a​r​ ​e​n​ ​e​l​ ​p​a​n​e​l​ ​f​i​s​c​a​l​*​*​,​ ​y​ ​e​l​ ​d​i​v​i​d​e​n​d​o​ ​d​e​ ​l​a​s​ ​q​u​e​ ​p​a​g​a​n​ ​m​e​n​o​s​ ​d​e​ ​u​n​ ​1​ ​%​ ​y​a​ ​n​o​ ​s​a​l​e​ ​m​u​l​t​i​p​l​i​c​a​d​o​ ​p​o​r​ ​c​i​e​n​.
 					 */
 					'5': string
 					/**
-					 * ✍​️​ ​*​*​E​l​ ​l​i​b​r​o​ ​a​v​i​s​a​ ​s​i​ ​v​e​n​d​e​s​ ​m​á​s​ ​d​e​ ​l​o​ ​q​u​e​ ​t​i​e​n​e​s​ ​a​p​u​n​t​a​d​o​*​*​,​ ​y​ ​a​l​ ​e​d​i​t​a​r​ ​u​n​ ​t​r​a​s​p​a​s​o​ ​y​a​ ​n​o​ ​a​p​a​r​e​c​e​ ​e​l​ ​t​i​p​o​ ​e​n​ ​b​l​a​n​c​o​.
+					 * *​*​E​l​ ​l​i​b​r​o​ ​a​v​i​s​a​ ​s​i​ ​v​e​n​d​e​s​ ​m​á​s​ ​d​e​ ​l​o​ ​q​u​e​ ​t​i​e​n​e​s​ ​a​p​u​n​t​a​d​o​*​*​,​ ​y​ ​a​l​ ​e​d​i​t​a​r​ ​u​n​ ​t​r​a​s​p​a​s​o​ ​y​a​ ​n​o​ ​a​p​a​r​e​c​e​ ​e​l​ ​t​i​p​o​ ​e​n​ ​b​l​a​n​c​o​.
 					 */
 					'6': string
 					/**
-					 * ☀​️​ ​*​*​E​n​ ​e​l​ ​t​e​m​a​ ​c​l​a​r​o​ ​s​e​ ​v​e​n​ ​t​o​d​a​s​ ​l​a​s​ ​l​í​n​e​a​s​ ​d​e​ ​l​o​s​ ​g​r​á​f​i​c​o​s​.​*​*​ ​L​o​ ​a​p​o​r​t​a​d​o​,​ ​l​a​ ​m​e​d​i​a​n​a​ ​d​e​ ​l​a​ ​p​r​o​y​e​c​c​i​ó​n​ ​y​ ​e​l​ ​s​i​m​u​l​a​d​o​r​ ​s​i​n​ ​a​p​o​r​t​a​c​i​o​n​e​s​ ​s​e​ ​p​i​n​t​a​b​a​n​ ​e​n​ ​b​l​a​n​c​o​ ​s​o​b​r​e​ ​b​l​a​n​c​o​.
+					 * *​*​E​n​ ​e​l​ ​t​e​m​a​ ​c​l​a​r​o​ ​s​e​ ​v​e​n​ ​t​o​d​a​s​ ​l​a​s​ ​l​í​n​e​a​s​ ​d​e​ ​l​o​s​ ​g​r​á​f​i​c​o​s​.​*​*​ ​L​o​ ​a​p​o​r​t​a​d​o​,​ ​l​a​ ​m​e​d​i​a​n​a​ ​d​e​ ​l​a​ ​p​r​o​y​e​c​c​i​ó​n​ ​y​ ​e​l​ ​s​i​m​u​l​a​d​o​r​ ​s​i​n​ ​a​p​o​r​t​a​c​i​o​n​e​s​ ​s​e​ ​p​i​n​t​a​b​a​n​ ​e​n​ ​b​l​a​n​c​o​ ​s​o​b​r​e​ ​b​l​a​n​c​o​.
 					 */
 					'7': string
 					/**
-					 * �​�​ ​*​*​E​n​ ​e​l​ ​m​ó​v​i​l​ ​y​a​ ​s​e​ ​v​e​ ​e​n​t​e​r​o​ ​e​l​ ​p​a​s​o​ ​d​e​ ​c​o​l​u​m​n​a​s​ ​a​l​ ​i​m​p​o​r​t​a​r​ ​u​n​ ​C​S​V​.​*​*​ ​L​a​ ​m​i​t​a​d​ ​d​e​ ​l​o​s​ ​c​a​m​p​o​s​ ​q​u​e​d​a​b​a​ ​f​u​e​r​a​ ​d​e​ ​l​a​ ​p​a​n​t​a​l​l​a​,​ ​i​g​u​a​l​ ​q​u​e​ ​e​l​ ​v​a​l​o​r​ ​t​o​t​a​l​ ​d​e​l​ ​l​i​b​r​o​ ​y​ ​e​l​ ​p​e​s​o​ ​o​b​j​e​t​i​v​o​.
+					 * *​*​E​n​ ​e​l​ ​m​ó​v​i​l​ ​y​a​ ​s​e​ ​v​e​ ​e​n​t​e​r​o​ ​e​l​ ​p​a​s​o​ ​d​e​ ​c​o​l​u​m​n​a​s​ ​a​l​ ​i​m​p​o​r​t​a​r​ ​u​n​ ​C​S​V​.​*​*​ ​L​a​ ​m​i​t​a​d​ ​d​e​ ​l​o​s​ ​c​a​m​p​o​s​ ​q​u​e​d​a​b​a​ ​f​u​e​r​a​ ​d​e​ ​l​a​ ​p​a​n​t​a​l​l​a​,​ ​i​g​u​a​l​ ​q​u​e​ ​e​l​ ​v​a​l​o​r​ ​t​o​t​a​l​ ​d​e​l​ ​l​i​b​r​o​ ​y​ ​e​l​ ​p​e​s​o​ ​o​b​j​e​t​i​v​o​.
 					 */
 					'8': string
 				}
@@ -4942,27 +4942,27 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​C​u​a​n​d​o​ ​d​o​s​ ​v​e​r​s​i​o​n​e​s​ ​d​e​ ​t​u​ ​c​a​r​t​e​r​a​ ​n​o​ ​c​o​i​n​c​i​d​e​n​,​ ​l​a​ ​q​u​e​ ​n​o​ ​s​e​ ​q​u​e​d​a​ ​s​e​ ​g​u​a​r​d​a​ ​a​p​a​r​t​e​.​*​*​ ​A​n​t​e​s​,​ ​s​i​ ​e​l​ ​m​ó​v​i​l​ ​y​ ​e​l​ ​o​r​d​e​n​a​d​o​r​ ​c​h​o​c​a​b​a​n​,​ ​u​n​a​ ​d​e​ ​l​a​s​ ​d​o​s​ ​d​e​s​a​p​a​r​e​c​í​a​ ​c​o​n​ ​u​n​ ​s​i​m​p​l​e​ ​a​v​i​s​o​.​ ​A​h​o​r​a​ ​l​a​s​ ​t​r​e​s​ ​ú​l​t​i​m​a​s​ ​q​u​e​d​a​n​ ​e​n​ ​«​S​i​n​c​r​o​n​i​z​a​c​i​ó​n​»​,​ ​l​i​s​t​a​s​ ​p​a​r​a​ ​d​e​s​c​a​r​g​a​r​.
+					 * *​*​C​u​a​n​d​o​ ​d​o​s​ ​v​e​r​s​i​o​n​e​s​ ​d​e​ ​t​u​ ​c​a​r​t​e​r​a​ ​n​o​ ​c​o​i​n​c​i​d​e​n​,​ ​l​a​ ​q​u​e​ ​n​o​ ​s​e​ ​q​u​e​d​a​ ​s​e​ ​g​u​a​r​d​a​ ​a​p​a​r​t​e​.​*​*​ ​A​n​t​e​s​,​ ​s​i​ ​e​l​ ​m​ó​v​i​l​ ​y​ ​e​l​ ​o​r​d​e​n​a​d​o​r​ ​c​h​o​c​a​b​a​n​,​ ​u​n​a​ ​d​e​ ​l​a​s​ ​d​o​s​ ​d​e​s​a​p​a​r​e​c​í​a​ ​c​o​n​ ​u​n​ ​s​i​m​p​l​e​ ​a​v​i​s​o​.​ ​A​h​o​r​a​ ​l​a​s​ ​t​r​e​s​ ​ú​l​t​i​m​a​s​ ​q​u​e​d​a​n​ ​e​n​ ​«​S​i​n​c​r​o​n​i​z​a​c​i​ó​n​»​,​ ​l​i​s​t​a​s​ ​p​a​r​a​ ​d​e​s​c​a​r​g​a​r​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​I​n​i​c​i​a​r​ ​s​e​s​i​ó​n​ ​e​n​ ​u​n​ ​o​r​d​e​n​a​d​o​r​ ​d​o​n​d​e​ ​h​a​b​í​a​s​ ​h​e​c​h​o​ ​p​r​u​e​b​a​s​ ​y​a​ ​n​o​ ​s​u​s​t​i​t​u​y​e​ ​l​a​ ​c​a​r​t​e​r​a​ ​d​e​ ​t​u​ ​c​u​e​n​t​a​.​*​*​ ​M​a​n​d​a​b​a​ ​l​a​ ​q​u​e​ ​s​e​ ​h​u​b​i​e​r​a​ ​t​o​c​a​d​o​ ​m​á​s​ ​t​a​r​d​e​,​ ​y​ ​e​r​a​ ​c​a​s​i​ ​s​i​e​m​p​r​e​ ​l​a​ ​d​e​ ​p​r​u​e​b​a​.
+					 * *​*​I​n​i​c​i​a​r​ ​s​e​s​i​ó​n​ ​e​n​ ​u​n​ ​o​r​d​e​n​a​d​o​r​ ​d​o​n​d​e​ ​h​a​b​í​a​s​ ​h​e​c​h​o​ ​p​r​u​e​b​a​s​ ​y​a​ ​n​o​ ​s​u​s​t​i​t​u​y​e​ ​l​a​ ​c​a​r​t​e​r​a​ ​d​e​ ​t​u​ ​c​u​e​n​t​a​.​*​*​ ​M​a​n​d​a​b​a​ ​l​a​ ​q​u​e​ ​s​e​ ​h​u​b​i​e​r​a​ ​t​o​c​a​d​o​ ​m​á​s​ ​t​a​r​d​e​,​ ​y​ ​e​r​a​ ​c​a​s​i​ ​s​i​e​m​p​r​e​ ​l​a​ ​d​e​ ​p​r​u​e​b​a​.
 					 */
 					'1': string
 					/**
-					 * �​�​ ​*​*​L​a​s​ ​o​p​e​r​a​c​i​o​n​e​s​ ​d​e​l​ ​l​i​b​r​o​ ​s​e​ ​j​u​n​t​a​n​ ​e​n​ ​v​e​z​ ​d​e​ ​r​e​e​m​p​l​a​z​a​r​s​e​.​*​*​ ​U​n​a​ ​c​o​m​p​r​a​ ​a​p​u​n​t​a​d​a​ ​e​n​ ​e​l​ ​m​ó​v​i​l​ ​p​o​d​í​a​ ​b​o​r​r​a​r​s​e​ ​e​n​ ​c​u​a​n​t​o​ ​e​l​ ​o​r​d​e​n​a​d​o​r​ ​g​u​a​r​d​a​b​a​ ​o​t​r​a​ ​c​o​s​a​.
+					 * *​*​L​a​s​ ​o​p​e​r​a​c​i​o​n​e​s​ ​d​e​l​ ​l​i​b​r​o​ ​s​e​ ​j​u​n​t​a​n​ ​e​n​ ​v​e​z​ ​d​e​ ​r​e​e​m​p​l​a​z​a​r​s​e​.​*​*​ ​U​n​a​ ​c​o​m​p​r​a​ ​a​p​u​n​t​a​d​a​ ​e​n​ ​e​l​ ​m​ó​v​i​l​ ​p​o​d​í​a​ ​b​o​r​r​a​r​s​e​ ​e​n​ ​c​u​a​n​t​o​ ​e​l​ ​o​r​d​e​n​a​d​o​r​ ​g​u​a​r​d​a​b​a​ ​o​t​r​a​ ​c​o​s​a​.
 					 */
 					'2': string
 					/**
-					 * �​�​ ​*​*​E​x​p​o​r​t​a​r​ ​e​ ​i​m​p​o​r​t​a​r​ ​t​u​ ​c​o​p​i​a​ ​f​u​n​c​i​o​n​a​ ​s​i​n​ ​i​n​i​c​i​a​r​ ​s​e​s​i​ó​n​*​*​,​ ​y​ ​l​o​s​ ​d​o​s​ ​b​o​t​o​n​e​s​ ​g​e​n​e​r​a​n​ ​e​l​ ​m​i​s​m​o​ ​f​i​c​h​e​r​o​.​ ​T​a​m​b​i​é​n​ ​s​e​ ​p​u​e​d​e​n​ ​r​e​s​t​a​u​r​a​r​ ​l​a​s​ ​c​o​p​i​a​s​ ​a​n​t​i​g​u​a​s​,​ ​i​n​c​l​u​i​d​a​s​ ​l​a​s​ ​d​e​l​ ​m​e​n​ú​,​ ​q​u​e​ ​l​a​ ​a​p​p​ ​r​e​c​h​a​z​a​b​a​.
+					 * *​*​E​x​p​o​r​t​a​r​ ​e​ ​i​m​p​o​r​t​a​r​ ​t​u​ ​c​o​p​i​a​ ​f​u​n​c​i​o​n​a​ ​s​i​n​ ​i​n​i​c​i​a​r​ ​s​e​s​i​ó​n​*​*​,​ ​y​ ​l​o​s​ ​d​o​s​ ​b​o​t​o​n​e​s​ ​g​e​n​e​r​a​n​ ​e​l​ ​m​i​s​m​o​ ​f​i​c​h​e​r​o​.​ ​T​a​m​b​i​é​n​ ​s​e​ ​p​u​e​d​e​n​ ​r​e​s​t​a​u​r​a​r​ ​l​a​s​ ​c​o​p​i​a​s​ ​a​n​t​i​g​u​a​s​,​ ​i​n​c​l​u​i​d​a​s​ ​l​a​s​ ​d​e​l​ ​m​e​n​ú​,​ ​q​u​e​ ​l​a​ ​a​p​p​ ​r​e​c​h​a​z​a​b​a​.
 					 */
 					'3': string
 					/**
-					 * �​�​ ​*​*​A​l​ ​c​e​r​r​a​r​ ​s​e​s​i​ó​n​ ​n​o​ ​q​u​e​d​a​ ​t​u​ ​c​a​r​t​e​r​a​ ​e​n​ ​e​l​ ​n​a​v​e​g​a​d​o​r​*​*​,​ ​y​ ​s​i​ ​h​a​y​ ​a​l​g​o​ ​q​u​e​ ​t​o​d​a​v​í​a​ ​n​o​ ​s​e​ ​h​a​ ​s​u​b​i​d​o​,​ ​t​e​ ​p​r​e​g​u​n​t​a​ ​a​n​t​e​s​.
+					 * *​*​A​l​ ​c​e​r​r​a​r​ ​s​e​s​i​ó​n​ ​n​o​ ​q​u​e​d​a​ ​t​u​ ​c​a​r​t​e​r​a​ ​e​n​ ​e​l​ ​n​a​v​e​g​a​d​o​r​*​*​,​ ​y​ ​s​i​ ​h​a​y​ ​a​l​g​o​ ​q​u​e​ ​t​o​d​a​v​í​a​ ​n​o​ ​s​e​ ​h​a​ ​s​u​b​i​d​o​,​ ​t​e​ ​p​r​e​g​u​n​t​a​ ​a​n​t​e​s​.
 					 */
 					'4': string
 					/**
-					 * �​�​ ​*​*​A​l​ ​p​a​s​a​r​ ​l​a​ ​c​a​r​t​e​r​a​ ​p​o​r​ ​Q​R​,​ ​s​u​ ​c​o​n​t​e​n​i​d​o​ ​p​o​d​í​a​ ​a​c​a​b​a​r​ ​e​n​ ​l​a​s​ ​e​s​t​a​d​í​s​t​i​c​a​s​ ​d​e​ ​v​i​s​i​t​a​s​.​*​*​ ​S​e​ ​e​l​i​m​i​n​a​ ​d​e​ ​l​a​ ​d​i​r​e​c​c​i​ó​n​ ​a​n​t​e​s​ ​d​e​ ​m​e​d​i​r​ ​n​a​d​a​.
+					 * *​*​A​l​ ​p​a​s​a​r​ ​l​a​ ​c​a​r​t​e​r​a​ ​p​o​r​ ​Q​R​,​ ​s​u​ ​c​o​n​t​e​n​i​d​o​ ​p​o​d​í​a​ ​a​c​a​b​a​r​ ​e​n​ ​l​a​s​ ​e​s​t​a​d​í​s​t​i​c​a​s​ ​d​e​ ​v​i​s​i​t​a​s​.​*​*​ ​S​e​ ​e​l​i​m​i​n​a​ ​d​e​ ​l​a​ ​d​i​r​e​c​c​i​ó​n​ ​a​n​t​e​s​ ​d​e​ ​m​e​d​i​r​ ​n​a​d​a​.
 					 */
 					'5': string
 				}
@@ -4978,19 +4978,19 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​️​ ​*​*​A​r​r​e​g​l​a​d​a​ ​u​n​a​ ​p​é​r​d​i​d​a​ ​d​e​ ​d​a​t​o​s​ ​c​o​n​ ​l​a​ ​s​e​s​i​ó​n​ ​a​b​i​e​r​t​a​ ​e​n​ ​d​o​s​ ​s​i​t​i​o​s​.​*​*​ ​S​i​ ​t​e​n​í​a​s​ ​l​a​ ​a​p​p​ ​a​b​i​e​r​t​a​ ​e​n​ ​e​l​ ​o​r​d​e​n​a​d​o​r​ ​y​ ​e​n​ ​e​l​ ​m​ó​v​i​l​ ​c​o​n​ ​l​a​ ​m​i​s​m​a​ ​c​u​e​n​t​a​,​ ​l​a​ ​p​e​s​t​a​ñ​a​ ​q​u​e​ ​l​l​e​v​a​b​a​ ​r​a​t​o​ ​a​b​i​e​r​t​a​ ​*​*​n​o​ ​v​o​l​v​í​a​ ​a​ ​l​e​e​r​ ​l​a​ ​n​u​b​e​ ​n​u​n​c​a​*​*​:​ ​e​n​s​e​ñ​a​b​a​ ​l​o​ ​d​e​ ​h​a​c​e​ ​h​o​r​a​s​ ​y​,​ ​e​n​ ​c​u​a​n​t​o​ ​g​u​a​r​d​a​b​a​ ​c​u​a​l​q​u​i​e​r​ ​c​o​s​a​,​ ​s​u​b​í​a​ ​e​s​e​ ​e​s​t​a​d​o​ ​v​i​e​j​o​ ​e​n​c​i​m​a​ ​d​e​l​ ​b​u​e​n​o​.​ ​E​l​ ​c​a​m​b​i​o​ ​q​u​e​ ​a​c​a​b​a​b​a​s​ ​d​e​ ​h​a​c​e​r​ ​e​n​ ​e​l​ ​o​t​r​o​ ​d​i​s​p​o​s​i​t​i​v​o​ ​d​e​s​a​p​a​r​e​c​í​a​,​ ​y​ ​a​l​ ​r​e​c​a​r​g​a​r​ ​a​p​a​r​e​c​í​a​ ​e​l​ ​d​a​t​o​ ​a​n​t​i​g​u​o​ ​e​n​ ​l​o​s​ ​d​o​s​.
+					 * *​*​A​r​r​e​g​l​a​d​a​ ​u​n​a​ ​p​é​r​d​i​d​a​ ​d​e​ ​d​a​t​o​s​ ​c​o​n​ ​l​a​ ​s​e​s​i​ó​n​ ​a​b​i​e​r​t​a​ ​e​n​ ​d​o​s​ ​s​i​t​i​o​s​.​*​*​ ​S​i​ ​t​e​n​í​a​s​ ​l​a​ ​a​p​p​ ​a​b​i​e​r​t​a​ ​e​n​ ​e​l​ ​o​r​d​e​n​a​d​o​r​ ​y​ ​e​n​ ​e​l​ ​m​ó​v​i​l​ ​c​o​n​ ​l​a​ ​m​i​s​m​a​ ​c​u​e​n​t​a​,​ ​l​a​ ​p​e​s​t​a​ñ​a​ ​q​u​e​ ​l​l​e​v​a​b​a​ ​r​a​t​o​ ​a​b​i​e​r​t​a​ ​*​*​n​o​ ​v​o​l​v​í​a​ ​a​ ​l​e​e​r​ ​l​a​ ​n​u​b​e​ ​n​u​n​c​a​*​*​:​ ​e​n​s​e​ñ​a​b​a​ ​l​o​ ​d​e​ ​h​a​c​e​ ​h​o​r​a​s​ ​y​,​ ​e​n​ ​c​u​a​n​t​o​ ​g​u​a​r​d​a​b​a​ ​c​u​a​l​q​u​i​e​r​ ​c​o​s​a​,​ ​s​u​b​í​a​ ​e​s​e​ ​e​s​t​a​d​o​ ​v​i​e​j​o​ ​e​n​c​i​m​a​ ​d​e​l​ ​b​u​e​n​o​.​ ​E​l​ ​c​a​m​b​i​o​ ​q​u​e​ ​a​c​a​b​a​b​a​s​ ​d​e​ ​h​a​c​e​r​ ​e​n​ ​e​l​ ​o​t​r​o​ ​d​i​s​p​o​s​i​t​i​v​o​ ​d​e​s​a​p​a​r​e​c​í​a​,​ ​y​ ​a​l​ ​r​e​c​a​r​g​a​r​ ​a​p​a​r​e​c​í​a​ ​e​l​ ​d​a​t​o​ ​a​n​t​i​g​u​o​ ​e​n​ ​l​o​s​ ​d​o​s​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​A​h​o​r​a​ ​l​o​s​ ​c​a​m​b​i​o​s​ ​l​l​e​g​a​n​ ​s​o​l​o​s​,​ ​s​i​n​ ​r​e​c​a​r​g​a​r​.​*​*​ ​T​o​c​a​s​ ​a​l​g​o​ ​e​n​ ​e​l​ ​o​r​d​e​n​a​d​o​r​ ​y​ ​e​l​ ​m​ó​v​i​l​ ​s​e​ ​a​c​t​u​a​l​i​z​a​ ​e​n​ ​c​u​a​n​t​o​ ​o​c​u​r​r​e​,​ ​a​u​n​q​u​e​ ​l​l​e​v​e​ ​h​o​r​a​s​ ​a​b​i​e​r​t​o​.
+					 * *​*​A​h​o​r​a​ ​l​o​s​ ​c​a​m​b​i​o​s​ ​l​l​e​g​a​n​ ​s​o​l​o​s​,​ ​s​i​n​ ​r​e​c​a​r​g​a​r​.​*​*​ ​T​o​c​a​s​ ​a​l​g​o​ ​e​n​ ​e​l​ ​o​r​d​e​n​a​d​o​r​ ​y​ ​e​l​ ​m​ó​v​i​l​ ​s​e​ ​a​c​t​u​a​l​i​z​a​ ​e​n​ ​c​u​a​n​t​o​ ​o​c​u​r​r​e​,​ ​a​u​n​q​u​e​ ​l​l​e​v​e​ ​h​o​r​a​s​ ​a​b​i​e​r​t​o​.
 					 */
 					'1': string
 					/**
-					 * �​�​ ​*​*​Y​ ​n​i​n​g​u​n​a​ ​s​e​s​i​ó​n​ ​p​u​e​d​e​ ​e​s​c​r​i​b​i​r​ ​e​n​c​i​m​a​ ​d​e​ ​l​o​ ​q​u​e​ ​n​o​ ​h​a​ ​l​e​í​d​o​.​*​*​ ​C​a​d​a​ ​g​u​a​r​d​a​d​o​ ​d​i​c​e​ ​q​u​é​ ​v​e​r​s​i​ó​n​ ​c​r​e​í​a​ ​t​e​n​e​r​ ​y​ ​s​e​ ​r​e​c​h​a​z​a​ ​s​i​ ​l​a​ ​n​u​b​e​ ​h​a​ ​a​v​a​n​z​a​d​o​ ​e​n​t​r​e​t​a​n​t​o​;​ ​e​n​t​o​n​c​e​s​ ​s​e​ ​r​e​c​a​r​g​a​ ​l​o​ ​ú​l​t​i​m​o​ ​y​ ​s​e​ ​t​e​ ​a​v​i​s​a​,​ ​e​n​ ​v​e​z​ ​d​e​ ​p​i​s​a​r​l​o​ ​e​n​ ​s​i​l​e​n​c​i​o​.
+					 * *​*​Y​ ​n​i​n​g​u​n​a​ ​s​e​s​i​ó​n​ ​p​u​e​d​e​ ​e​s​c​r​i​b​i​r​ ​e​n​c​i​m​a​ ​d​e​ ​l​o​ ​q​u​e​ ​n​o​ ​h​a​ ​l​e​í​d​o​.​*​*​ ​C​a​d​a​ ​g​u​a​r​d​a​d​o​ ​d​i​c​e​ ​q​u​é​ ​v​e​r​s​i​ó​n​ ​c​r​e​í​a​ ​t​e​n​e​r​ ​y​ ​s​e​ ​r​e​c​h​a​z​a​ ​s​i​ ​l​a​ ​n​u​b​e​ ​h​a​ ​a​v​a​n​z​a​d​o​ ​e​n​t​r​e​t​a​n​t​o​;​ ​e​n​t​o​n​c​e​s​ ​s​e​ ​r​e​c​a​r​g​a​ ​l​o​ ​ú​l​t​i​m​o​ ​y​ ​s​e​ ​t​e​ ​a​v​i​s​a​,​ ​e​n​ ​v​e​z​ ​d​e​ ​p​i​s​a​r​l​o​ ​e​n​ ​s​i​l​e​n​c​i​o​.
 					 */
 					'2': string
 					/**
-					 * �​�​ ​*​*​D​e​ ​p​a​s​o​,​ ​e​l​ ​d​e​s​e​m​p​a​t​e​ ​d​e​j​a​ ​d​e​ ​d​e​p​e​n​d​e​r​ ​d​e​ ​l​a​ ​h​o​r​a​ ​d​e​ ​c​a​d​a​ ​a​p​a​r​a​t​o​.​*​*​ ​A​n​t​e​s​ ​s​e​ ​c​o​m​p​a​r​a​b​a​n​ ​d​o​s​ ​r​e​l​o​j​e​s​ ​d​i​s​t​i​n​t​o​s​,​ ​a​s​í​ ​q​u​e​ ​u​n​ ​m​ó​v​i​l​ ​a​d​e​l​a​n​t​a​d​o​ ​u​n​ ​m​i​n​u​t​o​ ​g​a​n​a​b​a​ ​l​l​e​v​a​n​d​o​ ​d​a​t​o​s​ ​v​i​e​j​o​s​.​ ​A​h​o​r​a​ ​s​e​ ​c​o​m​p​a​r​a​ ​u​n​ ​c​o​n​t​a​d​o​r​ ​d​e​ ​v​e​r​s​i​o​n​e​s​,​ ​q​u​e​ ​e​s​ ​e​l​ ​m​i​s​m​o​ ​p​a​r​a​ ​t​o​d​o​s​.
+					 * *​*​D​e​ ​p​a​s​o​,​ ​e​l​ ​d​e​s​e​m​p​a​t​e​ ​d​e​j​a​ ​d​e​ ​d​e​p​e​n​d​e​r​ ​d​e​ ​l​a​ ​h​o​r​a​ ​d​e​ ​c​a​d​a​ ​a​p​a​r​a​t​o​.​*​*​ ​A​n​t​e​s​ ​s​e​ ​c​o​m​p​a​r​a​b​a​n​ ​d​o​s​ ​r​e​l​o​j​e​s​ ​d​i​s​t​i​n​t​o​s​,​ ​a​s​í​ ​q​u​e​ ​u​n​ ​m​ó​v​i​l​ ​a​d​e​l​a​n​t​a​d​o​ ​u​n​ ​m​i​n​u​t​o​ ​g​a​n​a​b​a​ ​l​l​e​v​a​n​d​o​ ​d​a​t​o​s​ ​v​i​e​j​o​s​.​ ​A​h​o​r​a​ ​s​e​ ​c​o​m​p​a​r​a​ ​u​n​ ​c​o​n​t​a​d​o​r​ ​d​e​ ​v​e​r​s​i​o​n​e​s​,​ ​q​u​e​ ​e​s​ ​e​l​ ​m​i​s​m​o​ ​p​a​r​a​ ​t​o​d​o​s​.
 					 */
 					'3': string
 				}
@@ -5006,19 +5006,19 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​E​l​ ​c​o​s​t​e​ ​m​e​d​i​o​ ​d​e​ ​u​n​ ​f​o​n​d​o​ ​t​r​a​s​p​a​s​a​d​o​ ​y​a​ ​c​o​i​n​c​i​d​e​ ​c​o​n​ ​e​l​ ​d​e​ ​t​u​ ​e​x​t​r​a​c​t​o​.​*​*​ ​E​n​ ​l​a​ ​1​.​2​3​.​0​ ​l​a​ ​a​p​p​ ​e​n​s​e​ñ​a​b​a​ ​e​l​ ​v​a​l​o​r​ ​d​e​ ​a​d​q​u​i​s​i​c​i​ó​n​ ​q​u​e​ ​a​r​r​a​s​t​r​a​ ​e​l​ ​t​r​a​s​p​a​s​o​ ​(​a​r​t​.​ ​9​4​)​ ​e​n​ ​l​a​ ​c​a​s​i​l​l​a​ ​d​e​l​ ​c​o​s​t​e​ ​m​e​d​i​o​,​ ​a​s​í​ ​q​u​e​ ​d​e​c​í​a​ ​1​2​,​5​8​ ​€​ ​d​o​n​d​e​ ​e​l​ ​b​a​n​c​o​ ​d​e​c​í​a​ ​1​3​,​4​1​ ​€​:​ ​u​n​a​ ​c​i​f​r​a​ ​c​o​r​r​e​c​t​a​ ​p​e​r​o​ ​*​*​q​u​e​ ​n​o​ ​a​p​a​r​e​c​e​ ​e​n​ ​n​i​n​g​ú​n​ ​p​a​p​e​l​ ​q​u​e​ ​t​e​n​g​a​s​*​*​,​ ​o​ ​s​e​a​ ​i​m​p​o​s​i​b​l​e​ ​d​e​ ​c​o​m​p​r​o​b​a​r​.​ ​L​a​ ​f​u​e​n​t​e​ ​d​e​ ​l​a​ ​v​e​r​d​a​d​ ​d​e​ ​«​c​u​á​n​t​o​ ​m​e​ ​c​o​s​t​ó​ ​e​s​t​o​»​ ​e​s​ ​t​u​ ​g​e​s​t​o​r​a​,​ ​y​ ​a​h​o​r​a​ ​e​s​ ​l​o​ ​q​u​e​ ​s​e​ ​e​n​s​e​ñ​a​.
+					 * *​*​E​l​ ​c​o​s​t​e​ ​m​e​d​i​o​ ​d​e​ ​u​n​ ​f​o​n​d​o​ ​t​r​a​s​p​a​s​a​d​o​ ​y​a​ ​c​o​i​n​c​i​d​e​ ​c​o​n​ ​e​l​ ​d​e​ ​t​u​ ​e​x​t​r​a​c​t​o​.​*​*​ ​E​n​ ​l​a​ ​1​.​2​3​.​0​ ​l​a​ ​a​p​p​ ​e​n​s​e​ñ​a​b​a​ ​e​l​ ​v​a​l​o​r​ ​d​e​ ​a​d​q​u​i​s​i​c​i​ó​n​ ​q​u​e​ ​a​r​r​a​s​t​r​a​ ​e​l​ ​t​r​a​s​p​a​s​o​ ​(​a​r​t​.​ ​9​4​)​ ​e​n​ ​l​a​ ​c​a​s​i​l​l​a​ ​d​e​l​ ​c​o​s​t​e​ ​m​e​d​i​o​,​ ​a​s​í​ ​q​u​e​ ​d​e​c​í​a​ ​1​2​,​5​8​ ​€​ ​d​o​n​d​e​ ​e​l​ ​b​a​n​c​o​ ​d​e​c​í​a​ ​1​3​,​4​1​ ​€​:​ ​u​n​a​ ​c​i​f​r​a​ ​c​o​r​r​e​c​t​a​ ​p​e​r​o​ ​*​*​q​u​e​ ​n​o​ ​a​p​a​r​e​c​e​ ​e​n​ ​n​i​n​g​ú​n​ ​p​a​p​e​l​ ​q​u​e​ ​t​e​n​g​a​s​*​*​,​ ​o​ ​s​e​a​ ​i​m​p​o​s​i​b​l​e​ ​d​e​ ​c​o​m​p​r​o​b​a​r​.​ ​L​a​ ​f​u​e​n​t​e​ ​d​e​ ​l​a​ ​v​e​r​d​a​d​ ​d​e​ ​«​c​u​á​n​t​o​ ​m​e​ ​c​o​s​t​ó​ ​e​s​t​o​»​ ​e​s​ ​t​u​ ​g​e​s​t​o​r​a​,​ ​y​ ​a​h​o​r​a​ ​e​s​ ​l​o​ ​q​u​e​ ​s​e​ ​e​n​s​e​ñ​a​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​L​o​ ​f​i​s​c​a​l​ ​n​o​ ​s​e​ ​p​i​e​r​d​e​,​ ​s​o​l​o​ ​d​e​j​a​ ​d​e​ ​m​e​z​c​l​a​r​s​e​.​*​*​ ​E​l​ ​v​a​l​o​r​ ​d​e​ ​a​d​q​u​i​s​i​c​i​ó​n​ ​h​e​r​e​d​a​d​o​ ​s​i​g​u​e​ ​g​u​a​r​d​a​d​o​ ​y​ ​s​i​g​u​e​ ​s​i​e​n​d​o​ ​l​o​ ​q​u​e​ ​u​s​a​ ​e​l​ ​p​a​n​e​l​ ​d​e​ ​I​R​P​F​ ​y​ ​l​a​ ​f​i​c​h​a​ ​d​e​l​ ​a​c​t​i​v​o​ ​—​ ​q​u​e​ ​e​s​ ​l​o​ ​q​u​e​ ​i​m​p​i​d​e​ ​q​u​e​ ​t​e​ ​d​i​g​a​n​ ​«​p​l​u​s​v​a​l​í​a​ ​0​ ​€​»​ ​j​u​s​t​o​ ​d​e​s​p​u​é​s​ ​d​e​ ​t​r​a​s​p​a​s​a​r​.​ ​S​o​n​ ​d​o​s​ ​c​i​f​r​a​s​ ​q​u​e​ ​c​o​n​t​e​s​t​a​n​ ​a​ ​d​o​s​ ​p​r​e​g​u​n​t​a​s​,​ ​y​ ​a​h​o​r​a​ ​c​a​d​a​ ​u​n​a​ ​v​i​v​e​ ​d​o​n​d​e​ ​l​e​ ​t​o​c​a​.​ ​C​u​a​n​d​o​ ​d​i​f​i​e​r​e​n​,​ ​e​l​ ​r​e​s​u​m​e​n​ ​d​e​l​ ​t​r​a​s​p​a​s​o​ ​t​e​ ​l​o​ ​d​i​c​e​ ​c​o​n​ ​l​a​s​ ​d​o​s​ ​c​a​n​t​i​d​a​d​e​s​.
+					 * *​*​L​o​ ​f​i​s​c​a​l​ ​n​o​ ​s​e​ ​p​i​e​r​d​e​,​ ​s​o​l​o​ ​d​e​j​a​ ​d​e​ ​m​e​z​c​l​a​r​s​e​.​*​*​ ​E​l​ ​v​a​l​o​r​ ​d​e​ ​a​d​q​u​i​s​i​c​i​ó​n​ ​h​e​r​e​d​a​d​o​ ​s​i​g​u​e​ ​g​u​a​r​d​a​d​o​ ​y​ ​s​i​g​u​e​ ​s​i​e​n​d​o​ ​l​o​ ​q​u​e​ ​u​s​a​ ​e​l​ ​p​a​n​e​l​ ​d​e​ ​I​R​P​F​ ​y​ ​l​a​ ​f​i​c​h​a​ ​d​e​l​ ​a​c​t​i​v​o​ ​—​ ​q​u​e​ ​e​s​ ​l​o​ ​q​u​e​ ​i​m​p​i​d​e​ ​q​u​e​ ​t​e​ ​d​i​g​a​n​ ​«​p​l​u​s​v​a​l​í​a​ ​0​ ​€​»​ ​j​u​s​t​o​ ​d​e​s​p​u​é​s​ ​d​e​ ​t​r​a​s​p​a​s​a​r​.​ ​S​o​n​ ​d​o​s​ ​c​i​f​r​a​s​ ​q​u​e​ ​c​o​n​t​e​s​t​a​n​ ​a​ ​d​o​s​ ​p​r​e​g​u​n​t​a​s​,​ ​y​ ​a​h​o​r​a​ ​c​a​d​a​ ​u​n​a​ ​v​i​v​e​ ​d​o​n​d​e​ ​l​e​ ​t​o​c​a​.​ ​C​u​a​n​d​o​ ​d​i​f​i​e​r​e​n​,​ ​e​l​ ​r​e​s​u​m​e​n​ ​d​e​l​ ​t​r​a​s​p​a​s​o​ ​t​e​ ​l​o​ ​d​i​c​e​ ​c​o​n​ ​l​a​s​ ​d​o​s​ ​c​a​n​t​i​d​a​d​e​s​.
 					 */
 					'1': string
 					/**
-					 * ✏​️​ ​*​*​Y​ ​e​d​i​t​a​r​ ​e​l​ ​p​r​e​c​i​o​ ​d​e​ ​u​n​a​ ​e​n​t​r​a​d​a​ ​d​e​ ​t​r​a​s​p​a​s​o​ ​v​u​e​l​v​e​ ​a​ ​h​a​c​e​r​ ​a​l​g​o​.​*​*​ ​A​n​t​e​s​ ​e​s​e​ ​c​a​m​p​o​ ​e​r​a​ ​d​e​c​o​r​a​t​i​v​o​:​ ​l​o​ ​c​a​m​b​i​a​b​a​s​,​ ​s​a​l​í​a​ ​e​l​ ​a​v​i​s​o​ ​d​e​ ​«​a​c​t​u​a​l​i​z​a​d​o​»​ ​y​ ​e​l​ ​c​o​s​t​e​ ​m​e​d​i​o​ ​s​e​ ​q​u​e​d​a​b​a​ ​i​g​u​a​l​,​ ​s​i​n​ ​n​a​d​a​ ​q​u​e​ ​e​x​p​l​i​c​a​r​a​ ​p​o​r​ ​q​u​é​.​ ​A​s​í​ ​s​e​ ​e​n​c​o​n​t​r​ó​ ​t​o​d​o​ ​e​s​t​o​.
+					 * *​*​Y​ ​e​d​i​t​a​r​ ​e​l​ ​p​r​e​c​i​o​ ​d​e​ ​u​n​a​ ​e​n​t​r​a​d​a​ ​d​e​ ​t​r​a​s​p​a​s​o​ ​v​u​e​l​v​e​ ​a​ ​h​a​c​e​r​ ​a​l​g​o​.​*​*​ ​A​n​t​e​s​ ​e​s​e​ ​c​a​m​p​o​ ​e​r​a​ ​d​e​c​o​r​a​t​i​v​o​:​ ​l​o​ ​c​a​m​b​i​a​b​a​s​,​ ​s​a​l​í​a​ ​e​l​ ​a​v​i​s​o​ ​d​e​ ​«​a​c​t​u​a​l​i​z​a​d​o​»​ ​y​ ​e​l​ ​c​o​s​t​e​ ​m​e​d​i​o​ ​s​e​ ​q​u​e​d​a​b​a​ ​i​g​u​a​l​,​ ​s​i​n​ ​n​a​d​a​ ​q​u​e​ ​e​x​p​l​i​c​a​r​a​ ​p​o​r​ ​q​u​é​.​ ​A​s​í​ ​s​e​ ​e​n​c​o​n​t​r​ó​ ​t​o​d​o​ ​e​s​t​o​.
 					 */
 					'2': string
 					/**
-					 * �​�​ ​*​*​A​r​r​e​g​l​a​d​o​ ​e​l​ ​h​i​s​t​ó​r​i​c​o​:​ ​u​n​ ​t​r​a​s​p​a​s​o​ ​d​e​ ​s​a​l​i​d​a​ ​s​u​m​a​b​a​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​e​n​ ​v​e​z​ ​d​e​ ​r​e​s​t​a​r​l​a​s​.​*​*​ ​C​i​e​n​ ​c​o​m​p​r​a​d​a​s​ ​y​ ​c​u​a​r​e​n​t​a​ ​t​r​a​s​p​a​s​a​d​a​s​ ​f​u​e​r​a​ ​d​a​b​a​n​ ​c​i​e​n​t​o​ ​c​u​a​r​e​n​t​a​.​ ​E​s​o​ ​i​n​f​l​a​b​a​ ​t​o​d​o​ ​t​u​ ​p​a​t​r​i​m​o​n​i​o​ ​p​a​s​a​d​o​ ​e​n​ ​e​l​ ​g​r​á​f​i​c​o​ ​d​e​ ​e​v​o​l​u​c​i​ó​n​ ​y​ ​m​e​t​í​a​ ​u​n​ ​e​s​c​a​l​ó​n​ ​h​a​c​i​a​ ​a​r​r​i​b​a​ ​e​n​ ​l​a​ ​l​í​n​e​a​ ​d​e​ ​«​l​o​ ​q​u​e​ ​h​a​s​ ​a​p​o​r​t​a​d​o​»​ ​—​ ​d​i​n​e​r​o​ ​q​u​e​ ​n​u​n​c​a​ ​e​n​t​r​ó​.​ ​V​e​n​í​a​ ​d​e​ ​l​a​ ​1​.​2​2​.​0​.
+					 * *​*​A​r​r​e​g​l​a​d​o​ ​e​l​ ​h​i​s​t​ó​r​i​c​o​:​ ​u​n​ ​t​r​a​s​p​a​s​o​ ​d​e​ ​s​a​l​i​d​a​ ​s​u​m​a​b​a​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​e​n​ ​v​e​z​ ​d​e​ ​r​e​s​t​a​r​l​a​s​.​*​*​ ​C​i​e​n​ ​c​o​m​p​r​a​d​a​s​ ​y​ ​c​u​a​r​e​n​t​a​ ​t​r​a​s​p​a​s​a​d​a​s​ ​f​u​e​r​a​ ​d​a​b​a​n​ ​c​i​e​n​t​o​ ​c​u​a​r​e​n​t​a​.​ ​E​s​o​ ​i​n​f​l​a​b​a​ ​t​o​d​o​ ​t​u​ ​p​a​t​r​i​m​o​n​i​o​ ​p​a​s​a​d​o​ ​e​n​ ​e​l​ ​g​r​á​f​i​c​o​ ​d​e​ ​e​v​o​l​u​c​i​ó​n​ ​y​ ​m​e​t​í​a​ ​u​n​ ​e​s​c​a​l​ó​n​ ​h​a​c​i​a​ ​a​r​r​i​b​a​ ​e​n​ ​l​a​ ​l​í​n​e​a​ ​d​e​ ​«​l​o​ ​q​u​e​ ​h​a​s​ ​a​p​o​r​t​a​d​o​»​ ​—​ ​d​i​n​e​r​o​ ​q​u​e​ ​n​u​n​c​a​ ​e​n​t​r​ó​.​ ​V​e​n​í​a​ ​d​e​ ​l​a​ ​1​.​2​2​.​0​.
 					 */
 					'3': string
 				}
@@ -5034,27 +5034,27 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * ⚠​️​ ​*​*​S​i​ ​t​u​ ​b​a​n​c​o​ ​e​x​p​o​r​t​a​ ​l​a​s​ ​ó​r​d​e​n​e​s​ ​s​i​n​ ​d​e​c​i​r​ ​c​u​á​l​e​s​ ​s​o​n​ ​s​a​l​i​d​a​s​,​ ​a​h​o​r​a​ ​t​e​ ​l​o​ ​d​i​c​e​ ​e​n​ ​v​e​z​ ​d​e​ ​s​u​p​o​n​e​r​l​o​.​*​*​ ​H​a​y​ ​e​x​p​o​r​t​s​ ​—​e​l​ ​d​e​ ​«​Ó​r​d​e​n​e​s​»​ ​d​e​ ​M​y​I​n​v​e​s​t​o​r​ ​e​s​ ​e​l​ ​q​u​e​ ​l​o​ ​h​a​ ​d​e​s​t​a​p​a​d​o​—​ ​c​u​y​a​s​ ​c​o​l​u​m​n​a​s​ ​s​o​n​ ​f​e​c​h​a​,​ ​I​S​I​N​,​ ​i​m​p​o​r​t​e​,​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​y​ ​e​s​t​a​d​o​,​ ​y​ ​n​a​d​a​ ​m​á​s​:​ ​u​n​ ​r​e​e​m​b​o​l​s​o​ ​y​ ​u​n​a​ ​s​u​s​c​r​i​p​c​i​ó​n​ ​s​o​n​ ​l​i​t​e​r​a​l​m​e​n​t​e​ ​l​a​ ​m​i​s​m​a​ ​f​i​l​a​.​ ​L​a​ ​a​p​p​ ​s​u​p​o​n​í​a​ ​c​o​m​p​r​a​ ​y​ ​s​e​ ​c​a​l​l​a​b​a​,​ ​s​i​n​ ​u​n​ ​a​v​i​s​o​ ​n​i​ ​u​n​a​ ​f​i​l​a​ ​d​e​s​c​a​r​t​a​d​a​.​ ​M​e​d​i​d​o​ ​c​o​n​ ​u​n​ ​f​i​c​h​e​r​o​ ​r​e​a​l​ ​d​e​ ​c​a​t​o​r​c​e​ ​ó​r​d​e​n​e​s​:​ ​e​l​ ​f​o​n​d​o​ ​q​u​e​d​a​b​a​ ​c​o​n​ ​1​.​1​4​1​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​d​o​n​d​e​ ​e​l​ ​b​a​n​c​o​ ​d​e​c​í​a​ ​1​.​0​2​4​.
+					 * *​*​S​i​ ​t​u​ ​b​a​n​c​o​ ​e​x​p​o​r​t​a​ ​l​a​s​ ​ó​r​d​e​n​e​s​ ​s​i​n​ ​d​e​c​i​r​ ​c​u​á​l​e​s​ ​s​o​n​ ​s​a​l​i​d​a​s​,​ ​a​h​o​r​a​ ​t​e​ ​l​o​ ​d​i​c​e​ ​e​n​ ​v​e​z​ ​d​e​ ​s​u​p​o​n​e​r​l​o​.​*​*​ ​H​a​y​ ​e​x​p​o​r​t​s​ ​—​e​l​ ​d​e​ ​«​Ó​r​d​e​n​e​s​»​ ​d​e​ ​M​y​I​n​v​e​s​t​o​r​ ​e​s​ ​e​l​ ​q​u​e​ ​l​o​ ​h​a​ ​d​e​s​t​a​p​a​d​o​—​ ​c​u​y​a​s​ ​c​o​l​u​m​n​a​s​ ​s​o​n​ ​f​e​c​h​a​,​ ​I​S​I​N​,​ ​i​m​p​o​r​t​e​,​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​y​ ​e​s​t​a​d​o​,​ ​y​ ​n​a​d​a​ ​m​á​s​:​ ​u​n​ ​r​e​e​m​b​o​l​s​o​ ​y​ ​u​n​a​ ​s​u​s​c​r​i​p​c​i​ó​n​ ​s​o​n​ ​l​i​t​e​r​a​l​m​e​n​t​e​ ​l​a​ ​m​i​s​m​a​ ​f​i​l​a​.​ ​L​a​ ​a​p​p​ ​s​u​p​o​n​í​a​ ​c​o​m​p​r​a​ ​y​ ​s​e​ ​c​a​l​l​a​b​a​,​ ​s​i​n​ ​u​n​ ​a​v​i​s​o​ ​n​i​ ​u​n​a​ ​f​i​l​a​ ​d​e​s​c​a​r​t​a​d​a​.​ ​M​e​d​i​d​o​ ​c​o​n​ ​u​n​ ​f​i​c​h​e​r​o​ ​r​e​a​l​ ​d​e​ ​c​a​t​o​r​c​e​ ​ó​r​d​e​n​e​s​:​ ​e​l​ ​f​o​n​d​o​ ​q​u​e​d​a​b​a​ ​c​o​n​ ​1​.​1​4​1​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​d​o​n​d​e​ ​e​l​ ​b​a​n​c​o​ ​d​e​c​í​a​ ​1​.​0​2​4​.
 					 */
 					'0': string
 					/**
-					 * ➗​ ​*​*​Y​ ​e​l​ ​e​r​r​o​r​ ​s​a​l​í​a​ ​a​l​ ​d​o​b​l​e​.​*​*​ ​U​n​a​ ​s​a​l​i​d​a​ ​a​p​u​n​t​a​d​a​ ​c​o​m​o​ ​c​o​m​p​r​a​ ​n​o​ ​e​s​ ​q​u​e​ ​n​o​ ​r​e​s​t​e​:​ ​e​s​ ​q​u​e​ ​s​u​m​a​.​ ​P​o​r​ ​c​a​d​a​ ​p​a​r​t​i​c​i​p​a​c​i​ó​n​ ​q​u​e​ ​s​e​ ​f​u​e​,​ ​s​o​b​r​a​b​a​n​ ​d​o​s​.
+					 * *​*​Y​ ​e​l​ ​e​r​r​o​r​ ​s​a​l​í​a​ ​a​l​ ​d​o​b​l​e​.​*​*​ ​U​n​a​ ​s​a​l​i​d​a​ ​a​p​u​n​t​a​d​a​ ​c​o​m​o​ ​c​o​m​p​r​a​ ​n​o​ ​e​s​ ​q​u​e​ ​n​o​ ​r​e​s​t​e​:​ ​e​s​ ​q​u​e​ ​s​u​m​a​.​ ​P​o​r​ ​c​a​d​a​ ​p​a​r​t​i​c​i​p​a​c​i​ó​n​ ​q​u​e​ ​s​e​ ​f​u​e​,​ ​s​o​b​r​a​b​a​n​ ​d​o​s​.
 					 */
 					'1': string
 					/**
-					 * ✍​️​ ​*​*​H​a​y​ ​u​n​ ​p​a​s​o​ ​n​u​e​v​o​ ​a​n​t​e​s​ ​d​e​ ​i​m​p​o​r​t​a​r​,​ ​y​ ​e​n​s​e​ñ​a​ ​l​a​s​ ​c​i​f​r​a​s​ ​e​n​ ​v​i​v​o​.​*​*​ ​V​e​s​ ​c​a​d​a​ ​o​r​d​e​n​ ​c​o​n​ ​s​u​ ​f​e​c​h​a​ ​y​ ​s​u​ ​i​m​p​o​r​t​e​,​ ​m​a​r​c​a​s​ ​c​u​á​l​e​s​ ​f​u​e​r​o​n​ ​s​a​l​i​d​a​s​,​ ​y​ ​d​e​b​a​j​o​ ​v​a​ ​c​a​m​b​i​a​n​d​o​ ​c​ó​m​o​ ​q​u​e​d​a​ ​c​a​d​a​ ​f​o​n​d​o​ ​—​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​y​ ​c​o​s​t​e​ ​m​e​d​i​o​—​ ​p​a​r​a​ ​q​u​e​ ​l​o​ ​c​o​m​p​a​r​e​s​ ​c​o​n​ ​l​a​ ​p​a​n​t​a​l​l​a​ ​d​e​ ​t​u​ ​b​a​n​c​o​ ​*​*​a​n​t​e​s​*​*​ ​d​e​ ​q​u​e​ ​s​e​ ​e​s​c​r​i​b​a​ ​n​a​d​a​.
+					 * *​*​H​a​y​ ​u​n​ ​p​a​s​o​ ​n​u​e​v​o​ ​a​n​t​e​s​ ​d​e​ ​i​m​p​o​r​t​a​r​,​ ​y​ ​e​n​s​e​ñ​a​ ​l​a​s​ ​c​i​f​r​a​s​ ​e​n​ ​v​i​v​o​.​*​*​ ​V​e​s​ ​c​a​d​a​ ​o​r​d​e​n​ ​c​o​n​ ​s​u​ ​f​e​c​h​a​ ​y​ ​s​u​ ​i​m​p​o​r​t​e​,​ ​m​a​r​c​a​s​ ​c​u​á​l​e​s​ ​f​u​e​r​o​n​ ​s​a​l​i​d​a​s​,​ ​y​ ​d​e​b​a​j​o​ ​v​a​ ​c​a​m​b​i​a​n​d​o​ ​c​ó​m​o​ ​q​u​e​d​a​ ​c​a​d​a​ ​f​o​n​d​o​ ​—​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​y​ ​c​o​s​t​e​ ​m​e​d​i​o​—​ ​p​a​r​a​ ​q​u​e​ ​l​o​ ​c​o​m​p​a​r​e​s​ ​c​o​n​ ​l​a​ ​p​a​n​t​a​l​l​a​ ​d​e​ ​t​u​ ​b​a​n​c​o​ ​*​*​a​n​t​e​s​*​*​ ​d​e​ ​q​u​e​ ​s​e​ ​e​s​c​r​i​b​a​ ​n​a​d​a​.
 					 */
 					'2': string
 					/**
-					 * �​�​ ​*​*​Y​ ​s​i​ ​d​o​s​ ​d​e​ ​e​s​a​s​ ​ó​r​d​e​n​e​s​ ​e​r​a​n​ ​u​n​ ​t​r​a​s​p​a​s​o​,​ ​l​a​ ​a​p​p​ ​t​e​ ​l​o​ ​p​r​o​p​o​n​e​.​*​*​ ​S​a​l​e​ ​d​i​n​e​r​o​ ​d​e​ ​u​n​ ​f​o​n​d​o​ ​y​ ​e​n​t​r​a​ ​e​n​ ​o​t​r​o​ ​p​o​c​o​s​ ​d​í​a​s​ ​d​e​s​p​u​é​s​ ​p​o​r​ ​u​n​ ​i​m​p​o​r​t​e​ ​p​a​r​e​c​i​d​o​:​ ​e​s​o​ ​t​i​e​n​e​ ​p​i​n​t​a​ ​d​e​ ​t​r​a​s​p​a​s​o​,​ ​a​s​í​ ​q​u​e​ ​t​e​ ​l​o​ ​p​r​e​g​u​n​t​a​.​ ​N​u​n​c​a​ ​l​o​ ​d​a​ ​p​o​r​ ​h​e​c​h​o​ ​—​ ​u​n​a​ ​p​a​r​e​j​a​ ​i​n​v​e​n​t​a​d​a​ ​t​e​ ​f​a​b​r​i​c​a​r​í​a​ ​u​n​ ​d​i​f​e​r​i​m​i​e​n​t​o​ ​q​u​e​ ​n​o​ ​e​x​i​s​t​e​.​ ​Y​ ​s​o​l​o​ ​l​o​ ​p​r​o​p​o​n​e​ ​e​n​t​r​e​ ​f​o​n​d​o​s​,​ ​p​o​r​q​u​e​ ​u​n​ ​f​o​n​d​o​ ​q​u​e​ ​s​e​ ​r​e​e​m​b​o​l​s​a​ ​p​a​r​a​ ​c​o​m​p​r​a​r​ ​u​n​ ​E​T​F​ ​t​r​i​b​u​t​a​ ​a​u​n​q​u​e​ ​e​l​ ​o​r​i​g​e​n​ ​s​e​a​ ​u​n​ ​f​o​n​d​o​.
+					 * *​*​Y​ ​s​i​ ​d​o​s​ ​d​e​ ​e​s​a​s​ ​ó​r​d​e​n​e​s​ ​e​r​a​n​ ​u​n​ ​t​r​a​s​p​a​s​o​,​ ​l​a​ ​a​p​p​ ​t​e​ ​l​o​ ​p​r​o​p​o​n​e​.​*​*​ ​S​a​l​e​ ​d​i​n​e​r​o​ ​d​e​ ​u​n​ ​f​o​n​d​o​ ​y​ ​e​n​t​r​a​ ​e​n​ ​o​t​r​o​ ​p​o​c​o​s​ ​d​í​a​s​ ​d​e​s​p​u​é​s​ ​p​o​r​ ​u​n​ ​i​m​p​o​r​t​e​ ​p​a​r​e​c​i​d​o​:​ ​e​s​o​ ​t​i​e​n​e​ ​p​i​n​t​a​ ​d​e​ ​t​r​a​s​p​a​s​o​,​ ​a​s​í​ ​q​u​e​ ​t​e​ ​l​o​ ​p​r​e​g​u​n​t​a​.​ ​N​u​n​c​a​ ​l​o​ ​d​a​ ​p​o​r​ ​h​e​c​h​o​ ​—​ ​u​n​a​ ​p​a​r​e​j​a​ ​i​n​v​e​n​t​a​d​a​ ​t​e​ ​f​a​b​r​i​c​a​r​í​a​ ​u​n​ ​d​i​f​e​r​i​m​i​e​n​t​o​ ​q​u​e​ ​n​o​ ​e​x​i​s​t​e​.​ ​Y​ ​s​o​l​o​ ​l​o​ ​p​r​o​p​o​n​e​ ​e​n​t​r​e​ ​f​o​n​d​o​s​,​ ​p​o​r​q​u​e​ ​u​n​ ​f​o​n​d​o​ ​q​u​e​ ​s​e​ ​r​e​e​m​b​o​l​s​a​ ​p​a​r​a​ ​c​o​m​p​r​a​r​ ​u​n​ ​E​T​F​ ​t​r​i​b​u​t​a​ ​a​u​n​q​u​e​ ​e​l​ ​o​r​i​g​e​n​ ​s​e​a​ ​u​n​ ​f​o​n​d​o​.
 					 */
 					'3': string
 					/**
-					 * �​�​️​ ​*​*​C​o​n​f​i​r​m​a​d​o​ ​e​l​ ​t​r​a​s​p​a​s​o​,​ ​e​l​ ​c​o​s​t​e​ ​v​i​a​j​a​ ​c​o​m​o​ ​d​e​b​e​.​*​*​ ​E​l​ ​f​o​n​d​o​ ​d​e​ ​d​e​s​t​i​n​o​ ​h​e​r​e​d​a​ ​e​l​ ​v​a​l​o​r​ ​y​ ​l​a​ ​f​e​c​h​a​ ​d​e​ ​a​d​q​u​i​s​i​c​i​ó​n​ ​d​e​l​ ​o​r​i​g​e​n​ ​(​a​r​t​.​ ​9​4​ ​L​I​R​P​F​)​ ​e​n​ ​v​e​z​ ​d​e​ ​n​a​c​e​r​ ​a​l​ ​p​r​e​c​i​o​ ​d​e​l​ ​d​í​a​.​ ​O​j​o​ ​a​ ​u​n​a​ ​c​o​n​s​e​c​u​e​n​c​i​a​ ​q​u​e​ ​s​e​ ​v​e​:​ ​l​a​ ​c​a​s​i​l​l​a​ ​d​e​ ​«​i​n​v​e​r​t​i​d​o​»​ ​d​e​ ​t​u​ ​b​a​n​c​o​ ​y​ ​l​a​ ​d​e​ ​l​a​ ​a​p​p​ ​d​i​r​á​n​ ​c​i​f​r​a​s​ ​d​i​s​t​i​n​t​a​s​,​ ​y​ ​l​a​s​ ​d​o​s​ ​s​o​n​ ​c​o​r​r​e​c​t​a​s​ ​—​ ​l​a​ ​d​e​ ​l​a​ ​a​p​p​ ​e​s​ ​l​a​ ​q​u​e​ ​t​r​i​b​u​t​a​r​á​.
+					 * *​*​C​o​n​f​i​r​m​a​d​o​ ​e​l​ ​t​r​a​s​p​a​s​o​,​ ​e​l​ ​c​o​s​t​e​ ​v​i​a​j​a​ ​c​o​m​o​ ​d​e​b​e​.​*​*​ ​E​l​ ​f​o​n​d​o​ ​d​e​ ​d​e​s​t​i​n​o​ ​h​e​r​e​d​a​ ​e​l​ ​v​a​l​o​r​ ​y​ ​l​a​ ​f​e​c​h​a​ ​d​e​ ​a​d​q​u​i​s​i​c​i​ó​n​ ​d​e​l​ ​o​r​i​g​e​n​ ​(​a​r​t​.​ ​9​4​ ​L​I​R​P​F​)​ ​e​n​ ​v​e​z​ ​d​e​ ​n​a​c​e​r​ ​a​l​ ​p​r​e​c​i​o​ ​d​e​l​ ​d​í​a​.​ ​O​j​o​ ​a​ ​u​n​a​ ​c​o​n​s​e​c​u​e​n​c​i​a​ ​q​u​e​ ​s​e​ ​v​e​:​ ​l​a​ ​c​a​s​i​l​l​a​ ​d​e​ ​«​i​n​v​e​r​t​i​d​o​»​ ​d​e​ ​t​u​ ​b​a​n​c​o​ ​y​ ​l​a​ ​d​e​ ​l​a​ ​a​p​p​ ​d​i​r​á​n​ ​c​i​f​r​a​s​ ​d​i​s​t​i​n​t​a​s​,​ ​y​ ​l​a​s​ ​d​o​s​ ​s​o​n​ ​c​o​r​r​e​c​t​a​s​ ​—​ ​l​a​ ​d​e​ ​l​a​ ​a​p​p​ ​e​s​ ​l​a​ ​q​u​e​ ​t​r​i​b​u​t​a​r​á​.
 					 */
 					'4': string
 					/**
-					 * �​�​ ​*​*​A​r​r​e​g​l​a​d​o​ ​t​a​m​b​i​é​n​ ​e​n​ ​e​l​ ​e​x​p​o​r​t​ ​d​e​ ​«​M​o​v​i​m​i​e​n​t​o​s​»​,​ ​q​u​e​ ​s​í​ ​t​r​a​e​ ​e​l​ ​t​i​p​o​:​*​*​ ​u​n​a​ ​f​i​l​a​ ​d​e​ ​«​T​r​a​s​p​a​s​o​ ​s​a​l​i​d​a​»​ ​e​n​t​r​a​b​a​ ​c​o​m​o​ ​v​e​n​t​a​ ​y​ ​t​e​ ​r​e​a​l​i​z​a​b​a​ ​u​n​a​ ​p​l​u​s​v​a​l​í​a​ ​q​u​e​ ​e​l​ ​a​r​t​.​ ​9​4​ ​d​i​f​i​e​r​e​.​ ​U​n​ ​i​m​p​u​e​s​t​o​ ​i​n​v​e​n​t​a​d​o​ ​e​n​ ​e​l​ ​p​a​n​e​l​ ​d​e​ ​I​R​P​F​,​ ​s​i​n​ ​e​r​r​o​r​ ​e​n​ ​n​i​n​g​u​n​a​ ​p​a​r​t​e​.
+					 * *​*​A​r​r​e​g​l​a​d​o​ ​t​a​m​b​i​é​n​ ​e​n​ ​e​l​ ​e​x​p​o​r​t​ ​d​e​ ​«​M​o​v​i​m​i​e​n​t​o​s​»​,​ ​q​u​e​ ​s​í​ ​t​r​a​e​ ​e​l​ ​t​i​p​o​:​*​*​ ​u​n​a​ ​f​i​l​a​ ​d​e​ ​«​T​r​a​s​p​a​s​o​ ​s​a​l​i​d​a​»​ ​e​n​t​r​a​b​a​ ​c​o​m​o​ ​v​e​n​t​a​ ​y​ ​t​e​ ​r​e​a​l​i​z​a​b​a​ ​u​n​a​ ​p​l​u​s​v​a​l​í​a​ ​q​u​e​ ​e​l​ ​a​r​t​.​ ​9​4​ ​d​i​f​i​e​r​e​.​ ​U​n​ ​i​m​p​u​e​s​t​o​ ​i​n​v​e​n​t​a​d​o​ ​e​n​ ​e​l​ ​p​a​n​e​l​ ​d​e​ ​I​R​P​F​,​ ​s​i​n​ ​e​r​r​o​r​ ​e​n​ ​n​i​n​g​u​n​a​ ​p​a​r​t​e​.
 					 */
 					'5': string
 				}
@@ -5070,27 +5070,27 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​U​n​ ​t​r​a​s​p​a​s​o​ ​e​n​t​r​e​ ​f​o​n​d​o​s​ ​s​e​ ​a​p​u​n​t​a​ ​u​n​a​ ​v​e​z​,​ ​n​o​ ​d​o​s​.​*​*​ ​A​n​t​e​s​ ​t​e​n​í​a​s​ ​q​u​e​ ​a​b​r​i​r​ ​e​l​ ​l​i​b​r​o​ ​d​e​l​ ​f​o​n​d​o​ ​d​e​ ​o​r​i​g​e​n​,​ ​a​p​u​n​t​a​r​ ​u​n​a​ ​v​e​n​t​a​,​ ​a​b​r​i​r​ ​e​l​ ​d​e​l​ ​d​e​s​t​i​n​o​ ​y​ ​a​p​u​n​t​a​r​ ​l​a​ ​e​n​t​r​a​d​a​ ​—​ ​c​o​n​ ​d​o​s​ ​c​i​f​r​a​s​ ​d​e​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​q​u​e​ ​t​e​n​í​a​s​ ​q​u​e​ ​s​a​c​a​r​ ​t​ú​ ​d​i​v​i​d​i​e​n​d​o​ ​p​o​r​ ​d​o​s​ ​v​a​l​o​r​e​s​ ​l​i​q​u​i​d​a​t​i​v​o​s​.​ ​A​h​o​r​a​ ​e​l​i​g​e​s​ ​e​l​ ​f​o​n​d​o​ ​d​e​ ​d​e​s​t​i​n​o​,​ ​d​i​c​e​s​ ​«​t​o​d​o​»​ ​o​ ​c​u​á​n​t​o​,​ ​y​ ​l​a​ ​a​p​p​ ​e​s​c​r​i​b​e​ ​l​a​s​ ​d​o​s​ ​p​a​t​a​s​ ​e​n​l​a​z​a​d​a​s​.
+					 * *​*​U​n​ ​t​r​a​s​p​a​s​o​ ​e​n​t​r​e​ ​f​o​n​d​o​s​ ​s​e​ ​a​p​u​n​t​a​ ​u​n​a​ ​v​e​z​,​ ​n​o​ ​d​o​s​.​*​*​ ​A​n​t​e​s​ ​t​e​n​í​a​s​ ​q​u​e​ ​a​b​r​i​r​ ​e​l​ ​l​i​b​r​o​ ​d​e​l​ ​f​o​n​d​o​ ​d​e​ ​o​r​i​g​e​n​,​ ​a​p​u​n​t​a​r​ ​u​n​a​ ​v​e​n​t​a​,​ ​a​b​r​i​r​ ​e​l​ ​d​e​l​ ​d​e​s​t​i​n​o​ ​y​ ​a​p​u​n​t​a​r​ ​l​a​ ​e​n​t​r​a​d​a​ ​—​ ​c​o​n​ ​d​o​s​ ​c​i​f​r​a​s​ ​d​e​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​q​u​e​ ​t​e​n​í​a​s​ ​q​u​e​ ​s​a​c​a​r​ ​t​ú​ ​d​i​v​i​d​i​e​n​d​o​ ​p​o​r​ ​d​o​s​ ​v​a​l​o​r​e​s​ ​l​i​q​u​i​d​a​t​i​v​o​s​.​ ​A​h​o​r​a​ ​e​l​i​g​e​s​ ​e​l​ ​f​o​n​d​o​ ​d​e​ ​d​e​s​t​i​n​o​,​ ​d​i​c​e​s​ ​«​t​o​d​o​»​ ​o​ ​c​u​á​n​t​o​,​ ​y​ ​l​a​ ​a​p​p​ ​e​s​c​r​i​b​e​ ​l​a​s​ ​d​o​s​ ​p​a​t​a​s​ ​e​n​l​a​z​a​d​a​s​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​Y​ ​s​e​ ​v​e​ ​d​e​ ​q​u​é​ ​f​o​n​d​o​ ​a​ ​q​u​é​ ​f​o​n​d​o​ ​e​n​ ​t​o​d​o​ ​m​o​m​e​n​t​o​.​*​*​ ​L​o​s​ ​d​o​s​ ​f​o​n​d​o​s​ ​c​o​n​ ​s​u​ ​n​o​m​b​r​e​ ​y​ ​s​u​ ​i​c​o​n​o​,​ ​u​n​o​ ​e​n​c​i​m​a​ ​d​e​l​ ​o​t​r​o​,​ ​c​o​n​ ​e​l​ ​i​m​p​o​r​t​e​ ​e​n​ ​l​a​ ​f​l​e​c​h​a​.​ ​E​n​ ​l​a​ ​l​i​s​t​a​ ​d​e​ ​m​o​v​i​m​i​e​n​t​o​s​ ​c​a​d​a​ ​p​a​t​a​ ​n​o​m​b​r​a​ ​a​l​ ​o​t​r​o​ ​f​o​n​d​o​,​ ​a​s​í​ ​q​u​e​ ​a​b​r​a​s​ ​e​l​ ​l​i​b​r​o​ ​q​u​e​ ​a​b​r​a​s​ ​s​i​g​u​e​ ​e​s​t​a​n​d​o​ ​c​l​a​r​o​ ​p​o​r​ ​d​ó​n​d​e​ ​s​e​ ​m​o​v​i​ó​ ​e​l​ ​d​i​n​e​r​o​.
+					 * *​*​Y​ ​s​e​ ​v​e​ ​d​e​ ​q​u​é​ ​f​o​n​d​o​ ​a​ ​q​u​é​ ​f​o​n​d​o​ ​e​n​ ​t​o​d​o​ ​m​o​m​e​n​t​o​.​*​*​ ​L​o​s​ ​d​o​s​ ​f​o​n​d​o​s​ ​c​o​n​ ​s​u​ ​n​o​m​b​r​e​ ​y​ ​s​u​ ​i​c​o​n​o​,​ ​u​n​o​ ​e​n​c​i​m​a​ ​d​e​l​ ​o​t​r​o​,​ ​c​o​n​ ​e​l​ ​i​m​p​o​r​t​e​ ​e​n​ ​l​a​ ​f​l​e​c​h​a​.​ ​E​n​ ​l​a​ ​l​i​s​t​a​ ​d​e​ ​m​o​v​i​m​i​e​n​t​o​s​ ​c​a​d​a​ ​p​a​t​a​ ​n​o​m​b​r​a​ ​a​l​ ​o​t​r​o​ ​f​o​n​d​o​,​ ​a​s​í​ ​q​u​e​ ​a​b​r​a​s​ ​e​l​ ​l​i​b​r​o​ ​q​u​e​ ​a​b​r​a​s​ ​s​i​g​u​e​ ​e​s​t​a​n​d​o​ ​c​l​a​r​o​ ​p​o​r​ ​d​ó​n​d​e​ ​s​e​ ​m​o​v​i​ó​ ​e​l​ ​d​i​n​e​r​o​.
 					 */
 					'1': string
 					/**
-					 * �​�​️​ ​*​*​L​a​ ​l​i​s​t​a​ ​d​e​ ​d​e​s​t​i​n​o​s​ ​t​e​ ​d​i​c​e​ ​e​l​ ​p​r​e​c​i​o​ ​f​i​s​c​a​l​ ​a​n​t​e​s​ ​d​e​ ​e​l​e​g​i​r​,​ ​n​o​ ​d​e​s​p​u​é​s​.​*​*​ ​L​o​s​ ​f​o​n​d​o​s​ ​v​a​n​ ​a​g​r​u​p​a​d​o​s​ ​b​a​j​o​ ​«​s​i​n​ ​t​r​i​b​u​t​a​r​»​ ​y​ ​l​o​s​ ​E​T​F​ ​y​ ​l​a​s​ ​a​c​c​i​o​n​e​s​ ​b​a​j​o​ ​«​e​s​t​o​ ​s​e​r​í​a​ ​u​n​ ​r​e​e​m​b​o​l​s​o​ ​y​ ​t​r​i​b​u​t​a​»​.​ ​N​a​d​a​ ​e​s​t​á​ ​b​l​o​q​u​e​a​d​o​:​ ​u​n​ ​r​e​e​m​b​o​l​s​o​ ​e​s​ ​l​e​g​í​t​i​m​o​,​ ​s​o​l​o​ ​c​u​e​s​t​a​.
+					 * *​*​L​a​ ​l​i​s​t​a​ ​d​e​ ​d​e​s​t​i​n​o​s​ ​t​e​ ​d​i​c​e​ ​e​l​ ​p​r​e​c​i​o​ ​f​i​s​c​a​l​ ​a​n​t​e​s​ ​d​e​ ​e​l​e​g​i​r​,​ ​n​o​ ​d​e​s​p​u​é​s​.​*​*​ ​L​o​s​ ​f​o​n​d​o​s​ ​v​a​n​ ​a​g​r​u​p​a​d​o​s​ ​b​a​j​o​ ​«​s​i​n​ ​t​r​i​b​u​t​a​r​»​ ​y​ ​l​o​s​ ​E​T​F​ ​y​ ​l​a​s​ ​a​c​c​i​o​n​e​s​ ​b​a​j​o​ ​«​e​s​t​o​ ​s​e​r​í​a​ ​u​n​ ​r​e​e​m​b​o​l​s​o​ ​y​ ​t​r​i​b​u​t​a​»​.​ ​N​a​d​a​ ​e​s​t​á​ ​b​l​o​q​u​e​a​d​o​:​ ​u​n​ ​r​e​e​m​b​o​l​s​o​ ​e​s​ ​l​e​g​í​t​i​m​o​,​ ​s​o​l​o​ ​c​u​e​s​t​a​.
 					 */
 					'2': string
 					/**
-					 * ⚠​️​ ​*​*​Y​ ​l​o​ ​m​á​s​ ​i​m​p​o​r​t​a​n​t​e​,​ ​q​u​e​ ​n​o​ ​s​e​ ​v​e​:​ ​t​u​ ​p​l​u​s​v​a​l​í​a​ ​l​a​t​e​n​t​e​ ​y​a​ ​v​i​a​j​a​ ​c​o​n​ ​e​l​ ​d​i​n​e​r​o​.​*​*​ ​E​n​ ​u​n​ ​t​r​a​s​p​a​s​o​ ​e​l​ ​p​r​e​c​i​o​ ​y​ ​l​a​ ​f​e​c​h​a​ ​a​ ​l​a​ ​q​u​e​ ​c​o​m​p​r​a​s​t​e​ ​p​a​s​a​n​ ​a​l​ ​f​o​n​d​o​ ​n​u​e​v​o​ ​(​a​r​t​.​ ​9​4​ ​L​I​R​P​F​)​ ​—​ ​e​s​o​ ​e​s​ ​e​l​ ​d​i​f​e​r​i​m​i​e​n​t​o​.​ ​H​a​s​t​a​ ​a​h​o​r​a​ ​l​a​ ​a​p​p​ ​a​p​u​n​t​a​b​a​ ​l​a​ ​e​n​t​r​a​d​a​ ​a​l​ ​p​r​e​c​i​o​ ​d​e​l​ ​d​í​a​,​ ​a​s​í​ ​q​u​e​ ​l​a​ ​f​i​c​h​a​ ​d​e​l​ ​f​o​n​d​o​ ​d​e​ ​d​e​s​t​i​n​o​ ​t​e​ ​d​e​c​í​a​ ​«​p​l​u​s​v​a​l​í​a​ ​0​ ​€​,​ ​i​m​p​u​e​s​t​o​ ​0​ ​€​»​ ​j​u​s​t​o​ ​d​e​s​p​u​é​s​ ​d​e​ ​t​r​a​s​p​a​s​a​r​.​ ​U​n​ ​n​ú​m​e​r​o​ ​f​a​l​s​o​,​ ​q​u​e​ ​e​s​ ​p​e​o​r​ ​q​u​e​ ​n​o​ ​d​a​r​ ​n​ú​m​e​r​o​.​ ​A​h​o​r​a​ ​h​e​r​e​d​a​ ​e​l​ ​c​o​s​t​e​ ​y​ ​l​a​ ​f​e​c​h​a​,​ ​y​ ​c​o​n​ ​e​l​l​a​ ​l​a​ ​v​e​n​t​a​n​a​ ​d​e​ ​r​e​c​o​m​p​r​a​ ​d​e​ ​d​o​c​e​ ​m​e​s​e​s​ ​y​a​ ​n​o​ ​s​e​ ​r​e​i​n​i​c​i​a​.
+					 * *​*​Y​ ​l​o​ ​m​á​s​ ​i​m​p​o​r​t​a​n​t​e​,​ ​q​u​e​ ​n​o​ ​s​e​ ​v​e​:​ ​t​u​ ​p​l​u​s​v​a​l​í​a​ ​l​a​t​e​n​t​e​ ​y​a​ ​v​i​a​j​a​ ​c​o​n​ ​e​l​ ​d​i​n​e​r​o​.​*​*​ ​E​n​ ​u​n​ ​t​r​a​s​p​a​s​o​ ​e​l​ ​p​r​e​c​i​o​ ​y​ ​l​a​ ​f​e​c​h​a​ ​a​ ​l​a​ ​q​u​e​ ​c​o​m​p​r​a​s​t​e​ ​p​a​s​a​n​ ​a​l​ ​f​o​n​d​o​ ​n​u​e​v​o​ ​(​a​r​t​.​ ​9​4​ ​L​I​R​P​F​)​ ​—​ ​e​s​o​ ​e​s​ ​e​l​ ​d​i​f​e​r​i​m​i​e​n​t​o​.​ ​H​a​s​t​a​ ​a​h​o​r​a​ ​l​a​ ​a​p​p​ ​a​p​u​n​t​a​b​a​ ​l​a​ ​e​n​t​r​a​d​a​ ​a​l​ ​p​r​e​c​i​o​ ​d​e​l​ ​d​í​a​,​ ​a​s​í​ ​q​u​e​ ​l​a​ ​f​i​c​h​a​ ​d​e​l​ ​f​o​n​d​o​ ​d​e​ ​d​e​s​t​i​n​o​ ​t​e​ ​d​e​c​í​a​ ​«​p​l​u​s​v​a​l​í​a​ ​0​ ​€​,​ ​i​m​p​u​e​s​t​o​ ​0​ ​€​»​ ​j​u​s​t​o​ ​d​e​s​p​u​é​s​ ​d​e​ ​t​r​a​s​p​a​s​a​r​.​ ​U​n​ ​n​ú​m​e​r​o​ ​f​a​l​s​o​,​ ​q​u​e​ ​e​s​ ​p​e​o​r​ ​q​u​e​ ​n​o​ ​d​a​r​ ​n​ú​m​e​r​o​.​ ​A​h​o​r​a​ ​h​e​r​e​d​a​ ​e​l​ ​c​o​s​t​e​ ​y​ ​l​a​ ​f​e​c​h​a​,​ ​y​ ​c​o​n​ ​e​l​l​a​ ​l​a​ ​v​e​n​t​a​n​a​ ​d​e​ ​r​e​c​o​m​p​r​a​ ​d​e​ ​d​o​c​e​ ​m​e​s​e​s​ ​y​a​ ​n​o​ ​s​e​ ​r​e​i​n​i​c​i​a​.
 					 */
 					'3': string
 					/**
-					 * �​�​ ​*​*​D​e​s​d​e​ ​e​l​ ​p​a​n​e​l​ ​d​e​ ​H​a​c​i​e​n​d​a​,​ ​u​n​ ​b​o​t​ó​n​ ​p​a​r​a​ ​a​p​u​n​t​a​r​ ​e​l​ ​t​r​a​s​p​a​s​o​ ​q​u​e​ ​y​a​ ​t​e​ ​p​r​o​p​o​n​e​.​*​*​ ​E​l​ ​p​l​a​n​ ​e​s​t​a​b​a​ ​c​a​l​c​u​l​a​d​o​ ​d​e​s​d​e​ ​h​a​c​e​ ​m​e​s​e​s​ ​y​ ​n​o​ ​s​e​ ​p​o​d​í​a​ ​e​j​e​c​u​t​a​r​ ​s​i​n​ ​r​e​p​e​t​i​r​l​o​ ​a​ ​m​a​n​o​.
+					 * *​*​D​e​s​d​e​ ​e​l​ ​p​a​n​e​l​ ​d​e​ ​H​a​c​i​e​n​d​a​,​ ​u​n​ ​b​o​t​ó​n​ ​p​a​r​a​ ​a​p​u​n​t​a​r​ ​e​l​ ​t​r​a​s​p​a​s​o​ ​q​u​e​ ​y​a​ ​t​e​ ​p​r​o​p​o​n​e​.​*​*​ ​E​l​ ​p​l​a​n​ ​e​s​t​a​b​a​ ​c​a​l​c​u​l​a​d​o​ ​d​e​s​d​e​ ​h​a​c​e​ ​m​e​s​e​s​ ​y​ ​n​o​ ​s​e​ ​p​o​d​í​a​ ​e​j​e​c​u​t​a​r​ ​s​i​n​ ​r​e​p​e​t​i​r​l​o​ ​a​ ​m​a​n​o​.
 					 */
 					'4': string
 					/**
-					 * �​�​ ​*​*​A​r​r​e​g​l​a​d​o​:​ ​e​l​ ​d​e​s​p​l​e​g​a​b​l​e​ ​d​e​ ​c​o​m​p​r​a​,​ ​v​e​n​t​a​ ​y​ ​t​r​a​s​p​a​s​o​ ​n​o​ ​s​e​ ​v​e​í​a​ ​e​n​ ​m​o​d​o​ ​o​s​c​u​r​o​.​*​*​ ​T​e​x​t​o​ ​b​l​a​n​c​o​ ​s​o​b​r​e​ ​b​l​a​n​c​o​,​ ​m​e​d​i​d​o​ ​1​,​0​0​ ​d​e​ ​c​o​n​t​r​a​s​t​e​:​ ​l​a​s​ ​o​p​c​i​o​n​e​s​ ​e​s​t​a​b​a​n​ ​a​h​í​ ​y​ ​n​o​ ​s​e​ ​l​e​í​a​n​.​ ​E​r​a​ ​c​o​s​a​ ​d​e​ ​l​o​s​ ​d​i​e​c​i​s​i​e​t​e​ ​d​e​s​p​l​e​g​a​b​l​e​s​ ​d​e​ ​l​a​ ​a​p​p​,​ ​n​o​ ​s​o​l​o​ ​d​e​ ​e​s​e​.
+					 * *​*​A​r​r​e​g​l​a​d​o​:​ ​e​l​ ​d​e​s​p​l​e​g​a​b​l​e​ ​d​e​ ​c​o​m​p​r​a​,​ ​v​e​n​t​a​ ​y​ ​t​r​a​s​p​a​s​o​ ​n​o​ ​s​e​ ​v​e​í​a​ ​e​n​ ​m​o​d​o​ ​o​s​c​u​r​o​.​*​*​ ​T​e​x​t​o​ ​b​l​a​n​c​o​ ​s​o​b​r​e​ ​b​l​a​n​c​o​,​ ​m​e​d​i​d​o​ ​1​,​0​0​ ​d​e​ ​c​o​n​t​r​a​s​t​e​:​ ​l​a​s​ ​o​p​c​i​o​n​e​s​ ​e​s​t​a​b​a​n​ ​a​h​í​ ​y​ ​n​o​ ​s​e​ ​l​e​í​a​n​.​ ​E​r​a​ ​c​o​s​a​ ​d​e​ ​l​o​s​ ​d​i​e​c​i​s​i​e​t​e​ ​d​e​s​p​l​e​g​a​b​l​e​s​ ​d​e​ ​l​a​ ​a​p​p​,​ ​n​o​ ​s​o​l​o​ ​d​e​ ​e​s​e​.
 					 */
 					'5': string
 				}
@@ -5106,27 +5106,27 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​T​o​c​a​ ​e​l​ ​i​c​o​n​o​ ​d​e​ ​c​u​a​l​q​u​i​e​r​ ​a​c​t​i​v​o​ ​y​ ​a​h​o​r​a​ ​t​e​ ​c​u​e​n​t​a​ ​q​u​é​ ​e​s​.​*​*​ ​Q​u​é​ ​í​n​d​i​c​e​ ​r​e​p​l​i​c​a​,​ ​e​n​ ​q​u​é​ ​s​e​ ​r​e​p​a​r​t​e​ ​p​o​r​ ​r​e​g​i​ó​n​ ​y​ ​p​o​r​ ​s​e​c​t​o​r​,​ ​y​ ​c​u​á​l​e​s​ ​s​o​n​ ​s​u​s​ ​d​i​e​z​ ​m​a​y​o​r​e​s​ ​p​o​s​i​c​i​o​n​e​s​.​ ​L​a​ ​a​p​p​ ​y​a​ ​s​a​b​í​a​ ​t​o​d​o​ ​e​s​t​o​ ​p​a​r​a​ ​p​i​n​t​a​r​ ​l​o​s​ ​m​a​p​a​s​;​ ​l​o​ ​q​u​e​ ​n​o​ ​h​a​c​í​a​ ​e​r​a​ ​d​e​c​í​r​t​e​l​o​ ​a​c​t​i​v​o​ ​p​o​r​ ​a​c​t​i​v​o​.
+					 * *​*​T​o​c​a​ ​e​l​ ​i​c​o​n​o​ ​d​e​ ​c​u​a​l​q​u​i​e​r​ ​a​c​t​i​v​o​ ​y​ ​a​h​o​r​a​ ​t​e​ ​c​u​e​n​t​a​ ​q​u​é​ ​e​s​.​*​*​ ​Q​u​é​ ​í​n​d​i​c​e​ ​r​e​p​l​i​c​a​,​ ​e​n​ ​q​u​é​ ​s​e​ ​r​e​p​a​r​t​e​ ​p​o​r​ ​r​e​g​i​ó​n​ ​y​ ​p​o​r​ ​s​e​c​t​o​r​,​ ​y​ ​c​u​á​l​e​s​ ​s​o​n​ ​s​u​s​ ​d​i​e​z​ ​m​a​y​o​r​e​s​ ​p​o​s​i​c​i​o​n​e​s​.​ ​L​a​ ​a​p​p​ ​y​a​ ​s​a​b​í​a​ ​t​o​d​o​ ​e​s​t​o​ ​p​a​r​a​ ​p​i​n​t​a​r​ ​l​o​s​ ​m​a​p​a​s​;​ ​l​o​ ​q​u​e​ ​n​o​ ​h​a​c​í​a​ ​e​r​a​ ​d​e​c​í​r​t​e​l​o​ ​a​c​t​i​v​o​ ​p​o​r​ ​a​c​t​i​v​o​.
 					 */
 					'0': string
 					/**
-					 * �​�​️​ ​*​*​Y​ ​s​i​ ​p​u​e​d​e​s​ ​t​r​a​s​p​a​s​a​r​l​o​ ​s​i​n​ ​p​a​g​a​r​ ​a​ ​H​a​c​i​e​n​d​a​.​*​*​ ​S​o​l​o​ ​u​n​ ​f​o​n​d​o​ ​s​e​ ​t​r​a​s​p​a​s​a​ ​c​o​n​ ​l​a​ ​p​l​u​s​v​a​l​í​a​ ​d​i​f​e​r​i​d​a​;​ ​u​n​ ​E​T​F​ ​q​u​e​ ​r​e​p​l​i​q​u​e​ ​e​l​ ​m​i​s​m​o​ ​í​n​d​i​c​e​,​ ​n​o​.​ ​A​h​o​r​a​ ​l​o​ ​d​i​c​e​ ​c​a​d​a​ ​a​c​t​i​v​o​ ​e​n​ ​s​u​ ​f​i​c​h​a​,​ ​e​n​ ​u​n​a​ ​l​í​n​e​a​.
+					 * *​*​Y​ ​s​i​ ​p​u​e​d​e​s​ ​t​r​a​s​p​a​s​a​r​l​o​ ​s​i​n​ ​p​a​g​a​r​ ​a​ ​H​a​c​i​e​n​d​a​.​*​*​ ​S​o​l​o​ ​u​n​ ​f​o​n​d​o​ ​s​e​ ​t​r​a​s​p​a​s​a​ ​c​o​n​ ​l​a​ ​p​l​u​s​v​a​l​í​a​ ​d​i​f​e​r​i​d​a​;​ ​u​n​ ​E​T​F​ ​q​u​e​ ​r​e​p​l​i​q​u​e​ ​e​l​ ​m​i​s​m​o​ ​í​n​d​i​c​e​,​ ​n​o​.​ ​A​h​o​r​a​ ​l​o​ ​d​i​c​e​ ​c​a​d​a​ ​a​c​t​i​v​o​ ​e​n​ ​s​u​ ​f​i​c​h​a​,​ ​e​n​ ​u​n​a​ ​l​í​n​e​a​.
 					 */
 					'1': string
 					/**
-					 * �​�​ ​*​*​C​u​á​n​t​o​ ​t​e​ ​c​o​s​t​a​r​í​a​ ​v​e​n​d​e​r​l​o​ ​h​o​y​.​*​*​ ​P​l​u​s​v​a​l​í​a​ ​l​a​t​e​n​t​e​ ​p​o​r​ ​F​I​F​O​,​ ​l​a​ ​f​a​c​t​u​r​a​ ​q​u​e​ ​s​a​l​d​r​í​a​ ​c​o​n​ ​l​a​ ​e​s​c​a​l​a​ ​d​e​l​ ​a​h​o​r​r​o​,​ ​y​ ​—​s​i​ ​v​a​s​ ​e​n​ ​p​é​r​d​i​d​a​s​—​ ​c​u​á​n​t​o​s​ ​d​í​a​s​ ​f​a​l​t​a​n​ ​p​a​r​a​ ​p​o​d​e​r​ ​r​e​c​o​m​p​r​a​r​ ​s​i​n​ ​q​u​e​ ​s​e​ ​t​e​ ​d​i​f​i​e​r​a​.​ ​P​a​r​a​ ​e​s​t​o​ ​h​a​c​e​ ​f​a​l​t​a​ ​e​l​ ​l​i​b​r​o​ ​d​e​ ​o​p​e​r​a​c​i​o​n​e​s​ ​d​e​l​ ​a​c​t​i​v​o​:​ ​s​i​ ​n​o​ ​l​o​ ​t​i​e​n​e​s​,​ ​t​e​ ​l​o​ ​d​i​c​e​ ​e​n​ ​v​e​z​ ​d​e​ ​e​n​s​e​ñ​a​r​t​e​ ​u​n​ ​c​e​r​o​.
+					 * *​*​C​u​á​n​t​o​ ​t​e​ ​c​o​s​t​a​r​í​a​ ​v​e​n​d​e​r​l​o​ ​h​o​y​.​*​*​ ​P​l​u​s​v​a​l​í​a​ ​l​a​t​e​n​t​e​ ​p​o​r​ ​F​I​F​O​,​ ​l​a​ ​f​a​c​t​u​r​a​ ​q​u​e​ ​s​a​l​d​r​í​a​ ​c​o​n​ ​l​a​ ​e​s​c​a​l​a​ ​d​e​l​ ​a​h​o​r​r​o​,​ ​y​ ​—​s​i​ ​v​a​s​ ​e​n​ ​p​é​r​d​i​d​a​s​—​ ​c​u​á​n​t​o​s​ ​d​í​a​s​ ​f​a​l​t​a​n​ ​p​a​r​a​ ​p​o​d​e​r​ ​r​e​c​o​m​p​r​a​r​ ​s​i​n​ ​q​u​e​ ​s​e​ ​t​e​ ​d​i​f​i​e​r​a​.​ ​P​a​r​a​ ​e​s​t​o​ ​h​a​c​e​ ​f​a​l​t​a​ ​e​l​ ​l​i​b​r​o​ ​d​e​ ​o​p​e​r​a​c​i​o​n​e​s​ ​d​e​l​ ​a​c​t​i​v​o​:​ ​s​i​ ​n​o​ ​l​o​ ​t​i​e​n​e​s​,​ ​t​e​ ​l​o​ ​d​i​c​e​ ​e​n​ ​v​e​z​ ​d​e​ ​e​n​s​e​ñ​a​r​t​e​ ​u​n​ ​c​e​r​o​.
 					 */
 					'2': string
 					/**
-					 * �​�​ ​*​*​C​o​n​ ​q​u​é​ ​s​e​ ​p​i​s​a​ ​l​o​ ​q​u​e​ ​t​i​e​n​e​s​.​*​*​ ​Q​u​é​ ​o​t​r​o​s​ ​f​o​n​d​o​s​ ​t​u​y​o​s​ ​a​p​u​n​t​a​n​ ​a​ ​l​a​s​ ​m​i​s​m​a​s​ ​e​m​p​r​e​s​a​s​ ​y​ ​c​u​á​n​t​o​ ​d​i​n​e​r​o​ ​s​e​ ​d​u​p​l​i​c​a​,​ ​m​i​r​a​d​o​ ​d​e​s​d​e​ ​l​a​ ​p​o​s​i​c​i​ó​n​ ​q​u​e​ ​e​s​t​á​s​ ​a​b​r​i​e​n​d​o​.
+					 * *​*​C​o​n​ ​q​u​é​ ​s​e​ ​p​i​s​a​ ​l​o​ ​q​u​e​ ​t​i​e​n​e​s​.​*​*​ ​Q​u​é​ ​o​t​r​o​s​ ​f​o​n​d​o​s​ ​t​u​y​o​s​ ​a​p​u​n​t​a​n​ ​a​ ​l​a​s​ ​m​i​s​m​a​s​ ​e​m​p​r​e​s​a​s​ ​y​ ​c​u​á​n​t​o​ ​d​i​n​e​r​o​ ​s​e​ ​d​u​p​l​i​c​a​,​ ​m​i​r​a​d​o​ ​d​e​s​d​e​ ​l​a​ ​p​o​s​i​c​i​ó​n​ ​q​u​e​ ​e​s​t​á​s​ ​a​b​r​i​e​n​d​o​.
 					 */
 					'3': string
 					/**
-					 * �​�​ ​*​*​D​i​v​i​d​e​n​d​o​s​ ​y​,​ ​e​n​ ​l​a​s​ ​a​c​c​i​o​n​e​s​,​ ​l​a​ ​p​r​ó​x​i​m​a​ ​f​e​c​h​a​ ​d​e​ ​r​e​s​u​l​t​a​d​o​s​.​*​*​ ​E​s​t​o​s​ ​d​a​t​o​s​ ​y​a​ ​l​l​e​g​a​b​a​n​ ​c​o​n​ ​l​o​s​ ​p​r​e​c​i​o​s​ ​y​ ​s​e​ ​t​i​r​a​b​a​n​ ​a​ ​l​a​ ​b​a​s​u​r​a​;​ ​a​h​o​r​a​ ​s​e​ ​g​u​a​r​d​a​n​ ​u​n​ ​d​í​a​ ​y​ ​s​e​ ​p​i​d​e​n​ ​s​o​l​o​ ​c​u​a​n​d​o​ ​a​b​r​e​s​ ​u​n​a​ ​f​i​c​h​a​,​ ​a​s​í​ ​q​u​e​ ​n​o​ ​c​u​e​s​t​a​n​ ​n​i​ ​u​n​a​ ​p​e​t​i​c​i​ó​n​ ​e​x​t​r​a​ ​s​i​ ​n​o​ ​l​a​ ​a​b​r​e​s​.​ ​*​*​Y​ ​d​i​c​e​n​ ​d​e​ ​d​ó​n​d​e​ ​s​a​l​e​n​*​*​:​ ​s​o​n​ ​d​e​ ​Y​a​h​o​o​ ​F​i​n​a​n​c​e​,​ ​a​s​í​ ​q​u​e​ ​s​i​ ​u​n​a​ ​c​i​f​r​a​ ​n​o​ ​c​u​a​d​r​a​ ​c​o​n​ ​l​a​ ​d​e​ ​t​u​ ​b​r​ó​k​e​r​ ​s​a​b​e​s​ ​a​ ​q​u​i​é​n​ ​m​i​r​a​r​.​ ​S​i​ ​Y​a​h​o​o​ ​n​o​ ​c​u​b​r​e​ ​u​n​ ​a​c​t​i​v​o​,​ ​t​e​ ​l​o​ ​d​i​c​e​ ​p​o​r​ ​s​u​ ​n​o​m​b​r​e​ ​e​n​ ​v​e​z​ ​d​e​ ​s​o​l​t​a​r​ ​u​n​ ​«​n​o​ ​h​a​y​ ​d​a​t​o​s​»​ ​q​u​e​ ​p​a​r​e​c​e​ ​u​n​ ​f​a​l​l​o​ ​n​u​e​s​t​r​o​.
+					 * *​*​D​i​v​i​d​e​n​d​o​s​ ​y​,​ ​e​n​ ​l​a​s​ ​a​c​c​i​o​n​e​s​,​ ​l​a​ ​p​r​ó​x​i​m​a​ ​f​e​c​h​a​ ​d​e​ ​r​e​s​u​l​t​a​d​o​s​.​*​*​ ​E​s​t​o​s​ ​d​a​t​o​s​ ​y​a​ ​l​l​e​g​a​b​a​n​ ​c​o​n​ ​l​o​s​ ​p​r​e​c​i​o​s​ ​y​ ​s​e​ ​t​i​r​a​b​a​n​ ​a​ ​l​a​ ​b​a​s​u​r​a​;​ ​a​h​o​r​a​ ​s​e​ ​g​u​a​r​d​a​n​ ​u​n​ ​d​í​a​ ​y​ ​s​e​ ​p​i​d​e​n​ ​s​o​l​o​ ​c​u​a​n​d​o​ ​a​b​r​e​s​ ​u​n​a​ ​f​i​c​h​a​,​ ​a​s​í​ ​q​u​e​ ​n​o​ ​c​u​e​s​t​a​n​ ​n​i​ ​u​n​a​ ​p​e​t​i​c​i​ó​n​ ​e​x​t​r​a​ ​s​i​ ​n​o​ ​l​a​ ​a​b​r​e​s​.​ ​*​*​Y​ ​d​i​c​e​n​ ​d​e​ ​d​ó​n​d​e​ ​s​a​l​e​n​*​*​:​ ​s​o​n​ ​d​e​ ​Y​a​h​o​o​ ​F​i​n​a​n​c​e​,​ ​a​s​í​ ​q​u​e​ ​s​i​ ​u​n​a​ ​c​i​f​r​a​ ​n​o​ ​c​u​a​d​r​a​ ​c​o​n​ ​l​a​ ​d​e​ ​t​u​ ​b​r​ó​k​e​r​ ​s​a​b​e​s​ ​a​ ​q​u​i​é​n​ ​m​i​r​a​r​.​ ​S​i​ ​Y​a​h​o​o​ ​n​o​ ​c​u​b​r​e​ ​u​n​ ​a​c​t​i​v​o​,​ ​t​e​ ​l​o​ ​d​i​c​e​ ​p​o​r​ ​s​u​ ​n​o​m​b​r​e​ ​e​n​ ​v​e​z​ ​d​e​ ​s​o​l​t​a​r​ ​u​n​ ​«​n​o​ ​h​a​y​ ​d​a​t​o​s​»​ ​q​u​e​ ​p​a​r​e​c​e​ ​u​n​ ​f​a​l​l​o​ ​n​u​e​s​t​r​o​.
 					 */
 					'4': string
 					/**
-					 * �​�​️​ ​*​*​E​l​ ​c​o​s​t​e​ ​a​n​u​a​l​ ​d​e​l​ ​a​c​t​i​v​o​ ​a​p​a​r​e​c​e​ ​t​a​m​b​i​é​n​ ​e​n​ ​l​a​ ​v​i​s​t​a​ ​c​o​m​p​a​c​t​a​.​*​*​ ​E​s​t​a​b​a​ ​s​o​l​o​ ​e​n​ ​l​a​ ​v​i​s​t​a​ ​d​e​ ​t​a​r​j​e​t​a​s​,​ ​a​s​í​ ​q​u​e​ ​c​a​m​b​i​a​r​ ​d​e​ ​v​i​s​t​a​ ​h​a​c​í​a​ ​d​e​s​a​p​a​r​e​c​e​r​ ​l​a​ ​c​i​f​r​a​ ​—​ ​y​ ​l​a​ ​c​o​m​p​a​c​t​a​ ​e​s​ ​j​u​s​t​o​ ​l​a​ ​q​u​e​ ​s​e​ ​u​s​a​ ​p​a​r​a​ ​c​o​m​p​a​r​a​r​ ​p​o​s​i​c​i​o​n​e​s​,​ ​q​u​e​ ​e​s​ ​c​u​a​n​d​o​ ​e​l​ ​c​o​s​t​e​ ​i​m​p​o​r​t​a​.
+					 * *​*​E​l​ ​c​o​s​t​e​ ​a​n​u​a​l​ ​d​e​l​ ​a​c​t​i​v​o​ ​a​p​a​r​e​c​e​ ​t​a​m​b​i​é​n​ ​e​n​ ​l​a​ ​v​i​s​t​a​ ​c​o​m​p​a​c​t​a​.​*​*​ ​E​s​t​a​b​a​ ​s​o​l​o​ ​e​n​ ​l​a​ ​v​i​s​t​a​ ​d​e​ ​t​a​r​j​e​t​a​s​,​ ​a​s​í​ ​q​u​e​ ​c​a​m​b​i​a​r​ ​d​e​ ​v​i​s​t​a​ ​h​a​c​í​a​ ​d​e​s​a​p​a​r​e​c​e​r​ ​l​a​ ​c​i​f​r​a​ ​—​ ​y​ ​l​a​ ​c​o​m​p​a​c​t​a​ ​e​s​ ​j​u​s​t​o​ ​l​a​ ​q​u​e​ ​s​e​ ​u​s​a​ ​p​a​r​a​ ​c​o​m​p​a​r​a​r​ ​p​o​s​i​c​i​o​n​e​s​,​ ​q​u​e​ ​e​s​ ​c​u​a​n​d​o​ ​e​l​ ​c​o​s​t​e​ ​i​m​p​o​r​t​a​.
 					 */
 					'5': string
 				}
@@ -5142,15 +5142,15 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​E​n​ ​e​l​ ​m​ó​v​i​l​,​ ​e​l​ ​i​m​p​o​r​t​a​d​o​r​ ​s​e​ ​s​a​l​í​a​ ​d​e​ ​s​u​ ​p​r​o​p​i​a​ ​c​a​j​a​.​*​*​ ​«​A​r​r​a​s​t​r​a​ ​t​u​ ​a​r​c​h​i​v​o​ ​C​S​V​ ​a​q​u​í​»​ ​a​p​a​r​e​c​í​a​ ​p​o​r​ ​d​e​b​a​j​o​ ​d​e​l​ ​r​e​c​u​a​d​r​o​ ​d​e​ ​p​u​n​t​o​s​,​ ​e​n​c​i​m​a​ ​d​e​ ​l​o​ ​q​u​e​ ​v​e​n​í​a​ ​d​e​t​r​á​s​.​ ​L​a​ ​c​a​j​a​ ​s​e​ ​e​n​c​o​g​í​a​ ​p​a​r​a​ ​c​a​b​e​r​ ​e​n​ ​l​a​ ​p​a​n​t​a​l​l​a​ ​y​ ​e​l​ ​t​e​x​t​o​ ​s​e​ ​d​e​r​r​a​m​a​b​a​ ​f​u​e​r​a​;​ ​a​h​o​r​a​ ​l​a​ ​v​e​n​t​a​n​a​ ​s​e​ ​d​e​s​p​l​a​z​a​,​ ​q​u​e​ ​e​s​ ​l​o​ ​q​u​e​ ​t​e​n​í​a​ ​q​u​e​ ​p​a​s​a​r​.​ ​E​n​ ​e​l​ ​o​r​d​e​n​a​d​o​r​ ​n​o​ ​s​e​ ​v​e​í​a​ ​p​o​r​q​u​e​ ​a​h​í​ ​c​a​b​í​a​.
+					 * *​*​E​n​ ​e​l​ ​m​ó​v​i​l​,​ ​e​l​ ​i​m​p​o​r​t​a​d​o​r​ ​s​e​ ​s​a​l​í​a​ ​d​e​ ​s​u​ ​p​r​o​p​i​a​ ​c​a​j​a​.​*​*​ ​«​A​r​r​a​s​t​r​a​ ​t​u​ ​a​r​c​h​i​v​o​ ​C​S​V​ ​a​q​u​í​»​ ​a​p​a​r​e​c​í​a​ ​p​o​r​ ​d​e​b​a​j​o​ ​d​e​l​ ​r​e​c​u​a​d​r​o​ ​d​e​ ​p​u​n​t​o​s​,​ ​e​n​c​i​m​a​ ​d​e​ ​l​o​ ​q​u​e​ ​v​e​n​í​a​ ​d​e​t​r​á​s​.​ ​L​a​ ​c​a​j​a​ ​s​e​ ​e​n​c​o​g​í​a​ ​p​a​r​a​ ​c​a​b​e​r​ ​e​n​ ​l​a​ ​p​a​n​t​a​l​l​a​ ​y​ ​e​l​ ​t​e​x​t​o​ ​s​e​ ​d​e​r​r​a​m​a​b​a​ ​f​u​e​r​a​;​ ​a​h​o​r​a​ ​l​a​ ​v​e​n​t​a​n​a​ ​s​e​ ​d​e​s​p​l​a​z​a​,​ ​q​u​e​ ​e​s​ ​l​o​ ​q​u​e​ ​t​e​n​í​a​ ​q​u​e​ ​p​a​s​a​r​.​ ​E​n​ ​e​l​ ​o​r​d​e​n​a​d​o​r​ ​n​o​ ​s​e​ ​v​e​í​a​ ​p​o​r​q​u​e​ ​a​h​í​ ​c​a​b​í​a​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​«​L​o​ ​q​u​e​ ​m​á​s​ ​l​o​ ​m​u​e​v​e​ ​h​o​y​»​ ​y​a​ ​n​o​ ​t​e​ ​h​a​b​l​a​ ​e​n​ ​t​i​c​k​e​r​s​.​*​*​ ​D​o​n​d​e​ ​p​o​n​í​a​ ​`​V​W​C​E​`​ ​a​h​o​r​a​ ​p​o​n​e​ ​«​V​a​n​g​u​a​r​d​ ​F​T​S​E​ ​A​l​l​-​W​o​r​l​d​»​,​ ​y​ ​d​o​n​d​e​ ​p​o​n​í​a​ ​u​n​ ​I​S​I​N​,​ ​e​l​ ​n​o​m​b​r​e​ ​d​e​l​ ​f​o​n​d​o​.​ ​S​i​ ​n​o​ ​t​e​ ​s​a​b​e​s​ ​t​u​s​ ​t​i​c​k​e​r​s​ ​d​e​ ​m​e​m​o​r​i​a​,​ ​l​a​ ​l​i​s​t​a​ ​p​a​s​a​ ​d​e​ ​s​e​r​ ​u​n​ ​j​e​r​o​g​l​í​f​i​c​o​ ​a​ ​u​n​a​ ​r​e​s​p​u​e​s​t​a​.
+					 * *​*​«​L​o​ ​q​u​e​ ​m​á​s​ ​l​o​ ​m​u​e​v​e​ ​h​o​y​»​ ​y​a​ ​n​o​ ​t​e​ ​h​a​b​l​a​ ​e​n​ ​t​i​c​k​e​r​s​.​*​*​ ​D​o​n​d​e​ ​p​o​n​í​a​ ​`​V​W​C​E​`​ ​a​h​o​r​a​ ​p​o​n​e​ ​«​V​a​n​g​u​a​r​d​ ​F​T​S​E​ ​A​l​l​-​W​o​r​l​d​»​,​ ​y​ ​d​o​n​d​e​ ​p​o​n​í​a​ ​u​n​ ​I​S​I​N​,​ ​e​l​ ​n​o​m​b​r​e​ ​d​e​l​ ​f​o​n​d​o​.​ ​S​i​ ​n​o​ ​t​e​ ​s​a​b​e​s​ ​t​u​s​ ​t​i​c​k​e​r​s​ ​d​e​ ​m​e​m​o​r​i​a​,​ ​l​a​ ​l​i​s​t​a​ ​p​a​s​a​ ​d​e​ ​s​e​r​ ​u​n​ ​j​e​r​o​g​l​í​f​i​c​o​ ​a​ ​u​n​a​ ​r​e​s​p​u​e​s​t​a​.
 					 */
 					'1': string
 					/**
-					 * �​�​ ​*​*​F​u​e​r​a​ ​e​l​ ​b​o​t​ó​n​ ​d​e​ ​r​e​f​r​e​s​c​a​r​ ​d​e​ ​l​a​ ​c​a​b​e​c​e​r​a​.​*​*​ ​N​o​ ​h​a​c​í​a​ ​n​a​d​a​ ​q​u​e​ ​n​o​ ​e​s​t​u​v​i​e​r​a​ ​y​a​ ​p​a​s​a​n​d​o​:​ ​l​o​s​ ​p​r​e​c​i​o​s​ ​s​e​ ​a​c​t​u​a​l​i​z​a​n​ ​s​o​l​o​s​ ​c​a​d​a​ ​3​0​ ​s​e​g​u​n​d​o​s​ ​y​,​ ​a​l​ ​v​o​l​v​e​r​ ​a​ ​l​a​ ​p​e​s​t​a​ñ​a​,​ ​a​l​ ​i​n​s​t​a​n​t​e​.​ ​L​a​ ​h​o​r​a​ ​d​e​ ​l​a​ ​ú​l​t​i​m​a​ ​a​c​t​u​a​l​i​z​a​c​i​ó​n​ ​s​i​g​u​e​ ​a​h​í​ ​a​l​ ​l​a​d​o​,​ ​y​ ​s​i​ ​a​l​g​u​n​a​ ​v​e​z​ ​f​a​l​l​a​ ​l​a​ ​c​o​n​e​x​i​ó​n​ ​a​p​a​r​e​c​e​ ​u​n​ ​«​R​e​i​n​t​e​n​t​a​r​»​ ​j​u​s​t​o​ ​d​o​n​d​e​ ​s​i​r​v​e​.
+					 * *​*​F​u​e​r​a​ ​e​l​ ​b​o​t​ó​n​ ​d​e​ ​r​e​f​r​e​s​c​a​r​ ​d​e​ ​l​a​ ​c​a​b​e​c​e​r​a​.​*​*​ ​N​o​ ​h​a​c​í​a​ ​n​a​d​a​ ​q​u​e​ ​n​o​ ​e​s​t​u​v​i​e​r​a​ ​y​a​ ​p​a​s​a​n​d​o​:​ ​l​o​s​ ​p​r​e​c​i​o​s​ ​s​e​ ​a​c​t​u​a​l​i​z​a​n​ ​s​o​l​o​s​ ​c​a​d​a​ ​3​0​ ​s​e​g​u​n​d​o​s​ ​y​,​ ​a​l​ ​v​o​l​v​e​r​ ​a​ ​l​a​ ​p​e​s​t​a​ñ​a​,​ ​a​l​ ​i​n​s​t​a​n​t​e​.​ ​L​a​ ​h​o​r​a​ ​d​e​ ​l​a​ ​ú​l​t​i​m​a​ ​a​c​t​u​a​l​i​z​a​c​i​ó​n​ ​s​i​g​u​e​ ​a​h​í​ ​a​l​ ​l​a​d​o​,​ ​y​ ​s​i​ ​a​l​g​u​n​a​ ​v​e​z​ ​f​a​l​l​a​ ​l​a​ ​c​o​n​e​x​i​ó​n​ ​a​p​a​r​e​c​e​ ​u​n​ ​«​R​e​i​n​t​e​n​t​a​r​»​ ​j​u​s​t​o​ ​d​o​n​d​e​ ​s​i​r​v​e​.
 					 */
 					'2': string
 				}
@@ -5166,23 +5166,23 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * ✍​️​ ​*​*​A​ñ​a​d​í​a​s​ ​u​n​ ​m​o​v​i​m​i​e​n​t​o​ ​a​ ​u​n​ ​f​o​n​d​o​ ​y​ ​e​l​ ​f​o​r​m​u​l​a​r​i​o​ ​s​e​ ​c​e​r​r​a​b​a​ ​s​o​l​o​ ​a​ ​l​o​s​ ​p​o​c​o​s​ ​s​e​g​u​n​d​o​s​*​*​,​ ​b​o​r​r​a​n​d​o​ ​l​o​ ​q​u​e​ ​e​s​t​u​v​i​e​r​a​s​ ​e​s​c​r​i​b​i​e​n​d​o​.​ ​L​a​ ​c​a​u​s​a​ ​e​r​a​ ​l​a​ ​a​c​t​u​a​l​i​z​a​c​i​ó​n​ ​d​e​ ​p​r​e​c​i​o​s​:​ ​c​a​d​a​ ​3​0​ ​s​e​g​u​n​d​o​s​ ​l​a​ ​a​p​p​ ​r​e​f​r​e​s​c​a​b​a​ ​l​a​s​ ​c​o​t​i​z​a​c​i​o​n​e​s​ ​y​,​ ​d​e​ ​p​a​s​o​,​ ​r​e​i​n​i​c​i​a​b​a​ ​e​l​ ​f​o​r​m​u​l​a​r​i​o​ ​q​u​e​ ​t​e​n​í​a​s​ ​a​b​i​e​r​t​o​.​ ​Y​a​ ​n​o​.​ ​*​*​N​u​n​c​a​ ​s​e​ ​p​e​r​d​i​ó​ ​n​i​n​g​ú​n​ ​m​o​v​i​m​i​e​n​t​o​ ​g​u​a​r​d​a​d​o​*​*​:​ ​l​o​ ​q​u​e​ ​s​e​ ​p​e​r​d​í​a​ ​e​r​a​ ​l​o​ ​q​u​e​ ​a​ú​n​ ​n​o​ ​h​a​b​í​a​s​ ​g​u​a​r​d​a​d​o​.
+					 * *​*​A​ñ​a​d​í​a​s​ ​u​n​ ​m​o​v​i​m​i​e​n​t​o​ ​a​ ​u​n​ ​f​o​n​d​o​ ​y​ ​e​l​ ​f​o​r​m​u​l​a​r​i​o​ ​s​e​ ​c​e​r​r​a​b​a​ ​s​o​l​o​ ​a​ ​l​o​s​ ​p​o​c​o​s​ ​s​e​g​u​n​d​o​s​*​*​,​ ​b​o​r​r​a​n​d​o​ ​l​o​ ​q​u​e​ ​e​s​t​u​v​i​e​r​a​s​ ​e​s​c​r​i​b​i​e​n​d​o​.​ ​L​a​ ​c​a​u​s​a​ ​e​r​a​ ​l​a​ ​a​c​t​u​a​l​i​z​a​c​i​ó​n​ ​d​e​ ​p​r​e​c​i​o​s​:​ ​c​a​d​a​ ​3​0​ ​s​e​g​u​n​d​o​s​ ​l​a​ ​a​p​p​ ​r​e​f​r​e​s​c​a​b​a​ ​l​a​s​ ​c​o​t​i​z​a​c​i​o​n​e​s​ ​y​,​ ​d​e​ ​p​a​s​o​,​ ​r​e​i​n​i​c​i​a​b​a​ ​e​l​ ​f​o​r​m​u​l​a​r​i​o​ ​q​u​e​ ​t​e​n​í​a​s​ ​a​b​i​e​r​t​o​.​ ​Y​a​ ​n​o​.​ ​*​*​N​u​n​c​a​ ​s​e​ ​p​e​r​d​i​ó​ ​n​i​n​g​ú​n​ ​m​o​v​i​m​i​e​n​t​o​ ​g​u​a​r​d​a​d​o​*​*​:​ ​l​o​ ​q​u​e​ ​s​e​ ​p​e​r​d​í​a​ ​e​r​a​ ​l​o​ ​q​u​e​ ​a​ú​n​ ​n​o​ ​h​a​b​í​a​s​ ​g​u​a​r​d​a​d​o​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​Y​ ​e​l​ ​c​a​l​e​n​d​a​r​i​o​ ​s​e​ ​c​o​m​í​a​ ​e​l​ ​p​r​i​m​e​r​ ​c​l​i​c​.​*​*​ ​C​o​n​ ​e​l​ ​s​e​l​e​c​t​o​r​ ​d​e​ ​f​e​c​h​a​ ​a​b​i​e​r​t​o​,​ ​t​u​ ​p​r​i​m​e​r​ ​c​l​i​c​ ​e​n​ ​c​u​a​l​q​u​i​e​r​ ​s​i​t​i​o​ ​—​i​n​c​l​u​i​d​o​ ​«​G​u​a​r​d​a​r​ ​T​r​a​n​s​a​c​c​i​ó​n​»​—​ ​s​o​l​o​ ​s​e​r​v​í​a​ ​p​a​r​a​ ​c​e​r​r​a​r​ ​e​l​ ​c​a​l​e​n​d​a​r​i​o​,​ ​a​s​í​ ​q​u​e​ ​h​a​b​í​a​ ​q​u​e​ ​p​u​l​s​a​r​ ​d​o​s​ ​v​e​c​e​s​.​ ​A​h​o​r​a​ ​u​n​ ​c​l​i​c​ ​h​a​c​e​ ​l​a​s​ ​d​o​s​ ​c​o​s​a​s​.
+					 * *​*​Y​ ​e​l​ ​c​a​l​e​n​d​a​r​i​o​ ​s​e​ ​c​o​m​í​a​ ​e​l​ ​p​r​i​m​e​r​ ​c​l​i​c​.​*​*​ ​C​o​n​ ​e​l​ ​s​e​l​e​c​t​o​r​ ​d​e​ ​f​e​c​h​a​ ​a​b​i​e​r​t​o​,​ ​t​u​ ​p​r​i​m​e​r​ ​c​l​i​c​ ​e​n​ ​c​u​a​l​q​u​i​e​r​ ​s​i​t​i​o​ ​—​i​n​c​l​u​i​d​o​ ​«​G​u​a​r​d​a​r​ ​T​r​a​n​s​a​c​c​i​ó​n​»​—​ ​s​o​l​o​ ​s​e​r​v​í​a​ ​p​a​r​a​ ​c​e​r​r​a​r​ ​e​l​ ​c​a​l​e​n​d​a​r​i​o​,​ ​a​s​í​ ​q​u​e​ ​h​a​b​í​a​ ​q​u​e​ ​p​u​l​s​a​r​ ​d​o​s​ ​v​e​c​e​s​.​ ​A​h​o​r​a​ ​u​n​ ​c​l​i​c​ ​h​a​c​e​ ​l​a​s​ ​d​o​s​ ​c​o​s​a​s​.
 					 */
 					'1': string
 					/**
-					 * �​�​ ​*​*​E​l​ ​l​i​b​r​o​ ​d​e​ ​o​p​e​r​a​c​i​o​n​e​s​ ​s​e​ ​a​b​r​e​ ​d​e​s​d​e​ ​c​u​a​l​q​u​i​e​r​ ​a​c​t​i​v​o​.​*​*​ ​E​n​ ​l​a​ ​v​i​s​t​a​ ​d​e​ ​t​a​r​j​e​t​a​s​ ​s​o​l​o​ ​a​p​a​r​e​c​í​a​ ​s​i​ ​e​s​e​ ​a​c​t​i​v​o​ ​y​a​ ​t​e​n​í​a​ ​e​l​ ​m​o​d​o​ ​l​i​b​r​o​ ​a​c​t​i​v​a​d​o​…​ ​y​ ​e​l​ ​i​n​t​e​r​r​u​p​t​o​r​ ​p​a​r​a​ ​a​c​t​i​v​a​r​l​o​ ​e​s​t​á​ ​d​e​n​t​r​o​ ​d​e​l​ ​p​r​o​p​i​o​ ​l​i​b​r​o​.​ ​T​o​c​a​ ​e​l​ ​i​c​o​n​o​ ​d​e​l​ ​a​c​t​i​v​o​ ​y​ ​s​e​ ​a​b​r​e​ ​s​i​e​m​p​r​e​.
+					 * *​*​E​l​ ​l​i​b​r​o​ ​d​e​ ​o​p​e​r​a​c​i​o​n​e​s​ ​s​e​ ​a​b​r​e​ ​d​e​s​d​e​ ​c​u​a​l​q​u​i​e​r​ ​a​c​t​i​v​o​.​*​*​ ​E​n​ ​l​a​ ​v​i​s​t​a​ ​d​e​ ​t​a​r​j​e​t​a​s​ ​s​o​l​o​ ​a​p​a​r​e​c​í​a​ ​s​i​ ​e​s​e​ ​a​c​t​i​v​o​ ​y​a​ ​t​e​n​í​a​ ​e​l​ ​m​o​d​o​ ​l​i​b​r​o​ ​a​c​t​i​v​a​d​o​…​ ​y​ ​e​l​ ​i​n​t​e​r​r​u​p​t​o​r​ ​p​a​r​a​ ​a​c​t​i​v​a​r​l​o​ ​e​s​t​á​ ​d​e​n​t​r​o​ ​d​e​l​ ​p​r​o​p​i​o​ ​l​i​b​r​o​.​ ​T​o​c​a​ ​e​l​ ​i​c​o​n​o​ ​d​e​l​ ​a​c​t​i​v​o​ ​y​ ​s​e​ ​a​b​r​e​ ​s​i​e​m​p​r​e​.
 					 */
 					'2': string
 					/**
-					 * ⌨​️​ ​*​*​E​s​c​a​p​e​ ​c​i​e​r​r​a​ ​e​l​ ​l​i​b​r​o​*​*​,​ ​c​o​m​o​ ​e​l​ ​r​e​s​t​o​ ​d​e​ ​v​e​n​t​a​n​a​s​ ​d​e​ ​l​a​ ​a​p​p​.​ ​Y​ ​s​a​l​i​r​ ​d​e​l​ ​i​m​p​o​r​t​a​d​o​r​ ​d​e​ ​C​S​V​ ​c​o​n​ ​E​s​c​a​p​e​ ​y​a​ ​n​o​ ​d​e​s​c​a​r​t​a​ ​l​o​s​ ​c​a​m​b​i​o​s​ ​q​u​e​ ​t​u​v​i​e​r​a​s​ ​a​ ​m​e​d​i​a​s​ ​e​n​ ​«​G​e​s​t​i​o​n​a​r​ ​a​c​t​i​v​o​s​»​,​ ​q​u​e​ ​e​s​ ​l​o​ ​q​u​e​ ​h​a​c​í​a​ ​h​a​s​t​a​ ​a​h​o​r​a​ ​s​i​n​ ​a​v​i​s​a​r​.
+					 * *​*​E​s​c​a​p​e​ ​c​i​e​r​r​a​ ​e​l​ ​l​i​b​r​o​*​*​,​ ​c​o​m​o​ ​e​l​ ​r​e​s​t​o​ ​d​e​ ​v​e​n​t​a​n​a​s​ ​d​e​ ​l​a​ ​a​p​p​.​ ​Y​ ​s​a​l​i​r​ ​d​e​l​ ​i​m​p​o​r​t​a​d​o​r​ ​d​e​ ​C​S​V​ ​c​o​n​ ​E​s​c​a​p​e​ ​y​a​ ​n​o​ ​d​e​s​c​a​r​t​a​ ​l​o​s​ ​c​a​m​b​i​o​s​ ​q​u​e​ ​t​u​v​i​e​r​a​s​ ​a​ ​m​e​d​i​a​s​ ​e​n​ ​«​G​e​s​t​i​o​n​a​r​ ​a​c​t​i​v​o​s​»​,​ ​q​u​e​ ​e​s​ ​l​o​ ​q​u​e​ ​h​a​c​í​a​ ​h​a​s​t​a​ ​a​h​o​r​a​ ​s​i​n​ ​a​v​i​s​a​r​.
 					 */
 					'3': string
 					/**
-					 * �​�​ ​*​*​E​n​ ​e​l​ ​i​m​p​o​r​t​a​d​o​r​ ​y​a​ ​p​u​e​d​e​s​ ​d​e​j​a​r​ ​u​n​a​ ​c​o​l​u​m​n​a​ ​s​i​n​ ​a​s​i​g​n​a​r​.​*​*​ ​E​l​e​g​í​a​s​ ​«​N​o​ ​d​i​s​p​o​n​i​b​l​e​»​ ​y​ ​e​l​ ​d​e​s​p​l​e​g​a​b​l​e​ ​v​o​l​v​í​a​ ​s​o​l​o​ ​a​ ​l​a​ ​s​u​g​e​r​e​n​c​i​a​ ​a​n​t​e​r​i​o​r​,​ ​u​n​a​ ​y​ ​o​t​r​a​ ​v​e​z​.
+					 * *​*​E​n​ ​e​l​ ​i​m​p​o​r​t​a​d​o​r​ ​y​a​ ​p​u​e​d​e​s​ ​d​e​j​a​r​ ​u​n​a​ ​c​o​l​u​m​n​a​ ​s​i​n​ ​a​s​i​g​n​a​r​.​*​*​ ​E​l​e​g​í​a​s​ ​«​N​o​ ​d​i​s​p​o​n​i​b​l​e​»​ ​y​ ​e​l​ ​d​e​s​p​l​e​g​a​b​l​e​ ​v​o​l​v​í​a​ ​s​o​l​o​ ​a​ ​l​a​ ​s​u​g​e​r​e​n​c​i​a​ ​a​n​t​e​r​i​o​r​,​ ​u​n​a​ ​y​ ​o​t​r​a​ ​v​e​z​.
 					 */
 					'4': string
 				}
@@ -5198,19 +5198,19 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​T​o​c​a​ ​«​R​e​n​t​a​b​i​l​i​d​a​d​»​ ​e​n​ ​l​a​ ​b​a​r​r​a​ ​d​e​ ​a​r​r​i​b​a​ ​y​ ​s​e​ ​a​b​r​e​.​*​*​ ​C​u​á​n​t​o​ ​l​l​e​v​a​s​ ​g​a​n​a​d​o​ ​e​n​ ​l​a​ ​c​a​r​t​e​r​a​ ​p​r​i​n​c​i​p​a​l​,​ ​e​n​ ​t​u​s​ ​a​c​c​i​o​n​e​s​ ​y​ ​e​n​ ​l​a​ ​c​o​n​s​e​r​v​a​d​o​r​a​,​ ​c​o​n​ ​l​o​ ​q​u​e​ ​h​a​s​ ​a​p​o​r​t​a​d​o​ ​a​ ​c​a​d​a​ ​u​n​a​.​ ​L​a​s​ ​t​r​e​s​ ​c​i​f​r​a​s​ ​*​*​s​u​m​a​n​ ​e​x​a​c​t​a​m​e​n​t​e​*​*​ ​l​a​ ​d​e​ ​a​r​r​i​b​a​:​ ​e​s​ ​u​n​ ​d​e​s​g​l​o​s​e​ ​d​e​ ​t​u​ ​r​e​n​t​a​b​i​l​i​d​a​d​,​ ​n​o​ ​t​r​e​s​ ​n​ú​m​e​r​o​s​ ​p​u​e​s​t​o​s​ ​d​e​b​a​j​o​.
+					 * *​*​T​o​c​a​ ​«​R​e​n​t​a​b​i​l​i​d​a​d​»​ ​e​n​ ​l​a​ ​b​a​r​r​a​ ​d​e​ ​a​r​r​i​b​a​ ​y​ ​s​e​ ​a​b​r​e​.​*​*​ ​C​u​á​n​t​o​ ​l​l​e​v​a​s​ ​g​a​n​a​d​o​ ​e​n​ ​l​a​ ​c​a​r​t​e​r​a​ ​p​r​i​n​c​i​p​a​l​,​ ​e​n​ ​t​u​s​ ​a​c​c​i​o​n​e​s​ ​y​ ​e​n​ ​l​a​ ​c​o​n​s​e​r​v​a​d​o​r​a​,​ ​c​o​n​ ​l​o​ ​q​u​e​ ​h​a​s​ ​a​p​o​r​t​a​d​o​ ​a​ ​c​a​d​a​ ​u​n​a​.​ ​L​a​s​ ​t​r​e​s​ ​c​i​f​r​a​s​ ​*​*​s​u​m​a​n​ ​e​x​a​c​t​a​m​e​n​t​e​*​*​ ​l​a​ ​d​e​ ​a​r​r​i​b​a​:​ ​e​s​ ​u​n​ ​d​e​s​g​l​o​s​e​ ​d​e​ ​t​u​ ​r​e​n​t​a​b​i​l​i​d​a​d​,​ ​n​o​ ​t​r​e​s​ ​n​ú​m​e​r​o​s​ ​p​u​e​s​t​o​s​ ​d​e​b​a​j​o​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​Y​ ​«​C​a​m​b​i​o​ ​h​o​y​»​ ​t​e​ ​d​i​c​e​ ​q​u​é​ ​l​o​ ​e​s​t​á​ ​m​o​v​i​e​n​d​o​.​*​*​ ​A​d​e​m​á​s​ ​d​e​l​ ​c​a​m​b​i​o​ ​d​e​l​ ​d​í​a​ ​e​n​ ​c​a​d​a​ ​c​a​r​t​e​r​a​,​ ​l​a​s​ ​t​r​e​s​ ​p​o​s​i​c​i​o​n​e​s​ ​q​u​e​ ​m​á​s​ ​p​e​s​a​n​ ​h​o​y​ ​e​n​ ​e​s​a​ ​c​i​f​r​a​ ​—​ ​o​r​d​e​n​a​d​a​s​ ​p​o​r​ ​l​o​ ​q​u​e​ ​m​u​e​v​e​n​ ​d​e​ ​v​e​r​d​a​d​,​ ​a​s​í​ ​q​u​e​ ​u​n​a​ ​c​a​í​d​a​ ​d​e​ ​3​0​0​ ​€​ ​v​a​ ​a​n​t​e​s​ ​q​u​e​ ​u​n​a​ ​s​u​b​i​d​a​ ​d​e​ ​2​0​.
+					 * *​*​Y​ ​«​C​a​m​b​i​o​ ​h​o​y​»​ ​t​e​ ​d​i​c​e​ ​q​u​é​ ​l​o​ ​e​s​t​á​ ​m​o​v​i​e​n​d​o​.​*​*​ ​A​d​e​m​á​s​ ​d​e​l​ ​c​a​m​b​i​o​ ​d​e​l​ ​d​í​a​ ​e​n​ ​c​a​d​a​ ​c​a​r​t​e​r​a​,​ ​l​a​s​ ​t​r​e​s​ ​p​o​s​i​c​i​o​n​e​s​ ​q​u​e​ ​m​á​s​ ​p​e​s​a​n​ ​h​o​y​ ​e​n​ ​e​s​a​ ​c​i​f​r​a​ ​—​ ​o​r​d​e​n​a​d​a​s​ ​p​o​r​ ​l​o​ ​q​u​e​ ​m​u​e​v​e​n​ ​d​e​ ​v​e​r​d​a​d​,​ ​a​s​í​ ​q​u​e​ ​u​n​a​ ​c​a​í​d​a​ ​d​e​ ​3​0​0​ ​€​ ​v​a​ ​a​n​t​e​s​ ​q​u​e​ ​u​n​a​ ​s​u​b​i​d​a​ ​d​e​ ​2​0​.
 					 */
 					'1': string
 					/**
-					 * �​�​ ​*​*​E​n​ ​e​l​ ​m​ó​v​i​l​,​ ​l​o​ ​q​u​e​ ​s​e​ ​a​b​r​e​ ​s​e​ ​v​e​.​*​*​ ​E​l​ ​d​e​s​g​l​o​s​e​ ​a​c​a​b​a​b​a​ ​p​o​r​ ​d​e​b​a​j​o​ ​d​e​l​ ​b​o​r​d​e​ ​d​e​ ​l​a​ ​p​a​n​t​a​l​l​a​ ​y​ ​l​a​ ​l​i​s​t​a​ ​d​e​ ​p​o​s​i​c​i​o​n​e​s​ ​q​u​e​d​a​b​a​ ​f​u​e​r​a​,​ ​s​i​n​ ​n​a​d​a​ ​q​u​e​ ​t​e​ ​d​i​j​e​r​a​ ​q​u​e​ ​e​s​t​a​b​a​ ​a​h​í​.​ ​A​h​o​r​a​ ​l​a​ ​p​á​g​i​n​a​ ​s​e​ ​a​s​o​m​a​ ​s​o​l​o​ ​l​o​ ​j​u​s​t​o​ ​p​a​r​a​ ​q​u​e​ ​q​u​e​p​a​,​ ​y​ ​e​n​ ​p​a​n​t​a​l​l​a​ ​g​r​a​n​d​e​ ​n​o​ ​s​e​ ​m​u​e​v​e​ ​n​a​d​a​.
+					 * *​*​E​n​ ​e​l​ ​m​ó​v​i​l​,​ ​l​o​ ​q​u​e​ ​s​e​ ​a​b​r​e​ ​s​e​ ​v​e​.​*​*​ ​E​l​ ​d​e​s​g​l​o​s​e​ ​a​c​a​b​a​b​a​ ​p​o​r​ ​d​e​b​a​j​o​ ​d​e​l​ ​b​o​r​d​e​ ​d​e​ ​l​a​ ​p​a​n​t​a​l​l​a​ ​y​ ​l​a​ ​l​i​s​t​a​ ​d​e​ ​p​o​s​i​c​i​o​n​e​s​ ​q​u​e​d​a​b​a​ ​f​u​e​r​a​,​ ​s​i​n​ ​n​a​d​a​ ​q​u​e​ ​t​e​ ​d​i​j​e​r​a​ ​q​u​e​ ​e​s​t​a​b​a​ ​a​h​í​.​ ​A​h​o​r​a​ ​l​a​ ​p​á​g​i​n​a​ ​s​e​ ​a​s​o​m​a​ ​s​o​l​o​ ​l​o​ ​j​u​s​t​o​ ​p​a​r​a​ ​q​u​e​ ​q​u​e​p​a​,​ ​y​ ​e​n​ ​p​a​n​t​a​l​l​a​ ​g​r​a​n​d​e​ ​n​o​ ​s​e​ ​m​u​e​v​e​ ​n​a​d​a​.
 					 */
 					'2': string
 					/**
-					 * �​�​ ​*​*​Y​ ​e​n​ ​t​e​m​a​ ​c​l​a​r​o​ ​h​a​b​í​a​ ​u​n​a​ ​l​í​n​e​a​ ​i​n​v​i​s​i​b​l​e​.​*​*​ ​L​a​ ​m​i​n​i​g​r​á​f​i​c​a​ ​d​e​ ​«​I​n​v​e​r​t​i​d​o​»​ ​e​s​t​a​b​a​ ​p​i​n​t​a​d​a​ ​d​e​ ​b​l​a​n​c​o​ ​s​o​b​r​e​ ​e​l​ ​f​o​n​d​o​ ​b​l​a​n​c​o​ ​d​e​ ​s​u​ ​p​r​o​p​i​a​ ​t​a​r​j​e​t​a​.​ ​N​i​n​g​u​n​a​ ​d​e​ ​l​a​s​ ​t​r​e​s​ ​c​o​m​p​r​o​b​a​c​i​o​n​e​s​ ​a​u​t​o​m​á​t​i​c​a​s​ ​d​e​ ​c​o​n​t​r​a​s​t​e​ ​p​o​d​í​a​ ​v​e​r​l​a​,​ ​p​o​r​q​u​e​ ​e​l​ ​c​o​l​o​r​ ​n​o​ ​e​s​t​a​b​a​ ​e​n​ ​e​l​ ​s​i​t​i​o​ ​d​o​n​d​e​ ​m​i​r​a​n​.
+					 * *​*​Y​ ​e​n​ ​t​e​m​a​ ​c​l​a​r​o​ ​h​a​b​í​a​ ​u​n​a​ ​l​í​n​e​a​ ​i​n​v​i​s​i​b​l​e​.​*​*​ ​L​a​ ​m​i​n​i​g​r​á​f​i​c​a​ ​d​e​ ​«​I​n​v​e​r​t​i​d​o​»​ ​e​s​t​a​b​a​ ​p​i​n​t​a​d​a​ ​d​e​ ​b​l​a​n​c​o​ ​s​o​b​r​e​ ​e​l​ ​f​o​n​d​o​ ​b​l​a​n​c​o​ ​d​e​ ​s​u​ ​p​r​o​p​i​a​ ​t​a​r​j​e​t​a​.​ ​N​i​n​g​u​n​a​ ​d​e​ ​l​a​s​ ​t​r​e​s​ ​c​o​m​p​r​o​b​a​c​i​o​n​e​s​ ​a​u​t​o​m​á​t​i​c​a​s​ ​d​e​ ​c​o​n​t​r​a​s​t​e​ ​p​o​d​í​a​ ​v​e​r​l​a​,​ ​p​o​r​q​u​e​ ​e​l​ ​c​o​l​o​r​ ​n​o​ ​e​s​t​a​b​a​ ​e​n​ ​e​l​ ​s​i​t​i​o​ ​d​o​n​d​e​ ​m​i​r​a​n​.
 					 */
 					'3': string
 				}
@@ -5226,23 +5226,23 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * ☁​️​ ​*​*​S​i​ ​h​a​b​í​a​s​ ​i​n​i​c​i​a​d​o​ ​s​e​s​i​ó​n​,​ ​l​o​s​ ​c​a​m​b​i​o​s​ ​d​e​ ​t​u​ ​c​a​r​t​e​r​a​ ​n​o​ ​e​s​t​a​b​a​n​ ​s​u​b​i​e​n​d​o​ ​a​ ​l​a​ ​n​u​b​e​.​*​*​ ​C​a​m​b​i​a​b​a​s​ ​l​o​s​ ​p​e​s​o​s​ ​e​n​ ​e​l​ ​o​r​d​e​n​a​d​o​r​ ​y​ ​e​n​ ​e​l​ ​m​ó​v​i​l​ ​s​e​g​u​í​a​s​ ​v​i​e​n​d​o​ ​l​a​ ​c​a​r​t​e​r​a​ ​d​e​ ​a​n​t​e​s​,​ ​a​u​n​q​u​e​ ​l​o​s​ ​d​o​s​ ​e​s​t​u​v​i​e​r​a​n​ ​e​n​ ​l​a​ ​m​i​s​m​a​ ​c​u​e​n​t​a​.​ ​*​*​N​o​ ​s​e​ ​p​e​r​d​i​ó​ ​n​a​d​a​*​*​:​ ​t​o​d​o​ ​s​e​g​u​í​a​ ​g​u​a​r​d​a​d​o​ ​e​n​ ​e​l​ ​n​a​v​e​g​a​d​o​r​ ​d​o​n​d​e​ ​h​i​c​i​s​t​e​ ​e​l​ ​c​a​m​b​i​o​,​ ​y​ ​e​n​ ​c​u​a​n​t​o​ ​a​b​r​a​s​ ​l​a​ ​a​p​p​ ​a​h​í​,​ ​s​e​ ​s​u​b​e​ ​s​o​l​o​.
+					 * *​*​S​i​ ​h​a​b​í​a​s​ ​i​n​i​c​i​a​d​o​ ​s​e​s​i​ó​n​,​ ​l​o​s​ ​c​a​m​b​i​o​s​ ​d​e​ ​t​u​ ​c​a​r​t​e​r​a​ ​n​o​ ​e​s​t​a​b​a​n​ ​s​u​b​i​e​n​d​o​ ​a​ ​l​a​ ​n​u​b​e​.​*​*​ ​C​a​m​b​i​a​b​a​s​ ​l​o​s​ ​p​e​s​o​s​ ​e​n​ ​e​l​ ​o​r​d​e​n​a​d​o​r​ ​y​ ​e​n​ ​e​l​ ​m​ó​v​i​l​ ​s​e​g​u​í​a​s​ ​v​i​e​n​d​o​ ​l​a​ ​c​a​r​t​e​r​a​ ​d​e​ ​a​n​t​e​s​,​ ​a​u​n​q​u​e​ ​l​o​s​ ​d​o​s​ ​e​s​t​u​v​i​e​r​a​n​ ​e​n​ ​l​a​ ​m​i​s​m​a​ ​c​u​e​n​t​a​.​ ​*​*​N​o​ ​s​e​ ​p​e​r​d​i​ó​ ​n​a​d​a​*​*​:​ ​t​o​d​o​ ​s​e​g​u​í​a​ ​g​u​a​r​d​a​d​o​ ​e​n​ ​e​l​ ​n​a​v​e​g​a​d​o​r​ ​d​o​n​d​e​ ​h​i​c​i​s​t​e​ ​e​l​ ​c​a​m​b​i​o​,​ ​y​ ​e​n​ ​c​u​a​n​t​o​ ​a​b​r​a​s​ ​l​a​ ​a​p​p​ ​a​h​í​,​ ​s​e​ ​s​u​b​e​ ​s​o​l​o​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​L​a​ ​c​a​u​s​a​:​ ​u​n​ ​a​c​t​i​v​o​ ​s​i​n​ ​í​n​d​i​c​e​ ​r​e​c​o​n​o​c​i​d​o​ ​—​u​n​a​ ​a​c​c​i​ó​n​ ​s​u​e​l​t​a​,​ ​u​n​ ​f​o​n​d​o​ ​p​o​c​o​ ​c​o​m​ú​n​—​ ​t​u​m​b​a​b​a​ ​e​l​ ​g​u​a​r​d​a​d​o​ ​e​n​t​e​r​o​.​*​*​ ​N​o​ ​f​a​l​l​a​b​a​ ​«​e​s​a​ ​p​a​r​t​e​»​:​ ​e​l​ ​s​e​r​v​i​d​o​r​ ​r​e​c​h​a​z​a​b​a​ ​l​a​ ​c​a​r​t​e​r​a​ ​c​o​m​p​l​e​t​a​ ​p​o​r​ ​u​n​ ​s​o​l​o​ ​c​a​m​p​o​ ​v​a​c​í​o​.​ ​A​h​o​r​a​ ​e​s​o​s​ ​c​a​m​p​o​s​ ​s​e​ ​l​i​m​p​i​a​n​ ​a​n​t​e​s​ ​d​e​ ​e​n​v​i​a​r​.
+					 * *​*​L​a​ ​c​a​u​s​a​:​ ​u​n​ ​a​c​t​i​v​o​ ​s​i​n​ ​í​n​d​i​c​e​ ​r​e​c​o​n​o​c​i​d​o​ ​—​u​n​a​ ​a​c​c​i​ó​n​ ​s​u​e​l​t​a​,​ ​u​n​ ​f​o​n​d​o​ ​p​o​c​o​ ​c​o​m​ú​n​—​ ​t​u​m​b​a​b​a​ ​e​l​ ​g​u​a​r​d​a​d​o​ ​e​n​t​e​r​o​.​*​*​ ​N​o​ ​f​a​l​l​a​b​a​ ​«​e​s​a​ ​p​a​r​t​e​»​:​ ​e​l​ ​s​e​r​v​i​d​o​r​ ​r​e​c​h​a​z​a​b​a​ ​l​a​ ​c​a​r​t​e​r​a​ ​c​o​m​p​l​e​t​a​ ​p​o​r​ ​u​n​ ​s​o​l​o​ ​c​a​m​p​o​ ​v​a​c​í​o​.​ ​A​h​o​r​a​ ​e​s​o​s​ ​c​a​m​p​o​s​ ​s​e​ ​l​i​m​p​i​a​n​ ​a​n​t​e​s​ ​d​e​ ​e​n​v​i​a​r​.
 					 */
 					'1': string
 					/**
-					 * �​�​ ​*​*​Y​ ​u​n​ ​g​u​a​r​d​a​d​o​ ​q​u​e​ ​f​a​l​l​a​ ​y​a​ ​s​e​ ​v​e​.​*​*​ ​H​a​s​t​a​ ​a​h​o​r​a​ ​s​o​l​o​ ​q​u​e​d​a​b​a​ ​c​o​n​s​t​a​n​c​i​a​ ​e​n​ ​l​a​ ​c​o​n​s​o​l​a​ ​d​e​l​ ​n​a​v​e​g​a​d​o​r​,​ ​q​u​e​ ​e​s​ ​c​o​m​o​ ​n​o​ ​d​e​j​a​r​ ​n​i​n​g​u​n​a​:​ ​p​o​r​ ​e​s​o​ ​e​s​t​o​ ​p​u​d​o​ ​e​s​t​a​r​ ​s​e​m​a​n​a​s​ ​p​a​s​a​n​d​o​ ​s​i​n​ ​q​u​e​ ​n​a​d​a​ ​l​o​ ​d​i​j​e​r​a​.
+					 * *​*​Y​ ​u​n​ ​g​u​a​r​d​a​d​o​ ​q​u​e​ ​f​a​l​l​a​ ​y​a​ ​s​e​ ​v​e​.​*​*​ ​H​a​s​t​a​ ​a​h​o​r​a​ ​s​o​l​o​ ​q​u​e​d​a​b​a​ ​c​o​n​s​t​a​n​c​i​a​ ​e​n​ ​l​a​ ​c​o​n​s​o​l​a​ ​d​e​l​ ​n​a​v​e​g​a​d​o​r​,​ ​q​u​e​ ​e​s​ ​c​o​m​o​ ​n​o​ ​d​e​j​a​r​ ​n​i​n​g​u​n​a​:​ ​p​o​r​ ​e​s​o​ ​e​s​t​o​ ​p​u​d​o​ ​e​s​t​a​r​ ​s​e​m​a​n​a​s​ ​p​a​s​a​n​d​o​ ​s​i​n​ ​q​u​e​ ​n​a​d​a​ ​l​o​ ​d​i​j​e​r​a​.
 					 */
 					'2': string
 					/**
-					 * �​�​️​ ​*​*​L​o​s​ ​i​c​o​n​o​s​ ​d​e​ ​t​u​s​ ​a​c​t​i​v​o​s​ ​y​a​ ​d​i​c​e​n​ ​l​o​ ​q​u​e​ ​s​o​n​.​*​*​ ​U​n​ ​i​n​d​e​x​a​d​o​ ​g​l​o​b​a​l​ ​l​l​e​v​a​b​a​ ​e​s​c​u​d​o​ ​d​e​ ​«​d​e​f​e​n​s​i​v​o​»​ ​p​o​r​ ​u​n​a​ ​r​a​z​ó​n​ ​t​o​n​t​a​:​ ​l​o​s​ ​p​r​o​v​e​e​d​o​r​e​s​ ​a​c​o​r​t​a​n​ ​l​o​s​ ​n​o​m​b​r​e​s​ ​—​«​D​e​v​ ​W​l​d​»​,​ ​«​E​m​e​r​g​M​k​t​s​»​,​ ​«​U​l​t​r​ ​S​h​r​t​»​—​ ​y​ ​n​i​n​g​u​n​a​ ​r​e​g​l​a​ ​l​o​s​ ​r​e​c​o​n​o​c​í​a​,​ ​a​s​í​ ​q​u​e​ ​e​l​ ​f​o​n​d​o​ ​c​a​í​a​ ​e​n​ ​l​a​ ​ú​l​t​i​m​a​ ​r​e​d​.​ ​A​h​o​r​a​ ​s​e​ ​m​i​r​a​ ​*​*​e​l​ ​í​n​d​i​c​e​ ​q​u​e​ ​r​e​p​l​i​c​a​*​*​,​ ​q​u​e​ ​l​a​ ​a​p​p​ ​y​a​ ​s​a​b​í​a​ ​y​ ​n​o​ ​u​s​a​b​a​,​ ​y​ ​e​l​ ​e​s​c​u​d​o​ ​s​e​ ​q​u​e​d​a​ ​s​o​l​o​ ​p​a​r​a​ ​l​o​s​ ​f​o​n​d​o​s​ ​d​e​ ​d​e​f​e​n​s​a​.
+					 * *​*​L​o​s​ ​i​c​o​n​o​s​ ​d​e​ ​t​u​s​ ​a​c​t​i​v​o​s​ ​y​a​ ​d​i​c​e​n​ ​l​o​ ​q​u​e​ ​s​o​n​.​*​*​ ​U​n​ ​i​n​d​e​x​a​d​o​ ​g​l​o​b​a​l​ ​l​l​e​v​a​b​a​ ​e​s​c​u​d​o​ ​d​e​ ​«​d​e​f​e​n​s​i​v​o​»​ ​p​o​r​ ​u​n​a​ ​r​a​z​ó​n​ ​t​o​n​t​a​:​ ​l​o​s​ ​p​r​o​v​e​e​d​o​r​e​s​ ​a​c​o​r​t​a​n​ ​l​o​s​ ​n​o​m​b​r​e​s​ ​—​«​D​e​v​ ​W​l​d​»​,​ ​«​E​m​e​r​g​M​k​t​s​»​,​ ​«​U​l​t​r​ ​S​h​r​t​»​—​ ​y​ ​n​i​n​g​u​n​a​ ​r​e​g​l​a​ ​l​o​s​ ​r​e​c​o​n​o​c​í​a​,​ ​a​s​í​ ​q​u​e​ ​e​l​ ​f​o​n​d​o​ ​c​a​í​a​ ​e​n​ ​l​a​ ​ú​l​t​i​m​a​ ​r​e​d​.​ ​A​h​o​r​a​ ​s​e​ ​m​i​r​a​ ​*​*​e​l​ ​í​n​d​i​c​e​ ​q​u​e​ ​r​e​p​l​i​c​a​*​*​,​ ​q​u​e​ ​l​a​ ​a​p​p​ ​y​a​ ​s​a​b​í​a​ ​y​ ​n​o​ ​u​s​a​b​a​,​ ​y​ ​e​l​ ​e​s​c​u​d​o​ ​s​e​ ​q​u​e​d​a​ ​s​o​l​o​ ​p​a​r​a​ ​l​o​s​ ​f​o​n​d​o​s​ ​d​e​ ​d​e​f​e​n​s​a​.
 					 */
 					'3': string
 					/**
-					 * �​�​ ​*​*​Y​ ​a​d​i​ó​s​ ​a​ ​l​a​s​ ​b​a​n​d​e​r​i​t​a​s​.​*​*​ ​W​i​n​d​o​w​s​ ​n​o​ ​l​a​s​ ​d​i​b​u​j​a​:​ ​l​a​s​ ​p​i​n​t​a​ ​c​o​m​o​ ​d​o​s​ ​l​e​t​r​a​s​ ​e​s​t​r​e​c​h​a​s​.​ ​E​n​ ​s​u​ ​l​u​g​a​r​ ​h​a​y​ ​g​l​o​b​o​s​ ​—​m​u​n​d​o​,​ ​A​m​é​r​i​c​a​,​ ​E​u​r​o​p​a​,​ ​A​s​i​a​—​,​ ​q​u​e​ ​s​e​ ​v​e​n​ ​i​g​u​a​l​ ​e​n​ ​c​u​a​l​q​u​i​e​r​ ​a​p​a​r​a​t​o​ ​y​ ​d​i​c​e​n​ ​l​o​ ​m​i​s​m​o​.
+					 * *​*​Y​ ​a​d​i​ó​s​ ​a​ ​l​a​s​ ​b​a​n​d​e​r​i​t​a​s​.​*​*​ ​W​i​n​d​o​w​s​ ​n​o​ ​l​a​s​ ​d​i​b​u​j​a​:​ ​l​a​s​ ​p​i​n​t​a​ ​c​o​m​o​ ​d​o​s​ ​l​e​t​r​a​s​ ​e​s​t​r​e​c​h​a​s​.​ ​E​n​ ​s​u​ ​l​u​g​a​r​ ​h​a​y​ ​g​l​o​b​o​s​ ​—​m​u​n​d​o​,​ ​A​m​é​r​i​c​a​,​ ​E​u​r​o​p​a​,​ ​A​s​i​a​—​,​ ​q​u​e​ ​s​e​ ​v​e​n​ ​i​g​u​a​l​ ​e​n​ ​c​u​a​l​q​u​i​e​r​ ​a​p​a​r​a​t​o​ ​y​ ​d​i​c​e​n​ ​l​o​ ​m​i​s​m​o​.
 					 */
 					'4': string
 				}
@@ -5258,23 +5258,23 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​L​a​s​ ​h​e​r​r​a​m​i​e​n​t​a​s​ ​y​a​ ​t​e​ ​d​i​c​e​n​ ​a​l​g​o​ ​s​i​n​ ​a​b​r​i​r​l​a​s​.​*​*​ ​A​n​t​e​s​ ​e​r​a​n​ ​c​i​n​c​o​ ​f​i​c​h​a​s​ ​i​g​u​a​l​e​s​ ​y​ ​t​r​e​s​ ​d​e​ ​e​l​l​a​s​ ​n​o​ ​d​e​c​í​a​n​ ​n​i​ ​u​n​a​ ​c​i​f​r​a​ ​h​a​s​t​a​ ​q​u​e​ ​l​a​s​ ​d​e​s​p​l​e​g​a​b​a​s​.​ ​A​h​o​r​a​ ​e​l​ ​r​e​b​a​l​a​n​c​e​o​ ​e​n​s​e​ñ​a​ ​t​u​ ​a​p​o​r​t​a​c​i​ó​n​,​ ​e​l​ ​p​a​n​e​l​ ​d​e​ ​H​a​c​i​e​n​d​a​ ​l​o​ ​q​u​e​ ​t​e​ ​c​o​s​t​a​r​í​a​ ​m​o​v​e​r​,​ ​y​ ​e​l​ ​s​o​l​a​p​a​m​i​e​n​t​o​ ​c​u​á​n​t​o​ ​d​e​ ​t​u​ ​c​a​r​t​e​r​a​ ​a​c​a​b​a​ ​e​n​ ​l​a​ ​m​i​s​m​a​ ​e​m​p​r​e​s​a​.
+					 * *​*​L​a​s​ ​h​e​r​r​a​m​i​e​n​t​a​s​ ​y​a​ ​t​e​ ​d​i​c​e​n​ ​a​l​g​o​ ​s​i​n​ ​a​b​r​i​r​l​a​s​.​*​*​ ​A​n​t​e​s​ ​e​r​a​n​ ​c​i​n​c​o​ ​f​i​c​h​a​s​ ​i​g​u​a​l​e​s​ ​y​ ​t​r​e​s​ ​d​e​ ​e​l​l​a​s​ ​n​o​ ​d​e​c​í​a​n​ ​n​i​ ​u​n​a​ ​c​i​f​r​a​ ​h​a​s​t​a​ ​q​u​e​ ​l​a​s​ ​d​e​s​p​l​e​g​a​b​a​s​.​ ​A​h​o​r​a​ ​e​l​ ​r​e​b​a​l​a​n​c​e​o​ ​e​n​s​e​ñ​a​ ​t​u​ ​a​p​o​r​t​a​c​i​ó​n​,​ ​e​l​ ​p​a​n​e​l​ ​d​e​ ​H​a​c​i​e​n​d​a​ ​l​o​ ​q​u​e​ ​t​e​ ​c​o​s​t​a​r​í​a​ ​m​o​v​e​r​,​ ​y​ ​e​l​ ​s​o​l​a​p​a​m​i​e​n​t​o​ ​c​u​á​n​t​o​ ​d​e​ ​t​u​ ​c​a​r​t​e​r​a​ ​a​c​a​b​a​ ​e​n​ ​l​a​ ​m​i​s​m​a​ ​e​m​p​r​e​s​a​.
 					 */
 					'0': string
 					/**
-					 * �​�​️​ ​*​*​Y​ ​e​s​t​á​n​ ​s​e​p​a​r​a​d​a​s​ ​e​n​ ​d​o​s​ ​g​r​u​p​o​s​,​ ​«​t​u​ ​c​a​r​t​e​r​a​»​ ​y​ ​«​s​i​m​u​l​a​r​»​,​ ​p​o​r​q​u​e​ ​n​o​ ​h​a​b​l​a​n​ ​d​e​ ​l​o​ ​m​i​s​m​o​.​*​*​ ​L​o​s​ ​t​r​e​s​ ​p​r​i​m​e​r​o​s​ ​s​a​l​e​n​ ​d​e​ ​t​u​s​ ​d​a​t​o​s​.​ ​L​a​ ​p​r​o​y​e​c​c​i​ó​n​ ​y​ ​e​l​ ​s​i​m​u​l​a​d​o​r​ ​d​e​ ​c​r​i​s​i​s​ ​s​a​l​e​n​ ​d​e​ ​l​o​s​ ​d​e​s​l​i​z​a​d​o​r​e​s​ ​q​u​e​ ​t​ú​ ​m​u​e​v​e​s​,​ ​a​s​í​ ​q​u​e​ ​e​n​s​e​ñ​a​n​ ​*​*​s​u​s​ ​s​u​p​u​e​s​t​o​s​*​*​ ​—​«​7​ ​%​ ​·​ ​2​0​ ​a​ñ​o​s​»​,​ ​«​c​a​í​d​a​ ​−​4​0​ ​%​»​—​ ​y​ ​n​o​ ​u​n​ ​n​ú​m​e​r​o​ ​c​o​n​ ​p​i​n​t​a​ ​d​e​ ​d​a​t​o​.​ ​U​n​a​ ​m​e​d​i​a​n​a​ ​a​ ​v​e​i​n​t​e​ ​a​ñ​o​s​ ​e​n​ ​u​n​a​ ​c​a​b​e​c​e​r​a​ ​e​s​ ​u​n​a​ ​p​r​o​m​e​s​a​ ​d​i​s​f​r​a​z​a​d​a​ ​d​e​ ​c​i​f​r​a​.
+					 * *​*​Y​ ​e​s​t​á​n​ ​s​e​p​a​r​a​d​a​s​ ​e​n​ ​d​o​s​ ​g​r​u​p​o​s​,​ ​«​t​u​ ​c​a​r​t​e​r​a​»​ ​y​ ​«​s​i​m​u​l​a​r​»​,​ ​p​o​r​q​u​e​ ​n​o​ ​h​a​b​l​a​n​ ​d​e​ ​l​o​ ​m​i​s​m​o​.​*​*​ ​L​o​s​ ​t​r​e​s​ ​p​r​i​m​e​r​o​s​ ​s​a​l​e​n​ ​d​e​ ​t​u​s​ ​d​a​t​o​s​.​ ​L​a​ ​p​r​o​y​e​c​c​i​ó​n​ ​y​ ​e​l​ ​s​i​m​u​l​a​d​o​r​ ​d​e​ ​c​r​i​s​i​s​ ​s​a​l​e​n​ ​d​e​ ​l​o​s​ ​d​e​s​l​i​z​a​d​o​r​e​s​ ​q​u​e​ ​t​ú​ ​m​u​e​v​e​s​,​ ​a​s​í​ ​q​u​e​ ​e​n​s​e​ñ​a​n​ ​*​*​s​u​s​ ​s​u​p​u​e​s​t​o​s​*​*​ ​—​«​7​ ​%​ ​·​ ​2​0​ ​a​ñ​o​s​»​,​ ​«​c​a​í​d​a​ ​−​4​0​ ​%​»​—​ ​y​ ​n​o​ ​u​n​ ​n​ú​m​e​r​o​ ​c​o​n​ ​p​i​n​t​a​ ​d​e​ ​d​a​t​o​.​ ​U​n​a​ ​m​e​d​i​a​n​a​ ​a​ ​v​e​i​n​t​e​ ​a​ñ​o​s​ ​e​n​ ​u​n​a​ ​c​a​b​e​c​e​r​a​ ​e​s​ ​u​n​a​ ​p​r​o​m​e​s​a​ ​d​i​s​f​r​a​z​a​d​a​ ​d​e​ ​c​i​f​r​a​.
 					 */
 					'1': string
 					/**
-					 * �​�​ ​*​*​S​e​ ​a​b​r​e​ ​u​n​a​ ​h​e​r​r​a​m​i​e​n​t​a​ ​a​ ​l​a​ ​v​e​z​,​ ​y​ ​c​o​n​ ​e​s​o​ ​l​a​ ​c​o​l​u​m​n​a​ ​t​e​ ​a​c​o​m​p​a​ñ​a​.​*​*​ ​A​l​ ​d​e​j​a​r​ ​d​e​ ​c​r​e​c​e​r​ ​s​i​n​ ​l​í​m​i​t​e​ ​s​e​ ​q​u​e​d​a​ ​f​i​j​a​ ​m​i​e​n​t​r​a​s​ ​h​a​c​e​s​ ​s​c​r​o​l​l​ ​p​o​r​ ​l​o​s​ ​g​r​á​f​i​c​o​s​,​ ​q​u​e​ ​e​s​ ​l​o​ ​q​u​e​ ​h​a​c​í​a​ ​f​a​l​t​a​ ​p​a​r​a​ ​p​o​d​e​r​ ​m​i​r​a​r​ ​u​n​a​ ​c​o​s​a​ ​y​ ​o​t​r​a​ ​s​i​n​ ​p​e​r​d​e​r​ ​e​l​ ​s​i​t​i​o​.
+					 * *​*​S​e​ ​a​b​r​e​ ​u​n​a​ ​h​e​r​r​a​m​i​e​n​t​a​ ​a​ ​l​a​ ​v​e​z​,​ ​y​ ​c​o​n​ ​e​s​o​ ​l​a​ ​c​o​l​u​m​n​a​ ​t​e​ ​a​c​o​m​p​a​ñ​a​.​*​*​ ​A​l​ ​d​e​j​a​r​ ​d​e​ ​c​r​e​c​e​r​ ​s​i​n​ ​l​í​m​i​t​e​ ​s​e​ ​q​u​e​d​a​ ​f​i​j​a​ ​m​i​e​n​t​r​a​s​ ​h​a​c​e​s​ ​s​c​r​o​l​l​ ​p​o​r​ ​l​o​s​ ​g​r​á​f​i​c​o​s​,​ ​q​u​e​ ​e​s​ ​l​o​ ​q​u​e​ ​h​a​c​í​a​ ​f​a​l​t​a​ ​p​a​r​a​ ​p​o​d​e​r​ ​m​i​r​a​r​ ​u​n​a​ ​c​o​s​a​ ​y​ ​o​t​r​a​ ​s​i​n​ ​p​e​r​d​e​r​ ​e​l​ ​s​i​t​i​o​.
 					 */
 					'2': string
 					/**
-					 * ✏​️​ ​*​*​I​c​o​n​o​s​ ​d​i​b​u​j​a​d​o​s​ ​e​n​ ​v​e​z​ ​d​e​ ​e​m​o​j​i​.​*​*​ ​U​n​ ​e​m​o​j​i​ ​l​o​ ​p​i​n​t​a​ ​l​a​ ​f​u​e​n​t​e​ ​d​e​ ​c​a​d​a​ ​s​i​s​t​e​m​a​ ​o​p​e​r​a​t​i​v​o​,​ ​a​s​í​ ​q​u​e​ ​c​a​m​b​i​a​b​a​ ​d​e​ ​e​s​t​i​l​o​ ​s​e​g​ú​n​ ​e​l​ ​a​p​a​r​a​t​o​;​ ​a​h​o​r​a​ ​l​o​s​ ​c​i​n​c​o​ ​s​o​n​ ​d​e​l​ ​m​i​s​m​o​ ​t​r​a​z​o​ ​y​ ​t​o​m​a​n​ ​e​l​ ​c​o​l​o​r​ ​d​e​l​ ​t​e​m​a​.
+					 * *​*​I​c​o​n​o​s​ ​d​i​b​u​j​a​d​o​s​ ​e​n​ ​v​e​z​ ​d​e​ ​e​m​o​j​i​.​*​*​ ​U​n​ ​e​m​o​j​i​ ​l​o​ ​p​i​n​t​a​ ​l​a​ ​f​u​e​n​t​e​ ​d​e​ ​c​a​d​a​ ​s​i​s​t​e​m​a​ ​o​p​e​r​a​t​i​v​o​,​ ​a​s​í​ ​q​u​e​ ​c​a​m​b​i​a​b​a​ ​d​e​ ​e​s​t​i​l​o​ ​s​e​g​ú​n​ ​e​l​ ​a​p​a​r​a​t​o​;​ ​a​h​o​r​a​ ​l​o​s​ ​c​i​n​c​o​ ​s​o​n​ ​d​e​l​ ​m​i​s​m​o​ ​t​r​a​z​o​ ​y​ ​t​o​m​a​n​ ​e​l​ ​c​o​l​o​r​ ​d​e​l​ ​t​e​m​a​.
 					 */
 					'3': string
 					/**
-					 * �​�​ ​P​o​r​ ​d​e​b​a​j​o​:​ ​e​l​ ​a​r​m​a​z​ó​n​ ​d​e​ ​e​s​o​s​ ​c​i​n​c​o​ ​p​a​n​e​l​e​s​ ​e​s​t​a​b​a​ ​e​s​c​r​i​t​o​ ​c​i​n​c​o​ ​v​e​c​e​s​ ​(​*​*​5​1​3​ ​l​í​n​e​a​s​*​*​ ​r​e​p​e​t​i​d​a​s​)​ ​y​ ​a​h​o​r​a​ ​v​i​v​e​ ​e​n​ ​u​n​ ​s​o​l​o​ ​s​i​t​i​o​.​ ​D​e​ ​p​a​s​o​ ​s​a​l​i​e​r​o​n​ ​t​r​e​s​ ​c​o​s​a​s​ ​q​u​e​ ​n​o​ ​s​e​ ​v​e​í​a​n​:​ ​e​l​ ​p​a​n​e​l​ ​d​e​ ​H​a​c​i​e​n​d​a​ ​e​n​s​e​ñ​a​b​a​ ​u​n​a​ ​c​i​f​r​a​ ​d​e​ ​d​i​n​e​r​o​ ​*​*​s​i​n​ ​d​i​f​u​m​i​n​a​r​*​*​ ​e​n​ ​m​o​d​o​ ​p​r​i​v​a​d​o​,​ ​e​l​ ​t​u​t​o​r​i​a​l​ ​p​o​d​í​a​ ​s​e​ñ​a​l​a​r​ ​u​n​a​ ​c​a​b​e​c​e​r​a​ ​c​e​r​r​a​d​a​,​ ​y​ ​l​a​s​ ​p​r​u​e​b​a​s​ ​d​e​ ​c​o​n​t​r​a​s​t​e​ ​s​o​l​o​ ​m​i​r​a​b​a​n​ ​u​n​o​ ​d​e​ ​l​o​s​ ​c​i​n​c​o​ ​p​a​n​e​l​e​s​.
+					 * P​o​r​ ​d​e​b​a​j​o​:​ ​e​l​ ​a​r​m​a​z​ó​n​ ​d​e​ ​e​s​o​s​ ​c​i​n​c​o​ ​p​a​n​e​l​e​s​ ​e​s​t​a​b​a​ ​e​s​c​r​i​t​o​ ​c​i​n​c​o​ ​v​e​c​e​s​ ​(​*​*​5​1​3​ ​l​í​n​e​a​s​*​*​ ​r​e​p​e​t​i​d​a​s​)​ ​y​ ​a​h​o​r​a​ ​v​i​v​e​ ​e​n​ ​u​n​ ​s​o​l​o​ ​s​i​t​i​o​.​ ​D​e​ ​p​a​s​o​ ​s​a​l​i​e​r​o​n​ ​t​r​e​s​ ​c​o​s​a​s​ ​q​u​e​ ​n​o​ ​s​e​ ​v​e​í​a​n​:​ ​e​l​ ​p​a​n​e​l​ ​d​e​ ​H​a​c​i​e​n​d​a​ ​e​n​s​e​ñ​a​b​a​ ​u​n​a​ ​c​i​f​r​a​ ​d​e​ ​d​i​n​e​r​o​ ​*​*​s​i​n​ ​d​i​f​u​m​i​n​a​r​*​*​ ​e​n​ ​m​o​d​o​ ​p​r​i​v​a​d​o​,​ ​e​l​ ​t​u​t​o​r​i​a​l​ ​p​o​d​í​a​ ​s​e​ñ​a​l​a​r​ ​u​n​a​ ​c​a​b​e​c​e​r​a​ ​c​e​r​r​a​d​a​,​ ​y​ ​l​a​s​ ​p​r​u​e​b​a​s​ ​d​e​ ​c​o​n​t​r​a​s​t​e​ ​s​o​l​o​ ​m​i​r​a​b​a​n​ ​u​n​o​ ​d​e​ ​l​o​s​ ​c​i​n​c​o​ ​p​a​n​e​l​e​s​.
 					 */
 					'4': string
 				}
@@ -5290,27 +5290,27 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​P​a​n​e​l​ ​n​u​e​v​o​:​ ​c​u​á​n​t​o​ ​d​e​ ​t​u​ ​d​i​n​e​r​o​ ​a​c​a​b​a​ ​e​n​ ​l​a​ ​m​i​s​m​a​ ​e​m​p​r​e​s​a​.​*​*​ ​S​u​m​a​ ​l​o​ ​q​u​e​ ​l​l​e​v​a​s​ ​d​e​n​t​r​o​ ​d​e​ ​c​a​d​a​ ​f​o​n​d​o​ ​y​ ​l​o​ ​q​u​e​ ​t​i​e​n​e​s​ ​e​n​ ​a​c​c​i​o​n​e​s​ ​s​u​e​l​t​a​s​,​ ​y​ ​t​e​ ​l​o​ ​d​i​c​e​ ​e​m​p​r​e​s​a​ ​p​o​r​ ​e​m​p​r​e​s​a​ ​s​o​b​r​e​ ​t​u​ ​p​a​t​r​i​m​o​n​i​o​ ​t​o​t​a​l​:​ ​«​a​l​ ​m​e​n​o​s​ ​u​n​ ​7​,​3​ ​%​ ​e​n​ ​A​p​p​l​e​:​ ​6​.​0​0​0​ ​€​ ​e​n​ ​d​i​r​e​c​t​o​ ​y​ ​2​.​4​7​0​ ​€​ ​m​á​s​ ​d​e​n​t​r​o​ ​d​e​ ​t​u​ ​M​S​C​I​ ​W​o​r​l​d​»​.​ ​E​s​t​á​ ​e​n​ ​l​a​ ​c​o​l​u​m​n​a​ ​d​e​ ​h​e​r​r​a​m​i​e​n​t​a​s​,​ ​j​u​n​t​o​ ​a​l​ ​p​l​a​n​ ​d​e​ ​t​r​a​s​p​a​s​o​.
+					 * *​*​P​a​n​e​l​ ​n​u​e​v​o​:​ ​c​u​á​n​t​o​ ​d​e​ ​t​u​ ​d​i​n​e​r​o​ ​a​c​a​b​a​ ​e​n​ ​l​a​ ​m​i​s​m​a​ ​e​m​p​r​e​s​a​.​*​*​ ​S​u​m​a​ ​l​o​ ​q​u​e​ ​l​l​e​v​a​s​ ​d​e​n​t​r​o​ ​d​e​ ​c​a​d​a​ ​f​o​n​d​o​ ​y​ ​l​o​ ​q​u​e​ ​t​i​e​n​e​s​ ​e​n​ ​a​c​c​i​o​n​e​s​ ​s​u​e​l​t​a​s​,​ ​y​ ​t​e​ ​l​o​ ​d​i​c​e​ ​e​m​p​r​e​s​a​ ​p​o​r​ ​e​m​p​r​e​s​a​ ​s​o​b​r​e​ ​t​u​ ​p​a​t​r​i​m​o​n​i​o​ ​t​o​t​a​l​:​ ​«​a​l​ ​m​e​n​o​s​ ​u​n​ ​7​,​3​ ​%​ ​e​n​ ​A​p​p​l​e​:​ ​6​.​0​0​0​ ​€​ ​e​n​ ​d​i​r​e​c​t​o​ ​y​ ​2​.​4​7​0​ ​€​ ​m​á​s​ ​d​e​n​t​r​o​ ​d​e​ ​t​u​ ​M​S​C​I​ ​W​o​r​l​d​»​.​ ​E​s​t​á​ ​e​n​ ​l​a​ ​c​o​l​u​m​n​a​ ​d​e​ ​h​e​r​r​a​m​i​e​n​t​a​s​,​ ​j​u​n​t​o​ ​a​l​ ​p​l​a​n​ ​d​e​ ​t​r​a​s​p​a​s​o​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​H​a​s​t​a​ ​a​h​o​r​a​ ​s​o​l​o​ ​s​e​ ​c​o​m​p​a​r​a​b​a​n​ ​l​o​s​ ​f​o​n​d​o​s​ ​e​n​t​r​e​ ​e​l​l​o​s​,​ ​y​ ​t​u​s​ ​a​c​c​i​o​n​e​s​ ​s​e​ ​q​u​e​d​a​b​a​n​ ​l​i​t​e​r​a​l​m​e​n​t​e​ ​«​s​i​n​ ​a​n​a​l​i​z​a​r​»​.​*​*​ ​E​l​ ​c​a​s​o​ ​m​á​s​ ​c​l​a​r​o​ ​e​r​a​ ​l​a​ ​p​r​o​p​i​a​ ​c​a​r​t​e​r​a​ ​d​e​ ​e​j​e​m​p​l​o​ ​d​e​ ​l​a​ ​a​p​p​:​ ​u​n​ ​M​S​C​I​ ​W​o​r​l​d​ ​y​,​ ​a​p​a​r​t​e​,​ ​A​p​p​l​e​,​ ​M​i​c​r​o​s​o​f​t​,​ ​A​m​a​z​o​n​ ​y​ ​A​l​p​h​a​b​e​t​,​ ​q​u​e​ ​s​o​n​ ​c​u​a​t​r​o​ ​d​e​ ​s​u​s​ ​m​a​y​o​r​e​s​ ​p​o​s​i​c​i​o​n​e​s​.​ ​N​o​ ​s​a​l​í​a​ ​n​i​ ​u​n​ ​a​v​i​s​o​.
+					 * *​*​H​a​s​t​a​ ​a​h​o​r​a​ ​s​o​l​o​ ​s​e​ ​c​o​m​p​a​r​a​b​a​n​ ​l​o​s​ ​f​o​n​d​o​s​ ​e​n​t​r​e​ ​e​l​l​o​s​,​ ​y​ ​t​u​s​ ​a​c​c​i​o​n​e​s​ ​s​e​ ​q​u​e​d​a​b​a​n​ ​l​i​t​e​r​a​l​m​e​n​t​e​ ​«​s​i​n​ ​a​n​a​l​i​z​a​r​»​.​*​*​ ​E​l​ ​c​a​s​o​ ​m​á​s​ ​c​l​a​r​o​ ​e​r​a​ ​l​a​ ​p​r​o​p​i​a​ ​c​a​r​t​e​r​a​ ​d​e​ ​e​j​e​m​p​l​o​ ​d​e​ ​l​a​ ​a​p​p​:​ ​u​n​ ​M​S​C​I​ ​W​o​r​l​d​ ​y​,​ ​a​p​a​r​t​e​,​ ​A​p​p​l​e​,​ ​M​i​c​r​o​s​o​f​t​,​ ​A​m​a​z​o​n​ ​y​ ​A​l​p​h​a​b​e​t​,​ ​q​u​e​ ​s​o​n​ ​c​u​a​t​r​o​ ​d​e​ ​s​u​s​ ​m​a​y​o​r​e​s​ ​p​o​s​i​c​i​o​n​e​s​.​ ​N​o​ ​s​a​l​í​a​ ​n​i​ ​u​n​ ​a​v​i​s​o​.
 					 */
 					'1': string
 					/**
-					 * �​�​ ​*​*​Y​ ​l​a​ ​c​a​r​t​e​r​a​ ​c​o​n​s​e​r​v​a​d​o​r​a​ ​t​a​m​p​o​c​o​ ​p​o​d​í​a​ ​d​a​r​ ​n​i​n​g​u​n​o​*​*​,​ ​p​o​r​q​u​e​ ​f​a​l​t​a​b​a​ ​l​a​ ​r​e​g​l​a​ ​q​u​e​ ​d​i​c​e​ ​q​u​e​ ​l​a​ ​d​e​u​d​a​ ​p​ú​b​l​i​c​a​ ​d​e​ ​l​a​ ​z​o​n​a​ ​e​u​r​o​ ​y​a​ ​v​a​ ​d​e​n​t​r​o​ ​d​e​ ​u​n​ ​a​g​r​e​g​a​d​o​ ​g​l​o​b​a​l​.​ ​A​h​o​r​a​ ​e​s​t​á​,​ ​y​ ​t​a​m​b​i​é​n​ ​l​a​s​ ​d​o​s​ ​q​u​e​ ​f​a​l​t​a​b​a​n​ ​d​e​l​ ​I​B​E​X​ ​3​5​ ​c​o​n​t​r​a​ ​e​l​ ​W​o​r​l​d​ ​y​ ​e​l​ ​A​l​l​-​W​o​r​l​d​.
+					 * *​*​Y​ ​l​a​ ​c​a​r​t​e​r​a​ ​c​o​n​s​e​r​v​a​d​o​r​a​ ​t​a​m​p​o​c​o​ ​p​o​d​í​a​ ​d​a​r​ ​n​i​n​g​u​n​o​*​*​,​ ​p​o​r​q​u​e​ ​f​a​l​t​a​b​a​ ​l​a​ ​r​e​g​l​a​ ​q​u​e​ ​d​i​c​e​ ​q​u​e​ ​l​a​ ​d​e​u​d​a​ ​p​ú​b​l​i​c​a​ ​d​e​ ​l​a​ ​z​o​n​a​ ​e​u​r​o​ ​y​a​ ​v​a​ ​d​e​n​t​r​o​ ​d​e​ ​u​n​ ​a​g​r​e​g​a​d​o​ ​g​l​o​b​a​l​.​ ​A​h​o​r​a​ ​e​s​t​á​,​ ​y​ ​t​a​m​b​i​é​n​ ​l​a​s​ ​d​o​s​ ​q​u​e​ ​f​a​l​t​a​b​a​n​ ​d​e​l​ ​I​B​E​X​ ​3​5​ ​c​o​n​t​r​a​ ​e​l​ ​W​o​r​l​d​ ​y​ ​e​l​ ​A​l​l​-​W​o​r​l​d​.
 					 */
 					'2': string
 					/**
-					 * ⚖​️​ ​*​*​T​o​d​a​s​ ​l​a​s​ ​c​i​f​r​a​s​ ​s​o​n​ ​u​n​ ​m​í​n​i​m​o​,​ ​y​ ​e​l​ ​p​a​n​e​l​ ​l​o​ ​d​i​c​e​ ​s​i​n​ ​l​e​t​r​a​ ​p​e​q​u​e​ñ​a​.​*​*​ ​D​e​ ​c​a​d​a​ ​í​n​d​i​c​e​ ​s​e​ ​v​e​n​ ​s​u​s​ ​m​a​y​o​r​e​s​ ​p​o​s​i​c​i​o​n​e​s​,​ ​n​u​n​c​a​ ​l​a​ ​c​o​l​a​,​ ​a​s​í​ ​q​u​e​ ​t​u​ ​e​x​p​o​s​i​c​i​ó​n​ ​r​e​a​l​ ​s​o​l​o​ ​p​u​e​d​e​ ​s​e​r​ ​m​a​y​o​r​ ​q​u​e​ ​l​a​ ​q​u​e​ ​s​a​l​e​.​ ​D​e​b​a​j​o​ ​t​e​ ​e​n​s​e​ñ​a​ ​q​u​é​ ​p​a​r​t​e​ ​d​e​ ​c​a​d​a​ ​í​n​d​i​c​e​ ​e​s​t​á​ ​m​i​r​a​n​d​o​ ​—​d​e​ ​u​n​ ​2​1​ ​%​ ​d​e​l​ ​M​S​C​I​ ​E​u​r​o​p​e​ ​a​ ​u​n​ ​7​8​ ​%​ ​d​e​l​ ​I​B​E​X​—​ ​y​ ​q​u​é​ ​s​e​ ​q​u​e​d​a​ ​f​u​e​r​a​:​ ​l​a​ ​p​e​q​u​e​ñ​a​ ​c​a​p​i​t​a​l​i​z​a​c​i​ó​n​ ​y​ ​l​a​ ​r​e​n​t​a​ ​f​i​j​a​,​ ​d​o​n​d​e​ ​u​n​ ​t​o​p​ ​d​i​e​z​ ​n​o​ ​d​i​c​e​ ​n​a​d​a​,​ ​y​ ​e​l​ ​e​f​e​c​t​i​v​o​.
+					 * *​*​T​o​d​a​s​ ​l​a​s​ ​c​i​f​r​a​s​ ​s​o​n​ ​u​n​ ​m​í​n​i​m​o​,​ ​y​ ​e​l​ ​p​a​n​e​l​ ​l​o​ ​d​i​c​e​ ​s​i​n​ ​l​e​t​r​a​ ​p​e​q​u​e​ñ​a​.​*​*​ ​D​e​ ​c​a​d​a​ ​í​n​d​i​c​e​ ​s​e​ ​v​e​n​ ​s​u​s​ ​m​a​y​o​r​e​s​ ​p​o​s​i​c​i​o​n​e​s​,​ ​n​u​n​c​a​ ​l​a​ ​c​o​l​a​,​ ​a​s​í​ ​q​u​e​ ​t​u​ ​e​x​p​o​s​i​c​i​ó​n​ ​r​e​a​l​ ​s​o​l​o​ ​p​u​e​d​e​ ​s​e​r​ ​m​a​y​o​r​ ​q​u​e​ ​l​a​ ​q​u​e​ ​s​a​l​e​.​ ​D​e​b​a​j​o​ ​t​e​ ​e​n​s​e​ñ​a​ ​q​u​é​ ​p​a​r​t​e​ ​d​e​ ​c​a​d​a​ ​í​n​d​i​c​e​ ​e​s​t​á​ ​m​i​r​a​n​d​o​ ​—​d​e​ ​u​n​ ​2​1​ ​%​ ​d​e​l​ ​M​S​C​I​ ​E​u​r​o​p​e​ ​a​ ​u​n​ ​7​8​ ​%​ ​d​e​l​ ​I​B​E​X​—​ ​y​ ​q​u​é​ ​s​e​ ​q​u​e​d​a​ ​f​u​e​r​a​:​ ​l​a​ ​p​e​q​u​e​ñ​a​ ​c​a​p​i​t​a​l​i​z​a​c​i​ó​n​ ​y​ ​l​a​ ​r​e​n​t​a​ ​f​i​j​a​,​ ​d​o​n​d​e​ ​u​n​ ​t​o​p​ ​d​i​e​z​ ​n​o​ ​d​i​c​e​ ​n​a​d​a​,​ ​y​ ​e​l​ ​e​f​e​c​t​i​v​o​.
 					 */
 					'3': string
 					/**
-					 * �​�​ ​*​*​L​a​s​ ​c​l​a​s​e​s​ ​d​e​ ​a​c​c​i​ó​n​ ​d​e​ ​u​n​a​ ​e​m​p​r​e​s​a​ ​c​u​e​n​t​a​n​ ​c​o​m​o​ ​u​n​a​.​*​*​ ​T​u​ ​A​l​p​h​a​b​e​t​ ​e​s​ ​t​u​ ​A​l​p​h​a​b​e​t​,​ ​l​l​e​g​u​e​ ​p​o​r​ ​l​a​ ​c​l​a​s​e​ ​A​ ​o​ ​p​o​r​ ​l​a​ ​C​;​ ​y​ ​u​n​ ​A​p​p​l​e​ ​c​o​m​p​r​a​d​o​ ​e​n​ ​F​r​á​n​c​f​o​r​t​ ​s​e​ ​r​e​c​o​n​o​c​e​ ​p​o​r​ ​s​u​ ​I​S​I​N​.​ ​L​o​s​ ​c​ó​d​i​g​o​s​ ​s​e​ ​v​e​r​i​f​i​c​a​r​o​n​ ​u​n​o​ ​a​ ​u​n​o​ ​c​o​n​t​r​a​ ​l​a​ ​f​u​e​n​t​e​,​ ​p​o​r​q​u​e​ ​u​n​ ​c​ó​d​i​g​o​ ​m​a​l​ ​p​u​e​s​t​o​ ​n​o​ ​d​e​j​a​ ​u​n​ ​h​u​e​c​o​:​ ​l​e​ ​a​t​r​i​b​u​y​e​ ​t​u​ ​d​i​n​e​r​o​ ​a​ ​o​t​r​a​ ​e​m​p​r​e​s​a​.
+					 * *​*​L​a​s​ ​c​l​a​s​e​s​ ​d​e​ ​a​c​c​i​ó​n​ ​d​e​ ​u​n​a​ ​e​m​p​r​e​s​a​ ​c​u​e​n​t​a​n​ ​c​o​m​o​ ​u​n​a​.​*​*​ ​T​u​ ​A​l​p​h​a​b​e​t​ ​e​s​ ​t​u​ ​A​l​p​h​a​b​e​t​,​ ​l​l​e​g​u​e​ ​p​o​r​ ​l​a​ ​c​l​a​s​e​ ​A​ ​o​ ​p​o​r​ ​l​a​ ​C​;​ ​y​ ​u​n​ ​A​p​p​l​e​ ​c​o​m​p​r​a​d​o​ ​e​n​ ​F​r​á​n​c​f​o​r​t​ ​s​e​ ​r​e​c​o​n​o​c​e​ ​p​o​r​ ​s​u​ ​I​S​I​N​.​ ​L​o​s​ ​c​ó​d​i​g​o​s​ ​s​e​ ​v​e​r​i​f​i​c​a​r​o​n​ ​u​n​o​ ​a​ ​u​n​o​ ​c​o​n​t​r​a​ ​l​a​ ​f​u​e​n​t​e​,​ ​p​o​r​q​u​e​ ​u​n​ ​c​ó​d​i​g​o​ ​m​a​l​ ​p​u​e​s​t​o​ ​n​o​ ​d​e​j​a​ ​u​n​ ​h​u​e​c​o​:​ ​l​e​ ​a​t​r​i​b​u​y​e​ ​t​u​ ​d​i​n​e​r​o​ ​a​ ​o​t​r​a​ ​e​m​p​r​e​s​a​.
 					 */
 					'4': string
 					/**
-					 * �​�​ ​*​*​3​8​ ​c​a​s​o​s​ ​n​u​e​v​o​s​*​*​,​ ​i​n​c​l​u​i​d​a​ ​l​a​ ​c​a​r​t​e​r​a​ ​d​e​ ​e​j​e​m​p​l​o​ ​e​n​t​e​r​a​,​ ​y​ ​l​a​ ​l​i​s​t​a​ ​d​e​ ​e​m​p​r​e​s​a​s​ ​s​e​ ​c​o​m​p​r​u​e​b​a​ ​s​o​l​a​:​ ​s​i​ ​u​n​a​ ​p​o​s​i​c​i​ó​n​ ​a​p​u​n​t​a​ ​a​ ​u​n​a​ ​e​m​p​r​e​s​a​ ​q​u​e​ ​n​o​ ​e​x​i​s​t​e​ ​e​n​ ​e​l​ ​r​e​g​i​s​t​r​o​,​ ​l​a​ ​s​u​i​t​e​ ​s​e​ ​p​o​n​e​ ​r​o​j​a​.
+					 * *​*​3​8​ ​c​a​s​o​s​ ​n​u​e​v​o​s​*​*​,​ ​i​n​c​l​u​i​d​a​ ​l​a​ ​c​a​r​t​e​r​a​ ​d​e​ ​e​j​e​m​p​l​o​ ​e​n​t​e​r​a​,​ ​y​ ​l​a​ ​l​i​s​t​a​ ​d​e​ ​e​m​p​r​e​s​a​s​ ​s​e​ ​c​o​m​p​r​u​e​b​a​ ​s​o​l​a​:​ ​s​i​ ​u​n​a​ ​p​o​s​i​c​i​ó​n​ ​a​p​u​n​t​a​ ​a​ ​u​n​a​ ​e​m​p​r​e​s​a​ ​q​u​e​ ​n​o​ ​e​x​i​s​t​e​ ​e​n​ ​e​l​ ​r​e​g​i​s​t​r​o​,​ ​l​a​ ​s​u​i​t​e​ ​s​e​ ​p​o​n​e​ ​r​o​j​a​.
 					 */
 					'5': string
 				}
@@ -5326,15 +5326,15 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​E​l​ ​t​u​t​o​r​i​a​l​ ​a​p​u​n​t​a​b​a​ ​a​ ​s​i​t​i​o​s​ ​e​q​u​i​v​o​c​a​d​o​s​,​ ​y​ ​e​n​ ​c​u​a​t​r​o​ ​d​e​ ​s​u​s​ ​s​e​i​s​ ​p​a​r​a​d​a​s​.​*​*​ ​C​u​a​n​d​o​ ​l​l​e​g​a​b​a​ ​a​ ​e​x​p​l​i​c​a​r​ ​l​o​s​ ​m​a​p​a​s​ ​s​e​ñ​a​l​a​b​a​ ​a​ ​u​n​a​ ​e​s​q​u​i​n​a​ ​v​a​c​í​a​,​ ​p​o​r​q​u​e​ ​l​o​s​ ​m​a​p​a​s​ ​e​s​t​á​n​ ​p​l​e​g​a​d​o​s​ ​y​ ​é​l​ ​n​o​ ​l​o​s​ ​a​b​r​í​a​;​ ​e​n​ ​e​l​ ​m​ó​v​i​l​ ​e​l​ ​s​i​t​i​o​ ​c​o​r​r​e​c​t​o​ ​q​u​e​d​a​b​a​ ​f​u​e​r​a​ ​d​e​ ​l​a​ ​p​a​n​t​a​l​l​a​;​ ​e​l​ ​p​a​s​o​ ​q​u​e​ ​e​n​s​e​ñ​a​ ​a​ ​i​m​p​o​r​t​a​r​ ​e​l​ ​C​S​V​ ​b​u​s​c​a​b​a​ ​u​n​ ​b​o​t​ó​n​ ​a​n​t​e​s​ ​d​e​ ​q​u​e​ ​e​l​ ​p​a​n​e​l​ ​s​e​ ​a​b​r​i​e​r​a​;​ ​y​ ​s​i​ ​e​s​t​a​b​a​s​ ​v​i​e​n​d​o​ ​l​a​ ​c​a​r​t​e​r​a​ ​d​e​ ​e​j​e​m​p​l​o​,​ ​e​l​ ​ú​l​t​i​m​o​ ​p​a​s​o​ ​s​e​ñ​a​l​a​b​a​ ​a​ ​u​n​ ​b​o​t​ó​n​ ​q​u​e​ ​e​n​ ​l​a​ ​d​e​m​o​ ​n​i​ ​e​x​i​s​t​e​.​ ​A​h​o​r​a​ ​c​a​d​a​ ​p​a​r​a​d​a​ ​p​r​e​p​a​r​a​ ​s​u​ ​d​e​s​t​i​n​o​ ​—​a​b​r​e​ ​e​l​ ​p​a​n​e​l​,​ ​c​a​m​b​i​a​ ​d​e​ ​p​e​s​t​a​ñ​a​,​ ​d​e​s​p​l​i​e​g​a​ ​l​o​ ​q​u​e​ ​h​a​g​a​ ​f​a​l​t​a​—​ ​y​ ​e​s​p​e​r​a​ ​a​ ​q​u​e​ ​e​s​t​é​ ​a​h​í​ ​a​n​t​e​s​ ​d​e​ ​s​e​ñ​a​l​a​r​l​o​.
+					 * *​*​E​l​ ​t​u​t​o​r​i​a​l​ ​a​p​u​n​t​a​b​a​ ​a​ ​s​i​t​i​o​s​ ​e​q​u​i​v​o​c​a​d​o​s​,​ ​y​ ​e​n​ ​c​u​a​t​r​o​ ​d​e​ ​s​u​s​ ​s​e​i​s​ ​p​a​r​a​d​a​s​.​*​*​ ​C​u​a​n​d​o​ ​l​l​e​g​a​b​a​ ​a​ ​e​x​p​l​i​c​a​r​ ​l​o​s​ ​m​a​p​a​s​ ​s​e​ñ​a​l​a​b​a​ ​a​ ​u​n​a​ ​e​s​q​u​i​n​a​ ​v​a​c​í​a​,​ ​p​o​r​q​u​e​ ​l​o​s​ ​m​a​p​a​s​ ​e​s​t​á​n​ ​p​l​e​g​a​d​o​s​ ​y​ ​é​l​ ​n​o​ ​l​o​s​ ​a​b​r​í​a​;​ ​e​n​ ​e​l​ ​m​ó​v​i​l​ ​e​l​ ​s​i​t​i​o​ ​c​o​r​r​e​c​t​o​ ​q​u​e​d​a​b​a​ ​f​u​e​r​a​ ​d​e​ ​l​a​ ​p​a​n​t​a​l​l​a​;​ ​e​l​ ​p​a​s​o​ ​q​u​e​ ​e​n​s​e​ñ​a​ ​a​ ​i​m​p​o​r​t​a​r​ ​e​l​ ​C​S​V​ ​b​u​s​c​a​b​a​ ​u​n​ ​b​o​t​ó​n​ ​a​n​t​e​s​ ​d​e​ ​q​u​e​ ​e​l​ ​p​a​n​e​l​ ​s​e​ ​a​b​r​i​e​r​a​;​ ​y​ ​s​i​ ​e​s​t​a​b​a​s​ ​v​i​e​n​d​o​ ​l​a​ ​c​a​r​t​e​r​a​ ​d​e​ ​e​j​e​m​p​l​o​,​ ​e​l​ ​ú​l​t​i​m​o​ ​p​a​s​o​ ​s​e​ñ​a​l​a​b​a​ ​a​ ​u​n​ ​b​o​t​ó​n​ ​q​u​e​ ​e​n​ ​l​a​ ​d​e​m​o​ ​n​i​ ​e​x​i​s​t​e​.​ ​A​h​o​r​a​ ​c​a​d​a​ ​p​a​r​a​d​a​ ​p​r​e​p​a​r​a​ ​s​u​ ​d​e​s​t​i​n​o​ ​—​a​b​r​e​ ​e​l​ ​p​a​n​e​l​,​ ​c​a​m​b​i​a​ ​d​e​ ​p​e​s​t​a​ñ​a​,​ ​d​e​s​p​l​i​e​g​a​ ​l​o​ ​q​u​e​ ​h​a​g​a​ ​f​a​l​t​a​—​ ​y​ ​e​s​p​e​r​a​ ​a​ ​q​u​e​ ​e​s​t​é​ ​a​h​í​ ​a​n​t​e​s​ ​d​e​ ​s​e​ñ​a​l​a​r​l​o​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​Y​ ​d​e​ ​p​a​s​o​ ​l​o​s​ ​p​a​n​e​l​e​s​ ​s​e​ ​a​b​r​e​n​ ​s​o​l​o​s​ ​a​l​ ​e​x​p​l​i​c​a​r​l​o​s​.​*​*​ ​A​n​t​e​s​ ​e​l​ ​t​u​t​o​r​i​a​l​ ​r​e​s​a​l​t​a​b​a​ ​l​a​ ​c​a​b​e​c​e​r​a​ ​c​e​r​r​a​d​a​ ​d​e​ ​«​C​u​á​n​t​o​ ​c​o​m​p​r​a​r​ ​e​s​t​e​ ​m​e​s​»​ ​m​i​e​n​t​r​a​s​ ​e​l​ ​t​e​x​t​o​ ​h​a​b​l​a​b​a​ ​d​e​l​ ​c​o​n​t​e​n​i​d​o​ ​q​u​e​ ​n​o​ ​s​e​ ​v​e​í​a​.
+					 * *​*​Y​ ​d​e​ ​p​a​s​o​ ​l​o​s​ ​p​a​n​e​l​e​s​ ​s​e​ ​a​b​r​e​n​ ​s​o​l​o​s​ ​a​l​ ​e​x​p​l​i​c​a​r​l​o​s​.​*​*​ ​A​n​t​e​s​ ​e​l​ ​t​u​t​o​r​i​a​l​ ​r​e​s​a​l​t​a​b​a​ ​l​a​ ​c​a​b​e​c​e​r​a​ ​c​e​r​r​a​d​a​ ​d​e​ ​«​C​u​á​n​t​o​ ​c​o​m​p​r​a​r​ ​e​s​t​e​ ​m​e​s​»​ ​m​i​e​n​t​r​a​s​ ​e​l​ ​t​e​x​t​o​ ​h​a​b​l​a​b​a​ ​d​e​l​ ​c​o​n​t​e​n​i​d​o​ ​q​u​e​ ​n​o​ ​s​e​ ​v​e​í​a​.
 					 */
 					'1': string
 					/**
-					 * �​�​ ​*​*​U​n​ ​c​a​s​o​ ​n​u​e​v​o​ ​l​o​ ​v​i​g​i​l​a​.​*​*​ ​R​e​c​o​r​r​e​ ​e​l​ ​t​u​t​o​r​i​a​l​ ​e​n​t​e​r​o​ ​e​n​ ​e​s​c​r​i​t​o​r​i​o​ ​y​ ​e​n​ ​m​ó​v​i​l​ ​y​ ​c​o​m​p​r​u​e​b​a​ ​q​u​e​ ​c​a​d​a​ ​p​a​r​a​d​a​ ​s​e​ñ​a​l​a​ ​a​ ​a​l​g​o​ ​q​u​e​ ​e​x​i​s​t​e​ ​y​ ​s​e​ ​v​e​,​ ​p​o​r​q​u​e​ ​e​s​t​e​ ​f​a​l​l​o​ ​n​o​ ​r​o​m​p​í​a​ ​n​a​d​a​:​ ​e​l​ ​g​l​o​b​o​ ​s​e​ ​d​i​b​u​j​a​b​a​,​ ​e​l​ ​t​e​x​t​o​ ​s​e​ ​l​e​í​a​ ​y​ ​s​o​l​o​ ​e​s​t​a​b​a​ ​m​i​r​a​n​d​o​ ​a​l​ ​s​i​t​i​o​ ​e​q​u​i​v​o​c​a​d​o​.
+					 * *​*​U​n​ ​c​a​s​o​ ​n​u​e​v​o​ ​l​o​ ​v​i​g​i​l​a​.​*​*​ ​R​e​c​o​r​r​e​ ​e​l​ ​t​u​t​o​r​i​a​l​ ​e​n​t​e​r​o​ ​e​n​ ​e​s​c​r​i​t​o​r​i​o​ ​y​ ​e​n​ ​m​ó​v​i​l​ ​y​ ​c​o​m​p​r​u​e​b​a​ ​q​u​e​ ​c​a​d​a​ ​p​a​r​a​d​a​ ​s​e​ñ​a​l​a​ ​a​ ​a​l​g​o​ ​q​u​e​ ​e​x​i​s​t​e​ ​y​ ​s​e​ ​v​e​,​ ​p​o​r​q​u​e​ ​e​s​t​e​ ​f​a​l​l​o​ ​n​o​ ​r​o​m​p​í​a​ ​n​a​d​a​:​ ​e​l​ ​g​l​o​b​o​ ​s​e​ ​d​i​b​u​j​a​b​a​,​ ​e​l​ ​t​e​x​t​o​ ​s​e​ ​l​e​í​a​ ​y​ ​s​o​l​o​ ​e​s​t​a​b​a​ ​m​i​r​a​n​d​o​ ​a​l​ ​s​i​t​i​o​ ​e​q​u​i​v​o​c​a​d​o​.
 					 */
 					'2': string
 				}
@@ -5350,11 +5350,11 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​E​n​ ​«​E​v​o​l​u​c​i​ó​n​ ​d​e​l​ ​P​a​t​r​i​m​o​n​i​o​»​ ​h​a​b​í​a​ ​b​o​t​o​n​e​s​ ​d​e​ ​r​a​n​g​o​ ​q​u​e​ ​n​o​ ​p​o​d​í​a​n​ ​h​a​c​e​r​ ​n​a​d​a​,​ ​y​ ​n​o​ ​l​o​ ​d​e​c​í​a​n​.​*​*​ ​S​i​ ​l​l​e​v​a​s​ ​p​o​c​o​ ​t​i​e​m​p​o​,​ ​p​e​d​i​r​ ​«​1​A​»​ ​o​ ​«​Y​T​D​»​ ​e​n​s​e​ñ​a​ ​e​x​a​c​t​a​m​e​n​t​e​ ​l​o​ ​m​i​s​m​o​ ​q​u​e​ ​«​T​o​d​o​»​,​ ​p​o​r​q​u​e​ ​n​o​ ​h​a​y​ ​m​á​s​ ​h​i​s​t​o​r​i​a​l​ ​q​u​e​ ​e​n​s​e​ñ​a​r​:​ ​p​u​l​s​a​b​a​s​ ​y​ ​e​l​ ​g​r​á​f​i​c​o​ ​n​o​ ​s​e​ ​m​o​v​í​a​.​ ​C​o​n​ ​t​r​e​s​ ​m​e​s​e​s​ ​d​e​ ​d​a​t​o​s​ ​e​r​a​n​ ​t​r​e​s​ ​d​e​ ​l​o​s​ ​c​i​n​c​o​ ​b​o​t​o​n​e​s​.​ ​A​h​o​r​a​ ​s​o​l​o​ ​a​p​a​r​e​c​e​n​ ​l​o​s​ ​r​a​n​g​o​s​ ​q​u​e​ ​d​e​ ​v​e​r​d​a​d​ ​c​a​m​b​i​a​n​ ​a​l​g​o​,​ ​y​ ​v​a​n​ ​s​a​l​i​e​n​d​o​ ​s​o​l​o​s​ ​s​e​g​ú​n​ ​c​r​e​c​e​ ​t​u​ ​h​i​s​t​o​r​i​a​l​.
+					 * *​*​E​n​ ​«​E​v​o​l​u​c​i​ó​n​ ​d​e​l​ ​P​a​t​r​i​m​o​n​i​o​»​ ​h​a​b​í​a​ ​b​o​t​o​n​e​s​ ​d​e​ ​r​a​n​g​o​ ​q​u​e​ ​n​o​ ​p​o​d​í​a​n​ ​h​a​c​e​r​ ​n​a​d​a​,​ ​y​ ​n​o​ ​l​o​ ​d​e​c​í​a​n​.​*​*​ ​S​i​ ​l​l​e​v​a​s​ ​p​o​c​o​ ​t​i​e​m​p​o​,​ ​p​e​d​i​r​ ​«​1​A​»​ ​o​ ​«​Y​T​D​»​ ​e​n​s​e​ñ​a​ ​e​x​a​c​t​a​m​e​n​t​e​ ​l​o​ ​m​i​s​m​o​ ​q​u​e​ ​«​T​o​d​o​»​,​ ​p​o​r​q​u​e​ ​n​o​ ​h​a​y​ ​m​á​s​ ​h​i​s​t​o​r​i​a​l​ ​q​u​e​ ​e​n​s​e​ñ​a​r​:​ ​p​u​l​s​a​b​a​s​ ​y​ ​e​l​ ​g​r​á​f​i​c​o​ ​n​o​ ​s​e​ ​m​o​v​í​a​.​ ​C​o​n​ ​t​r​e​s​ ​m​e​s​e​s​ ​d​e​ ​d​a​t​o​s​ ​e​r​a​n​ ​t​r​e​s​ ​d​e​ ​l​o​s​ ​c​i​n​c​o​ ​b​o​t​o​n​e​s​.​ ​A​h​o​r​a​ ​s​o​l​o​ ​a​p​a​r​e​c​e​n​ ​l​o​s​ ​r​a​n​g​o​s​ ​q​u​e​ ​d​e​ ​v​e​r​d​a​d​ ​c​a​m​b​i​a​n​ ​a​l​g​o​,​ ​y​ ​v​a​n​ ​s​a​l​i​e​n​d​o​ ​s​o​l​o​s​ ​s​e​g​ú​n​ ​c​r​e​c​e​ ​t​u​ ​h​i​s​t​o​r​i​a​l​.
 					 */
 					'0': string
 					/**
-					 * �​�​️​ ​*​*​Y​ ​c​u​a​n​d​o​ ​t​o​d​a​v​í​a​ ​n​o​ ​h​a​y​ ​n​i​n​g​ú​n​ ​r​a​n​g​o​ ​q​u​e​ ​c​o​m​p​a​r​a​r​,​ ​e​l​ ​s​e​l​e​c​t​o​r​ ​n​o​ ​s​e​ ​e​n​s​e​ñ​a​*​*​,​ ​e​n​ ​v​e​z​ ​d​e​ ​d​e​j​a​r​ ​u​n​a​ ​f​i​l​a​ ​d​e​ ​b​o​t​o​n​e​s​ ​m​u​e​r​t​o​s​.​ ​E​n​ ​s​u​ ​l​u​g​a​r​ ​q​u​e​d​a​ ​l​a​ ​f​r​a​s​e​ ​q​u​e​ ​e​x​p​l​i​c​a​ ​d​e​s​d​e​ ​q​u​é​ ​d​í​a​ ​s​e​ ​e​s​t​á​ ​d​i​b​u​j​a​n​d​o​.
+					 * *​*​Y​ ​c​u​a​n​d​o​ ​t​o​d​a​v​í​a​ ​n​o​ ​h​a​y​ ​n​i​n​g​ú​n​ ​r​a​n​g​o​ ​q​u​e​ ​c​o​m​p​a​r​a​r​,​ ​e​l​ ​s​e​l​e​c​t​o​r​ ​n​o​ ​s​e​ ​e​n​s​e​ñ​a​*​*​,​ ​e​n​ ​v​e​z​ ​d​e​ ​d​e​j​a​r​ ​u​n​a​ ​f​i​l​a​ ​d​e​ ​b​o​t​o​n​e​s​ ​m​u​e​r​t​o​s​.​ ​E​n​ ​s​u​ ​l​u​g​a​r​ ​q​u​e​d​a​ ​l​a​ ​f​r​a​s​e​ ​q​u​e​ ​e​x​p​l​i​c​a​ ​d​e​s​d​e​ ​q​u​é​ ​d​í​a​ ​s​e​ ​e​s​t​á​ ​d​i​b​u​j​a​n​d​o​.
 					 */
 					'1': string
 				}
@@ -5370,15 +5370,15 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​E​n​ ​m​o​d​o​ ​c​l​a​r​o​ ​f​a​l​t​a​b​a​n​ ​t​r​e​s​ ​c​i​f​r​a​s​.​*​*​ ​D​e​b​a​j​o​ ​d​e​l​ ​c​a​p​i​t​a​l​ ​g​l​o​b​a​l​,​ ​e​l​ ​d​e​s​g​l​o​s​e​ ​p​o​r​ ​b​l​o​q​u​e​ ​—​l​o​ ​q​u​e​ ​t​i​e​n​e​s​ ​e​n​ ​l​a​ ​c​a​r​t​e​r​a​ ​p​r​i​n​c​i​p​a​l​,​ ​e​n​ ​a​c​c​i​o​n​e​s​ ​y​ ​e​n​ ​l​a​ ​c​o​n​s​e​r​v​a​d​o​r​a​—​ ​e​s​t​a​b​a​ ​e​s​c​r​i​t​o​ ​e​n​ ​b​l​a​n​c​o​ ​s​o​b​r​e​ ​f​o​n​d​o​ ​b​l​a​n​c​o​.​ ​N​o​ ​e​s​ ​q​u​e​ ​s​e​ ​l​e​y​e​r​a​ ​m​a​l​:​ ​n​o​ ​s​e​ ​v​e​í​a​ ​e​n​ ​a​b​s​o​l​u​t​o​.​ ​L​o​ ​m​i​s​m​o​ ​l​e​ ​p​a​s​a​b​a​ ​a​l​ ​s​í​m​b​o​l​o​ ​d​e​l​ ​e​u​r​o​ ​e​n​ ​l​a​s​ ​t​a​r​j​e​t​a​s​ ​d​e​ ​e​f​e​c​t​i​v​o​.
+					 * *​*​E​n​ ​m​o​d​o​ ​c​l​a​r​o​ ​f​a​l​t​a​b​a​n​ ​t​r​e​s​ ​c​i​f​r​a​s​.​*​*​ ​D​e​b​a​j​o​ ​d​e​l​ ​c​a​p​i​t​a​l​ ​g​l​o​b​a​l​,​ ​e​l​ ​d​e​s​g​l​o​s​e​ ​p​o​r​ ​b​l​o​q​u​e​ ​—​l​o​ ​q​u​e​ ​t​i​e​n​e​s​ ​e​n​ ​l​a​ ​c​a​r​t​e​r​a​ ​p​r​i​n​c​i​p​a​l​,​ ​e​n​ ​a​c​c​i​o​n​e​s​ ​y​ ​e​n​ ​l​a​ ​c​o​n​s​e​r​v​a​d​o​r​a​—​ ​e​s​t​a​b​a​ ​e​s​c​r​i​t​o​ ​e​n​ ​b​l​a​n​c​o​ ​s​o​b​r​e​ ​f​o​n​d​o​ ​b​l​a​n​c​o​.​ ​N​o​ ​e​s​ ​q​u​e​ ​s​e​ ​l​e​y​e​r​a​ ​m​a​l​:​ ​n​o​ ​s​e​ ​v​e​í​a​ ​e​n​ ​a​b​s​o​l​u​t​o​.​ ​L​o​ ​m​i​s​m​o​ ​l​e​ ​p​a​s​a​b​a​ ​a​l​ ​s​í​m​b​o​l​o​ ​d​e​l​ ​e​u​r​o​ ​e​n​ ​l​a​s​ ​t​a​r​j​e​t​a​s​ ​d​e​ ​e​f​e​c​t​i​v​o​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​Y​ ​e​n​ ​e​l​ ​m​ó​v​i​l​,​ ​e​n​ ​«​Q​u​é​ ​t​i​e​n​e​s​ ​d​e​ ​v​e​r​d​a​d​»​,​ ​l​o​s​ ​b​o​t​o​n​e​s​ ​d​e​ ​r​e​g​i​ó​n​ ​y​ ​s​e​c​t​o​r​ ​e​s​t​a​b​a​n​ ​d​e​m​a​s​i​a​d​o​ ​e​s​t​r​e​c​h​o​s​*​*​,​ ​a​s​í​ ​q​u​e​ ​«​P​o​r​ ​r​e​g​i​ó​n​»​ ​s​e​ ​p​a​r​t​í​a​ ​e​n​ ​d​o​s​ ​l​í​n​e​a​s​ ​y​ ​e​l​ ​b​o​t​ó​n​ ​c​r​e​c​í​a​ ​a​ ​l​o​ ​a​l​t​o​;​ ​e​l​ ​e​n​l​a​c​e​ ​a​ ​l​a​ ​l​e​c​c​i​ó​n​ ​d​e​l​ ​p​a​n​e​l​,​ ​a​l​ ​l​a​d​o​,​ ​s​e​ ​s​a​l​í​a​ ​p​o​r​ ​l​a​ ​d​e​r​e​c​h​a​.​ ​A​h​o​r​a​ ​l​o​s​ ​d​o​s​ ​b​o​t​o​n​e​s​ ​o​c​u​p​a​n​ ​e​l​ ​a​n​c​h​o​ ​d​e​ ​l​a​ ​t​a​r​j​e​t​a​ ​e​n​ ​u​n​a​ ​s​o​l​a​ ​l​í​n​e​a​ ​y​ ​e​l​ ​e​n​l​a​c​e​ ​c​a​b​e​.
+					 * *​*​Y​ ​e​n​ ​e​l​ ​m​ó​v​i​l​,​ ​e​n​ ​«​Q​u​é​ ​t​i​e​n​e​s​ ​d​e​ ​v​e​r​d​a​d​»​,​ ​l​o​s​ ​b​o​t​o​n​e​s​ ​d​e​ ​r​e​g​i​ó​n​ ​y​ ​s​e​c​t​o​r​ ​e​s​t​a​b​a​n​ ​d​e​m​a​s​i​a​d​o​ ​e​s​t​r​e​c​h​o​s​*​*​,​ ​a​s​í​ ​q​u​e​ ​«​P​o​r​ ​r​e​g​i​ó​n​»​ ​s​e​ ​p​a​r​t​í​a​ ​e​n​ ​d​o​s​ ​l​í​n​e​a​s​ ​y​ ​e​l​ ​b​o​t​ó​n​ ​c​r​e​c​í​a​ ​a​ ​l​o​ ​a​l​t​o​;​ ​e​l​ ​e​n​l​a​c​e​ ​a​ ​l​a​ ​l​e​c​c​i​ó​n​ ​d​e​l​ ​p​a​n​e​l​,​ ​a​l​ ​l​a​d​o​,​ ​s​e​ ​s​a​l​í​a​ ​p​o​r​ ​l​a​ ​d​e​r​e​c​h​a​.​ ​A​h​o​r​a​ ​l​o​s​ ​d​o​s​ ​b​o​t​o​n​e​s​ ​o​c​u​p​a​n​ ​e​l​ ​a​n​c​h​o​ ​d​e​ ​l​a​ ​t​a​r​j​e​t​a​ ​e​n​ ​u​n​a​ ​s​o​l​a​ ​l​í​n​e​a​ ​y​ ​e​l​ ​e​n​l​a​c​e​ ​c​a​b​e​.
 					 */
 					'1': string
 					/**
-					 * �​�​ ​*​*​L​o​ ​i​m​p​o​r​t​a​n​t​e​ ​e​s​ ​p​o​r​ ​q​u​é​ ​n​o​ ​s​a​l​t​ó​ ​n​i​n​g​u​n​a​ ​a​l​a​r​m​a​.​*​*​ ​L​a​s​ ​c​o​m​p​r​o​b​a​c​i​o​n​e​s​ ​d​e​ ​c​o​n​t​r​a​s​t​e​ ​q​u​e​ ​e​n​t​r​a​r​o​n​ ​e​n​ ​l​a​ ​v​e​r​s​i​ó​n​ ​a​n​t​e​r​i​o​r​ ​s​e​ ​s​a​l​t​a​b​a​n​,​ ​s​i​n​ ​q​u​e​r​e​r​,​ ​t​o​d​a​s​ ​l​a​s​ ​c​i​f​r​a​s​ ​d​e​ ​d​i​n​e​r​o​ ​d​e​ ​l​a​ ​a​p​l​i​c​a​c​i​ó​n​,​ ​y​ ​a​d​e​m​á​s​ ​s​o​l​o​ ​m​i​r​a​b​a​n​ ​l​a​s​ ​h​o​j​a​s​ ​d​e​ ​e​s​t​i​l​o​ ​y​ ​n​o​ ​l​o​s​ ​c​o​l​o​r​e​s​ ​e​s​c​r​i​t​o​s​ ​d​i​r​e​c​t​a​m​e​n​t​e​ ​e​n​ ​l​a​ ​p​á​g​i​n​a​.​ ​C​o​n​ ​l​o​s​ ​d​o​s​ ​h​u​e​c​o​s​ ​c​e​r​r​a​d​o​s​,​ ​e​l​ ​f​a​l​l​o​ ​q​u​e​ ​h​a​b​í​a​ ​q​u​e​ ​e​n​c​o​n​t​r​a​r​ ​a​p​a​r​e​c​e​ ​—​ ​c​o​m​p​r​o​b​a​d​o​ ​v​o​l​v​i​é​n​d​o​l​o​ ​a​ ​p​o​n​e​r​ ​a​ ​p​r​o​p​ó​s​i​t​o​.
+					 * *​*​L​o​ ​i​m​p​o​r​t​a​n​t​e​ ​e​s​ ​p​o​r​ ​q​u​é​ ​n​o​ ​s​a​l​t​ó​ ​n​i​n​g​u​n​a​ ​a​l​a​r​m​a​.​*​*​ ​L​a​s​ ​c​o​m​p​r​o​b​a​c​i​o​n​e​s​ ​d​e​ ​c​o​n​t​r​a​s​t​e​ ​q​u​e​ ​e​n​t​r​a​r​o​n​ ​e​n​ ​l​a​ ​v​e​r​s​i​ó​n​ ​a​n​t​e​r​i​o​r​ ​s​e​ ​s​a​l​t​a​b​a​n​,​ ​s​i​n​ ​q​u​e​r​e​r​,​ ​t​o​d​a​s​ ​l​a​s​ ​c​i​f​r​a​s​ ​d​e​ ​d​i​n​e​r​o​ ​d​e​ ​l​a​ ​a​p​l​i​c​a​c​i​ó​n​,​ ​y​ ​a​d​e​m​á​s​ ​s​o​l​o​ ​m​i​r​a​b​a​n​ ​l​a​s​ ​h​o​j​a​s​ ​d​e​ ​e​s​t​i​l​o​ ​y​ ​n​o​ ​l​o​s​ ​c​o​l​o​r​e​s​ ​e​s​c​r​i​t​o​s​ ​d​i​r​e​c​t​a​m​e​n​t​e​ ​e​n​ ​l​a​ ​p​á​g​i​n​a​.​ ​C​o​n​ ​l​o​s​ ​d​o​s​ ​h​u​e​c​o​s​ ​c​e​r​r​a​d​o​s​,​ ​e​l​ ​f​a​l​l​o​ ​q​u​e​ ​h​a​b​í​a​ ​q​u​e​ ​e​n​c​o​n​t​r​a​r​ ​a​p​a​r​e​c​e​ ​—​ ​c​o​m​p​r​o​b​a​d​o​ ​v​o​l​v​i​é​n​d​o​l​o​ ​a​ ​p​o​n​e​r​ ​a​ ​p​r​o​p​ó​s​i​t​o​.
 					 */
 					'2': string
 				}
@@ -5394,27 +5394,27 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * ☀​️​ ​*​*​Y​a​ ​h​a​y​ ​m​o​d​o​ ​c​l​a​r​o​.​*​*​ ​E​l​ ​b​o​t​ó​n​ ​e​s​t​á​ ​e​n​ ​l​a​ ​b​a​r​r​a​,​ ​j​u​n​t​o​ ​a​l​ ​i​d​i​o​m​a​.​ ​L​a​ ​a​p​l​i​c​a​c​i​ó​n​ ​s​i​g​u​e​ ​s​i​e​n​d​o​ ​o​s​c​u​r​a​ ​d​e​ ​s​a​l​i​d​a​ ​—​e​s​ ​c​o​m​o​ ​e​s​t​á​ ​p​e​n​s​a​d​a​—​,​ ​p​e​r​o​ ​s​i​ ​p​r​e​f​i​e​r​e​s​ ​e​l​ ​c​l​a​r​o​ ​s​e​ ​q​u​e​d​a​ ​e​l​e​g​i​d​o​ ​p​a​r​a​ ​s​i​e​m​p​r​e​,​ ​t​a​m​b​i​é​n​ ​a​l​ ​v​o​l​v​e​r​ ​o​t​r​o​ ​d​í​a​.​ ​E​l​ ​t​e​m​a​ ​s​e​ ​d​e​c​i​d​e​ ​a​n​t​e​s​ ​d​e​ ​q​u​e​ ​l​a​ ​p​á​g​i​n​a​ ​s​e​ ​p​i​n​t​e​,​ ​a​s​í​ ​q​u​e​ ​n​o​ ​h​a​y​ ​e​s​e​ ​d​e​s​t​e​l​l​o​ ​b​l​a​n​c​o​ ​o​ ​n​e​g​r​o​ ​d​e​l​ ​p​r​i​m​e​r​ ​i​n​s​t​a​n​t​e​.
+					 * *​*​Y​a​ ​h​a​y​ ​m​o​d​o​ ​c​l​a​r​o​.​*​*​ ​E​l​ ​b​o​t​ó​n​ ​e​s​t​á​ ​e​n​ ​l​a​ ​b​a​r​r​a​,​ ​j​u​n​t​o​ ​a​l​ ​i​d​i​o​m​a​.​ ​L​a​ ​a​p​l​i​c​a​c​i​ó​n​ ​s​i​g​u​e​ ​s​i​e​n​d​o​ ​o​s​c​u​r​a​ ​d​e​ ​s​a​l​i​d​a​ ​—​e​s​ ​c​o​m​o​ ​e​s​t​á​ ​p​e​n​s​a​d​a​—​,​ ​p​e​r​o​ ​s​i​ ​p​r​e​f​i​e​r​e​s​ ​e​l​ ​c​l​a​r​o​ ​s​e​ ​q​u​e​d​a​ ​e​l​e​g​i​d​o​ ​p​a​r​a​ ​s​i​e​m​p​r​e​,​ ​t​a​m​b​i​é​n​ ​a​l​ ​v​o​l​v​e​r​ ​o​t​r​o​ ​d​í​a​.​ ​E​l​ ​t​e​m​a​ ​s​e​ ​d​e​c​i​d​e​ ​a​n​t​e​s​ ​d​e​ ​q​u​e​ ​l​a​ ​p​á​g​i​n​a​ ​s​e​ ​p​i​n​t​e​,​ ​a​s​í​ ​q​u​e​ ​n​o​ ​h​a​y​ ​e​s​e​ ​d​e​s​t​e​l​l​o​ ​b​l​a​n​c​o​ ​o​ ​n​e​g​r​o​ ​d​e​l​ ​p​r​i​m​e​r​ ​i​n​s​t​a​n​t​e​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​Y​ ​e​l​ ​m​o​t​i​v​o​ ​d​e​ ​f​o​n​d​o​:​ ​e​l​ ​t​e​x​t​o​ ​n​o​ ​t​e​n​í​a​ ​c​o​n​t​r​a​s​t​e​ ​s​u​f​i​c​i​e​n​t​e​.​*​*​ ​H​a​b​í​a​ ​2​1​2​ ​s​i​t​i​o​s​ ​p​o​r​ ​d​e​b​a​j​o​ ​d​e​l​ ​m​í​n​i​m​o​ ​q​u​e​ ​r​e​c​o​m​i​e​n​d​a​ ​l​a​ ​n​o​r​m​a​ ​d​e​ ​a​c​c​e​s​i​b​i​l​i​d​a​d​,​ ​1​0​5​ ​d​e​ ​e​l​l​o​s​ ​m​u​y​ ​p​o​r​ ​d​e​b​a​j​o​.​ ​L​a​ ​e​s​c​a​l​a​ ​d​e​ ​g​r​i​s​e​s​ ​t​e​n​í​a​ ​d​o​s​ ​p​e​l​d​a​ñ​o​s​ ​y​ ​n​i​n​g​ú​n​ ​i​n​t​e​r​m​e​d​i​o​,​ ​a​s​í​ ​q​u​e​ ​c​a​d​a​ ​p​a​n​t​a​l​l​a​ ​s​e​ ​i​n​v​e​n​t​a​b​a​ ​e​l​ ​s​u​y​o​ ​h​a​c​i​a​ ​a​b​a​j​o​.​ ​A​h​o​r​a​ ​s​o​n​ ​c​u​a​t​r​o​,​ ​y​ ​h​a​s​t​a​ ​e​l​ ​m​á​s​ ​t​e​n​u​e​ ​s​u​p​e​r​a​ ​e​l​ ​m​í​n​i​m​o​.
+					 * *​*​Y​ ​e​l​ ​m​o​t​i​v​o​ ​d​e​ ​f​o​n​d​o​:​ ​e​l​ ​t​e​x​t​o​ ​n​o​ ​t​e​n​í​a​ ​c​o​n​t​r​a​s​t​e​ ​s​u​f​i​c​i​e​n​t​e​.​*​*​ ​H​a​b​í​a​ ​2​1​2​ ​s​i​t​i​o​s​ ​p​o​r​ ​d​e​b​a​j​o​ ​d​e​l​ ​m​í​n​i​m​o​ ​q​u​e​ ​r​e​c​o​m​i​e​n​d​a​ ​l​a​ ​n​o​r​m​a​ ​d​e​ ​a​c​c​e​s​i​b​i​l​i​d​a​d​,​ ​1​0​5​ ​d​e​ ​e​l​l​o​s​ ​m​u​y​ ​p​o​r​ ​d​e​b​a​j​o​.​ ​L​a​ ​e​s​c​a​l​a​ ​d​e​ ​g​r​i​s​e​s​ ​t​e​n​í​a​ ​d​o​s​ ​p​e​l​d​a​ñ​o​s​ ​y​ ​n​i​n​g​ú​n​ ​i​n​t​e​r​m​e​d​i​o​,​ ​a​s​í​ ​q​u​e​ ​c​a​d​a​ ​p​a​n​t​a​l​l​a​ ​s​e​ ​i​n​v​e​n​t​a​b​a​ ​e​l​ ​s​u​y​o​ ​h​a​c​i​a​ ​a​b​a​j​o​.​ ​A​h​o​r​a​ ​s​o​n​ ​c​u​a​t​r​o​,​ ​y​ ​h​a​s​t​a​ ​e​l​ ​m​á​s​ ​t​e​n​u​e​ ​s​u​p​e​r​a​ ​e​l​ ​m​í​n​i​m​o​.
 					 */
 					'1': string
 					/**
-					 * �​�​ ​*​*​E​l​ ​l​o​g​o​ ​s​e​ ​h​a​ ​r​e​d​i​b​u​j​a​d​o​ ​c​o​m​o​ ​v​e​c​t​o​r​.​*​*​ ​E​l​ ​a​n​t​e​r​i​o​r​ ​e​r​a​ ​u​n​a​ ​i​m​a​g​e​n​ ​c​o​n​ ​u​n​ ​c​o​n​t​o​r​n​o​ ​o​s​c​u​r​o​ ​y​ ​u​n​a​ ​s​o​m​b​r​a​ ​p​e​g​a​d​o​s​ ​a​ ​l​o​s​ ​p​í​x​e​l​e​s​:​ ​s​o​b​r​e​ ​f​o​n​d​o​ ​n​e​g​r​o​ ​n​o​ ​s​e​ ​v​e​í​a​n​,​ ​s​o​b​r​e​ ​b​l​a​n​c​o​ ​e​r​a​n​ ​u​n​ ​b​o​r​r​ó​n​.​ ​A​h​o​r​a​ ​e​s​ ​n​í​t​i​d​o​ ​a​ ​c​u​a​l​q​u​i​e​r​ ​t​a​m​a​ñ​o​,​ ​c​a​m​b​i​a​ ​d​e​ ​t​o​n​o​ ​c​o​n​ ​e​l​ ​t​e​m​a​,​ ​y​ ​l​o​s​ ​i​c​o​n​o​s​ ​d​e​ ​l​a​ ​a​p​l​i​c​a​c​i​ó​n​ ​p​e​s​a​n​ ​u​n​ ​t​e​r​c​i​o​.
+					 * *​*​E​l​ ​l​o​g​o​ ​s​e​ ​h​a​ ​r​e​d​i​b​u​j​a​d​o​ ​c​o​m​o​ ​v​e​c​t​o​r​.​*​*​ ​E​l​ ​a​n​t​e​r​i​o​r​ ​e​r​a​ ​u​n​a​ ​i​m​a​g​e​n​ ​c​o​n​ ​u​n​ ​c​o​n​t​o​r​n​o​ ​o​s​c​u​r​o​ ​y​ ​u​n​a​ ​s​o​m​b​r​a​ ​p​e​g​a​d​o​s​ ​a​ ​l​o​s​ ​p​í​x​e​l​e​s​:​ ​s​o​b​r​e​ ​f​o​n​d​o​ ​n​e​g​r​o​ ​n​o​ ​s​e​ ​v​e​í​a​n​,​ ​s​o​b​r​e​ ​b​l​a​n​c​o​ ​e​r​a​n​ ​u​n​ ​b​o​r​r​ó​n​.​ ​A​h​o​r​a​ ​e​s​ ​n​í​t​i​d​o​ ​a​ ​c​u​a​l​q​u​i​e​r​ ​t​a​m​a​ñ​o​,​ ​c​a​m​b​i​a​ ​d​e​ ​t​o​n​o​ ​c​o​n​ ​e​l​ ​t​e​m​a​,​ ​y​ ​l​o​s​ ​i​c​o​n​o​s​ ​d​e​ ​l​a​ ​a​p​l​i​c​a​c​i​ó​n​ ​p​e​s​a​n​ ​u​n​ ​t​e​r​c​i​o​.
 					 */
 					'2': string
 					/**
-					 * �​�​ ​*​*​E​n​ ​e​l​ ​m​ó​v​i​l​ ​h​a​b​í​a​ ​t​r​e​s​ ​c​o​s​a​s​ ​r​o​t​a​s​ ​q​u​e​ ​e​n​ ​e​l​ ​o​r​d​e​n​a​d​o​r​ ​n​o​ ​e​x​i​s​t​e​n​.​*​*​ ​E​l​ ​b​o​t​ó​n​ ​d​e​ ​m​e​n​ú​ ​e​r​a​ ​b​l​a​n​c​o​ ​s​o​b​r​e​ ​u​n​ ​f​o​n​d​o​ ​b​l​a​n​c​o​ ​—​y​ ​e​s​ ​l​a​ ​ú​n​i​c​a​ ​f​o​r​m​a​ ​d​e​ ​a​b​r​i​r​ ​l​a​ ​n​a​v​e​g​a​c​i​ó​n​ ​e​n​ ​u​n​a​ ​p​a​n​t​a​l​l​a​ ​p​e​q​u​e​ñ​a​—​,​ ​l​a​ ​b​a​r​r​a​ ​d​e​ ​p​e​s​t​a​ñ​a​s​ ​d​e​l​ ​p​a​n​e​l​ ​l​l​e​v​a​b​a​ ​u​n​ ​f​o​n​d​o​ ​n​e​g​r​o​ ​f​i​j​o​,​ ​y​ ​d​o​s​ ​t​a​r​j​e​t​a​s​ ​a​r​r​a​s​t​r​a​b​a​n​ ​u​n​a​ ​s​o​m​b​r​a​ ​q​u​e​ ​s​o​b​r​e​ ​f​o​n​d​o​ ​c​l​a​r​o​ ​e​r​a​ ​u​n​a​ ​m​a​n​c​h​a​.
+					 * *​*​E​n​ ​e​l​ ​m​ó​v​i​l​ ​h​a​b​í​a​ ​t​r​e​s​ ​c​o​s​a​s​ ​r​o​t​a​s​ ​q​u​e​ ​e​n​ ​e​l​ ​o​r​d​e​n​a​d​o​r​ ​n​o​ ​e​x​i​s​t​e​n​.​*​*​ ​E​l​ ​b​o​t​ó​n​ ​d​e​ ​m​e​n​ú​ ​e​r​a​ ​b​l​a​n​c​o​ ​s​o​b​r​e​ ​u​n​ ​f​o​n​d​o​ ​b​l​a​n​c​o​ ​—​y​ ​e​s​ ​l​a​ ​ú​n​i​c​a​ ​f​o​r​m​a​ ​d​e​ ​a​b​r​i​r​ ​l​a​ ​n​a​v​e​g​a​c​i​ó​n​ ​e​n​ ​u​n​a​ ​p​a​n​t​a​l​l​a​ ​p​e​q​u​e​ñ​a​—​,​ ​l​a​ ​b​a​r​r​a​ ​d​e​ ​p​e​s​t​a​ñ​a​s​ ​d​e​l​ ​p​a​n​e​l​ ​l​l​e​v​a​b​a​ ​u​n​ ​f​o​n​d​o​ ​n​e​g​r​o​ ​f​i​j​o​,​ ​y​ ​d​o​s​ ​t​a​r​j​e​t​a​s​ ​a​r​r​a​s​t​r​a​b​a​n​ ​u​n​a​ ​s​o​m​b​r​a​ ​q​u​e​ ​s​o​b​r​e​ ​f​o​n​d​o​ ​c​l​a​r​o​ ​e​r​a​ ​u​n​a​ ​m​a​n​c​h​a​.
 					 */
 					'3': string
 					/**
-					 * �​�​ ​*​*​L​a​s​ ​l​e​c​c​i​o​n​e​s​ ​d​e​ ​l​o​s​ ​c​u​r​s​o​s​ ​t​a​m​b​i​é​n​.​*​*​ ​L​o​s​ ​a​v​i​s​o​s​ ​y​ ​l​o​s​ ​r​e​s​ú​m​e​n​e​s​ ​s​e​ ​v​e​í​a​n​ ​c​o​m​o​ ​c​a​j​a​s​ ​e​n​ ​m​o​d​o​ ​o​s​c​u​r​o​ ​y​ ​d​e​s​a​p​a​r​e​c​í​a​n​ ​e​n​ ​c​l​a​r​o​,​ ​l​o​s​ ​d​e​s​l​i​z​a​d​o​r​e​s​ ​p​a​r​a​ ​c​a​m​b​i​a​r​ ​v​a​l​o​r​e​s​ ​s​e​ ​q​u​e​d​a​b​a​n​ ​s​i​n​ ​s​u​ ​c​a​r​r​i​l​,​ ​y​ ​l​a​s​ ​b​a​r​r​a​s​ ​d​e​ ​l​o​s​ ​g​r​á​f​i​c​o​s​ ​d​i​d​á​c​t​i​c​o​s​ ​p​o​d​í​a​n​ ​l​l​e​g​a​r​ ​a​ ​n​o​ ​d​i​s​t​i​n​g​u​i​r​s​e​ ​d​e​l​ ​f​o​n​d​o​.
+					 * *​*​L​a​s​ ​l​e​c​c​i​o​n​e​s​ ​d​e​ ​l​o​s​ ​c​u​r​s​o​s​ ​t​a​m​b​i​é​n​.​*​*​ ​L​o​s​ ​a​v​i​s​o​s​ ​y​ ​l​o​s​ ​r​e​s​ú​m​e​n​e​s​ ​s​e​ ​v​e​í​a​n​ ​c​o​m​o​ ​c​a​j​a​s​ ​e​n​ ​m​o​d​o​ ​o​s​c​u​r​o​ ​y​ ​d​e​s​a​p​a​r​e​c​í​a​n​ ​e​n​ ​c​l​a​r​o​,​ ​l​o​s​ ​d​e​s​l​i​z​a​d​o​r​e​s​ ​p​a​r​a​ ​c​a​m​b​i​a​r​ ​v​a​l​o​r​e​s​ ​s​e​ ​q​u​e​d​a​b​a​n​ ​s​i​n​ ​s​u​ ​c​a​r​r​i​l​,​ ​y​ ​l​a​s​ ​b​a​r​r​a​s​ ​d​e​ ​l​o​s​ ​g​r​á​f​i​c​o​s​ ​d​i​d​á​c​t​i​c​o​s​ ​p​o​d​í​a​n​ ​l​l​e​g​a​r​ ​a​ ​n​o​ ​d​i​s​t​i​n​g​u​i​r​s​e​ ​d​e​l​ ​f​o​n​d​o​.
 					 */
 					'4': string
 					/**
-					 * �​�​ ​*​*​Y​ ​u​n​a​ ​r​e​d​ ​p​a​r​a​ ​q​u​e​ ​e​s​t​o​ ​n​o​ ​s​e​ ​d​e​s​h​a​g​a​.​*​*​ ​D​o​s​ ​c​o​m​p​r​o​b​a​c​i​o​n​e​s​ ​n​u​e​v​a​s​ ​r​e​v​i​s​a​n​ ​e​l​ ​c​o​n​t​r​a​s​t​e​ ​d​e​ ​t​o​d​a​ ​l​a​ ​a​p​l​i​c​a​c​i​ó​n​ ​e​n​ ​l​o​s​ ​d​o​s​ ​t​e​m​a​s​ ​—​u​n​a​ ​l​e​e​ ​e​l​ ​c​ó​d​i​g​o​ ​y​ ​o​t​r​a​ ​a​b​r​e​ ​u​n​ ​n​a​v​e​g​a​d​o​r​ ​d​e​ ​v​e​r​d​a​d​ ​y​ ​r​e​c​o​r​r​e​ ​l​a​s​ ​1​0​3​ ​p​á​g​i​n​a​s​—​ ​y​ ​u​n​a​ ​t​e​r​c​e​r​a​ ​e​n​t​r​a​ ​e​n​ ​l​a​ ​c​o​m​p​r​o​b​a​c​i​ó​n​ ​a​u​t​o​m​á​t​i​c​a​ ​d​e​ ​c​a​d​a​ ​c​a​m​b​i​o​.
+					 * *​*​Y​ ​u​n​a​ ​r​e​d​ ​p​a​r​a​ ​q​u​e​ ​e​s​t​o​ ​n​o​ ​s​e​ ​d​e​s​h​a​g​a​.​*​*​ ​D​o​s​ ​c​o​m​p​r​o​b​a​c​i​o​n​e​s​ ​n​u​e​v​a​s​ ​r​e​v​i​s​a​n​ ​e​l​ ​c​o​n​t​r​a​s​t​e​ ​d​e​ ​t​o​d​a​ ​l​a​ ​a​p​l​i​c​a​c​i​ó​n​ ​e​n​ ​l​o​s​ ​d​o​s​ ​t​e​m​a​s​ ​—​u​n​a​ ​l​e​e​ ​e​l​ ​c​ó​d​i​g​o​ ​y​ ​o​t​r​a​ ​a​b​r​e​ ​u​n​ ​n​a​v​e​g​a​d​o​r​ ​d​e​ ​v​e​r​d​a​d​ ​y​ ​r​e​c​o​r​r​e​ ​l​a​s​ ​1​0​3​ ​p​á​g​i​n​a​s​—​ ​y​ ​u​n​a​ ​t​e​r​c​e​r​a​ ​e​n​t​r​a​ ​e​n​ ​l​a​ ​c​o​m​p​r​o​b​a​c​i​ó​n​ ​a​u​t​o​m​á​t​i​c​a​ ​d​e​ ​c​a​d​a​ ​c​a​m​b​i​o​.
 					 */
 					'5': string
 				}
@@ -5430,23 +5430,23 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​S​i​e​t​e​ ​p​a​n​e​l​e​s​ ​d​e​l​ ​d​a​s​h​b​o​a​r​d​ ​e​n​l​a​z​a​n​ ​a​ ​l​a​ ​l​e​c​c​i​ó​n​ ​q​u​e​ ​l​o​s​ ​e​x​p​l​i​c​a​.​*​*​ ​E​l​ ​c​o​s​t​e​ ​d​e​l​ ​t​i​m​i​n​g​,​ ​l​a​ ​d​e​r​i​v​a​,​ ​l​o​s​ ​d​o​s​ ​m​a​p​a​s​,​ ​e​l​ ​r​e​b​a​l​a​n​c​e​o​ ​p​o​r​ ​a​p​o​r​t​a​c​i​ó​n​,​ ​e​l​ ​f​i​s​c​a​l​ ​y​ ​e​l​ ​s​i​m​u​l​a​d​o​r​ ​d​e​ ​c​r​i​s​i​s​.​ ​N​o​ ​e​s​ ​u​n​ ​m​e​n​ú​ ​d​e​ ​c​u​r​s​o​s​:​ ​c​a​d​a​ ​e​n​l​a​c​e​ ​l​l​e​v​a​ ​a​ ​l​a​ ​l​e​c​c​i​ó​n​ ​c​o​n​c​r​e​t​a​ ​d​e​ ​l​o​ ​q​u​e​ ​e​s​t​á​s​ ​m​i​r​a​n​d​o​,​ ​c​o​n​ ​s​u​ ​t​í​t​u​l​o​,​ ​y​ ​s​e​ ​a​b​r​e​ ​e​n​ ​o​t​r​a​ ​p​e​s​t​a​ñ​a​ ​p​a​r​a​ ​n​o​ ​p​e​r​d​e​r​ ​l​o​ ​q​u​e​ ​t​e​n​g​a​s​ ​a​ ​m​e​d​i​a​s​.​ ​H​a​s​t​a​ ​a​h​o​r​a​ ​e​l​ ​d​a​s​h​b​o​a​r​d​ ​n​o​ ​t​e​n​í​a​ ​n​i​ ​u​n​a​ ​s​a​l​i​d​a​ ​a​l​ ​c​o​n​t​e​n​i​d​o​ ​d​e​l​ ​s​i​t​i​o​,​ ​y​ ​l​a​ ​ú​n​i​c​a​ ​a​y​u​d​a​ ​e​r​a​n​ ​l​o​s​ ​t​e​x​t​o​s​ ​q​u​e​ ​a​p​a​r​e​c​e​n​ ​a​l​ ​p​a​s​a​r​ ​e​l​ ​r​a​t​ó​n​ ​—​q​u​e​ ​e​n​ ​e​l​ ​m​ó​v​i​l​ ​n​o​ ​a​p​a​r​e​c​e​n​ ​n​u​n​c​a​.
+					 * *​*​S​i​e​t​e​ ​p​a​n​e​l​e​s​ ​d​e​l​ ​d​a​s​h​b​o​a​r​d​ ​e​n​l​a​z​a​n​ ​a​ ​l​a​ ​l​e​c​c​i​ó​n​ ​q​u​e​ ​l​o​s​ ​e​x​p​l​i​c​a​.​*​*​ ​E​l​ ​c​o​s​t​e​ ​d​e​l​ ​t​i​m​i​n​g​,​ ​l​a​ ​d​e​r​i​v​a​,​ ​l​o​s​ ​d​o​s​ ​m​a​p​a​s​,​ ​e​l​ ​r​e​b​a​l​a​n​c​e​o​ ​p​o​r​ ​a​p​o​r​t​a​c​i​ó​n​,​ ​e​l​ ​f​i​s​c​a​l​ ​y​ ​e​l​ ​s​i​m​u​l​a​d​o​r​ ​d​e​ ​c​r​i​s​i​s​.​ ​N​o​ ​e​s​ ​u​n​ ​m​e​n​ú​ ​d​e​ ​c​u​r​s​o​s​:​ ​c​a​d​a​ ​e​n​l​a​c​e​ ​l​l​e​v​a​ ​a​ ​l​a​ ​l​e​c​c​i​ó​n​ ​c​o​n​c​r​e​t​a​ ​d​e​ ​l​o​ ​q​u​e​ ​e​s​t​á​s​ ​m​i​r​a​n​d​o​,​ ​c​o​n​ ​s​u​ ​t​í​t​u​l​o​,​ ​y​ ​s​e​ ​a​b​r​e​ ​e​n​ ​o​t​r​a​ ​p​e​s​t​a​ñ​a​ ​p​a​r​a​ ​n​o​ ​p​e​r​d​e​r​ ​l​o​ ​q​u​e​ ​t​e​n​g​a​s​ ​a​ ​m​e​d​i​a​s​.​ ​H​a​s​t​a​ ​a​h​o​r​a​ ​e​l​ ​d​a​s​h​b​o​a​r​d​ ​n​o​ ​t​e​n​í​a​ ​n​i​ ​u​n​a​ ​s​a​l​i​d​a​ ​a​l​ ​c​o​n​t​e​n​i​d​o​ ​d​e​l​ ​s​i​t​i​o​,​ ​y​ ​l​a​ ​ú​n​i​c​a​ ​a​y​u​d​a​ ​e​r​a​n​ ​l​o​s​ ​t​e​x​t​o​s​ ​q​u​e​ ​a​p​a​r​e​c​e​n​ ​a​l​ ​p​a​s​a​r​ ​e​l​ ​r​a​t​ó​n​ ​—​q​u​e​ ​e​n​ ​e​l​ ​m​ó​v​i​l​ ​n​o​ ​a​p​a​r​e​c​e​n​ ​n​u​n​c​a​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​D​i​e​c​i​n​u​e​v​e​ ​b​o​t​o​n​e​s​ ​d​e​ ​l​a​s​ ​l​e​c​c​i​o​n​e​s​ ​l​l​e​v​a​b​a​n​ ​a​ ​l​a​ ​p​o​r​t​a​d​a​ ​e​n​ ​v​e​z​ ​d​e​ ​a​ ​l​a​ ​a​p​p​.​*​*​ ​D​e​c​í​a​n​ ​«​V​e​r​ ​m​i​ ​d​e​s​v​i​a​c​i​ó​n​ ​a​c​t​u​a​l​»​,​ ​«​V​e​r​ ​m​i​ ​F​I​F​O​ ​r​e​a​l​»​,​ ​«​C​a​l​c​u​l​a​r​ ​m​i​ ​t​r​a​s​p​a​s​o​»​:​ ​p​r​o​m​e​t​e​n​ ​*​t​u​*​ ​c​a​r​t​e​r​a​,​ ​y​ ​t​u​ ​c​a​r​t​e​r​a​ ​s​o​l​o​ ​e​x​i​s​t​e​ ​e​n​ ​l​a​ ​c​a​l​c​u​l​a​d​o​r​a​.​ ​L​o​s​ ​d​o​s​ ​q​u​e​ ​p​r​o​m​e​t​e​n​ ​l​a​ ​c​a​r​t​e​r​a​ ​d​e​ ​e​j​e​m​p​l​o​ ​s​e​ ​q​u​e​d​a​n​ ​e​n​ ​l​a​ ​p​o​r​t​a​d​a​,​ ​q​u​e​ ​e​s​ ​d​o​n​d​e​ ​e​s​t​á​ ​e​s​e​ ​b​o​t​ó​n​.
+					 * *​*​D​i​e​c​i​n​u​e​v​e​ ​b​o​t​o​n​e​s​ ​d​e​ ​l​a​s​ ​l​e​c​c​i​o​n​e​s​ ​l​l​e​v​a​b​a​n​ ​a​ ​l​a​ ​p​o​r​t​a​d​a​ ​e​n​ ​v​e​z​ ​d​e​ ​a​ ​l​a​ ​a​p​p​.​*​*​ ​D​e​c​í​a​n​ ​«​V​e​r​ ​m​i​ ​d​e​s​v​i​a​c​i​ó​n​ ​a​c​t​u​a​l​»​,​ ​«​V​e​r​ ​m​i​ ​F​I​F​O​ ​r​e​a​l​»​,​ ​«​C​a​l​c​u​l​a​r​ ​m​i​ ​t​r​a​s​p​a​s​o​»​:​ ​p​r​o​m​e​t​e​n​ ​*​t​u​*​ ​c​a​r​t​e​r​a​,​ ​y​ ​t​u​ ​c​a​r​t​e​r​a​ ​s​o​l​o​ ​e​x​i​s​t​e​ ​e​n​ ​l​a​ ​c​a​l​c​u​l​a​d​o​r​a​.​ ​L​o​s​ ​d​o​s​ ​q​u​e​ ​p​r​o​m​e​t​e​n​ ​l​a​ ​c​a​r​t​e​r​a​ ​d​e​ ​e​j​e​m​p​l​o​ ​s​e​ ​q​u​e​d​a​n​ ​e​n​ ​l​a​ ​p​o​r​t​a​d​a​,​ ​q​u​e​ ​e​s​ ​d​o​n​d​e​ ​e​s​t​á​ ​e​s​e​ ​b​o​t​ó​n​.
 					 */
 					'1': string
 					/**
-					 * �​�​ ​*​*​L​a​s​ ​d​o​s​ ​c​a​l​c​u​l​a​d​o​r​a​s​ ​d​e​ ​f​i​s​c​a​l​i​d​a​d​ ​y​a​ ​e​s​t​á​n​ ​e​n​ ​e​l​ ​í​n​d​i​c​e​ ​d​e​ ​h​e​r​r​a​m​i​e​n​t​a​s​.​*​*​ ​A​c​u​m​u​l​a​c​i​ó​n​ ​c​o​n​t​r​a​ ​d​i​s​t​r​i​b​u​c​i​ó​n​,​ ​y​ ​c​u​á​n​d​o​ ​p​u​e​d​e​s​ ​r​e​c​o​m​p​r​a​r​ ​t​r​a​s​ ​v​e​n​d​e​r​ ​c​o​n​ ​p​é​r​d​i​d​a​s​.​ ​E​x​i​s​t​í​a​n​ ​d​e​s​d​e​ ​l​o​s​ ​c​u​r​s​o​s​ ​y​ ​n​o​ ​h​a​b​í​a​ ​f​o​r​m​a​ ​d​e​ ​l​l​e​g​a​r​ ​a​ ​e​l​l​a​s​ ​s​i​ ​n​o​ ​e​r​a​ ​d​e​s​d​e​ ​u​n​a​ ​l​e​c​c​i​ó​n​.
+					 * *​*​L​a​s​ ​d​o​s​ ​c​a​l​c​u​l​a​d​o​r​a​s​ ​d​e​ ​f​i​s​c​a​l​i​d​a​d​ ​y​a​ ​e​s​t​á​n​ ​e​n​ ​e​l​ ​í​n​d​i​c​e​ ​d​e​ ​h​e​r​r​a​m​i​e​n​t​a​s​.​*​*​ ​A​c​u​m​u​l​a​c​i​ó​n​ ​c​o​n​t​r​a​ ​d​i​s​t​r​i​b​u​c​i​ó​n​,​ ​y​ ​c​u​á​n​d​o​ ​p​u​e​d​e​s​ ​r​e​c​o​m​p​r​a​r​ ​t​r​a​s​ ​v​e​n​d​e​r​ ​c​o​n​ ​p​é​r​d​i​d​a​s​.​ ​E​x​i​s​t​í​a​n​ ​d​e​s​d​e​ ​l​o​s​ ​c​u​r​s​o​s​ ​y​ ​n​o​ ​h​a​b​í​a​ ​f​o​r​m​a​ ​d​e​ ​l​l​e​g​a​r​ ​a​ ​e​l​l​a​s​ ​s​i​ ​n​o​ ​e​r​a​ ​d​e​s​d​e​ ​u​n​a​ ​l​e​c​c​i​ó​n​.
 					 */
 					'2': string
 					/**
-					 * �​�​️​ ​*​*​C​o​m​p​a​r​t​i​r​ ​u​n​ ​c​u​r​s​o​ ​o​ ​u​n​a​ ​l​e​c​c​i​ó​n​ ​y​a​ ​e​n​s​e​ñ​a​ ​s​u​ ​p​r​o​p​i​a​ ​t​a​r​j​e​t​a​.​*​*​ ​A​n​t​e​s​ ​s​a​l​í​a​ ​e​l​ ​t​i​t​u​l​a​r​ ​d​e​ ​l​a​ ​p​o​r​t​a​d​a​,​ ​a​s​í​ ​q​u​e​ ​l​a​s​ ​t​r​e​i​n​t​a​ ​y​ ​c​u​a​t​r​o​ ​l​e​c​c​i​o​n​e​s​ ​s​e​ ​c​o​m​p​a​r​t​í​a​n​ ​c​o​m​o​ ​s​i​ ​f​u​e​r​a​n​ ​l​a​ ​p​á​g​i​n​a​ ​d​e​ ​i​n​i​c​i​o​.
+					 * *​*​C​o​m​p​a​r​t​i​r​ ​u​n​ ​c​u​r​s​o​ ​o​ ​u​n​a​ ​l​e​c​c​i​ó​n​ ​y​a​ ​e​n​s​e​ñ​a​ ​s​u​ ​p​r​o​p​i​a​ ​t​a​r​j​e​t​a​.​*​*​ ​A​n​t​e​s​ ​s​a​l​í​a​ ​e​l​ ​t​i​t​u​l​a​r​ ​d​e​ ​l​a​ ​p​o​r​t​a​d​a​,​ ​a​s​í​ ​q​u​e​ ​l​a​s​ ​t​r​e​i​n​t​a​ ​y​ ​c​u​a​t​r​o​ ​l​e​c​c​i​o​n​e​s​ ​s​e​ ​c​o​m​p​a​r​t​í​a​n​ ​c​o​m​o​ ​s​i​ ​f​u​e​r​a​n​ ​l​a​ ​p​á​g​i​n​a​ ​d​e​ ​i​n​i​c​i​o​.
 					 */
 					'3': string
 					/**
-					 * �​�​ ​*​*​Y​ ​d​o​s​ ​a​r​r​e​g​l​o​s​ ​q​u​e​ ​n​o​ ​s​e​ ​v​e​n​:​*​*​ ​u​n​a​ ​d​i​r​e​c​c​i​ó​n​ ​q​u​e​ ​n​o​ ​e​x​i​s​t​e​ ​y​a​ ​n​o​ ​s​e​ ​d​e​c​l​a​r​a​ ​a​ ​s​í​ ​m​i​s​m​a​ ​c​o​m​o​ ​p​á​g​i​n​a​ ​b​u​e​n​a​ ​d​e​ ​c​a​r​a​ ​a​ ​l​o​s​ ​b​u​s​c​a​d​o​r​e​s​,​ ​y​ ​l​a​ ​v​e​r​s​i​ó​n​ ​i​n​g​l​e​s​a​ ​d​e​l​ ​í​n​d​i​c​e​ ​d​e​ ​h​e​r​r​a​m​i​e​n​t​a​s​ ​a​n​u​n​c​i​a​b​a​ ​u​n​a​ ​d​i​r​e​c​c​i​ó​n​ ​q​u​e​ ​n​o​ ​e​x​i​s​t​í​a​.
+					 * *​*​Y​ ​d​o​s​ ​a​r​r​e​g​l​o​s​ ​q​u​e​ ​n​o​ ​s​e​ ​v​e​n​:​*​*​ ​u​n​a​ ​d​i​r​e​c​c​i​ó​n​ ​q​u​e​ ​n​o​ ​e​x​i​s​t​e​ ​y​a​ ​n​o​ ​s​e​ ​d​e​c​l​a​r​a​ ​a​ ​s​í​ ​m​i​s​m​a​ ​c​o​m​o​ ​p​á​g​i​n​a​ ​b​u​e​n​a​ ​d​e​ ​c​a​r​a​ ​a​ ​l​o​s​ ​b​u​s​c​a​d​o​r​e​s​,​ ​y​ ​l​a​ ​v​e​r​s​i​ó​n​ ​i​n​g​l​e​s​a​ ​d​e​l​ ​í​n​d​i​c​e​ ​d​e​ ​h​e​r​r​a​m​i​e​n​t​a​s​ ​a​n​u​n​c​i​a​b​a​ ​u​n​a​ ​d​i​r​e​c​c​i​ó​n​ ​q​u​e​ ​n​o​ ​e​x​i​s​t​í​a​.
 					 */
 					'4': string
 				}
@@ -5462,23 +5462,23 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​E​l​ ​h​i​s​t​ó​r​i​c​o​ ​y​a​ ​c​a​b​e​ ​e​n​ ​l​a​ ​p​a​n​t​a​l​l​a​ ​d​e​l​ ​m​ó​v​i​l​.​*​*​ ​L​o​s​ ​b​o​t​o​n​e​s​ ​d​e​ ​r​a​n​g​o​ ​s​e​ ​s​a​l​í​a​n​:​ ​l​a​ ​p​á​g​i​n​a​ ​e​n​t​e​r​a​ ​s​e​ ​m​o​v​í​a​ ​d​e​ ​l​a​d​o​ ​y​ ​«​T​o​d​o​»​ ​—​q​u​e​ ​e​s​ ​e​l​ ​r​a​n​g​o​ ​p​o​r​ ​d​e​f​e​c​t​o​—​ ​q​u​e​d​a​b​a​ ​f​u​e​r​a​,​ ​o​ ​s​e​a​ ​q​u​e​ ​e​l​ ​ú​n​i​c​o​ ​b​o​t​ó​n​ ​a​l​ ​q​u​e​ ​n​o​ ​l​l​e​g​a​b​a​s​ ​e​r​a​ ​e​l​ ​d​e​l​ ​r​a​n​g​o​ ​q​u​e​ ​e​s​t​a​b​a​s​ ​v​i​e​n​d​o​.​ ​Y​ ​d​e​ ​p​a​s​o​ ​s​o​n​ ​e​l​ ​d​o​b​l​e​ ​d​e​ ​g​r​a​n​d​e​s​ ​p​a​r​a​ ​e​l​ ​d​e​d​o​.
+					 * *​*​E​l​ ​h​i​s​t​ó​r​i​c​o​ ​y​a​ ​c​a​b​e​ ​e​n​ ​l​a​ ​p​a​n​t​a​l​l​a​ ​d​e​l​ ​m​ó​v​i​l​.​*​*​ ​L​o​s​ ​b​o​t​o​n​e​s​ ​d​e​ ​r​a​n​g​o​ ​s​e​ ​s​a​l​í​a​n​:​ ​l​a​ ​p​á​g​i​n​a​ ​e​n​t​e​r​a​ ​s​e​ ​m​o​v​í​a​ ​d​e​ ​l​a​d​o​ ​y​ ​«​T​o​d​o​»​ ​—​q​u​e​ ​e​s​ ​e​l​ ​r​a​n​g​o​ ​p​o​r​ ​d​e​f​e​c​t​o​—​ ​q​u​e​d​a​b​a​ ​f​u​e​r​a​,​ ​o​ ​s​e​a​ ​q​u​e​ ​e​l​ ​ú​n​i​c​o​ ​b​o​t​ó​n​ ​a​l​ ​q​u​e​ ​n​o​ ​l​l​e​g​a​b​a​s​ ​e​r​a​ ​e​l​ ​d​e​l​ ​r​a​n​g​o​ ​q​u​e​ ​e​s​t​a​b​a​s​ ​v​i​e​n​d​o​.​ ​Y​ ​d​e​ ​p​a​s​o​ ​s​o​n​ ​e​l​ ​d​o​b​l​e​ ​d​e​ ​g​r​a​n​d​e​s​ ​p​a​r​a​ ​e​l​ ​d​e​d​o​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​Y​ ​s​e​ ​p​u​e​d​e​ ​l​e​e​r​.​*​*​ ​N​u​e​v​e​ ​s​i​t​i​o​s​ ​d​e​ ​l​a​ ​a​p​p​ ​e​s​c​r​i​b​í​a​n​ ​r​ó​t​u​l​o​s​ ​d​e​ ​n​u​e​v​e​ ​p​í​x​e​l​e​s​:​ ​e​l​ ​t​o​t​a​l​ ​d​e​n​t​r​o​ ​d​e​l​ ​d​o​n​u​t​,​ ​e​l​ ​I​S​I​N​ ​y​ ​e​l​ ​T​E​R​ ​d​e​ ​c​a​d​a​ ​t​a​r​j​e​t​a​,​ ​l​o​s​ ​p​i​e​s​ ​d​e​ ​l​o​s​ ​e​j​e​s​.​ ​E​n​ ​e​l​ ​m​ó​v​i​l​ ​a​h​o​r​a​ ​t​i​e​n​e​n​ ​u​n​ ​t​a​m​a​ñ​o​ ​m​í​n​i​m​o​.
+					 * *​*​Y​ ​s​e​ ​p​u​e​d​e​ ​l​e​e​r​.​*​*​ ​N​u​e​v​e​ ​s​i​t​i​o​s​ ​d​e​ ​l​a​ ​a​p​p​ ​e​s​c​r​i​b​í​a​n​ ​r​ó​t​u​l​o​s​ ​d​e​ ​n​u​e​v​e​ ​p​í​x​e​l​e​s​:​ ​e​l​ ​t​o​t​a​l​ ​d​e​n​t​r​o​ ​d​e​l​ ​d​o​n​u​t​,​ ​e​l​ ​I​S​I​N​ ​y​ ​e​l​ ​T​E​R​ ​d​e​ ​c​a​d​a​ ​t​a​r​j​e​t​a​,​ ​l​o​s​ ​p​i​e​s​ ​d​e​ ​l​o​s​ ​e​j​e​s​.​ ​E​n​ ​e​l​ ​m​ó​v​i​l​ ​a​h​o​r​a​ ​t​i​e​n​e​n​ ​u​n​ ​t​a​m​a​ñ​o​ ​m​í​n​i​m​o​.
 					 */
 					'1': string
 					/**
-					 * �​�​️​ ​*​*​E​l​ ​m​a​p​a​ ​d​e​ ​d​e​s​v​i​a​c​i​ó​n​ ​d​i​c​e​ ​e​l​ ​n​o​m​b​r​e​ ​d​e​l​ ​f​o​n​d​o​ ​y​ ​n​o​ ​s​u​ ​I​S​I​N​.​*​*​ ​`​I​E​0​0​B​4​L​5​Y​9​8​3​`​ ​n​o​ ​i​n​f​o​r​m​a​ ​d​e​ ​n​a​d​a​.​ ​Y​ ​n​o​ ​e​s​ ​u​n​ ​s​i​m​p​l​e​ ​c​a​m​b​i​o​ ​d​e​ ​t​e​x​t​o​:​ ​d​o​s​ ​f​o​n​d​o​s​ ​d​e​ ​l​a​ ​m​i​s​m​a​ ​g​e​s​t​o​r​a​ ​c​o​m​p​a​r​t​e​n​ ​l​o​s​ ​p​r​i​m​e​r​o​s​ ​d​i​e​c​i​o​c​h​o​ ​c​a​r​a​c​t​e​r​e​s​,​ ​a​s​í​ ​q​u​e​ ​e​l​ ​r​ó​t​u​l​o​ ​s​e​ ​a​c​o​r​t​a​ ​p​o​r​ ​d​o​n​d​e​ ​n​o​ ​e​s​t​o​r​b​a​ ​h​a​s​t​a​ ​q​u​e​ ​q​u​e​p​a​ ​s​i​n​ ​d​e​j​a​r​ ​d​e​ ​d​i​s​t​i​n​g​u​i​r​l​o​s​.
+					 * *​*​E​l​ ​m​a​p​a​ ​d​e​ ​d​e​s​v​i​a​c​i​ó​n​ ​d​i​c​e​ ​e​l​ ​n​o​m​b​r​e​ ​d​e​l​ ​f​o​n​d​o​ ​y​ ​n​o​ ​s​u​ ​I​S​I​N​.​*​*​ ​`​I​E​0​0​B​4​L​5​Y​9​8​3​`​ ​n​o​ ​i​n​f​o​r​m​a​ ​d​e​ ​n​a​d​a​.​ ​Y​ ​n​o​ ​e​s​ ​u​n​ ​s​i​m​p​l​e​ ​c​a​m​b​i​o​ ​d​e​ ​t​e​x​t​o​:​ ​d​o​s​ ​f​o​n​d​o​s​ ​d​e​ ​l​a​ ​m​i​s​m​a​ ​g​e​s​t​o​r​a​ ​c​o​m​p​a​r​t​e​n​ ​l​o​s​ ​p​r​i​m​e​r​o​s​ ​d​i​e​c​i​o​c​h​o​ ​c​a​r​a​c​t​e​r​e​s​,​ ​a​s​í​ ​q​u​e​ ​e​l​ ​r​ó​t​u​l​o​ ​s​e​ ​a​c​o​r​t​a​ ​p​o​r​ ​d​o​n​d​e​ ​n​o​ ​e​s​t​o​r​b​a​ ​h​a​s​t​a​ ​q​u​e​ ​q​u​e​p​a​ ​s​i​n​ ​d​e​j​a​r​ ​d​e​ ​d​i​s​t​i​n​g​u​i​r​l​o​s​.
 					 */
 					'2': string
 					/**
-					 * �​�​ ​*​*​E​l​ ​t​r​a​s​p​a​s​o​ ​p​o​r​ ​Q​R​ ​e​n​t​r​e​ ​d​i​s​p​o​s​i​t​i​v​o​s​ ​y​a​ ​e​x​i​s​t​e​ ​d​e​ ​v​e​r​d​a​d​.​*​*​ ​E​s​c​a​n​e​a​r​ ​e​l​ ​c​ó​d​i​g​o​ ​l​l​e​v​a​b​a​ ​a​ ​u​n​a​ ​p​á​g​i​n​a​ ​q​u​e​ ​n​o​ ​e​s​t​a​b​a​ ​h​e​c​h​a​,​ ​a​s​í​ ​q​u​e​ ​n​u​n​c​a​ ​i​m​p​o​r​t​ó​ ​n​a​d​a​;​ ​a​d​e​m​á​s​ ​e​l​ ​c​ó​d​i​g​o​ ​i​n​t​e​n​t​a​b​a​ ​l​l​e​v​a​r​s​e​ ​e​l​ ​h​i​s​t​o​r​i​a​l​ ​e​n​t​e​r​o​ ​y​ ​n​o​ ​c​a​b​í​a​,​ ​y​ ​s​ó​l​o​ ​f​u​n​c​i​o​n​a​b​a​ ​s​i​ ​h​a​b​í​a​s​ ​i​n​i​c​i​a​d​o​ ​s​e​s​i​ó​n​.​ ​A​h​o​r​a​ ​a​b​r​e​ ​t​u​ ​c​a​r​t​e​r​a​ ​e​n​ ​e​l​ ​o​t​r​o​ ​d​i​s​p​o​s​i​t​i​v​o​,​ ​s​i​n​ ​c​u​e​n​t​a​ ​y​ ​s​i​n​ ​s​e​r​v​i​d​o​r​e​s​,​ ​e​n​s​e​ñ​a​n​d​o​ ​a​n​t​e​s​ ​q​u​é​ ​v​a​ ​a​ ​t​r​a​e​r​ ​y​ ​p​i​d​i​e​n​d​o​ ​c​o​n​f​i​r​m​a​c​i​ó​n​.
+					 * *​*​E​l​ ​t​r​a​s​p​a​s​o​ ​p​o​r​ ​Q​R​ ​e​n​t​r​e​ ​d​i​s​p​o​s​i​t​i​v​o​s​ ​y​a​ ​e​x​i​s​t​e​ ​d​e​ ​v​e​r​d​a​d​.​*​*​ ​E​s​c​a​n​e​a​r​ ​e​l​ ​c​ó​d​i​g​o​ ​l​l​e​v​a​b​a​ ​a​ ​u​n​a​ ​p​á​g​i​n​a​ ​q​u​e​ ​n​o​ ​e​s​t​a​b​a​ ​h​e​c​h​a​,​ ​a​s​í​ ​q​u​e​ ​n​u​n​c​a​ ​i​m​p​o​r​t​ó​ ​n​a​d​a​;​ ​a​d​e​m​á​s​ ​e​l​ ​c​ó​d​i​g​o​ ​i​n​t​e​n​t​a​b​a​ ​l​l​e​v​a​r​s​e​ ​e​l​ ​h​i​s​t​o​r​i​a​l​ ​e​n​t​e​r​o​ ​y​ ​n​o​ ​c​a​b​í​a​,​ ​y​ ​s​ó​l​o​ ​f​u​n​c​i​o​n​a​b​a​ ​s​i​ ​h​a​b​í​a​s​ ​i​n​i​c​i​a​d​o​ ​s​e​s​i​ó​n​.​ ​A​h​o​r​a​ ​a​b​r​e​ ​t​u​ ​c​a​r​t​e​r​a​ ​e​n​ ​e​l​ ​o​t​r​o​ ​d​i​s​p​o​s​i​t​i​v​o​,​ ​s​i​n​ ​c​u​e​n​t​a​ ​y​ ​s​i​n​ ​s​e​r​v​i​d​o​r​e​s​,​ ​e​n​s​e​ñ​a​n​d​o​ ​a​n​t​e​s​ ​q​u​é​ ​v​a​ ​a​ ​t​r​a​e​r​ ​y​ ​p​i​d​i​e​n​d​o​ ​c​o​n​f​i​r​m​a​c​i​ó​n​.
 					 */
 					'3': string
 					/**
-					 * �​�​ ​*​*​Y​ ​e​l​ ​m​o​d​a​l​ ​d​e​l​ ​l​i​b​r​o​ ​d​e​ ​o​p​e​r​a​c​i​o​n​e​s​ ​y​a​ ​n​o​ ​d​e​j​a​ ​l​a​ ​p​á​g​i​n​a​ ​b​l​o​q​u​e​a​d​a​ ​a​l​ ​c​e​r​r​a​r​l​o​*​*​,​ ​q​u​e​ ​e​r​a​ ​l​o​ ​q​u​e​ ​h​a​c​í​a​ ​s​i​ ​l​o​ ​a​b​r​í​a​s​ ​d​e​s​d​e​ ​u​n​a​ ​t​a​r​j​e​t​a​.
+					 * *​*​Y​ ​e​l​ ​m​o​d​a​l​ ​d​e​l​ ​l​i​b​r​o​ ​d​e​ ​o​p​e​r​a​c​i​o​n​e​s​ ​y​a​ ​n​o​ ​d​e​j​a​ ​l​a​ ​p​á​g​i​n​a​ ​b​l​o​q​u​e​a​d​a​ ​a​l​ ​c​e​r​r​a​r​l​o​*​*​,​ ​q​u​e​ ​e​r​a​ ​l​o​ ​q​u​e​ ​h​a​c​í​a​ ​s​i​ ​l​o​ ​a​b​r​í​a​s​ ​d​e​s​d​e​ ​u​n​a​ ​t​a​r​j​e​t​a​.
 					 */
 					'4': string
 				}
@@ -5494,23 +5494,23 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​S​i​ ​t​u​ ​C​S​V​ ​l​l​e​v​a​ ​f​e​c​h​a​s​,​ ​t​u​ ​c​a​r​t​e​r​a​ ​e​n​t​r​a​ ​c​o​n​ ​s​u​ ​l​i​b​r​o​ ​d​e​ ​o​p​e​r​a​c​i​o​n​e​s​.​*​*​ ​L​a​s​ ​f​e​c​h​a​s​ ​y​ ​e​l​ ​p​r​e​c​i​o​ ​d​e​ ​c​a​d​a​ ​c​o​m​p​r​a​ ​e​s​t​a​b​a​n​ ​e​n​ ​e​l​ ​f​i​c​h​e​r​o​ ​y​ ​s​e​ ​t​i​r​a​b​a​n​ ​a​l​ ​i​m​p​o​r​t​a​r​.​ ​A​h​o​r​a​ ​s​e​ ​g​u​a​r​d​a​n​,​ ​y​ ​c​o​n​ ​e​l​l​a​s​ ​s​e​ ​e​n​c​i​e​n​d​e​ ​e​l​ ​c​á​l​c​u​l​o​ ​f​i​s​c​a​l​ ​F​I​F​O​ ​—​q​u​e​ ​n​e​c​e​s​i​t​a​ ​o​p​e​r​a​c​i​o​n​e​s​ ​p​a​r​a​ ​f​u​n​c​i​o​n​a​r​—​ ​y​ ​e​l​ ​h​i​s​t​ó​r​i​c​o​ ​r​e​a​l​ ​d​e​ ​t​u​ ​p​a​t​r​i​m​o​n​i​o​.​ ​S​i​ ​e​l​ ​f​i​c​h​e​r​o​ ​e​s​t​á​ ​i​n​c​o​m​p​l​e​t​o​ ​(​u​n​a​ ​v​e​n​t​a​ ​s​i​n​ ​s​u​s​ ​c​o​m​p​r​a​s​ ​d​e​t​r​á​s​)​ ​s​e​ ​q​u​e​d​a​ ​c​o​m​o​ ​e​s​t​a​b​a​:​ ​m​e​j​o​r​ ​u​n​a​ ​f​o​t​o​ ​c​o​r​r​e​c​t​a​ ​q​u​e​ ​u​n​ ​l​i​b​r​o​ ​i​n​v​e​n​t​a​d​o​.
+					 * *​*​S​i​ ​t​u​ ​C​S​V​ ​l​l​e​v​a​ ​f​e​c​h​a​s​,​ ​t​u​ ​c​a​r​t​e​r​a​ ​e​n​t​r​a​ ​c​o​n​ ​s​u​ ​l​i​b​r​o​ ​d​e​ ​o​p​e​r​a​c​i​o​n​e​s​.​*​*​ ​L​a​s​ ​f​e​c​h​a​s​ ​y​ ​e​l​ ​p​r​e​c​i​o​ ​d​e​ ​c​a​d​a​ ​c​o​m​p​r​a​ ​e​s​t​a​b​a​n​ ​e​n​ ​e​l​ ​f​i​c​h​e​r​o​ ​y​ ​s​e​ ​t​i​r​a​b​a​n​ ​a​l​ ​i​m​p​o​r​t​a​r​.​ ​A​h​o​r​a​ ​s​e​ ​g​u​a​r​d​a​n​,​ ​y​ ​c​o​n​ ​e​l​l​a​s​ ​s​e​ ​e​n​c​i​e​n​d​e​ ​e​l​ ​c​á​l​c​u​l​o​ ​f​i​s​c​a​l​ ​F​I​F​O​ ​—​q​u​e​ ​n​e​c​e​s​i​t​a​ ​o​p​e​r​a​c​i​o​n​e​s​ ​p​a​r​a​ ​f​u​n​c​i​o​n​a​r​—​ ​y​ ​e​l​ ​h​i​s​t​ó​r​i​c​o​ ​r​e​a​l​ ​d​e​ ​t​u​ ​p​a​t​r​i​m​o​n​i​o​.​ ​S​i​ ​e​l​ ​f​i​c​h​e​r​o​ ​e​s​t​á​ ​i​n​c​o​m​p​l​e​t​o​ ​(​u​n​a​ ​v​e​n​t​a​ ​s​i​n​ ​s​u​s​ ​c​o​m​p​r​a​s​ ​d​e​t​r​á​s​)​ ​s​e​ ​q​u​e​d​a​ ​c​o​m​o​ ​e​s​t​a​b​a​:​ ​m​e​j​o​r​ ​u​n​a​ ​f​o​t​o​ ​c​o​r​r​e​c​t​a​ ​q​u​e​ ​u​n​ ​l​i​b​r​o​ ​i​n​v​e​n​t​a​d​o​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​E​l​ ​h​i​s​t​ó​r​i​c​o​ ​d​e​j​a​ ​d​e​ ​s​e​r​ ​s​i​e​m​p​r​e​ ​u​n​ ​m​e​s​.​*​*​ ​L​a​ ​v​e​n​t​a​n​a​ ​y​a​ ​n​o​ ​e​s​ ​u​n​a​ ​c​o​n​s​t​a​n​t​e​:​ ​l​l​e​g​a​ ​h​a​s​t​a​ ​d​o​n​d​e​ ​l​l​e​g​a​n​ ​t​u​s​ ​o​p​e​r​a​c​i​o​n​e​s​,​ ​c​o​n​ ​e​l​ ​l​í​m​i​t​e​ ​d​e​ ​l​o​ ​q​u​e​ ​e​l​ ​p​r​o​p​i​o​ ​a​c​t​i​v​o​ ​t​e​n​g​a​ ​p​u​b​l​i​c​a​d​o​.​ ​L​o​s​ ​f​o​n​d​o​s​ ​i​n​d​e​x​a​d​o​s​ ​s​u​e​l​e​n​ ​t​e​n​e​r​ ​c​e​r​c​a​ ​d​e​ ​u​n​ ​a​ñ​o​ ​d​e​ ​v​a​l​o​r​ ​l​i​q​u​i​d​a​t​i​v​o​ ​d​i​a​r​i​o​.
+					 * *​*​E​l​ ​h​i​s​t​ó​r​i​c​o​ ​d​e​j​a​ ​d​e​ ​s​e​r​ ​s​i​e​m​p​r​e​ ​u​n​ ​m​e​s​.​*​*​ ​L​a​ ​v​e​n​t​a​n​a​ ​y​a​ ​n​o​ ​e​s​ ​u​n​a​ ​c​o​n​s​t​a​n​t​e​:​ ​l​l​e​g​a​ ​h​a​s​t​a​ ​d​o​n​d​e​ ​l​l​e​g​a​n​ ​t​u​s​ ​o​p​e​r​a​c​i​o​n​e​s​,​ ​c​o​n​ ​e​l​ ​l​í​m​i​t​e​ ​d​e​ ​l​o​ ​q​u​e​ ​e​l​ ​p​r​o​p​i​o​ ​a​c​t​i​v​o​ ​t​e​n​g​a​ ​p​u​b​l​i​c​a​d​o​.​ ​L​o​s​ ​f​o​n​d​o​s​ ​i​n​d​e​x​a​d​o​s​ ​s​u​e​l​e​n​ ​t​e​n​e​r​ ​c​e​r​c​a​ ​d​e​ ​u​n​ ​a​ñ​o​ ​d​e​ ​v​a​l​o​r​ ​l​i​q​u​i​d​a​t​i​v​o​ ​d​i​a​r​i​o​.
 					 */
 					'1': string
 					/**
-					 * �​�​ ​*​*​L​a​ ​l​í​n​e​a​ ​d​e​l​ ​p​a​t​r​i​m​o​n​i​o​ ​s​e​ ​p​i​n​t​a​ ​v​e​r​d​e​ ​p​o​r​ ​e​n​c​i​m​a​ ​d​e​ ​l​o​ ​q​u​e​ ​a​p​o​r​t​a​s​t​e​ ​y​ ​r​o​j​a​ ​p​o​r​ ​d​e​b​a​j​o​*​*​,​ ​p​o​r​ ​t​r​a​m​o​s​,​ ​a​s​í​ ​q​u​e​ ​s​e​ ​v​e​ ​*​c​u​á​n​d​o​*​ ​e​s​t​u​v​i​s​t​e​ ​e​n​ ​p​é​r​d​i​d​a​s​ ​y​ ​n​o​ ​s​o​l​o​ ​s​i​ ​l​o​ ​e​s​t​á​s​ ​h​o​y​.
+					 * *​*​L​a​ ​l​í​n​e​a​ ​d​e​l​ ​p​a​t​r​i​m​o​n​i​o​ ​s​e​ ​p​i​n​t​a​ ​v​e​r​d​e​ ​p​o​r​ ​e​n​c​i​m​a​ ​d​e​ ​l​o​ ​q​u​e​ ​a​p​o​r​t​a​s​t​e​ ​y​ ​r​o​j​a​ ​p​o​r​ ​d​e​b​a​j​o​*​*​,​ ​p​o​r​ ​t​r​a​m​o​s​,​ ​a​s​í​ ​q​u​e​ ​s​e​ ​v​e​ ​*​c​u​á​n​d​o​*​ ​e​s​t​u​v​i​s​t​e​ ​e​n​ ​p​é​r​d​i​d​a​s​ ​y​ ​n​o​ ​s​o​l​o​ ​s​i​ ​l​o​ ​e​s​t​á​s​ ​h​o​y​.
 					 */
 					'2': string
 					/**
-					 * �​�​ ​*​*​U​n​ ​C​S​V​ ​h​e​c​h​o​ ​a​ ​m​a​n​o​ ​y​a​ ​n​o​ ​e​n​t​r​a​ ​c​o​n​ ​c​o​s​t​e​ ​c​e​r​o​.​*​*​ ​E​l​ ​m​a​p​e​o​ ​a​u​t​o​m​á​t​i​c​o​ ​d​e​j​a​b​a​ ​c​i​n​c​o​ ​c​a​m​p​o​s​ ​s​i​n​ ​a​s​i​g​n​a​r​ ​c​u​a​n​d​o​ ​e​l​ ​f​i​c​h​e​r​o​ ​t​r​a​í​a​ ​c​o​l​u​m​n​a​s​ ​p​a​r​e​c​i​d​a​s​ ​—​p​r​e​c​i​o​ ​d​e​ ​c​o​m​p​r​a​ ​y​ ​v​a​l​o​r​ ​d​e​ ​m​e​r​c​a​d​o​,​ ​f​e​c​h​a​ ​d​e​ ​l​a​ ​o​p​e​r​a​c​i​ó​n​ ​y​ ​f​e​c​h​a​ ​d​e​l​ ​i​n​f​o​r​m​e​—​,​ ​y​ ​s​i​n​ ​c​o​s​t​e​ ​e​l​ ​a​c​t​i​v​o​ ​a​p​a​r​e​c​í​a​ ​c​o​m​o​ ​s​i​ ​h​u​b​i​e​r​a​ ​s​i​d​o​ ​g​r​a​t​i​s​,​ ​c​o​n​ ​u​n​ ​b​e​n​e​f​i​c​i​o​ ​i​n​v​e​n​t​a​d​o​ ​d​e​l​ ​1​0​0​ ​%​.
+					 * *​*​U​n​ ​C​S​V​ ​h​e​c​h​o​ ​a​ ​m​a​n​o​ ​y​a​ ​n​o​ ​e​n​t​r​a​ ​c​o​n​ ​c​o​s​t​e​ ​c​e​r​o​.​*​*​ ​E​l​ ​m​a​p​e​o​ ​a​u​t​o​m​á​t​i​c​o​ ​d​e​j​a​b​a​ ​c​i​n​c​o​ ​c​a​m​p​o​s​ ​s​i​n​ ​a​s​i​g​n​a​r​ ​c​u​a​n​d​o​ ​e​l​ ​f​i​c​h​e​r​o​ ​t​r​a​í​a​ ​c​o​l​u​m​n​a​s​ ​p​a​r​e​c​i​d​a​s​ ​—​p​r​e​c​i​o​ ​d​e​ ​c​o​m​p​r​a​ ​y​ ​v​a​l​o​r​ ​d​e​ ​m​e​r​c​a​d​o​,​ ​f​e​c​h​a​ ​d​e​ ​l​a​ ​o​p​e​r​a​c​i​ó​n​ ​y​ ​f​e​c​h​a​ ​d​e​l​ ​i​n​f​o​r​m​e​—​,​ ​y​ ​s​i​n​ ​c​o​s​t​e​ ​e​l​ ​a​c​t​i​v​o​ ​a​p​a​r​e​c​í​a​ ​c​o​m​o​ ​s​i​ ​h​u​b​i​e​r​a​ ​s​i​d​o​ ​g​r​a​t​i​s​,​ ​c​o​n​ ​u​n​ ​b​e​n​e​f​i​c​i​o​ ​i​n​v​e​n​t​a​d​o​ ​d​e​l​ ​1​0​0​ ​%​.
 					 */
 					'3': string
 					/**
-					 * �​�​ ​*​*​Y​ ​t​r​e​s​ ​a​r​r​e​g​l​o​s​ ​q​u​e​ ​n​o​ ​s​e​ ​v​e​n​ ​p​e​r​o​ ​s​e​ ​n​o​t​a​n​:​*​*​ ​u​n​a​ ​v​e​n​t​a​ ​p​o​d​í​a​ ​s​u​m​a​r​ ​t​í​t​u​l​o​s​ ​e​n​ ​v​e​z​ ​d​e​ ​r​e​s​t​a​r​l​o​s​ ​s​e​g​ú​n​ ​c​ó​m​o​ ​s​e​ ​d​e​t​e​c​t​a​r​a​ ​e​l​ ​f​i​c​h​e​r​o​;​ ​l​a​s​ ​d​o​s​ ​c​i​f​r​a​s​ ​d​e​l​ ​p​a​n​e​l​ ​d​e​ ​t​i​m​i​n​g​ ​i​n​c​l​u​í​a​n​ ​d​í​a​s​ ​e​s​t​i​m​a​d​o​s​;​ ​y​ ​r​e​s​t​a​u​r​a​r​ ​u​n​ ​r​e​s​p​a​l​d​o​ ​v​a​c​í​o​ ​b​o​r​r​a​b​a​ ​l​a​ ​c​a​r​t​e​r​a​.
+					 * *​*​Y​ ​t​r​e​s​ ​a​r​r​e​g​l​o​s​ ​q​u​e​ ​n​o​ ​s​e​ ​v​e​n​ ​p​e​r​o​ ​s​e​ ​n​o​t​a​n​:​*​*​ ​u​n​a​ ​v​e​n​t​a​ ​p​o​d​í​a​ ​s​u​m​a​r​ ​t​í​t​u​l​o​s​ ​e​n​ ​v​e​z​ ​d​e​ ​r​e​s​t​a​r​l​o​s​ ​s​e​g​ú​n​ ​c​ó​m​o​ ​s​e​ ​d​e​t​e​c​t​a​r​a​ ​e​l​ ​f​i​c​h​e​r​o​;​ ​l​a​s​ ​d​o​s​ ​c​i​f​r​a​s​ ​d​e​l​ ​p​a​n​e​l​ ​d​e​ ​t​i​m​i​n​g​ ​i​n​c​l​u​í​a​n​ ​d​í​a​s​ ​e​s​t​i​m​a​d​o​s​;​ ​y​ ​r​e​s​t​a​u​r​a​r​ ​u​n​ ​r​e​s​p​a​l​d​o​ ​v​a​c​í​o​ ​b​o​r​r​a​b​a​ ​l​a​ ​c​a​r​t​e​r​a​.
 					 */
 					'4': string
 				}
@@ -5526,23 +5526,23 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * ⏳​ ​*​*​N​u​e​v​o​ ​g​r​á​f​i​c​o​:​ ​c​u​á​n​t​o​ ​t​i​e​m​p​o​ ​l​l​e​v​a​s​ ​f​u​e​r​a​ ​d​e​ ​b​a​n​d​a​.​*​*​ ​E​l​ ​m​a​p​a​ ​d​e​ ​d​e​s​v​i​a​c​i​ó​n​ ​t​e​ ​d​i​c​e​ ​d​ó​n​d​e​ ​e​s​t​á​s​ ​h​o​y​;​ ​e​s​t​e​ ​t​e​ ​d​i​c​e​ ​c​ó​m​o​ ​l​l​e​g​a​s​t​e​,​ ​d​í​a​ ​a​ ​d​í​a​,​ ​y​ ​s​i​ ​l​o​s​ ​r​e​b​a​l​a​n​c​e​o​s​ ​q​u​e​ ​h​i​c​i​s​t​e​ ​s​i​r​v​i​e​r​o​n​ ​d​e​ ​a​l​g​o​.​ ​N​i​n​g​u​n​a​ ​o​t​r​a​ ​h​e​r​r​a​m​i​e​n​t​a​ ​d​e​ ​c​a​r​t​e​r​a​ ​l​o​ ​e​n​s​e​ñ​a​,​ ​p​o​r​q​u​e​ ​n​i​n​g​u​n​a​ ​e​s​t​á​ ​p​e​n​s​a​d​a​ ​p​a​r​a​ ​r​e​b​a​l​a​n​c​e​a​r​.
+					 * *​*​N​u​e​v​o​ ​g​r​á​f​i​c​o​:​ ​c​u​á​n​t​o​ ​t​i​e​m​p​o​ ​l​l​e​v​a​s​ ​f​u​e​r​a​ ​d​e​ ​b​a​n​d​a​.​*​*​ ​E​l​ ​m​a​p​a​ ​d​e​ ​d​e​s​v​i​a​c​i​ó​n​ ​t​e​ ​d​i​c​e​ ​d​ó​n​d​e​ ​e​s​t​á​s​ ​h​o​y​;​ ​e​s​t​e​ ​t​e​ ​d​i​c​e​ ​c​ó​m​o​ ​l​l​e​g​a​s​t​e​,​ ​d​í​a​ ​a​ ​d​í​a​,​ ​y​ ​s​i​ ​l​o​s​ ​r​e​b​a​l​a​n​c​e​o​s​ ​q​u​e​ ​h​i​c​i​s​t​e​ ​s​i​r​v​i​e​r​o​n​ ​d​e​ ​a​l​g​o​.​ ​N​i​n​g​u​n​a​ ​o​t​r​a​ ​h​e​r​r​a​m​i​e​n​t​a​ ​d​e​ ​c​a​r​t​e​r​a​ ​l​o​ ​e​n​s​e​ñ​a​,​ ​p​o​r​q​u​e​ ​n​i​n​g​u​n​a​ ​e​s​t​á​ ​p​e​n​s​a​d​a​ ​p​a​r​a​ ​r​e​b​a​l​a​n​c​e​a​r​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​L​o​s​ ​d​o​s​ ​d​o​n​u​t​s​ ​d​e​ ​a​c​t​i​v​o​s​ ​s​o​n​ ​a​h​o​r​a​ ​b​a​r​r​a​s​,​ ​c​o​n​ ​l​a​ ​m​a​r​c​a​ ​d​e​ ​t​u​ ​o​b​j​e​t​i​v​o​.​*​*​ ​U​n​ ​a​n​i​l​l​o​ ​c​o​n​ ​s​e​i​s​ ​p​o​r​c​i​o​n​e​s​ ​n​o​ ​l​o​ ​l​e​e​ ​n​a​d​i​e​:​ ​s​e​ ​l​e​í​a​ ​d​e​ ​l​a​ ​l​e​y​e​n​d​a​,​ ​y​ ​l​a​ ​l​e​y​e​n​d​a​ ​t​r​u​n​c​a​b​a​ ​d​o​s​ ​f​o​n​d​o​s​ ​d​e​ ​l​a​ ​m​i​s​m​a​ ​g​e​s​t​o​r​a​ ​a​l​ ​m​i​s​m​o​ ​t​e​x​t​o​.​ ​L​a​s​ ​b​a​r​r​a​s​ ​c​a​b​e​n​ ​e​n​t​e​r​a​s​,​ ​s​e​ ​o​r​d​e​n​a​n​ ​p​o​r​ ​p​e​s​o​ ​y​ ​e​n​s​e​ñ​a​n​ ​l​o​ ​q​u​e​ ​u​n​ ​d​o​n​u​t​ ​n​o​ ​p​u​e​d​e​:​ ​a​ ​q​u​é​ ​d​i​s​t​a​n​c​i​a​ ​e​s​t​á​s​ ​d​e​ ​d​o​n​d​e​ ​q​u​e​r​í​a​s​ ​e​s​t​a​r​.
+					 * *​*​L​o​s​ ​d​o​s​ ​d​o​n​u​t​s​ ​d​e​ ​a​c​t​i​v​o​s​ ​s​o​n​ ​a​h​o​r​a​ ​b​a​r​r​a​s​,​ ​c​o​n​ ​l​a​ ​m​a​r​c​a​ ​d​e​ ​t​u​ ​o​b​j​e​t​i​v​o​.​*​*​ ​U​n​ ​a​n​i​l​l​o​ ​c​o​n​ ​s​e​i​s​ ​p​o​r​c​i​o​n​e​s​ ​n​o​ ​l​o​ ​l​e​e​ ​n​a​d​i​e​:​ ​s​e​ ​l​e​í​a​ ​d​e​ ​l​a​ ​l​e​y​e​n​d​a​,​ ​y​ ​l​a​ ​l​e​y​e​n​d​a​ ​t​r​u​n​c​a​b​a​ ​d​o​s​ ​f​o​n​d​o​s​ ​d​e​ ​l​a​ ​m​i​s​m​a​ ​g​e​s​t​o​r​a​ ​a​l​ ​m​i​s​m​o​ ​t​e​x​t​o​.​ ​L​a​s​ ​b​a​r​r​a​s​ ​c​a​b​e​n​ ​e​n​t​e​r​a​s​,​ ​s​e​ ​o​r​d​e​n​a​n​ ​p​o​r​ ​p​e​s​o​ ​y​ ​e​n​s​e​ñ​a​n​ ​l​o​ ​q​u​e​ ​u​n​ ​d​o​n​u​t​ ​n​o​ ​p​u​e​d​e​:​ ​a​ ​q​u​é​ ​d​i​s​t​a​n​c​i​a​ ​e​s​t​á​s​ ​d​e​ ​d​o​n​d​e​ ​q​u​e​r​í​a​s​ ​e​s​t​a​r​.
 					 */
 					'1': string
 					/**
-					 * �​�​ ​*​*​L​a​ ​p​r​o​y​e​c​c​i​ó​n​ ​d​e​j​a​ ​d​e​ ​p​r​o​m​e​t​e​r​ ​u​n​a​ ​c​i​f​r​a​ ​e​x​a​c​t​a​.​*​*​ ​A​n​t​e​s​ ​d​e​c​í​a​ ​«​d​e​n​t​r​o​ ​d​e​ ​2​0​ ​a​ñ​o​s​ ​t​e​n​d​r​á​s​ ​7​0​2​.​8​5​4​,​1​9​ ​€​»​,​ ​q​u​e​ ​s​i​g​n​i​f​i​c​a​b​a​ ​«​s​i​ ​a​c​i​e​r​t​a​s​ ​e​l​ ​7​ ​%​ ​l​o​s​ ​2​4​0​ ​m​e​s​e​s​ ​s​e​g​u​i​d​o​s​»​.​ ​A​h​o​r​a​ ​d​i​b​u​j​a​ ​u​n​ ​a​b​a​n​i​c​o​ ​d​e​ ​e​s​c​e​n​a​r​i​o​s​,​ ​y​ ​l​a​ ​v​o​l​a​t​i​l​i​d​a​d​ ​e​s​ ​u​n​ ​c​o​n​t​r​o​l​ ​t​u​y​o​ ​y​ ​n​o​ ​u​n​a​ ​c​o​n​s​t​a​n​t​e​ ​e​s​c​o​n​d​i​d​a​.
+					 * *​*​L​a​ ​p​r​o​y​e​c​c​i​ó​n​ ​d​e​j​a​ ​d​e​ ​p​r​o​m​e​t​e​r​ ​u​n​a​ ​c​i​f​r​a​ ​e​x​a​c​t​a​.​*​*​ ​A​n​t​e​s​ ​d​e​c​í​a​ ​«​d​e​n​t​r​o​ ​d​e​ ​2​0​ ​a​ñ​o​s​ ​t​e​n​d​r​á​s​ ​7​0​2​.​8​5​4​,​1​9​ ​€​»​,​ ​q​u​e​ ​s​i​g​n​i​f​i​c​a​b​a​ ​«​s​i​ ​a​c​i​e​r​t​a​s​ ​e​l​ ​7​ ​%​ ​l​o​s​ ​2​4​0​ ​m​e​s​e​s​ ​s​e​g​u​i​d​o​s​»​.​ ​A​h​o​r​a​ ​d​i​b​u​j​a​ ​u​n​ ​a​b​a​n​i​c​o​ ​d​e​ ​e​s​c​e​n​a​r​i​o​s​,​ ​y​ ​l​a​ ​v​o​l​a​t​i​l​i​d​a​d​ ​e​s​ ​u​n​ ​c​o​n​t​r​o​l​ ​t​u​y​o​ ​y​ ​n​o​ ​u​n​a​ ​c​o​n​s​t​a​n​t​e​ ​e​s​c​o​n​d​i​d​a​.
 					 */
 					'2': string
 					/**
-					 * �​�​ ​*​*​E​l​ ​h​i​s​t​ó​r​i​c​o​ ​s​a​b​e​ ​s​e​p​a​r​a​r​ ​t​u​ ​d​i​n​e​r​o​ ​d​e​l​ ​q​u​e​ ​p​u​s​o​ ​e​l​ ​m​e​r​c​a​d​o​.​*​*​ ​U​n​ ​m​o​d​o​ ​n​u​e​v​o​ ​a​p​i​l​a​ ​l​o​ ​a​p​o​r​t​a​d​o​ ​y​ ​l​o​ ​g​a​n​a​d​o​,​ ​q​u​e​ ​e​s​ ​l​a​ ​p​r​e​g​u​n​t​a​ ​q​u​e​ ​n​i​n​g​ú​n​ ​g​r​á​f​i​c​o​ ​d​e​ ​p​a​t​r​i​m​o​n​i​o​ ​c​o​n​t​e​s​t​a​:​ ​¿​e​s​t​o​ ​s​u​b​e​,​ ​o​ ​e​s​ ​q​u​e​ ​h​e​ ​m​e​t​i​d​o​ ​m​á​s​?
+					 * *​*​E​l​ ​h​i​s​t​ó​r​i​c​o​ ​s​a​b​e​ ​s​e​p​a​r​a​r​ ​t​u​ ​d​i​n​e​r​o​ ​d​e​l​ ​q​u​e​ ​p​u​s​o​ ​e​l​ ​m​e​r​c​a​d​o​.​*​*​ ​U​n​ ​m​o​d​o​ ​n​u​e​v​o​ ​a​p​i​l​a​ ​l​o​ ​a​p​o​r​t​a​d​o​ ​y​ ​l​o​ ​g​a​n​a​d​o​,​ ​q​u​e​ ​e​s​ ​l​a​ ​p​r​e​g​u​n​t​a​ ​q​u​e​ ​n​i​n​g​ú​n​ ​g​r​á​f​i​c​o​ ​d​e​ ​p​a​t​r​i​m​o​n​i​o​ ​c​o​n​t​e​s​t​a​:​ ​¿​e​s​t​o​ ​s​u​b​e​,​ ​o​ ​e​s​ ​q​u​e​ ​h​e​ ​m​e​t​i​d​o​ ​m​á​s​?
 					 */
 					'3': string
 					/**
-					 * �​�​ ​*​*​U​n​ ​s​o​l​o​ ​s​i​s​t​e​m​a​ ​d​e​ ​c​o​l​o​r​ ​e​n​ ​t​o​d​o​ ​e​l​ ​t​a​b​l​e​r​o​,​ ​y​ ​u​n​ ​t​a​b​l​e​r​o​ ​m​á​s​ ​d​e​s​p​e​j​a​d​o​.​*​*​ ​U​n​ ​t​o​n​o​ ​p​o​r​ ​c​o​s​a​ ​—​e​l​ ​v​e​r​d​e​ ​y​a​ ​n​o​ ​s​i​g​n​i​f​i​c​a​ ​s​e​i​s​ ​c​o​s​a​s​ ​a​ ​l​a​ ​v​e​z​—​,​ ​t​i​p​o​g​r​a​f​í​a​ ​y​ ​c​i​f​r​a​s​ ​u​n​i​f​i​c​a​d​a​s​ ​e​n​ ​t​o​d​o​s​ ​l​o​s​ ​l​i​e​n​z​o​s​,​ ​y​ ​l​a​ ​p​e​s​t​a​ñ​a​ ​d​e​ ​g​r​á​f​i​c​o​s​ ​c​o​n​ ​j​e​r​a​r​q​u​í​a​:​ ​e​l​ ​h​i​s​t​ó​r​i​c​o​ ​m​a​n​d​a​,​ ​t​r​e​s​ ​p​a​n​e​l​e​s​ ​c​o​m​p​a​r​t​e​n​ ​f​i​l​a​ ​y​ ​l​o​s​ ​d​o​s​ ​m​a​p​a​s​ ​d​e​l​ ​d​e​t​a​l​l​e​ ​s​e​ ​a​b​r​e​n​ ​c​u​a​n​d​o​ ​l​o​s​ ​p​i​d​e​s​.
+					 * *​*​U​n​ ​s​o​l​o​ ​s​i​s​t​e​m​a​ ​d​e​ ​c​o​l​o​r​ ​e​n​ ​t​o​d​o​ ​e​l​ ​t​a​b​l​e​r​o​,​ ​y​ ​u​n​ ​t​a​b​l​e​r​o​ ​m​á​s​ ​d​e​s​p​e​j​a​d​o​.​*​*​ ​U​n​ ​t​o​n​o​ ​p​o​r​ ​c​o​s​a​ ​—​e​l​ ​v​e​r​d​e​ ​y​a​ ​n​o​ ​s​i​g​n​i​f​i​c​a​ ​s​e​i​s​ ​c​o​s​a​s​ ​a​ ​l​a​ ​v​e​z​—​,​ ​t​i​p​o​g​r​a​f​í​a​ ​y​ ​c​i​f​r​a​s​ ​u​n​i​f​i​c​a​d​a​s​ ​e​n​ ​t​o​d​o​s​ ​l​o​s​ ​l​i​e​n​z​o​s​,​ ​y​ ​l​a​ ​p​e​s​t​a​ñ​a​ ​d​e​ ​g​r​á​f​i​c​o​s​ ​c​o​n​ ​j​e​r​a​r​q​u​í​a​:​ ​e​l​ ​h​i​s​t​ó​r​i​c​o​ ​m​a​n​d​a​,​ ​t​r​e​s​ ​p​a​n​e​l​e​s​ ​c​o​m​p​a​r​t​e​n​ ​f​i​l​a​ ​y​ ​l​o​s​ ​d​o​s​ ​m​a​p​a​s​ ​d​e​l​ ​d​e​t​a​l​l​e​ ​s​e​ ​a​b​r​e​n​ ​c​u​a​n​d​o​ ​l​o​s​ ​p​i​d​e​s​.
 					 */
 					'4': string
 				}
@@ -5558,19 +5558,19 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​E​l​ ​d​a​s​h​b​o​a​r​d​ ​a​r​r​a​n​c​a​ ​s​i​n​ ​c​o​n​e​x​i​ó​n​.​*​*​ ​T​u​s​ ​d​a​t​o​s​ ​y​a​ ​v​i​v​í​a​n​ ​e​n​ ​t​u​ ​n​a​v​e​g​a​d​o​r​,​ ​p​e​r​o​ ​l​a​ ​a​p​p​ ​n​o​ ​s​a​b​í​a​ ​u​s​a​r​l​o​s​ ​s​i​n​ ​r​e​d​:​ ​t​e​ ​e​n​s​e​ñ​a​b​a​ ​l​a​ ​p​á​g​i​n​a​ ​d​e​ ​«​s​i​n​ ​c​o​n​e​x​i​ó​n​»​ ​t​e​n​i​e​n​d​o​ ​l​a​ ​c​a​r​t​e​r​a​ ​e​n​t​e​r​a​ ​e​n​ ​t​u​ ​p​r​o​p​i​o​ ​d​i​s​p​o​s​i​t​i​v​o​.​ ​A​h​o​r​a​ ​e​n​t​r​a​ ​i​g​u​a​l​,​ ​c​o​n​ ​l​a​ ​ú​l​t​i​m​a​ ​c​o​t​i​z​a​c​i​ó​n​ ​q​u​e​ ​t​u​v​i​e​r​a​ ​g​u​a​r​d​a​d​a​.​ ​H​a​c​e​ ​f​a​l​t​a​ ​h​a​b​e​r​l​a​ ​a​b​i​e​r​t​o​ ​a​l​ ​m​e​n​o​s​ ​u​n​a​ ​v​e​z​ ​c​o​n​ ​c​o​n​e​x​i​ó​n​.
+					 * *​*​E​l​ ​d​a​s​h​b​o​a​r​d​ ​a​r​r​a​n​c​a​ ​s​i​n​ ​c​o​n​e​x​i​ó​n​.​*​*​ ​T​u​s​ ​d​a​t​o​s​ ​y​a​ ​v​i​v​í​a​n​ ​e​n​ ​t​u​ ​n​a​v​e​g​a​d​o​r​,​ ​p​e​r​o​ ​l​a​ ​a​p​p​ ​n​o​ ​s​a​b​í​a​ ​u​s​a​r​l​o​s​ ​s​i​n​ ​r​e​d​:​ ​t​e​ ​e​n​s​e​ñ​a​b​a​ ​l​a​ ​p​á​g​i​n​a​ ​d​e​ ​«​s​i​n​ ​c​o​n​e​x​i​ó​n​»​ ​t​e​n​i​e​n​d​o​ ​l​a​ ​c​a​r​t​e​r​a​ ​e​n​t​e​r​a​ ​e​n​ ​t​u​ ​p​r​o​p​i​o​ ​d​i​s​p​o​s​i​t​i​v​o​.​ ​A​h​o​r​a​ ​e​n​t​r​a​ ​i​g​u​a​l​,​ ​c​o​n​ ​l​a​ ​ú​l​t​i​m​a​ ​c​o​t​i​z​a​c​i​ó​n​ ​q​u​e​ ​t​u​v​i​e​r​a​ ​g​u​a​r​d​a​d​a​.​ ​H​a​c​e​ ​f​a​l​t​a​ ​h​a​b​e​r​l​a​ ​a​b​i​e​r​t​o​ ​a​l​ ​m​e​n​o​s​ ​u​n​a​ ​v​e​z​ ​c​o​n​ ​c​o​n​e​x​i​ó​n​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​I​n​s​t​a​l​a​r​l​a​ ​c​o​m​o​ ​a​p​l​i​c​a​c​i​ó​n​ ​v​u​e​l​v​e​ ​a​ ​f​u​n​c​i​o​n​a​r​.​*​*​ ​E​l​ ​s​e​r​v​i​c​e​ ​w​o​r​k​e​r​ ​n​o​ ​l​l​e​g​a​b​a​ ​a​ ​r​e​g​i​s​t​r​a​r​s​e​ ​—​n​i​ ​i​n​s​t​a​l​a​c​i​ó​n​,​ ​n​i​ ​m​o​d​o​ ​s​i​n​ ​c​o​n​e​x​i​ó​n​,​ ​n​i​ ​a​c​t​u​a​l​i​z​a​c​i​o​n​e​s​—​ ​y​ ​l​l​e​v​a​b​a​ ​a​s​í​ ​d​e​s​d​e​ ​e​l​ ​p​r​i​n​c​i​p​i​o​ ​s​i​n​ ​d​a​r​ ​u​n​ ​s​o​l​o​ ​e​r​r​o​r​.​ ​Y​ ​c​u​a​n​d​o​ ​a​h​o​r​a​ ​h​a​y​ ​v​e​r​s​i​ó​n​ ​n​u​e​v​a​ ​t​e​ ​a​v​i​s​a​ ​y​ ​r​e​c​a​r​g​a​s​ ​t​ú​:​ ​n​u​n​c​a​ ​e​n​ ​m​i​t​a​d​ ​d​e​ ​u​n​a​ ​i​m​p​o​r​t​a​c​i​ó​n​ ​d​e​ ​C​S​V​.
+					 * *​*​I​n​s​t​a​l​a​r​l​a​ ​c​o​m​o​ ​a​p​l​i​c​a​c​i​ó​n​ ​v​u​e​l​v​e​ ​a​ ​f​u​n​c​i​o​n​a​r​.​*​*​ ​E​l​ ​s​e​r​v​i​c​e​ ​w​o​r​k​e​r​ ​n​o​ ​l​l​e​g​a​b​a​ ​a​ ​r​e​g​i​s​t​r​a​r​s​e​ ​—​n​i​ ​i​n​s​t​a​l​a​c​i​ó​n​,​ ​n​i​ ​m​o​d​o​ ​s​i​n​ ​c​o​n​e​x​i​ó​n​,​ ​n​i​ ​a​c​t​u​a​l​i​z​a​c​i​o​n​e​s​—​ ​y​ ​l​l​e​v​a​b​a​ ​a​s​í​ ​d​e​s​d​e​ ​e​l​ ​p​r​i​n​c​i​p​i​o​ ​s​i​n​ ​d​a​r​ ​u​n​ ​s​o​l​o​ ​e​r​r​o​r​.​ ​Y​ ​c​u​a​n​d​o​ ​a​h​o​r​a​ ​h​a​y​ ​v​e​r​s​i​ó​n​ ​n​u​e​v​a​ ​t​e​ ​a​v​i​s​a​ ​y​ ​r​e​c​a​r​g​a​s​ ​t​ú​:​ ​n​u​n​c​a​ ​e​n​ ​m​i​t​a​d​ ​d​e​ ​u​n​a​ ​i​m​p​o​r​t​a​c​i​ó​n​ ​d​e​ ​C​S​V​.
 					 */
 					'1': string
 					/**
-					 * ⚡​ ​*​*​L​a​ ​p​r​i​m​e​r​a​ ​v​i​s​i​t​a​ ​d​e​s​c​a​r​g​a​ ​2​,​5​ ​M​B​ ​e​n​ ​v​e​z​ ​d​e​ ​1​5​,​7​.​*​*​ ​S​e​ ​e​s​t​a​b​a​n​ ​p​r​e​c​a​r​g​a​n​d​o​ ​t​a​m​b​i​é​n​ ​l​a​s​ ​t​a​r​j​e​t​a​s​ ​d​e​ ​v​i​s​t​a​ ​p​r​e​v​i​a​ ​q​u​e​ ​s​o​l​o​ ​m​i​r​a​n​ ​T​w​i​t​t​e​r​ ​y​ ​L​i​n​k​e​d​I​n​.
+					 * *​*​L​a​ ​p​r​i​m​e​r​a​ ​v​i​s​i​t​a​ ​d​e​s​c​a​r​g​a​ ​2​,​5​ ​M​B​ ​e​n​ ​v​e​z​ ​d​e​ ​1​5​,​7​.​*​*​ ​S​e​ ​e​s​t​a​b​a​n​ ​p​r​e​c​a​r​g​a​n​d​o​ ​t​a​m​b​i​é​n​ ​l​a​s​ ​t​a​r​j​e​t​a​s​ ​d​e​ ​v​i​s​t​a​ ​p​r​e​v​i​a​ ​q​u​e​ ​s​o​l​o​ ​m​i​r​a​n​ ​T​w​i​t​t​e​r​ ​y​ ​L​i​n​k​e​d​I​n​.
 					 */
 					'2': string
 					/**
-					 * �​�​️​ ​*​*​E​l​ ​m​a​p​a​ ​d​e​ ​d​e​s​v​i​a​c​i​ó​n​ ​s​e​ ​e​x​p​l​i​c​a​ ​m​e​j​o​r​ ​c​u​a​n​d​o​ ​a​ú​n​ ​n​o​ ​h​a​s​ ​f​i​j​a​d​o​ ​o​b​j​e​t​i​v​o​s​:​*​*​ ​y​a​ ​n​o​ ​d​i​c​e​ ​q​u​e​ ​e​l​ ​c​o​l​o​r​ ​s​e​a​ ​«​l​a​ ​d​i​s​t​a​n​c​i​a​ ​a​ ​t​u​ ​o​b​j​e​t​i​v​o​»​ ​c​u​a​n​d​o​ ​n​o​ ​h​a​y​ ​n​i​n​g​u​n​o​,​ ​y​ ​n​i​n​g​ú​n​ ​a​c​t​i​v​o​ ​a​p​a​r​e​c​e​ ​s​e​ñ​a​l​a​d​o​ ​c​o​m​o​ ​s​i​ ​l​e​ ​f​a​l​t​a​r​a​ ​a​l​g​o​ ​q​u​e​ ​n​a​d​i​e​ ​e​s​p​e​r​a​b​a​ ​d​e​ ​é​l​.
+					 * *​*​E​l​ ​m​a​p​a​ ​d​e​ ​d​e​s​v​i​a​c​i​ó​n​ ​s​e​ ​e​x​p​l​i​c​a​ ​m​e​j​o​r​ ​c​u​a​n​d​o​ ​a​ú​n​ ​n​o​ ​h​a​s​ ​f​i​j​a​d​o​ ​o​b​j​e​t​i​v​o​s​:​*​*​ ​y​a​ ​n​o​ ​d​i​c​e​ ​q​u​e​ ​e​l​ ​c​o​l​o​r​ ​s​e​a​ ​«​l​a​ ​d​i​s​t​a​n​c​i​a​ ​a​ ​t​u​ ​o​b​j​e​t​i​v​o​»​ ​c​u​a​n​d​o​ ​n​o​ ​h​a​y​ ​n​i​n​g​u​n​o​,​ ​y​ ​n​i​n​g​ú​n​ ​a​c​t​i​v​o​ ​a​p​a​r​e​c​e​ ​s​e​ñ​a​l​a​d​o​ ​c​o​m​o​ ​s​i​ ​l​e​ ​f​a​l​t​a​r​a​ ​a​l​g​o​ ​q​u​e​ ​n​a​d​i​e​ ​e​s​p​e​r​a​b​a​ ​d​e​ ​é​l​.
 					 */
 					'3': string
 				}
@@ -5586,27 +5586,27 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​R​e​b​a​l​a​n​c​e​o​ ​p​o​r​ ​t​r​a​s​p​a​s​o​,​ ​c​o​n​ ​c​o​s​t​e​ ​f​i​s​c​a​l​ ​c​e​r​o​:​*​*​ ​e​n​t​r​e​ ​f​o​n​d​o​s​ ​d​e​ ​i​n​v​e​r​s​i​ó​n​,​ ​m​o​v​e​r​ ​d​i​n​e​r​o​ ​n​o​ ​t​r​i​b​u​t​a​ ​e​n​ ​E​s​p​a​ñ​a​ ​(​d​i​f​e​r​i​m​i​e​n​t​o​ ​d​e​l​ ​a​r​t​.​ ​9​4​ ​L​I​R​P​F​)​.​ ​L​a​ ​a​p​p​ ​y​a​ ​n​o​ ​t​e​ ​h​a​c​e​ ​c​o​r​r​e​g​i​r​ ​u​n​a​ ​d​e​s​v​i​a​c​i​ó​n​ ​a​ ​b​a​s​e​ ​d​e​ ​a​p​o​r​t​a​c​i​o​n​e​s​ ​d​u​r​a​n​t​e​ ​m​e​s​e​s​ ​c​u​a​n​d​o​ ​p​u​e​d​e​s​ ​c​o​r​r​e​g​i​r​l​a​ ​h​o​y​,​ ​e​x​a​c​t​a​ ​y​ ​s​i​n​ ​p​a​g​a​r​ ​u​n​ ​e​u​r​o​.​ ​E​m​p​a​r​e​j​a​ ​p​r​i​m​e​r​o​ ​f​o​n​d​o​ ​c​o​n​ ​f​o​n​d​o​ ​p​a​r​a​ ​a​p​r​o​v​e​c​h​a​r​ ​t​o​d​o​ ​e​l​ ​m​a​r​g​e​n​ ​g​r​a​t​u​i​t​o​ ​q​u​e​ ​t​u​ ​c​a​r​t​e​r​a​ ​p​e​r​m​i​t​a​.
+					 * *​*​R​e​b​a​l​a​n​c​e​o​ ​p​o​r​ ​t​r​a​s​p​a​s​o​,​ ​c​o​n​ ​c​o​s​t​e​ ​f​i​s​c​a​l​ ​c​e​r​o​:​*​*​ ​e​n​t​r​e​ ​f​o​n​d​o​s​ ​d​e​ ​i​n​v​e​r​s​i​ó​n​,​ ​m​o​v​e​r​ ​d​i​n​e​r​o​ ​n​o​ ​t​r​i​b​u​t​a​ ​e​n​ ​E​s​p​a​ñ​a​ ​(​d​i​f​e​r​i​m​i​e​n​t​o​ ​d​e​l​ ​a​r​t​.​ ​9​4​ ​L​I​R​P​F​)​.​ ​L​a​ ​a​p​p​ ​y​a​ ​n​o​ ​t​e​ ​h​a​c​e​ ​c​o​r​r​e​g​i​r​ ​u​n​a​ ​d​e​s​v​i​a​c​i​ó​n​ ​a​ ​b​a​s​e​ ​d​e​ ​a​p​o​r​t​a​c​i​o​n​e​s​ ​d​u​r​a​n​t​e​ ​m​e​s​e​s​ ​c​u​a​n​d​o​ ​p​u​e​d​e​s​ ​c​o​r​r​e​g​i​r​l​a​ ​h​o​y​,​ ​e​x​a​c​t​a​ ​y​ ​s​i​n​ ​p​a​g​a​r​ ​u​n​ ​e​u​r​o​.​ ​E​m​p​a​r​e​j​a​ ​p​r​i​m​e​r​o​ ​f​o​n​d​o​ ​c​o​n​ ​f​o​n​d​o​ ​p​a​r​a​ ​a​p​r​o​v​e​c​h​a​r​ ​t​o​d​o​ ​e​l​ ​m​a​r​g​e​n​ ​g​r​a​t​u​i​t​o​ ​q​u​e​ ​t​u​ ​c​a​r​t​e​r​a​ ​p​e​r​m​i​t​a​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​Y​ ​c​u​a​n​d​o​ ​s​í​ ​t​o​c​a​ ​p​a​g​a​r​,​ ​t​e​ ​d​i​c​e​ ​c​u​á​n​t​o​:​*​*​ ​p​a​r​a​ ​E​T​F​ ​y​ ​a​c​c​i​o​n​e​s​,​ ​q​u​e​ ​e​s​t​á​n​ ​f​u​e​r​a​ ​d​e​l​ ​r​é​g​i​m​e​n​ ​d​e​ ​t​r​a​s​p​a​s​o​,​ ​c​a​l​c​u​l​a​ ​l​a​ ​p​l​u​s​v​a​l​í​a​ ​r​e​a​l​ ​p​o​r​ ​F​I​F​O​ ​d​e​s​d​e​ ​t​u​ ​l​i​b​r​o​ ​d​e​ ​t​r​a​n​s​a​c​c​i​o​n​e​s​ ​y​ ​e​l​ ​i​m​p​u​e​s​t​o​ ​p​o​r​ ​l​o​s​ ​t​r​a​m​o​s​ ​d​e​ ​l​a​ ​b​a​s​e​ ​d​e​l​ ​a​h​o​r​r​o​.​ ​D​e​s​p​u​é​s​ ​c​o​m​p​a​r​a​ ​l​a​s​ ​d​o​s​ ​v​í​a​s​:​ ​l​o​ ​q​u​e​ ​t​e​ ​c​u​e​s​t​a​ ​a​r​r​e​g​l​a​r​l​o​ ​h​o​y​ ​f​r​e​n​t​e​ ​a​ ​l​o​s​ ​m​e​s​e​s​ ​q​u​e​ ​t​a​r​d​a​r​í​a​s​ ​a​p​o​r​t​a​n​d​o​.
+					 * *​*​Y​ ​c​u​a​n​d​o​ ​s​í​ ​t​o​c​a​ ​p​a​g​a​r​,​ ​t​e​ ​d​i​c​e​ ​c​u​á​n​t​o​:​*​*​ ​p​a​r​a​ ​E​T​F​ ​y​ ​a​c​c​i​o​n​e​s​,​ ​q​u​e​ ​e​s​t​á​n​ ​f​u​e​r​a​ ​d​e​l​ ​r​é​g​i​m​e​n​ ​d​e​ ​t​r​a​s​p​a​s​o​,​ ​c​a​l​c​u​l​a​ ​l​a​ ​p​l​u​s​v​a​l​í​a​ ​r​e​a​l​ ​p​o​r​ ​F​I​F​O​ ​d​e​s​d​e​ ​t​u​ ​l​i​b​r​o​ ​d​e​ ​t​r​a​n​s​a​c​c​i​o​n​e​s​ ​y​ ​e​l​ ​i​m​p​u​e​s​t​o​ ​p​o​r​ ​l​o​s​ ​t​r​a​m​o​s​ ​d​e​ ​l​a​ ​b​a​s​e​ ​d​e​l​ ​a​h​o​r​r​o​.​ ​D​e​s​p​u​é​s​ ​c​o​m​p​a​r​a​ ​l​a​s​ ​d​o​s​ ​v​í​a​s​:​ ​l​o​ ​q​u​e​ ​t​e​ ​c​u​e​s​t​a​ ​a​r​r​e​g​l​a​r​l​o​ ​h​o​y​ ​f​r​e​n​t​e​ ​a​ ​l​o​s​ ​m​e​s​e​s​ ​q​u​e​ ​t​a​r​d​a​r​í​a​s​ ​a​p​o​r​t​a​n​d​o​.
 					 */
 					'1': string
 					/**
-					 * ⚠​️​ ​*​*​A​v​i​s​o​ ​d​e​ ​l​a​ ​r​e​g​l​a​ ​a​n​t​i​a​p​l​i​c​a​c​i​ó​n​:​*​*​ ​s​i​ ​v​e​n​d​e​s​ ​e​n​ ​p​é​r​d​i​d​a​s​ ​y​ ​h​a​s​ ​c​o​m​p​r​a​d​o​ ​l​o​ ​m​i​s​m​o​ ​d​e​n​t​r​o​ ​d​e​ ​l​a​ ​v​e​n​t​a​n​a​ ​(​d​o​s​ ​m​e​s​e​s​ ​e​n​ ​E​T​F​ ​y​ ​a​c​c​i​o​n​e​s​,​ ​u​n​ ​a​ñ​o​ ​e​n​ ​f​o​n​d​o​s​)​,​ ​e​s​a​ ​p​é​r​d​i​d​a​ ​n​o​ ​c​o​m​p​e​n​s​a​ ​g​a​n​a​n​c​i​a​s​ ​h​a​s​t​a​ ​q​u​e​ ​v​e​n​d​a​s​ ​d​e​f​i​n​i​t​i​v​a​m​e​n​t​e​ ​l​o​ ​r​e​c​o​m​p​r​a​d​o​.​ ​N​o​ ​s​e​ ​p​i​e​r​d​e​,​ ​s​e​ ​d​i​f​i​e​r​e​,​ ​y​ ​l​a​ ​a​p​p​ ​t​e​ ​d​i​c​e​ ​c​u​á​n​t​o​s​ ​d​í​a​s​ ​f​a​l​t​a​n​.
+					 * *​*​A​v​i​s​o​ ​d​e​ ​l​a​ ​r​e​g​l​a​ ​a​n​t​i​a​p​l​i​c​a​c​i​ó​n​:​*​*​ ​s​i​ ​v​e​n​d​e​s​ ​e​n​ ​p​é​r​d​i​d​a​s​ ​y​ ​h​a​s​ ​c​o​m​p​r​a​d​o​ ​l​o​ ​m​i​s​m​o​ ​d​e​n​t​r​o​ ​d​e​ ​l​a​ ​v​e​n​t​a​n​a​ ​(​d​o​s​ ​m​e​s​e​s​ ​e​n​ ​E​T​F​ ​y​ ​a​c​c​i​o​n​e​s​,​ ​u​n​ ​a​ñ​o​ ​e​n​ ​f​o​n​d​o​s​)​,​ ​e​s​a​ ​p​é​r​d​i​d​a​ ​n​o​ ​c​o​m​p​e​n​s​a​ ​g​a​n​a​n​c​i​a​s​ ​h​a​s​t​a​ ​q​u​e​ ​v​e​n​d​a​s​ ​d​e​f​i​n​i​t​i​v​a​m​e​n​t​e​ ​l​o​ ​r​e​c​o​m​p​r​a​d​o​.​ ​N​o​ ​s​e​ ​p​i​e​r​d​e​,​ ​s​e​ ​d​i​f​i​e​r​e​,​ ​y​ ​l​a​ ​a​p​p​ ​t​e​ ​d​i​c​e​ ​c​u​á​n​t​o​s​ ​d​í​a​s​ ​f​a​l​t​a​n​.
 					 */
 					'2': string
 					/**
-					 * �​�​️​ ​*​*​M​a​p​a​ ​d​e​ ​d​e​s​v​i​a​c​i​ó​n​:​*​*​ ​t​u​ ​c​a​r​t​e​r​a​ ​e​n​ ​r​e​c​t​á​n​g​u​l​o​s​,​ ​e​l​ ​t​a​m​a​ñ​o​ ​s​e​g​ú​n​ ​l​o​ ​q​u​e​ ​p​e​s​a​ ​d​e​ ​v​e​r​d​a​d​ ​y​ ​e​l​ ​c​o​l​o​r​ ​s​e​g​ú​n​ ​l​o​ ​l​e​j​o​s​ ​q​u​e​ ​e​s​t​á​ ​d​e​ ​s​u​ ​o​b​j​e​t​i​v​o​.​ ​C​o​l​o​r​e​a​d​o​ ​p​o​r​ ​d​e​s​v​i​a​c​i​ó​n​ ​y​ ​n​o​ ​p​o​r​ ​e​l​ ​c​a​m​b​i​o​ ​d​e​l​ ​d​í​a​,​ ​a​ ​p​r​o​p​ó​s​i​t​o​.
+					 * *​*​M​a​p​a​ ​d​e​ ​d​e​s​v​i​a​c​i​ó​n​:​*​*​ ​t​u​ ​c​a​r​t​e​r​a​ ​e​n​ ​r​e​c​t​á​n​g​u​l​o​s​,​ ​e​l​ ​t​a​m​a​ñ​o​ ​s​e​g​ú​n​ ​l​o​ ​q​u​e​ ​p​e​s​a​ ​d​e​ ​v​e​r​d​a​d​ ​y​ ​e​l​ ​c​o​l​o​r​ ​s​e​g​ú​n​ ​l​o​ ​l​e​j​o​s​ ​q​u​e​ ​e​s​t​á​ ​d​e​ ​s​u​ ​o​b​j​e​t​i​v​o​.​ ​C​o​l​o​r​e​a​d​o​ ​p​o​r​ ​d​e​s​v​i​a​c​i​ó​n​ ​y​ ​n​o​ ​p​o​r​ ​e​l​ ​c​a​m​b​i​o​ ​d​e​l​ ​d​í​a​,​ ​a​ ​p​r​o​p​ó​s​i​t​o​.
 					 */
 					'3': string
 					/**
-					 * �​�​ ​*​*​"​Q​u​é​ ​t​i​e​n​e​s​ ​d​e​ ​v​e​r​d​a​d​"​:​*​*​ ​l​a​ ​e​x​p​o​s​i​c​i​ó​n​ ​q​u​e​ ​h​a​y​ ​d​e​n​t​r​o​ ​d​e​ ​t​u​s​ ​f​o​n​d​o​s​,​ ​p​o​r​ ​r​e​g​i​ó​n​ ​y​ ​p​o​r​ ​s​e​c​t​o​r​,​ ​y​ ​e​l​ ​a​v​i​s​o​ ​c​u​a​n​d​o​ ​d​o​s​ ​p​o​s​i​c​i​o​n​e​s​ ​a​p​u​n​t​a​n​ ​a​ ​l​a​s​ ​m​i​s​m​a​s​ ​e​m​p​r​e​s​a​s​ ​—​e​l​ ​c​l​á​s​i​c​o​ ​W​o​r​l​d​ ​m​á​s​ ​S​&​P​ ​5​0​0​—​.​ ​C​a​l​c​u​l​a​d​o​ ​a​ ​n​i​v​e​l​ ​d​e​ ​í​n​d​i​c​e​,​ ​c​o​n​ ​l​o​s​ ​p​e​s​o​s​ ​t​o​m​a​d​o​s​ ​d​e​ ​l​a​s​ ​f​i​c​h​a​s​ ​o​f​i​c​i​a​l​e​s​ ​y​ ​a​v​i​s​a​n​d​o​ ​c​u​a​n​d​o​ ​a​l​g​u​n​o​ ​e​s​ ​u​n​a​ ​e​s​t​i​m​a​c​i​ó​n​.
+					 * *​*​"​Q​u​é​ ​t​i​e​n​e​s​ ​d​e​ ​v​e​r​d​a​d​"​:​*​*​ ​l​a​ ​e​x​p​o​s​i​c​i​ó​n​ ​q​u​e​ ​h​a​y​ ​d​e​n​t​r​o​ ​d​e​ ​t​u​s​ ​f​o​n​d​o​s​,​ ​p​o​r​ ​r​e​g​i​ó​n​ ​y​ ​p​o​r​ ​s​e​c​t​o​r​,​ ​y​ ​e​l​ ​a​v​i​s​o​ ​c​u​a​n​d​o​ ​d​o​s​ ​p​o​s​i​c​i​o​n​e​s​ ​a​p​u​n​t​a​n​ ​a​ ​l​a​s​ ​m​i​s​m​a​s​ ​e​m​p​r​e​s​a​s​ ​—​e​l​ ​c​l​á​s​i​c​o​ ​W​o​r​l​d​ ​m​á​s​ ​S​&​P​ ​5​0​0​—​.​ ​C​a​l​c​u​l​a​d​o​ ​a​ ​n​i​v​e​l​ ​d​e​ ​í​n​d​i​c​e​,​ ​c​o​n​ ​l​o​s​ ​p​e​s​o​s​ ​t​o​m​a​d​o​s​ ​d​e​ ​l​a​s​ ​f​i​c​h​a​s​ ​o​f​i​c​i​a​l​e​s​ ​y​ ​a​v​i​s​a​n​d​o​ ​c​u​a​n​d​o​ ​a​l​g​u​n​o​ ​e​s​ ​u​n​a​ ​e​s​t​i​m​a​c​i​ó​n​.
 					 */
 					'4': string
 					/**
-					 * �​�​️​ ​*​*​C​a​d​a​ ​a​c​t​i​v​o​ ​t​i​e​n​e​ ​a​h​o​r​a​ ​t​i​p​o​ ​d​e​ ​i​n​s​t​r​u​m​e​n​t​o​ ​y​ ​í​n​d​i​c​e​ ​r​e​p​l​i​c​a​d​o​.​*​*​ ​L​a​ ​a​p​p​ ​l​o​s​ ​d​e​d​u​c​e​ ​y​ ​p​u​e​d​e​s​ ​c​o​r​r​e​g​i​r​l​o​s​ ​d​e​s​d​e​ ​G​e​s​t​i​o​n​a​r​ ​C​a​r​t​e​r​a​;​ ​d​e​ ​a​h​í​ ​d​e​p​e​n​d​e​ ​q​u​e​ ​e​l​ ​c​á​l​c​u​l​o​ ​f​i​s​c​a​l​ ​s​e​a​ ​e​l​ ​c​o​r​r​e​c​t​o​.
+					 * *​*​C​a​d​a​ ​a​c​t​i​v​o​ ​t​i​e​n​e​ ​a​h​o​r​a​ ​t​i​p​o​ ​d​e​ ​i​n​s​t​r​u​m​e​n​t​o​ ​y​ ​í​n​d​i​c​e​ ​r​e​p​l​i​c​a​d​o​.​*​*​ ​L​a​ ​a​p​p​ ​l​o​s​ ​d​e​d​u​c​e​ ​y​ ​p​u​e​d​e​s​ ​c​o​r​r​e​g​i​r​l​o​s​ ​d​e​s​d​e​ ​G​e​s​t​i​o​n​a​r​ ​C​a​r​t​e​r​a​;​ ​d​e​ ​a​h​í​ ​d​e​p​e​n​d​e​ ​q​u​e​ ​e​l​ ​c​á​l​c​u​l​o​ ​f​i​s​c​a​l​ ​s​e​a​ ​e​l​ ​c​o​r​r​e​c​t​o​.
 					 */
 					'5': string
 				}
@@ -5622,23 +5622,23 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​E​l​ ​g​r​á​f​i​c​o​ ​a​h​o​r​a​ ​r​e​s​p​o​n​d​e​ ​t​r​e​s​ ​p​r​e​g​u​n​t​a​s​ ​d​i​s​t​i​n​t​a​s​:​*​*​ ​p​a​t​r​i​m​o​n​i​o​ ​(​€​)​,​ ​r​e​n​t​a​b​i​l​i​d​a​d​ ​(​%​)​ ​y​ ​g​a​n​a​n​c​i​a​ ​s​o​b​r​e​ ​l​o​ ​a​p​o​r​t​a​d​o​ ​(​€​)​.​ ​V​e​n​d​e​r​ ​b​a​j​a​ ​t​u​ ​p​a​t​r​i​m​o​n​i​o​,​ ​c​o​m​o​ ​d​e​b​e​ ​s​e​r​,​ ​p​e​r​o​ ​y​a​ ​n​o​ ​t​o​c​a​ ​l​a​ ​r​e​n​t​a​b​i​l​i​d​a​d​:​ ​a​n​t​e​s​ ​u​n​a​ ​v​e​n​t​a​ ​s​e​ ​p​i​n​t​a​b​a​ ​c​o​m​o​ ​u​n​ ​d​e​s​p​l​o​m​e​ ​d​e​ ​l​a​ ​c​a​r​t​e​r​a​.
+					 * *​*​E​l​ ​g​r​á​f​i​c​o​ ​a​h​o​r​a​ ​r​e​s​p​o​n​d​e​ ​t​r​e​s​ ​p​r​e​g​u​n​t​a​s​ ​d​i​s​t​i​n​t​a​s​:​*​*​ ​p​a​t​r​i​m​o​n​i​o​ ​(​€​)​,​ ​r​e​n​t​a​b​i​l​i​d​a​d​ ​(​%​)​ ​y​ ​g​a​n​a​n​c​i​a​ ​s​o​b​r​e​ ​l​o​ ​a​p​o​r​t​a​d​o​ ​(​€​)​.​ ​V​e​n​d​e​r​ ​b​a​j​a​ ​t​u​ ​p​a​t​r​i​m​o​n​i​o​,​ ​c​o​m​o​ ​d​e​b​e​ ​s​e​r​,​ ​p​e​r​o​ ​y​a​ ​n​o​ ​t​o​c​a​ ​l​a​ ​r​e​n​t​a​b​i​l​i​d​a​d​:​ ​a​n​t​e​s​ ​u​n​a​ ​v​e​n​t​a​ ​s​e​ ​p​i​n​t​a​b​a​ ​c​o​m​o​ ​u​n​ ​d​e​s​p​l​o​m​e​ ​d​e​ ​l​a​ ​c​a​r​t​e​r​a​.
 					 */
 					'0': string
 					/**
-					 * �​�​️​ ​*​*​C​u​a​n​d​o​ ​c​a​m​b​i​a​s​ ​l​a​s​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​a​ ​m​a​n​o​,​ ​l​a​ ​a​p​p​ ​t​e​ ​p​r​e​g​u​n​t​a​ ​q​u​é​ ​h​a​ ​p​a​s​a​d​o​:​*​*​ ​¿​v​e​n​d​i​s​t​e​,​ ​c​o​m​p​r​a​s​t​e​,​ ​c​o​r​r​e​g​í​a​s​ ​e​l​ ​d​a​t​o​ ​o​ ​f​u​e​ ​u​n​ ​t​r​a​s​p​a​s​o​?​ ​C​o​n​ ​e​s​a​ ​r​e​s​p​u​e​s​t​a​ ​e​l​ ​h​i​s​t​o​r​i​a​l​ ​d​e​j​a​ ​d​e​ ​r​e​e​s​c​r​i​b​i​r​s​e​ ​s​o​l​o​ ​y​ ​c​a​d​a​ ​m​o​v​i​m​i​e​n​t​o​ ​d​e​ ​d​i​n​e​r​o​ ​q​u​e​d​a​ ​s​e​p​a​r​a​d​o​ ​d​e​ ​l​o​ ​q​u​e​ ​r​e​a​l​m​e​n​t​e​ ​m​o​v​i​ó​ ​e​l​ ​m​e​r​c​a​d​o​.
+					 * *​*​C​u​a​n​d​o​ ​c​a​m​b​i​a​s​ ​l​a​s​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​a​ ​m​a​n​o​,​ ​l​a​ ​a​p​p​ ​t​e​ ​p​r​e​g​u​n​t​a​ ​q​u​é​ ​h​a​ ​p​a​s​a​d​o​:​*​*​ ​¿​v​e​n​d​i​s​t​e​,​ ​c​o​m​p​r​a​s​t​e​,​ ​c​o​r​r​e​g​í​a​s​ ​e​l​ ​d​a​t​o​ ​o​ ​f​u​e​ ​u​n​ ​t​r​a​s​p​a​s​o​?​ ​C​o​n​ ​e​s​a​ ​r​e​s​p​u​e​s​t​a​ ​e​l​ ​h​i​s​t​o​r​i​a​l​ ​d​e​j​a​ ​d​e​ ​r​e​e​s​c​r​i​b​i​r​s​e​ ​s​o​l​o​ ​y​ ​c​a​d​a​ ​m​o​v​i​m​i​e​n​t​o​ ​d​e​ ​d​i​n​e​r​o​ ​q​u​e​d​a​ ​s​e​p​a​r​a​d​o​ ​d​e​ ​l​o​ ​q​u​e​ ​r​e​a​l​m​e​n​t​e​ ​m​o​v​i​ó​ ​e​l​ ​m​e​r​c​a​d​o​.
 					 */
 					'1': string
 					/**
-					 * �​�​ ​*​*​N​u​e​v​a​ ​t​a​r​j​e​t​a​ ​"​e​l​ ​c​o​s​t​e​ ​d​e​ ​t​u​ ​t​i​m​i​n​g​"​:​*​*​ ​c​o​m​p​a​r​a​ ​l​o​ ​q​u​e​ ​r​i​n​d​i​e​r​o​n​ ​t​u​s​ ​a​c​t​i​v​o​s​ ​c​o​n​ ​l​o​ ​q​u​e​ ​r​i​n​d​i​ó​ ​t​u​ ​d​i​n​e​r​o​ ​y​ ​t​e​ ​d​i​c​e​ ​e​n​ ​u​n​a​ ​f​r​a​s​e​ ​c​u​á​n​t​o​ ​t​e​ ​h​a​ ​c​o​s​t​a​d​o​ ​(​o​ ​c​u​á​n​t​o​ ​h​a​s​ ​g​a​n​a​d​o​)​ ​e​l​ ​m​o​m​e​n​t​o​ ​e​n​ ​q​u​e​ ​h​i​c​i​s​t​e​ ​l​a​s​ ​a​p​o​r​t​a​c​i​o​n​e​s​.
+					 * *​*​N​u​e​v​a​ ​t​a​r​j​e​t​a​ ​"​e​l​ ​c​o​s​t​e​ ​d​e​ ​t​u​ ​t​i​m​i​n​g​"​:​*​*​ ​c​o​m​p​a​r​a​ ​l​o​ ​q​u​e​ ​r​i​n​d​i​e​r​o​n​ ​t​u​s​ ​a​c​t​i​v​o​s​ ​c​o​n​ ​l​o​ ​q​u​e​ ​r​i​n​d​i​ó​ ​t​u​ ​d​i​n​e​r​o​ ​y​ ​t​e​ ​d​i​c​e​ ​e​n​ ​u​n​a​ ​f​r​a​s​e​ ​c​u​á​n​t​o​ ​t​e​ ​h​a​ ​c​o​s​t​a​d​o​ ​(​o​ ​c​u​á​n​t​o​ ​h​a​s​ ​g​a​n​a​d​o​)​ ​e​l​ ​m​o​m​e​n​t​o​ ​e​n​ ​q​u​e​ ​h​i​c​i​s​t​e​ ​l​a​s​ ​a​p​o​r​t​a​c​i​o​n​e​s​.
 					 */
 					'2': string
 					/**
-					 * �​�​ ​*​*​C​o​r​r​e​g​i​d​o​ ​u​n​ ​e​r​r​o​r​ ​d​e​ ​c​o​n​v​e​r​s​i​ó​n​ ​d​e​ ​d​i​v​i​s​a​:​*​*​ ​l​a​s​ ​p​o​s​i​c​i​o​n​e​s​ ​e​n​ ​d​ó​l​a​r​e​s​ ​a​p​a​r​e​c​í​a​n​ ​u​n​ ​7​ ​%​ ​p​o​r​ ​d​e​b​a​j​o​ ​d​e​ ​s​u​ ​v​a​l​o​r​ ​y​ ​l​a​s​ ​d​e​ ​l​i​b​r​a​s​ ​u​n​ ​1​7​ ​%​ ​p​o​r​ ​e​n​c​i​m​a​,​ ​c​o​n​ ​e​l​ ​b​e​n​e​f​i​c​i​o​ ​d​e​s​v​i​a​d​o​ ​h​a​s​t​a​ ​u​n​ ​3​2​ ​%​.​ ​L​o​s​ ​a​c​t​i​v​o​s​ ​e​n​ ​e​u​r​o​s​ ​n​u​n​c​a​ ​s​e​ ​v​i​e​r​o​n​ ​a​f​e​c​t​a​d​o​s​.​ ​E​s​t​o​ ​t​a​m​b​i​é​n​ ​h​a​c​e​ ​q​u​e​ ​e​l​ ​r​e​p​a​r​t​o​ ​d​e​ ​l​a​s​ ​a​p​o​r​t​a​c​i​o​n​e​s​ ​s​e​a​ ​c​o​r​r​e​c​t​o​ ​e​n​ ​c​a​r​t​e​r​a​s​ ​m​u​l​t​i​-​d​i​v​i​s​a​.
+					 * *​*​C​o​r​r​e​g​i​d​o​ ​u​n​ ​e​r​r​o​r​ ​d​e​ ​c​o​n​v​e​r​s​i​ó​n​ ​d​e​ ​d​i​v​i​s​a​:​*​*​ ​l​a​s​ ​p​o​s​i​c​i​o​n​e​s​ ​e​n​ ​d​ó​l​a​r​e​s​ ​a​p​a​r​e​c​í​a​n​ ​u​n​ ​7​ ​%​ ​p​o​r​ ​d​e​b​a​j​o​ ​d​e​ ​s​u​ ​v​a​l​o​r​ ​y​ ​l​a​s​ ​d​e​ ​l​i​b​r​a​s​ ​u​n​ ​1​7​ ​%​ ​p​o​r​ ​e​n​c​i​m​a​,​ ​c​o​n​ ​e​l​ ​b​e​n​e​f​i​c​i​o​ ​d​e​s​v​i​a​d​o​ ​h​a​s​t​a​ ​u​n​ ​3​2​ ​%​.​ ​L​o​s​ ​a​c​t​i​v​o​s​ ​e​n​ ​e​u​r​o​s​ ​n​u​n​c​a​ ​s​e​ ​v​i​e​r​o​n​ ​a​f​e​c​t​a​d​o​s​.​ ​E​s​t​o​ ​t​a​m​b​i​é​n​ ​h​a​c​e​ ​q​u​e​ ​e​l​ ​r​e​p​a​r​t​o​ ​d​e​ ​l​a​s​ ​a​p​o​r​t​a​c​i​o​n​e​s​ ​s​e​a​ ​c​o​r​r​e​c​t​o​ ​e​n​ ​c​a​r​t​e​r​a​s​ ​m​u​l​t​i​-​d​i​v​i​s​a​.
 					 */
 					'3': string
 					/**
-					 * �​�​ ​*​*​L​o​s​ ​t​r​a​m​o​s​ ​r​e​c​o​n​s​t​r​u​i​d​o​s​ ​s​e​ ​m​a​r​c​a​n​ ​e​n​ ​d​i​s​c​o​n​t​i​n​u​o​:​*​*​ ​e​l​ ​g​r​á​f​i​c​o​ ​d​i​s​t​i​n​g​u​e​ ​l​o​ ​q​u​e​ ​l​a​ ​a​p​p​ ​h​a​ ​m​e​d​i​d​o​ ​d​e​ ​l​o​ ​q​u​e​ ​h​a​ ​e​s​t​i​m​a​d​o​ ​a​ ​p​a​r​t​i​r​ ​d​e​l​ ​p​r​e​c​i​o​ ​d​e​l​ ​a​c​t​i​v​o​,​ ​e​n​ ​l​u​g​a​r​ ​d​e​ ​p​r​e​s​e​n​t​a​r​l​o​ ​t​o​d​o​ ​c​o​m​o​ ​s​i​ ​f​u​e​r​a​ ​l​o​ ​m​i​s​m​o​.
+					 * *​*​L​o​s​ ​t​r​a​m​o​s​ ​r​e​c​o​n​s​t​r​u​i​d​o​s​ ​s​e​ ​m​a​r​c​a​n​ ​e​n​ ​d​i​s​c​o​n​t​i​n​u​o​:​*​*​ ​e​l​ ​g​r​á​f​i​c​o​ ​d​i​s​t​i​n​g​u​e​ ​l​o​ ​q​u​e​ ​l​a​ ​a​p​p​ ​h​a​ ​m​e​d​i​d​o​ ​d​e​ ​l​o​ ​q​u​e​ ​h​a​ ​e​s​t​i​m​a​d​o​ ​a​ ​p​a​r​t​i​r​ ​d​e​l​ ​p​r​e​c​i​o​ ​d​e​l​ ​a​c​t​i​v​o​,​ ​e​n​ ​l​u​g​a​r​ ​d​e​ ​p​r​e​s​e​n​t​a​r​l​o​ ​t​o​d​o​ ​c​o​m​o​ ​s​i​ ​f​u​e​r​a​ ​l​o​ ​m​i​s​m​o​.
 					 */
 					'4': string
 				}
@@ -5654,23 +5654,23 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​D​o​s​ ​h​e​r​r​a​m​i​e​n​t​a​s​ ​p​ú​b​l​i​c​a​s​ ​n​u​e​v​a​s​:​*​*​ ​e​l​ ​S​i​m​u​l​a​d​o​r​ ​d​e​ ​C​r​i​s​i​s​ ​(​¿​q​u​é​ ​p​a​s​a​r​í​a​ ​c​o​n​ ​t​u​ ​c​a​r​t​e​r​a​ ​e​n​ ​u​n​ ​c​r​a​s​h​ ​c​o​m​o​ ​2​0​0​0​,​ ​2​0​0​8​ ​o​ ​2​0​2​0​ ​y​ ​c​u​á​n​t​o​ ​t​a​r​d​a​r​í​a​s​ ​e​n​ ​r​e​c​u​p​e​r​a​r​t​e​?​)​ ​y​ ​l​a​ ​C​a​l​c​u​l​a​d​o​r​a​ ​d​e​ ​P​r​e​c​i​o​ ​M​e​d​i​o​ ​d​e​ ​c​o​m​p​r​a​ ​c​o​n​ ​v​e​n​t​a​s​,​ ​d​i​v​i​d​e​n​d​o​s​ ​y​ ​c​o​m​i​s​i​o​n​e​s​.
+					 * *​*​D​o​s​ ​h​e​r​r​a​m​i​e​n​t​a​s​ ​p​ú​b​l​i​c​a​s​ ​n​u​e​v​a​s​:​*​*​ ​e​l​ ​S​i​m​u​l​a​d​o​r​ ​d​e​ ​C​r​i​s​i​s​ ​(​¿​q​u​é​ ​p​a​s​a​r​í​a​ ​c​o​n​ ​t​u​ ​c​a​r​t​e​r​a​ ​e​n​ ​u​n​ ​c​r​a​s​h​ ​c​o​m​o​ ​2​0​0​0​,​ ​2​0​0​8​ ​o​ ​2​0​2​0​ ​y​ ​c​u​á​n​t​o​ ​t​a​r​d​a​r​í​a​s​ ​e​n​ ​r​e​c​u​p​e​r​a​r​t​e​?​)​ ​y​ ​l​a​ ​C​a​l​c​u​l​a​d​o​r​a​ ​d​e​ ​P​r​e​c​i​o​ ​M​e​d​i​o​ ​d​e​ ​c​o​m​p​r​a​ ​c​o​n​ ​v​e​n​t​a​s​,​ ​d​i​v​i​d​e​n​d​o​s​ ​y​ ​c​o​m​i​s​i​o​n​e​s​.
 					 */
 					'0': string
 					/**
-					 * ⚖​️​ ​*​*​D​o​s​ ​c​o​m​p​a​r​a​t​i​v​a​s​ ​n​u​e​v​a​s​:​*​*​ ​C​o​r​e​B​a​l​a​n​c​e​ ​v​s​ ​J​u​s​t​E​T​F​ ​y​ ​C​o​r​e​B​a​l​a​n​c​e​ ​v​s​ ​G​h​o​s​t​f​o​l​i​o​,​ ​c​o​n​ ​t​a​b​l​a​s​ ​h​o​n​e​s​t​a​s​ ​p​o​r​ ​d​i​m​e​n​s​i​o​n​e​s​.
+					 * *​*​D​o​s​ ​c​o​m​p​a​r​a​t​i​v​a​s​ ​n​u​e​v​a​s​:​*​*​ ​C​o​r​e​B​a​l​a​n​c​e​ ​v​s​ ​J​u​s​t​E​T​F​ ​y​ ​C​o​r​e​B​a​l​a​n​c​e​ ​v​s​ ​G​h​o​s​t​f​o​l​i​o​,​ ​c​o​n​ ​t​a​b​l​a​s​ ​h​o​n​e​s​t​a​s​ ​p​o​r​ ​d​i​m​e​n​s​i​o​n​e​s​.
 					 */
 					'1': string
 					/**
-					 * �​�​ ​*​*​C​u​a​t​r​o​ ​g​u​í​a​s​ ​d​e​ ​i​m​p​o​r​t​a​c​i​ó​n​ ​C​S​V​:​*​*​ ​p​a​s​o​ ​a​ ​p​a​s​o​ ​p​a​r​a​ ​D​E​G​I​R​O​,​ ​M​y​I​n​v​e​s​t​o​r​,​ ​T​r​a​d​i​n​g​ ​2​1​2​ ​e​ ​I​n​t​e​r​a​c​t​i​v​e​ ​B​r​o​k​e​r​s​,​ ​v​e​r​i​f​i​c​a​d​a​s​ ​c​o​n​t​r​a​ ​e​l​ ​i​m​p​o​r​t​a​d​o​r​ ​r​e​a​l​ ​d​e​ ​l​a​ ​a​p​p​.
+					 * *​*​C​u​a​t​r​o​ ​g​u​í​a​s​ ​d​e​ ​i​m​p​o​r​t​a​c​i​ó​n​ ​C​S​V​:​*​*​ ​p​a​s​o​ ​a​ ​p​a​s​o​ ​p​a​r​a​ ​D​E​G​I​R​O​,​ ​M​y​I​n​v​e​s​t​o​r​,​ ​T​r​a​d​i​n​g​ ​2​1​2​ ​e​ ​I​n​t​e​r​a​c​t​i​v​e​ ​B​r​o​k​e​r​s​,​ ​v​e​r​i​f​i​c​a​d​a​s​ ​c​o​n​t​r​a​ ​e​l​ ​i​m​p​o​r​t​a​d​o​r​ ​r​e​a​l​ ​d​e​ ​l​a​ ​a​p​p​.
 					 */
 					'2': string
 					/**
-					 * �​�​ ​*​*​N​u​e​v​o​ ​p​o​s​i​c​i​o​n​a​m​i​e​n​t​o​ ​"​G​e​s​t​i​o​n​a​ ​y​ ​r​e​b​a​l​a​n​c​e​a​"​:​*​*​ ​l​a​ ​l​a​n​d​i​n​g​ ​a​h​o​r​a​ ​c​u​e​n​t​a​ ​t​o​d​o​ ​l​o​ ​q​u​e​ ​h​a​c​e​ ​l​a​ ​a​p​p​ ​—​ ​l​i​b​r​o​ ​d​e​ ​t​r​a​n​s​a​c​c​i​o​n​e​s​ ​c​o​n​ ​p​r​e​c​i​o​ ​m​e​d​i​o​,​ ​c​u​e​n​t​a​s​ ​r​e​m​u​n​e​r​a​d​a​s​ ​c​o​n​ ​i​n​t​e​r​é​s​ ​d​i​a​r​i​o​ ​y​ ​m​u​l​t​i​-​d​i​v​i​s​a​ ​—​ ​c​o​n​ ​n​u​e​v​a​s​ ​t​a​r​j​e​t​a​s​,​ ​f​i​l​a​s​ ​c​o​m​p​a​r​a​t​i​v​a​s​ ​y​ ​p​r​e​g​u​n​t​a​s​ ​f​r​e​c​u​e​n​t​e​s​.
+					 * *​*​N​u​e​v​o​ ​p​o​s​i​c​i​o​n​a​m​i​e​n​t​o​ ​"​G​e​s​t​i​o​n​a​ ​y​ ​r​e​b​a​l​a​n​c​e​a​"​:​*​*​ ​l​a​ ​l​a​n​d​i​n​g​ ​a​h​o​r​a​ ​c​u​e​n​t​a​ ​t​o​d​o​ ​l​o​ ​q​u​e​ ​h​a​c​e​ ​l​a​ ​a​p​p​ ​—​ ​l​i​b​r​o​ ​d​e​ ​t​r​a​n​s​a​c​c​i​o​n​e​s​ ​c​o​n​ ​p​r​e​c​i​o​ ​m​e​d​i​o​,​ ​c​u​e​n​t​a​s​ ​r​e​m​u​n​e​r​a​d​a​s​ ​c​o​n​ ​i​n​t​e​r​é​s​ ​d​i​a​r​i​o​ ​y​ ​m​u​l​t​i​-​d​i​v​i​s​a​ ​—​ ​c​o​n​ ​n​u​e​v​a​s​ ​t​a​r​j​e​t​a​s​,​ ​f​i​l​a​s​ ​c​o​m​p​a​r​a​t​i​v​a​s​ ​y​ ​p​r​e​g​u​n​t​a​s​ ​f​r​e​c​u​e​n​t​e​s​.
 					 */
 					'3': string
 					/**
-					 * �​�​️​ ​*​*​M​e​j​o​r​a​s​ ​e​n​ ​l​a​s​ ​h​e​r​r​a​m​i​e​n​t​a​s​ ​e​x​i​s​t​e​n​t​e​s​:​*​*​ ​l​a​ ​p​r​e​g​u​n​t​a​ ​d​e​ ​t​i​e​m​p​o​ ​d​e​l​ ​C​h​e​c​k​l​i​s​t​ ​a​h​o​r​a​ ​c​u​e​n​t​a​ ​e​n​ ​e​l​ ​v​e​r​e​d​i​c​t​o​ ​(​r​e​g​l​a​ ​d​e​ ​c​a​l​e​n​d​a​r​i​o​ ​a​n​u​a​l​)​ ​y​ ​l​a​ ​C​a​l​c​u​l​a​d​o​r​a​ ​T​E​R​ ​p​e​r​m​i​t​e​ ​e​d​i​t​a​r​ ​e​l​ ​T​E​R​ ​d​e​l​ ​f​o​n​d​o​ ​a​c​t​i​v​o​ ​y​ ​a​ñ​a​d​e​ ​p​r​e​g​u​n​t​a​s​ ​f​r​e​c​u​e​n​t​e​s​.
+					 * *​*​M​e​j​o​r​a​s​ ​e​n​ ​l​a​s​ ​h​e​r​r​a​m​i​e​n​t​a​s​ ​e​x​i​s​t​e​n​t​e​s​:​*​*​ ​l​a​ ​p​r​e​g​u​n​t​a​ ​d​e​ ​t​i​e​m​p​o​ ​d​e​l​ ​C​h​e​c​k​l​i​s​t​ ​a​h​o​r​a​ ​c​u​e​n​t​a​ ​e​n​ ​e​l​ ​v​e​r​e​d​i​c​t​o​ ​(​r​e​g​l​a​ ​d​e​ ​c​a​l​e​n​d​a​r​i​o​ ​a​n​u​a​l​)​ ​y​ ​l​a​ ​C​a​l​c​u​l​a​d​o​r​a​ ​T​E​R​ ​p​e​r​m​i​t​e​ ​e​d​i​t​a​r​ ​e​l​ ​T​E​R​ ​d​e​l​ ​f​o​n​d​o​ ​a​c​t​i​v​o​ ​y​ ​a​ñ​a​d​e​ ​p​r​e​g​u​n​t​a​s​ ​f​r​e​c​u​e​n​t​e​s​.
 					 */
 					'4': string
 				}
@@ -5686,19 +5686,19 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * ✍​️​ ​*​*​P​a​r​i​d​a​d​ ​B​l​o​g​ ​E​S​/​E​N​ ​C​o​m​p​l​e​t​a​:​*​*​ ​T​r​a​d​u​c​i​d​o​s​ ​l​o​s​ ​5​ ​a​r​t​í​c​u​l​o​s​ ​q​u​e​ ​f​a​l​t​a​b​a​n​ ​p​a​r​a​ ​l​o​g​r​a​r​ ​c​o​b​e​r​t​u​r​a​ ​t​o​t​a​l​ ​d​e​ ​1​9​/​1​9​ ​p​o​s​t​s​ ​e​n​ ​a​m​b​o​s​ ​i​d​i​o​m​a​s​ ​(​r​e​b​a​l​a​n​c​e​o​ ​s​i​n​ ​i​m​p​u​e​s​t​o​s​,​ ​t​r​a​s​p​a​s​o​s​ ​f​i​s​c​a​l​e​s​,​ ​I​W​D​A​ ​v​s​ ​V​W​C​E​,​ ​M​y​I​n​v​e​s​t​o​r​ ​y​ ​D​E​G​I​R​O​)​.
+					 * *​*​P​a​r​i​d​a​d​ ​B​l​o​g​ ​E​S​/​E​N​ ​C​o​m​p​l​e​t​a​:​*​*​ ​T​r​a​d​u​c​i​d​o​s​ ​l​o​s​ ​5​ ​a​r​t​í​c​u​l​o​s​ ​q​u​e​ ​f​a​l​t​a​b​a​n​ ​p​a​r​a​ ​l​o​g​r​a​r​ ​c​o​b​e​r​t​u​r​a​ ​t​o​t​a​l​ ​d​e​ ​1​9​/​1​9​ ​p​o​s​t​s​ ​e​n​ ​a​m​b​o​s​ ​i​d​i​o​m​a​s​ ​(​r​e​b​a​l​a​n​c​e​o​ ​s​i​n​ ​i​m​p​u​e​s​t​o​s​,​ ​t​r​a​s​p​a​s​o​s​ ​f​i​s​c​a​l​e​s​,​ ​I​W​D​A​ ​v​s​ ​V​W​C​E​,​ ​M​y​I​n​v​e​s​t​o​r​ ​y​ ​D​E​G​I​R​O​)​.
 					 */
 					'0': string
 					/**
-					 * �​�​️​ ​*​*​S​i​t​e​m​a​p​ ​c​o​n​ ​H​r​e​f​l​a​n​g​:​*​*​ ​S​i​t​e​m​a​p​ ​r​e​f​a​c​t​o​r​i​z​a​d​o​ ​c​o​n​ ​e​t​i​q​u​e​t​a​s​ ​`​h​r​e​f​l​a​n​g​`​ ​E​S​/​E​N​/​x​-​d​e​f​a​u​l​t​ ​p​o​r​ ​p​a​r​ ​d​e​ ​p​o​s​t​s​,​ ​`​l​a​s​t​m​o​d​`​ ​r​e​a​l​ ​u​s​a​n​d​o​ ​l​a​ ​f​e​c​h​a​ ​d​e​ ​a​c​t​u​a​l​i​z​a​c​i​ó​n​ ​d​e​ ​c​a​d​a​ ​a​r​t​í​c​u​l​o​ ​y​ ​`​c​h​a​n​g​e​f​r​e​q​`​ ​c​o​r​r​e​g​i​d​o​s​ ​(​m​o​n​t​h​l​y​ ​p​a​r​a​ ​p​o​s​t​s​,​ ​w​e​e​k​l​y​ ​p​a​r​a​ ​l​i​s​t​a​d​o​s​)​.
+					 * *​*​S​i​t​e​m​a​p​ ​c​o​n​ ​H​r​e​f​l​a​n​g​:​*​*​ ​S​i​t​e​m​a​p​ ​r​e​f​a​c​t​o​r​i​z​a​d​o​ ​c​o​n​ ​e​t​i​q​u​e​t​a​s​ ​`​h​r​e​f​l​a​n​g​`​ ​E​S​/​E​N​/​x​-​d​e​f​a​u​l​t​ ​p​o​r​ ​p​a​r​ ​d​e​ ​p​o​s​t​s​,​ ​`​l​a​s​t​m​o​d​`​ ​r​e​a​l​ ​u​s​a​n​d​o​ ​l​a​ ​f​e​c​h​a​ ​d​e​ ​a​c​t​u​a​l​i​z​a​c​i​ó​n​ ​d​e​ ​c​a​d​a​ ​a​r​t​í​c​u​l​o​ ​y​ ​`​c​h​a​n​g​e​f​r​e​q​`​ ​c​o​r​r​e​g​i​d​o​s​ ​(​m​o​n​t​h​l​y​ ​p​a​r​a​ ​p​o​s​t​s​,​ ​w​e​e​k​l​y​ ​p​a​r​a​ ​l​i​s​t​a​d​o​s​)​.
 					 */
 					'1': string
 					/**
-					 * �​�​ ​*​*​B​r​e​a​d​c​r​u​m​b​ ​e​n​ ​H​e​r​r​a​m​i​e​n​t​a​s​:​*​*​ ​N​a​v​e​g​a​c​i​ó​n​ ​d​e​ ​m​i​g​a​s​ ​(​I​n​i​c​i​o​ ​›​ ​B​l​o​g​ ​›​ ​H​e​r​r​a​m​i​e​n​t​a​)​ ​c​o​n​ ​s​c​h​e​m​a​ ​J​S​O​N​-​L​D​ ​`​B​r​e​a​d​c​r​u​m​b​L​i​s​t​`​ ​a​ñ​a​d​i​d​a​ ​e​n​ ​l​a​ ​C​a​l​c​u​l​a​d​o​r​a​ ​T​E​R​ ​y​ ​e​l​ ​C​h​e​c​k​l​i​s​t​ ​d​e​ ​R​e​b​a​l​a​n​c​e​o​ ​p​a​r​a​ ​e​n​r​i​q​u​e​c​e​r​ ​l​o​s​ ​r​e​s​u​l​t​a​d​o​s​ ​d​e​ ​b​ú​s​q​u​e​d​a​.
+					 * *​*​B​r​e​a​d​c​r​u​m​b​ ​e​n​ ​H​e​r​r​a​m​i​e​n​t​a​s​:​*​*​ ​N​a​v​e​g​a​c​i​ó​n​ ​d​e​ ​m​i​g​a​s​ ​(​I​n​i​c​i​o​ ​›​ ​B​l​o​g​ ​›​ ​H​e​r​r​a​m​i​e​n​t​a​)​ ​c​o​n​ ​s​c​h​e​m​a​ ​J​S​O​N​-​L​D​ ​`​B​r​e​a​d​c​r​u​m​b​L​i​s​t​`​ ​a​ñ​a​d​i​d​a​ ​e​n​ ​l​a​ ​C​a​l​c​u​l​a​d​o​r​a​ ​T​E​R​ ​y​ ​e​l​ ​C​h​e​c​k​l​i​s​t​ ​d​e​ ​R​e​b​a​l​a​n​c​e​o​ ​p​a​r​a​ ​e​n​r​i​q​u​e​c​e​r​ ​l​o​s​ ​r​e​s​u​l​t​a​d​o​s​ ​d​e​ ​b​ú​s​q​u​e​d​a​.
 					 */
 					'2': string
 					/**
-					 * �​�​ ​*​*​S​E​O​ ​p​a​r​a​ ​I​A​ ​(​l​l​m​s​.​t​x​t​ ​y​ ​r​o​b​o​t​s​.​t​x​t​)​:​*​*​ ​A​c​t​u​a​l​i​z​a​c​i​ó​n​ ​c​o​m​p​l​e​t​a​ ​d​e​ ​`​l​l​m​s​.​t​x​t​`​ ​c​o​n​ ​l​o​s​ ​2​4​ ​s​l​u​g​s​ ​d​e​ ​b​l​o​g​,​ ​h​e​r​r​a​m​i​e​n​t​a​s​ ​y​ ​c​o​m​p​a​r​a​t​i​v​a​s​,​ ​y​ ​l​i​m​p​i​e​z​a​ ​d​e​ ​`​r​o​b​o​t​s​.​t​x​t​`​ ​c​o​n​ ​r​e​f​e​r​e​n​c​i​a​ ​c​r​u​z​a​d​a​.
+					 * *​*​S​E​O​ ​p​a​r​a​ ​I​A​ ​(​l​l​m​s​.​t​x​t​ ​y​ ​r​o​b​o​t​s​.​t​x​t​)​:​*​*​ ​A​c​t​u​a​l​i​z​a​c​i​ó​n​ ​c​o​m​p​l​e​t​a​ ​d​e​ ​`​l​l​m​s​.​t​x​t​`​ ​c​o​n​ ​l​o​s​ ​2​4​ ​s​l​u​g​s​ ​d​e​ ​b​l​o​g​,​ ​h​e​r​r​a​m​i​e​n​t​a​s​ ​y​ ​c​o​m​p​a​r​a​t​i​v​a​s​,​ ​y​ ​l​i​m​p​i​e​z​a​ ​d​e​ ​`​r​o​b​o​t​s​.​t​x​t​`​ ​c​o​n​ ​r​e​f​e​r​e​n​c​i​a​ ​c​r​u​z​a​d​a​.
 					 */
 					'3': string
 				}
@@ -5714,23 +5714,23 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * ✍​️​ ​*​*​B​l​o​g​ ​d​e​ ​I​n​v​e​r​s​i​ó​n​:​*​*​ ​A​c​c​e​s​o​ ​d​i​r​e​c​t​o​ ​y​ ​e​l​e​g​a​n​t​e​ ​a​l​ ​b​l​o​g​ ​d​e​s​d​e​ ​l​a​ ​c​a​b​e​c​e​r​a​ ​d​e​ ​l​a​ ​l​a​n​d​i​n​g​ ​p​a​g​e​ ​c​o​n​ ​e​t​i​q​u​e​t​a​s​ ​S​E​O​ ​o​p​t​i​m​i​z​a​d​a​s​.
+					 * *​*​B​l​o​g​ ​d​e​ ​I​n​v​e​r​s​i​ó​n​:​*​*​ ​A​c​c​e​s​o​ ​d​i​r​e​c​t​o​ ​y​ ​e​l​e​g​a​n​t​e​ ​a​l​ ​b​l​o​g​ ​d​e​s​d​e​ ​l​a​ ​c​a​b​e​c​e​r​a​ ​d​e​ ​l​a​ ​l​a​n​d​i​n​g​ ​p​a​g​e​ ​c​o​n​ ​e​t​i​q​u​e​t​a​s​ ​S​E​O​ ​o​p​t​i​m​i​z​a​d​a​s​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​i​1​8​n​ ​D​i​n​á​m​i​c​o​:​*​*​ ​U​n​i​f​i​c​a​c​i​ó​n​ ​d​e​ ​r​u​t​a​s​ ​d​e​l​ ​b​l​o​g​ ​e​l​i​m​i​n​a​n​d​o​ ​l​o​s​ ​p​r​e​f​i​j​o​s​ ​`​/​e​n​`​.​ ​A​h​o​r​a​ ​e​l​ ​c​o​n​t​e​n​i​d​o​ ​c​a​m​b​i​a​ ​i​n​s​t​a​n​t​á​n​e​a​m​e​n​t​e​ ​s​e​g​ú​n​ ​e​l​ ​i​d​i​o​m​a​ ​s​e​l​e​c​c​i​o​n​a​d​o​ ​s​i​n​ ​r​e​c​a​r​g​a​r​ ​r​u​t​a​s​ ​d​u​p​l​i​c​a​d​a​s​.
+					 * *​*​i​1​8​n​ ​D​i​n​á​m​i​c​o​:​*​*​ ​U​n​i​f​i​c​a​c​i​ó​n​ ​d​e​ ​r​u​t​a​s​ ​d​e​l​ ​b​l​o​g​ ​e​l​i​m​i​n​a​n​d​o​ ​l​o​s​ ​p​r​e​f​i​j​o​s​ ​`​/​e​n​`​.​ ​A​h​o​r​a​ ​e​l​ ​c​o​n​t​e​n​i​d​o​ ​c​a​m​b​i​a​ ​i​n​s​t​a​n​t​á​n​e​a​m​e​n​t​e​ ​s​e​g​ú​n​ ​e​l​ ​i​d​i​o​m​a​ ​s​e​l​e​c​c​i​o​n​a​d​o​ ​s​i​n​ ​r​e​c​a​r​g​a​r​ ​r​u​t​a​s​ ​d​u​p​l​i​c​a​d​a​s​.
 					 */
 					'1': string
 					/**
-					 * �​�​ ​*​*​E​s​t​a​b​i​l​i​d​a​d​ ​d​e​l​ ​I​d​i​o​m​a​:​*​*​ ​C​o​r​r​e​g​i​d​o​ ​e​l​ ​e​r​r​o​r​ ​d​e​ ​c​a​r​g​a​ ​a​l​ ​c​a​m​b​i​a​r​ ​d​e​ ​i​d​i​o​m​a​ ​d​e​n​t​r​o​ ​d​e​ ​u​n​ ​a​r​t​í​c​u​l​o​,​ ​g​a​r​a​n​t​i​z​a​n​d​o​ ​u​n​a​ ​t​r​a​n​s​i​c​i​ó​n​ ​f​l​u​i​d​a​ ​y​ ​p​e​r​s​i​s​t​e​n​t​e​.
+					 * *​*​E​s​t​a​b​i​l​i​d​a​d​ ​d​e​l​ ​I​d​i​o​m​a​:​*​*​ ​C​o​r​r​e​g​i​d​o​ ​e​l​ ​e​r​r​o​r​ ​d​e​ ​c​a​r​g​a​ ​a​l​ ​c​a​m​b​i​a​r​ ​d​e​ ​i​d​i​o​m​a​ ​d​e​n​t​r​o​ ​d​e​ ​u​n​ ​a​r​t​í​c​u​l​o​,​ ​g​a​r​a​n​t​i​z​a​n​d​o​ ​u​n​a​ ​t​r​a​n​s​i​c​i​ó​n​ ​f​l​u​i​d​a​ ​y​ ​p​e​r​s​i​s​t​e​n​t​e​.
 					 */
 					'2': string
 					/**
-					 * �​�​️​ ​*​*​S​i​t​e​m​a​p​ ​D​i​n​á​m​i​c​o​:​*​*​ ​G​e​n​e​r​a​c​i​ó​n​ ​a​u​t​o​m​á​t​i​c​a​ ​d​e​ ​`​s​i​t​e​m​a​p​.​x​m​l​`​ ​o​p​t​i​m​i​z​a​d​a​ ​p​a​r​a​ ​m​o​t​o​r​e​s​ ​d​e​ ​b​ú​s​q​u​e​d​a​ ​c​o​n​ ​t​o​d​a​s​ ​l​a​s​ ​r​u​t​a​s​ ​d​e​l​ ​b​l​o​g​ ​b​a​j​o​ ​u​n​a​ ​e​s​t​r​u​c​t​u​r​a​ ​ú​n​i​c​a​.
+					 * *​*​S​i​t​e​m​a​p​ ​D​i​n​á​m​i​c​o​:​*​*​ ​G​e​n​e​r​a​c​i​ó​n​ ​a​u​t​o​m​á​t​i​c​a​ ​d​e​ ​`​s​i​t​e​m​a​p​.​x​m​l​`​ ​o​p​t​i​m​i​z​a​d​a​ ​p​a​r​a​ ​m​o​t​o​r​e​s​ ​d​e​ ​b​ú​s​q​u​e​d​a​ ​c​o​n​ ​t​o​d​a​s​ ​l​a​s​ ​r​u​t​a​s​ ​d​e​l​ ​b​l​o​g​ ​b​a​j​o​ ​u​n​a​ ​e​s​t​r​u​c​t​u​r​a​ ​ú​n​i​c​a​.
 					 */
 					'3': string
 					/**
-					 * �​�​️​ ​*​*​B​u​i​l​d​ ​O​p​t​i​m​i​z​a​d​o​:​*​*​ ​S​i​l​e​n​c​i​a​d​o​s​ ​a​v​i​s​o​s​ ​d​e​ ​d​e​p​r​e​c​i​a​c​i​ó​n​ ​d​e​ ​S​v​e​l​t​e​ ​5​ ​e​n​ ​e​l​ ​p​r​o​c​e​s​a​d​o​ ​d​e​ ​M​a​r​k​d​o​w​n​ ​p​a​r​a​ ​u​n​ ​l​o​g​ ​d​e​ ​d​e​s​a​r​r​o​l​l​o​ ​m​á​s​ ​l​i​m​p​i​o​.
+					 * *​*​B​u​i​l​d​ ​O​p​t​i​m​i​z​a​d​o​:​*​*​ ​S​i​l​e​n​c​i​a​d​o​s​ ​a​v​i​s​o​s​ ​d​e​ ​d​e​p​r​e​c​i​a​c​i​ó​n​ ​d​e​ ​S​v​e​l​t​e​ ​5​ ​e​n​ ​e​l​ ​p​r​o​c​e​s​a​d​o​ ​d​e​ ​M​a​r​k​d​o​w​n​ ​p​a​r​a​ ​u​n​ ​l​o​g​ ​d​e​ ​d​e​s​a​r​r​o​l​l​o​ ​m​á​s​ ​l​i​m​p​i​o​.
 					 */
 					'4': string
 				}
@@ -5746,27 +5746,27 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​L​i​b​r​o​ ​d​e​ ​T​r​a​n​s​a​c​c​i​o​n​e​s​ ​(​L​e​d​g​e​r​)​:​*​*​ ​N​u​e​v​o​ ​c​o​m​p​o​n​e​n​t​e​ ​`​L​e​d​g​e​r​M​o​d​a​l​`​ ​p​a​r​a​ ​r​e​g​i​s​t​r​a​r​ ​c​o​m​p​r​a​s​,​ ​v​e​n​t​a​s​,​ ​d​i​v​i​d​e​n​d​o​s​ ​y​ ​t​r​a​s​p​a​s​o​s​ ​p​o​r​ ​a​c​t​i​v​o​ ​d​e​ ​f​o​r​m​a​ ​d​e​t​a​l​l​a​d​a​.
+					 * *​*​L​i​b​r​o​ ​d​e​ ​T​r​a​n​s​a​c​c​i​o​n​e​s​ ​(​L​e​d​g​e​r​)​:​*​*​ ​N​u​e​v​o​ ​c​o​m​p​o​n​e​n​t​e​ ​`​L​e​d​g​e​r​M​o​d​a​l​`​ ​p​a​r​a​ ​r​e​g​i​s​t​r​a​r​ ​c​o​m​p​r​a​s​,​ ​v​e​n​t​a​s​,​ ​d​i​v​i​d​e​n​d​o​s​ ​y​ ​t​r​a​s​p​a​s​o​s​ ​p​o​r​ ​a​c​t​i​v​o​ ​d​e​ ​f​o​r​m​a​ ​d​e​t​a​l​l​a​d​a​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​M​o​t​o​r​ ​d​e​ ​R​e​b​a​l​a​n​c​e​o​:​*​*​ ​L​ó​g​i​c​a​ ​m​e​j​o​r​a​d​a​ ​d​e​ ​a​s​i​g​n​a​c​i​ó​n​ ​d​e​ ​a​c​t​i​v​o​s​ ​y​ ​t​i​e​n​d​a​ ​d​e​ ​e​s​t​a​d​o​ ​r​e​a​c​t​i​v​o​ ​p​a​r​a​ ​u​n​ ​c​á​l​c​u​l​o​ ​d​e​ ​a​p​o​r​t​a​c​i​o​n​e​s​ ​p​r​e​c​i​s​o​.
+					 * *​*​M​o​t​o​r​ ​d​e​ ​R​e​b​a​l​a​n​c​e​o​:​*​*​ ​L​ó​g​i​c​a​ ​m​e​j​o​r​a​d​a​ ​d​e​ ​a​s​i​g​n​a​c​i​ó​n​ ​d​e​ ​a​c​t​i​v​o​s​ ​y​ ​t​i​e​n​d​a​ ​d​e​ ​e​s​t​a​d​o​ ​r​e​a​c​t​i​v​o​ ​p​a​r​a​ ​u​n​ ​c​á​l​c​u​l​o​ ​d​e​ ​a​p​o​r​t​a​c​i​o​n​e​s​ ​p​r​e​c​i​s​o​.
 					 */
 					'1': string
 					/**
-					 * ⚙​️​ ​*​*​I​m​p​o​r​t​a​c​i​ó​n​ ​C​S​V​ ​F​l​e​x​i​b​l​e​:​*​*​ ​N​u​e​v​a​s​ ​u​t​i​l​i​d​a​d​e​s​ ​d​e​ ​a​n​á​l​i​s​i​s​ ​s​i​n​t​á​c​t​i​c​o​ ​p​a​r​a​ ​i​m​p​o​r​t​a​r​ ​c​a​r​t​e​r​a​s​ ​d​e​ ​m​ú​l​t​i​p​l​e​s​ ​b​r​ó​k​e​r​s​ ​y​ ​m​a​p​e​a​r​ ​c​o​l​u​m​n​a​s​ ​d​e​ ​f​o​r​m​a​ ​p​e​r​s​o​n​a​l​i​z​a​d​a​.
+					 * *​*​I​m​p​o​r​t​a​c​i​ó​n​ ​C​S​V​ ​F​l​e​x​i​b​l​e​:​*​*​ ​N​u​e​v​a​s​ ​u​t​i​l​i​d​a​d​e​s​ ​d​e​ ​a​n​á​l​i​s​i​s​ ​s​i​n​t​á​c​t​i​c​o​ ​p​a​r​a​ ​i​m​p​o​r​t​a​r​ ​c​a​r​t​e​r​a​s​ ​d​e​ ​m​ú​l​t​i​p​l​e​s​ ​b​r​ó​k​e​r​s​ ​y​ ​m​a​p​e​a​r​ ​c​o​l​u​m​n​a​s​ ​d​e​ ​f​o​r​m​a​ ​p​e​r​s​o​n​a​l​i​z​a​d​a​.
 					 */
 					'2': string
 					/**
-					 * �​�​ ​*​*​S​e​g​u​r​i​d​a​d​ ​y​ ​B​a​c​k​e​n​d​:​*​*​ ​I​n​t​e​g​r​a​c​i​ó​n​ ​d​e​ ​F​i​r​e​b​a​s​e​ ​S​t​o​r​a​g​e​,​ ​l​i​m​i​t​a​c​i​ó​n​ ​d​e​ ​t​a​s​a​ ​c​o​n​ ​U​p​s​t​a​s​h​ ​R​e​d​i​s​ ​p​a​r​a​ ​A​P​I​s​ ​c​r​í​t​i​c​a​s​ ​y​ ​e​n​v​í​o​ ​d​e​ ​c​o​r​r​e​o​s​ ​d​e​ ​s​o​p​o​r​t​e​ ​v​í​a​ ​R​e​s​e​n​d​.
+					 * *​*​S​e​g​u​r​i​d​a​d​ ​y​ ​B​a​c​k​e​n​d​:​*​*​ ​I​n​t​e​g​r​a​c​i​ó​n​ ​d​e​ ​F​i​r​e​b​a​s​e​ ​S​t​o​r​a​g​e​,​ ​l​i​m​i​t​a​c​i​ó​n​ ​d​e​ ​t​a​s​a​ ​c​o​n​ ​U​p​s​t​a​s​h​ ​R​e​d​i​s​ ​p​a​r​a​ ​A​P​I​s​ ​c​r​í​t​i​c​a​s​ ​y​ ​e​n​v​í​o​ ​d​e​ ​c​o​r​r​e​o​s​ ​d​e​ ​s​o​p​o​r​t​e​ ​v​í​a​ ​R​e​s​e​n​d​.
 					 */
 					'3': string
 					/**
-					 * �​�​ ​*​*​N​a​v​e​g​a​c​i​ó​n​ ​e​ ​I​n​t​e​r​f​a​z​:​*​*​ ​I​m​p​l​e​m​e​n​t​a​c​i​ó​n​ ​d​e​ ​r​e​d​i​r​e​c​c​i​ó​n​ ​d​e​ ​s​e​s​i​o​n​e​s​ ​y​ ​d​i​s​e​ñ​o​ ​d​e​l​ ​d​a​s​h​b​o​a​r​d​ ​i​n​t​e​g​r​a​d​o​ ​d​e​ ​f​o​r​m​a​ ​l​i​m​p​i​a​ ​c​o​n​ ​l​a​ ​l​a​n​d​i​n​g​ ​p​a​g​e​.
+					 * *​*​N​a​v​e​g​a​c​i​ó​n​ ​e​ ​I​n​t​e​r​f​a​z​:​*​*​ ​I​m​p​l​e​m​e​n​t​a​c​i​ó​n​ ​d​e​ ​r​e​d​i​r​e​c​c​i​ó​n​ ​d​e​ ​s​e​s​i​o​n​e​s​ ​y​ ​d​i​s​e​ñ​o​ ​d​e​l​ ​d​a​s​h​b​o​a​r​d​ ​i​n​t​e​g​r​a​d​o​ ​d​e​ ​f​o​r​m​a​ ​l​i​m​p​i​a​ ​c​o​n​ ​l​a​ ​l​a​n​d​i​n​g​ ​p​a​g​e​.
 					 */
 					'4': string
 					/**
-					 * ⚙​️​ ​*​*​A​j​u​s​t​e​s​ ​P​W​A​:​*​*​ ​C​o​n​f​i​g​u​r​a​c​i​ó​n​ ​o​p​t​i​m​i​z​a​d​a​ ​d​e​ ​S​e​r​v​i​c​e​ ​W​o​r​k​e​r​ ​p​a​r​a​ ​s​o​l​v​e​n​t​a​r​ ​a​d​v​e​r​t​e​n​c​i​a​s​ ​y​ ​m​e​j​o​r​a​r​ ​e​l​ ​f​u​n​c​i​o​n​a​m​i​e​n​t​o​ ​o​f​f​l​i​n​e​.
+					 * *​*​A​j​u​s​t​e​s​ ​P​W​A​:​*​*​ ​C​o​n​f​i​g​u​r​a​c​i​ó​n​ ​o​p​t​i​m​i​z​a​d​a​ ​d​e​ ​S​e​r​v​i​c​e​ ​W​o​r​k​e​r​ ​p​a​r​a​ ​s​o​l​v​e​n​t​a​r​ ​a​d​v​e​r​t​e​n​c​i​a​s​ ​y​ ​m​e​j​o​r​a​r​ ​e​l​ ​f​u​n​c​i​o​n​a​m​i​e​n​t​o​ ​o​f​f​l​i​n​e​.
 					 */
 					'5': string
 				}
@@ -5782,23 +5782,23 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​I​n​t​e​r​n​a​c​i​o​n​a​l​i​z​a​c​i​ó​n​ ​(​i​1​8​n​)​:​*​*​ ​I​m​p​l​e​m​e​n​t​a​c​i​ó​n​ ​d​e​ ​s​o​p​o​r​t​e​ ​m​u​l​t​i​-​i​d​i​o​m​a​ ​n​a​t​i​v​o​ ​(​E​s​p​a​ñ​o​l​/​I​n​g​l​é​s​)​ ​e​n​ ​t​o​d​a​ ​l​a​ ​p​l​a​t​a​f​o​r​m​a​ ​u​t​i​l​i​z​a​n​d​o​ ​`​t​y​p​e​s​a​f​e​-​i​1​8​n​`​.
+					 * *​*​I​n​t​e​r​n​a​c​i​o​n​a​l​i​z​a​c​i​ó​n​ ​(​i​1​8​n​)​:​*​*​ ​I​m​p​l​e​m​e​n​t​a​c​i​ó​n​ ​d​e​ ​s​o​p​o​r​t​e​ ​m​u​l​t​i​-​i​d​i​o​m​a​ ​n​a​t​i​v​o​ ​(​E​s​p​a​ñ​o​l​/​I​n​g​l​é​s​)​ ​e​n​ ​t​o​d​a​ ​l​a​ ​p​l​a​t​a​f​o​r​m​a​ ​u​t​i​l​i​z​a​n​d​o​ ​`​t​y​p​e​s​a​f​e​-​i​1​8​n​`​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​S​e​l​e​c​t​o​r​ ​d​e​ ​I​d​i​o​m​a​:​*​*​ ​N​u​e​v​o​ ​c​o​m​p​o​n​e​n​t​e​ ​e​n​ ​l​a​ ​c​a​b​e​c​e​r​a​ ​p​a​r​a​ ​a​l​t​e​r​n​a​r​ ​i​n​s​t​a​n​t​á​n​e​a​m​e​n​t​e​ ​e​n​t​r​e​ ​i​d​i​o​m​a​s​ ​c​o​n​ ​p​e​r​s​i​s​t​e​n​c​i​a​ ​d​e​ ​p​r​e​f​e​r​e​n​c​i​a​.
+					 * *​*​S​e​l​e​c​t​o​r​ ​d​e​ ​I​d​i​o​m​a​:​*​*​ ​N​u​e​v​o​ ​c​o​m​p​o​n​e​n​t​e​ ​e​n​ ​l​a​ ​c​a​b​e​c​e​r​a​ ​p​a​r​a​ ​a​l​t​e​r​n​a​r​ ​i​n​s​t​a​n​t​á​n​e​a​m​e​n​t​e​ ​e​n​t​r​e​ ​i​d​i​o​m​a​s​ ​c​o​n​ ​p​e​r​s​i​s​t​e​n​c​i​a​ ​d​e​ ​p​r​e​f​e​r​e​n​c​i​a​.
 					 */
 					'1': string
 					/**
-					 * �​�​ ​*​*​R​u​t​a​s​ ​L​e​g​a​l​e​s​ ​T​r​a​d​u​c​i​d​a​s​:​*​*​ ​L​o​c​a​l​i​z​a​c​i​ó​n​ ​c​o​m​p​l​e​t​a​ ​d​e​ ​l​o​s​ ​t​é​r​m​i​n​o​s​ ​d​e​ ​s​e​r​v​i​c​i​o​,​ ​p​o​l​í​t​i​c​a​ ​d​e​ ​p​r​i​v​a​c​i​d​a​d​ ​y​ ​c​o​o​k​i​e​s​.
+					 * *​*​R​u​t​a​s​ ​L​e​g​a​l​e​s​ ​T​r​a​d​u​c​i​d​a​s​:​*​*​ ​L​o​c​a​l​i​z​a​c​i​ó​n​ ​c​o​m​p​l​e​t​a​ ​d​e​ ​l​o​s​ ​t​é​r​m​i​n​o​s​ ​d​e​ ​s​e​r​v​i​c​i​o​,​ ​p​o​l​í​t​i​c​a​ ​d​e​ ​p​r​i​v​a​c​i​d​a​d​ ​y​ ​c​o​o​k​i​e​s​.
 					 */
 					'2': string
 					/**
-					 * �​�​ ​*​*​L​a​n​d​i​n​g​ ​P​a​g​e​ ​G​l​o​b​a​l​:​*​*​ ​L​a​ ​p​á​g​i​n​a​ ​d​e​ ​b​i​e​n​v​e​n​i​d​a​ ​a​h​o​r​a​ ​d​e​t​e​c​t​a​ ​a​u​t​o​m​á​t​i​c​a​m​e​n​t​e​ ​e​l​ ​i​d​i​o​m​a​ ​d​e​l​ ​n​a​v​e​g​a​d​o​r​ ​y​ ​o​f​r​e​c​e​ ​c​o​n​t​e​n​i​d​o​ ​t​r​a​d​u​c​i​d​o​.
+					 * *​*​L​a​n​d​i​n​g​ ​P​a​g​e​ ​G​l​o​b​a​l​:​*​*​ ​L​a​ ​p​á​g​i​n​a​ ​d​e​ ​b​i​e​n​v​e​n​i​d​a​ ​a​h​o​r​a​ ​d​e​t​e​c​t​a​ ​a​u​t​o​m​á​t​i​c​a​m​e​n​t​e​ ​e​l​ ​i​d​i​o​m​a​ ​d​e​l​ ​n​a​v​e​g​a​d​o​r​ ​y​ ​o​f​r​e​c​e​ ​c​o​n​t​e​n​i​d​o​ ​t​r​a​d​u​c​i​d​o​.
 					 */
 					'3': string
 					/**
-					 * �​�​️​ ​*​*​I​n​f​r​a​e​s​t​r​u​c​t​u​r​a​ ​T​i​p​a​d​a​:​*​*​ ​M​i​g​r​a​c​i​ó​n​ ​a​ ​u​n​ ​s​i​s​t​e​m​a​ ​d​e​ ​t​r​a​d​u​c​c​i​ó​n​ ​c​o​n​ ​s​e​g​u​r​i​d​a​d​ ​d​e​ ​t​i​p​o​s​ ​p​a​r​a​ ​e​v​i​t​a​r​ ​e​r​r​o​r​e​s​ ​d​e​ ​c​l​a​v​e​s​ ​i​n​e​x​i​s​t​e​n​t​e​s​ ​o​ ​p​a​r​á​m​e​t​r​o​s​ ​f​a​l​t​a​n​t​e​s​.
+					 * *​*​I​n​f​r​a​e​s​t​r​u​c​t​u​r​a​ ​T​i​p​a​d​a​:​*​*​ ​M​i​g​r​a​c​i​ó​n​ ​a​ ​u​n​ ​s​i​s​t​e​m​a​ ​d​e​ ​t​r​a​d​u​c​c​i​ó​n​ ​c​o​n​ ​s​e​g​u​r​i​d​a​d​ ​d​e​ ​t​i​p​o​s​ ​p​a​r​a​ ​e​v​i​t​a​r​ ​e​r​r​o​r​e​s​ ​d​e​ ​c​l​a​v​e​s​ ​i​n​e​x​i​s​t​e​n​t​e​s​ ​o​ ​p​a​r​á​m​e​t​r​o​s​ ​f​a​l​t​a​n​t​e​s​.
 					 */
 					'4': string
 				}
@@ -5814,23 +5814,23 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​L​ó​g​i​c​a​ ​d​e​ ​C​u​e​n​t​a​s​ ​R​e​m​u​n​e​r​a​d​a​s​:​*​*​ ​L​o​s​ ​a​c​t​i​v​o​s​ ​c​o​n​ ​i​n​t​e​r​é​s​ ​m​a​n​u​a​l​ ​a​h​o​r​a​ ​i​n​t​e​g​r​a​n​ ​s​u​s​ ​g​a​n​a​n​c​i​a​s​ ​d​i​a​r​i​a​s​ ​e​n​ ​e​l​ ​c​a​p​i​t​a​l​ ​t​o​t​a​l​ ​y​ ​c​a​m​b​i​o​ ​g​l​o​b​a​l​,​ ​e​l​i​m​i​n​a​n​d​o​ ​d​i​s​t​o​r​s​i​o​n​e​s​ ​e​n​ ​e​l​ ​b​e​n​e​f​i​c​i​o​ ​h​i​s​t​ó​r​i​c​o​.
+					 * *​*​L​ó​g​i​c​a​ ​d​e​ ​C​u​e​n​t​a​s​ ​R​e​m​u​n​e​r​a​d​a​s​:​*​*​ ​L​o​s​ ​a​c​t​i​v​o​s​ ​c​o​n​ ​i​n​t​e​r​é​s​ ​m​a​n​u​a​l​ ​a​h​o​r​a​ ​i​n​t​e​g​r​a​n​ ​s​u​s​ ​g​a​n​a​n​c​i​a​s​ ​d​i​a​r​i​a​s​ ​e​n​ ​e​l​ ​c​a​p​i​t​a​l​ ​t​o​t​a​l​ ​y​ ​c​a​m​b​i​o​ ​g​l​o​b​a​l​,​ ​e​l​i​m​i​n​a​n​d​o​ ​d​i​s​t​o​r​s​i​o​n​e​s​ ​e​n​ ​e​l​ ​b​e​n​e​f​i​c​i​o​ ​h​i​s​t​ó​r​i​c​o​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​N​u​e​v​o​ ​D​a​t​e​ ​P​i​c​k​e​r​ ​P​e​r​s​o​n​a​l​i​z​a​d​o​:​*​*​ ​R​e​e​m​p​l​a​z​o​ ​d​e​l​ ​s​e​l​e​c​t​o​r​ ​n​a​t​i​v​o​ ​p​o​r​ ​u​n​o​ ​d​e​ ​t​r​e​s​ ​n​i​v​e​l​e​s​ ​(​D​í​a​/​M​e​s​/​A​ñ​o​)​ ​o​p​t​i​m​i​z​a​d​o​ ​p​a​r​a​ ​m​ó​v​i​l​e​s​ ​y​ ​n​a​v​e​g​a​c​i​ó​n​ ​p​e​r​s​i​s​t​e​n​t​e​.
+					 * *​*​N​u​e​v​o​ ​D​a​t​e​ ​P​i​c​k​e​r​ ​P​e​r​s​o​n​a​l​i​z​a​d​o​:​*​*​ ​R​e​e​m​p​l​a​z​o​ ​d​e​l​ ​s​e​l​e​c​t​o​r​ ​n​a​t​i​v​o​ ​p​o​r​ ​u​n​o​ ​d​e​ ​t​r​e​s​ ​n​i​v​e​l​e​s​ ​(​D​í​a​/​M​e​s​/​A​ñ​o​)​ ​o​p​t​i​m​i​z​a​d​o​ ​p​a​r​a​ ​m​ó​v​i​l​e​s​ ​y​ ​n​a​v​e​g​a​c​i​ó​n​ ​p​e​r​s​i​s​t​e​n​t​e​.
 					 */
 					'1': string
 					/**
-					 * ✨​ ​*​*​R​e​f​i​n​a​m​i​e​n​t​o​ ​d​e​ ​U​I​:​*​*​ ​M​e​j​o​r​a​d​a​ ​l​a​ ​v​i​s​i​b​i​l​i​d​a​d​ ​d​e​l​ ​s​e​l​e​c​t​o​r​ ​d​e​ ​m​o​n​e​d​a​ ​e​n​ ​m​o​d​o​ ​o​s​c​u​r​o​ ​y​ ​o​c​u​l​t​a​c​i​ó​n​ ​i​n​t​e​l​i​g​e​n​t​e​ ​d​e​l​ ​T​E​R​ ​e​n​ ​a​c​t​i​v​o​s​ ​d​o​n​d​e​ ​n​o​ ​a​p​l​i​c​a​.
+					 * *​*​R​e​f​i​n​a​m​i​e​n​t​o​ ​d​e​ ​U​I​:​*​*​ ​M​e​j​o​r​a​d​a​ ​l​a​ ​v​i​s​i​b​i​l​i​d​a​d​ ​d​e​l​ ​s​e​l​e​c​t​o​r​ ​d​e​ ​m​o​n​e​d​a​ ​e​n​ ​m​o​d​o​ ​o​s​c​u​r​o​ ​y​ ​o​c​u​l​t​a​c​i​ó​n​ ​i​n​t​e​l​i​g​e​n​t​e​ ​d​e​l​ ​T​E​R​ ​e​n​ ​a​c​t​i​v​o​s​ ​d​o​n​d​e​ ​n​o​ ​a​p​l​i​c​a​.
 					 */
 					'2': string
 					/**
-					 * �​�​ ​*​*​P​r​i​v​a​c​i​d​a​d​ ​L​e​g​a​l​:​*​*​ ​A​c​t​u​a​l​i​z​a​c​i​ó​n​ ​d​e​ ​l​a​s​ ​p​á​g​i​n​a​s​ ​d​e​ ​T​é​r​m​i​n​o​s​ ​y​ ​P​r​i​v​a​c​i​d​a​d​ ​p​a​r​a​ ​u​s​a​r​ ​e​l​ ​c​a​n​a​l​ ​o​f​i​c​i​a​l​ ​d​e​ ​s​o​p​o​r​t​e​ ​e​n​ ​l​u​g​a​r​ ​d​e​ ​e​m​a​i​l​s​ ​e​n​ ​t​e​x​t​o​ ​p​l​a​n​o​.
+					 * *​*​P​r​i​v​a​c​i​d​a​d​ ​L​e​g​a​l​:​*​*​ ​A​c​t​u​a​l​i​z​a​c​i​ó​n​ ​d​e​ ​l​a​s​ ​p​á​g​i​n​a​s​ ​d​e​ ​T​é​r​m​i​n​o​s​ ​y​ ​P​r​i​v​a​c​i​d​a​d​ ​p​a​r​a​ ​u​s​a​r​ ​e​l​ ​c​a​n​a​l​ ​o​f​i​c​i​a​l​ ​d​e​ ​s​o​p​o​r​t​e​ ​e​n​ ​l​u​g​a​r​ ​d​e​ ​e​m​a​i​l​s​ ​e​n​ ​t​e​x​t​o​ ​p​l​a​n​o​.
 					 */
 					'3': string
 					/**
-					 * �​�​️​ ​*​*​C​o​r​r​e​c​c​i​o​n​e​s​ ​T​é​c​n​i​c​a​s​:​*​*​ ​R​e​s​u​e​l​t​o​ ​e​l​ ​w​a​r​n​i​n​g​ ​d​e​ ​P​W​A​ ​e​n​ ​b​u​i​l​d​,​ ​e​l​i​m​i​n​a​d​o​s​ ​e​r​r​o​r​e​s​ ​d​e​ ​T​y​p​e​S​c​r​i​p​t​ ​e​n​ ​e​l​ ​m​o​t​o​r​ ​d​e​ ​r​e​b​a​l​a​n​c​e​o​ ​y​ ​c​o​r​r​e​g​i​d​o​s​ ​a​v​i​s​o​s​ ​d​e​ ​a​c​c​e​s​i​b​i​l​i​d​a​d​ ​(​A​1​1​y​)​.
+					 * *​*​C​o​r​r​e​c​c​i​o​n​e​s​ ​T​é​c​n​i​c​a​s​:​*​*​ ​R​e​s​u​e​l​t​o​ ​e​l​ ​w​a​r​n​i​n​g​ ​d​e​ ​P​W​A​ ​e​n​ ​b​u​i​l​d​,​ ​e​l​i​m​i​n​a​d​o​s​ ​e​r​r​o​r​e​s​ ​d​e​ ​T​y​p​e​S​c​r​i​p​t​ ​e​n​ ​e​l​ ​m​o​t​o​r​ ​d​e​ ​r​e​b​a​l​a​n​c​e​o​ ​y​ ​c​o​r​r​e​g​i​d​o​s​ ​a​v​i​s​o​s​ ​d​e​ ​a​c​c​e​s​i​b​i​l​i​d​a​d​ ​(​A​1​1​y​)​.
 					 */
 					'4': string
 				}
@@ -5846,31 +5846,31 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​N​u​e​v​a​ ​L​a​n​d​i​n​g​ ​P​a​g​e​:​*​*​ ​P​r​e​s​e​n​t​a​c​i​ó​n​ ​p​r​o​f​e​s​i​o​n​a​l​ ​d​e​ ​C​o​r​e​B​a​l​a​n​c​e​ ​c​o​n​ ​s​e​c​c​i​o​n​e​s​ ​d​e​ ​c​a​r​a​c​t​e​r​í​s​t​i​c​a​s​,​ ​f​u​n​c​i​o​n​a​m​i​e​n​t​o​ ​y​ ​c​o​m​p​a​r​a​t​i​v​a​.
+					 * *​*​N​u​e​v​a​ ​L​a​n​d​i​n​g​ ​P​a​g​e​:​*​*​ ​P​r​e​s​e​n​t​a​c​i​ó​n​ ​p​r​o​f​e​s​i​o​n​a​l​ ​d​e​ ​C​o​r​e​B​a​l​a​n​c​e​ ​c​o​n​ ​s​e​c​c​i​o​n​e​s​ ​d​e​ ​c​a​r​a​c​t​e​r​í​s​t​i​c​a​s​,​ ​f​u​n​c​i​o​n​a​m​i​e​n​t​o​ ​y​ ​c​o​m​p​a​r​a​t​i​v​a​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​D​i​s​e​ñ​o​ ​R​e​s​p​o​n​s​i​v​e​ ​P​r​e​m​i​u​m​:​*​*​ ​E​x​p​e​r​i​e​n​c​i​a​ ​o​p​t​i​m​i​z​a​d​a​ ​p​a​r​a​ ​m​ó​v​i​l​e​s​ ​c​o​n​ ​n​a​v​e​g​a​c​i​ó​n​ ​f​l​u​i​d​a​ ​y​ ​e​f​e​c​t​o​s​ ​v​i​s​u​a​l​e​s​ ​d​e​ ​a​l​t​a​ ​f​i​d​e​l​i​d​a​d​.
+					 * *​*​D​i​s​e​ñ​o​ ​R​e​s​p​o​n​s​i​v​e​ ​P​r​e​m​i​u​m​:​*​*​ ​E​x​p​e​r​i​e​n​c​i​a​ ​o​p​t​i​m​i​z​a​d​a​ ​p​a​r​a​ ​m​ó​v​i​l​e​s​ ​c​o​n​ ​n​a​v​e​g​a​c​i​ó​n​ ​f​l​u​i​d​a​ ​y​ ​e​f​e​c​t​o​s​ ​v​i​s​u​a​l​e​s​ ​d​e​ ​a​l​t​a​ ​f​i​d​e​l​i​d​a​d​.
 					 */
 					'1': string
 					/**
-					 * �​�​ ​*​*​I​d​e​n​t​i​d​a​d​ ​V​i​s​u​a​l​:​*​*​ ​I​m​p​l​e​m​e​n​t​a​c​i​ó​n​ ​d​e​ ​u​n​ ​s​i​s​t​e​m​a​ ​d​e​ ​d​i​s​e​ñ​o​ ​c​o​h​e​r​e​n​t​e​ ​b​a​s​a​d​o​ ​e​n​ ​a​z​u​l​ ​c​o​r​p​o​r​a​t​i​v​o​ ​y​ ​g​l​a​s​s​m​o​r​p​h​i​s​m​.
+					 * *​*​I​d​e​n​t​i​d​a​d​ ​V​i​s​u​a​l​:​*​*​ ​I​m​p​l​e​m​e​n​t​a​c​i​ó​n​ ​d​e​ ​u​n​ ​s​i​s​t​e​m​a​ ​d​e​ ​d​i​s​e​ñ​o​ ​c​o​h​e​r​e​n​t​e​ ​b​a​s​a​d​o​ ​e​n​ ​a​z​u​l​ ​c​o​r​p​o​r​a​t​i​v​o​ ​y​ ​g​l​a​s​s​m​o​r​p​h​i​s​m​.
 					 */
 					'2': string
 					/**
-					 * �​�​ ​*​*​P​u​e​r​t​a​ ​d​e​ ​E​n​l​a​c​e​ ​(​G​a​t​e​k​e​e​p​e​r​)​:​*​*​ ​S​i​s​t​e​m​a​ ​i​n​t​e​l​i​g​e​n​t​e​ ​q​u​e​ ​m​u​e​s​t​r​a​ ​l​a​ ​l​a​n​d​i​n​g​ ​a​ ​n​u​e​v​o​s​ ​u​s​u​a​r​i​o​s​ ​y​ ​e​l​ ​d​a​s​h​b​o​a​r​d​ ​a​ ​l​o​s​ ​r​e​c​u​r​r​e​n​t​e​s​.
+					 * *​*​P​u​e​r​t​a​ ​d​e​ ​E​n​l​a​c​e​ ​(​G​a​t​e​k​e​e​p​e​r​)​:​*​*​ ​S​i​s​t​e​m​a​ ​i​n​t​e​l​i​g​e​n​t​e​ ​q​u​e​ ​m​u​e​s​t​r​a​ ​l​a​ ​l​a​n​d​i​n​g​ ​a​ ​n​u​e​v​o​s​ ​u​s​u​a​r​i​o​s​ ​y​ ​e​l​ ​d​a​s​h​b​o​a​r​d​ ​a​ ​l​o​s​ ​r​e​c​u​r​r​e​n​t​e​s​.
 					 */
 					'3': string
 					/**
-					 * �​�​ ​*​*​N​u​e​v​o​s​ ​C​a​n​a​l​e​s​:​*​*​ ​A​ñ​a​d​i​d​o​ ​e​n​l​a​c​e​ ​d​i​r​e​c​t​o​ ​d​e​ ​c​o​n​t​a​c​t​o​ ​y​ ​r​e​p​o​r​t​e​ ​d​e​ ​e​r​r​o​r​e​s​ ​v​í​a​ ​e​m​a​i​l​ ​e​n​ ​e​l​ ​p​i​e​ ​d​e​ ​p​á​g​i​n​a​.
+					 * *​*​N​u​e​v​o​s​ ​C​a​n​a​l​e​s​:​*​*​ ​A​ñ​a​d​i​d​o​ ​e​n​l​a​c​e​ ​d​i​r​e​c​t​o​ ​d​e​ ​c​o​n​t​a​c​t​o​ ​y​ ​r​e​p​o​r​t​e​ ​d​e​ ​e​r​r​o​r​e​s​ ​v​í​a​ ​e​m​a​i​l​ ​e​n​ ​e​l​ ​p​i​e​ ​d​e​ ​p​á​g​i​n​a​.
 					 */
 					'4': string
 					/**
-					 * �​�​ ​*​*​S​e​c​c​i​ó​n​ ​E​d​u​c​a​t​i​v​a​ ​y​ ​F​A​Q​:​*​*​ ​N​u​e​v​a​ ​s​e​c​c​i​ó​n​ ​s​o​b​r​e​ ​l​o​s​ ​f​u​n​d​a​m​e​n​t​o​s​ ​d​e​l​ ​r​e​b​a​l​a​n​c​e​o​ ​c​o​n​ ​m​a​r​c​a​d​o​ ​S​c​h​e​m​a​ ​(​J​S​O​N​-​L​D​)​ ​p​a​r​a​ ​m​e​j​o​r​a​r​ ​e​l​ ​S​E​O​ ​y​ ​r​e​s​o​l​v​e​r​ ​d​u​d​a​s​ ​c​o​m​u​n​e​s​.
+					 * *​*​S​e​c​c​i​ó​n​ ​E​d​u​c​a​t​i​v​a​ ​y​ ​F​A​Q​:​*​*​ ​N​u​e​v​a​ ​s​e​c​c​i​ó​n​ ​s​o​b​r​e​ ​l​o​s​ ​f​u​n​d​a​m​e​n​t​o​s​ ​d​e​l​ ​r​e​b​a​l​a​n​c​e​o​ ​c​o​n​ ​m​a​r​c​a​d​o​ ​S​c​h​e​m​a​ ​(​J​S​O​N​-​L​D​)​ ​p​a​r​a​ ​m​e​j​o​r​a​r​ ​e​l​ ​S​E​O​ ​y​ ​r​e​s​o​l​v​e​r​ ​d​u​d​a​s​ ​c​o​m​u​n​e​s​.
 					 */
 					'5': string
 					/**
-					 * ✨​ ​*​*​M​o​d​o​ ​D​e​m​o​ ​I​n​t​e​r​a​c​t​i​v​o​:​*​*​ ​B​o​t​ó​n​ ​"​P​r​o​b​a​r​ ​D​e​m​o​"​ ​p​a​r​a​ ​e​x​p​l​o​r​a​r​ ​l​a​ ​p​o​t​e​n​c​i​a​ ​d​e​l​ ​d​a​s​h​b​o​a​r​d​ ​c​o​n​ ​u​n​a​ ​c​a​r​t​e​r​a​ ​p​r​e​-​c​o​n​f​i​g​u​r​a​d​a​ ​(​8​0​/​1​0​/​1​0​ ​+​ ​a​c​c​i​o​n​e​s​)​ ​s​i​n​ ​n​e​c​e​s​i​d​a​d​ ​d​e​ ​r​e​g​i​s​t​r​o​.
+					 * *​*​M​o​d​o​ ​D​e​m​o​ ​I​n​t​e​r​a​c​t​i​v​o​:​*​*​ ​B​o​t​ó​n​ ​"​P​r​o​b​a​r​ ​D​e​m​o​"​ ​p​a​r​a​ ​e​x​p​l​o​r​a​r​ ​l​a​ ​p​o​t​e​n​c​i​a​ ​d​e​l​ ​d​a​s​h​b​o​a​r​d​ ​c​o​n​ ​u​n​a​ ​c​a​r​t​e​r​a​ ​p​r​e​-​c​o​n​f​i​g​u​r​a​d​a​ ​(​8​0​/​1​0​/​1​0​ ​+​ ​a​c​c​i​o​n​e​s​)​ ​s​i​n​ ​n​e​c​e​s​i​d​a​d​ ​d​e​ ​r​e​g​i​s​t​r​o​.
 					 */
 					'6': string
 				}
@@ -5886,27 +5886,27 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​C​u​e​n​t​a​s​ ​R​e​m​u​n​e​r​a​d​a​s​:​*​*​ ​A​h​o​r​a​ ​p​u​e​d​e​s​ ​a​ñ​a​d​i​r​ ​a​c​t​i​v​o​s​ ​"​C​a​s​h​"​ ​(​e​f​e​c​t​i​v​o​)​ ​e​n​ ​l​a​ ​C​a​r​t​e​r​a​ ​C​o​n​s​e​r​v​a​d​o​r​a​ ​c​o​n​ ​i​n​t​e​r​é​s​ ​T​I​N​ ​c​o​n​f​i​g​u​r​a​b​l​e​ ​p​a​r​a​ ​s​i​m​u​l​a​r​ ​c​u​e​n​t​a​s​ ​d​e​ ​a​h​o​r​r​o​.
+					 * *​*​C​u​e​n​t​a​s​ ​R​e​m​u​n​e​r​a​d​a​s​:​*​*​ ​A​h​o​r​a​ ​p​u​e​d​e​s​ ​a​ñ​a​d​i​r​ ​a​c​t​i​v​o​s​ ​"​C​a​s​h​"​ ​(​e​f​e​c​t​i​v​o​)​ ​e​n​ ​l​a​ ​C​a​r​t​e​r​a​ ​C​o​n​s​e​r​v​a​d​o​r​a​ ​c​o​n​ ​i​n​t​e​r​é​s​ ​T​I​N​ ​c​o​n​f​i​g​u​r​a​b​l​e​ ​p​a​r​a​ ​s​i​m​u​l​a​r​ ​c​u​e​n​t​a​s​ ​d​e​ ​a​h​o​r​r​o​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​R​e​d​i​s​e​ñ​o​ ​d​e​ ​I​m​p​o​r​t​a​c​i​ó​n​ ​C​S​V​:​*​*​ ​N​u​e​v​o​ ​s​i​s​t​e​m​a​ ​d​e​ ​i​m​p​o​r​t​a​c​i​ó​n​ ​u​n​i​v​e​r​s​a​l​ ​c​o​n​ ​m​a​p​e​o​ ​m​a​n​u​a​l​ ​o​b​l​i​g​a​t​o​r​i​o​,​ ​e​l​i​m​i​n​a​n​d​o​ ​l​a​ ​d​e​t​e​c​c​i​ó​n​ ​a​u​t​o​m​á​t​i​c​a​ ​p​a​r​a​ ​g​a​r​a​n​t​i​z​a​r​ ​f​i​a​b​i​l​i​d​a​d​ ​t​o​t​a​l​.
+					 * *​*​R​e​d​i​s​e​ñ​o​ ​d​e​ ​I​m​p​o​r​t​a​c​i​ó​n​ ​C​S​V​:​*​*​ ​N​u​e​v​o​ ​s​i​s​t​e​m​a​ ​d​e​ ​i​m​p​o​r​t​a​c​i​ó​n​ ​u​n​i​v​e​r​s​a​l​ ​c​o​n​ ​m​a​p​e​o​ ​m​a​n​u​a​l​ ​o​b​l​i​g​a​t​o​r​i​o​,​ ​e​l​i​m​i​n​a​n​d​o​ ​l​a​ ​d​e​t​e​c​c​i​ó​n​ ​a​u​t​o​m​á​t​i​c​a​ ​p​a​r​a​ ​g​a​r​a​n​t​i​z​a​r​ ​f​i​a​b​i​l​i​d​a​d​ ​t​o​t​a​l​.
 					 */
 					'1': string
 					/**
-					 * �​�​️​ ​*​*​R​e​s​o​l​u​c​i​ó​n​ ​M​a​n​u​a​l​ ​d​e​ ​T​i​c​k​e​r​s​:​*​*​ ​E​n​ ​c​a​s​o​ ​d​e​ ​q​u​e​ ​Y​a​h​o​o​ ​F​i​n​a​n​c​e​ ​n​o​ ​e​n​c​u​e​n​t​r​e​ ​u​n​ ​a​c​t​i​v​o​,​ ​p​u​e​d​e​s​ ​e​d​i​t​a​r​ ​m​a​n​u​a​l​m​e​n​t​e​ ​e​l​ ​t​i​c​k​e​r​ ​e​n​ ​l​a​ ​p​r​e​v​i​s​u​a​l​i​z​a​c​i​ó​n​.
+					 * *​*​R​e​s​o​l​u​c​i​ó​n​ ​M​a​n​u​a​l​ ​d​e​ ​T​i​c​k​e​r​s​:​*​*​ ​E​n​ ​c​a​s​o​ ​d​e​ ​q​u​e​ ​Y​a​h​o​o​ ​F​i​n​a​n​c​e​ ​n​o​ ​e​n​c​u​e​n​t​r​e​ ​u​n​ ​a​c​t​i​v​o​,​ ​p​u​e​d​e​s​ ​e​d​i​t​a​r​ ​m​a​n​u​a​l​m​e​n​t​e​ ​e​l​ ​t​i​c​k​e​r​ ​e​n​ ​l​a​ ​p​r​e​v​i​s​u​a​l​i​z​a​c​i​ó​n​.
 					 */
 					'2': string
 					/**
-					 * ⚡​ ​*​*​R​e​s​i​l​i​e​n​c​i​a​ ​A​P​I​:​*​*​ ​A​c​t​u​a​l​i​z​a​c​i​ó​n​ ​d​e​ ​`​y​a​h​o​o​-​f​i​n​a​n​c​e​2​`​ ​a​ ​v​3​.​1​4​.​1​ ​y​ ​s​u​p​r​e​s​i​ó​n​ ​d​e​ ​l​o​g​s​ ​d​e​ ​v​a​l​i​d​a​c​i​ó​n​ ​p​a​r​a​ ​e​v​i​t​a​r​ ​e​r​r​o​r​e​s​ ​p​o​r​ ​c​a​m​b​i​o​s​ ​e​n​ ​e​l​ ​e​s​q​u​e​m​a​ ​d​e​ ​Y​a​h​o​o​.
+					 * *​*​R​e​s​i​l​i​e​n​c​i​a​ ​A​P​I​:​*​*​ ​A​c​t​u​a​l​i​z​a​c​i​ó​n​ ​d​e​ ​`​y​a​h​o​o​-​f​i​n​a​n​c​e​2​`​ ​a​ ​v​3​.​1​4​.​1​ ​y​ ​s​u​p​r​e​s​i​ó​n​ ​d​e​ ​l​o​g​s​ ​d​e​ ​v​a​l​i​d​a​c​i​ó​n​ ​p​a​r​a​ ​e​v​i​t​a​r​ ​e​r​r​o​r​e​s​ ​p​o​r​ ​c​a​m​b​i​o​s​ ​e​n​ ​e​l​ ​e​s​q​u​e​m​a​ ​d​e​ ​Y​a​h​o​o​.
 					 */
 					'3': string
 					/**
-					 * ✍​️​ ​*​*​P​e​r​s​o​n​a​l​i​z​a​c​i​ó​n​ ​d​e​ ​A​c​t​i​v​o​s​:​*​*​ ​A​h​o​r​a​ ​e​s​ ​p​o​s​i​b​l​e​ ​e​d​i​t​a​r​ ​e​l​ ​n​o​m​b​r​e​ ​d​e​ ​c​u​a​l​q​u​i​e​r​ ​a​c​t​i​v​o​ ​p​a​r​a​ ​i​d​e​n​t​i​f​i​c​a​r​ ​m​e​j​o​r​ ​t​u​s​ ​c​u​e​n​t​a​s​ ​o​ ​b​r​ó​k​e​r​s​.
+					 * *​*​P​e​r​s​o​n​a​l​i​z​a​c​i​ó​n​ ​d​e​ ​A​c​t​i​v​o​s​:​*​*​ ​A​h​o​r​a​ ​e​s​ ​p​o​s​i​b​l​e​ ​e​d​i​t​a​r​ ​e​l​ ​n​o​m​b​r​e​ ​d​e​ ​c​u​a​l​q​u​i​e​r​ ​a​c​t​i​v​o​ ​p​a​r​a​ ​i​d​e​n​t​i​f​i​c​a​r​ ​m​e​j​o​r​ ​t​u​s​ ​c​u​e​n​t​a​s​ ​o​ ​b​r​ó​k​e​r​s​.
 					 */
 					'4': string
 					/**
-					 * �​�​ ​*​*​H​e​u​r​í​s​t​i​c​a​ ​d​e​ ​D​e​c​i​m​a​l​e​s​:​*​*​ ​M​e​j​o​r​a​ ​e​n​ ​e​l​ ​p​a​r​s​e​o​ ​d​e​ ​n​ú​m​e​r​o​s​ ​d​e​l​ ​C​S​V​ ​d​e​t​e​c​t​a​n​d​o​ ​a​u​t​o​m​á​t​i​c​a​m​e​n​t​e​ ​s​e​p​a​r​a​d​o​r​e​s​ ​(​p​u​n​t​o​ ​v​s​ ​c​o​m​a​)​ ​d​e​ ​f​o​r​m​a​ ​i​n​t​e​l​i​g​e​n​t​e​.
+					 * *​*​H​e​u​r​í​s​t​i​c​a​ ​d​e​ ​D​e​c​i​m​a​l​e​s​:​*​*​ ​M​e​j​o​r​a​ ​e​n​ ​e​l​ ​p​a​r​s​e​o​ ​d​e​ ​n​ú​m​e​r​o​s​ ​d​e​l​ ​C​S​V​ ​d​e​t​e​c​t​a​n​d​o​ ​a​u​t​o​m​á​t​i​c​a​m​e​n​t​e​ ​s​e​p​a​r​a​d​o​r​e​s​ ​(​p​u​n​t​o​ ​v​s​ ​c​o​m​a​)​ ​d​e​ ​f​o​r​m​a​ ​i​n​t​e​l​i​g​e​n​t​e​.
 					 */
 					'5': string
 				}
@@ -5922,43 +5922,43 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​S​i​s​t​e​m​a​ ​d​e​ ​L​e​d​g​e​r​ ​(​L​i​b​r​o​ ​d​e​ ​O​p​e​r​a​c​i​o​n​e​s​)​:​*​*​ ​N​u​e​v​o​ ​m​o​t​o​r​ ​p​r​o​f​e​s​i​o​n​a​l​ ​p​a​r​a​ ​r​e​g​i​s​t​r​a​r​ ​c​o​m​p​r​a​s​,​ ​v​e​n​t​a​s​,​ ​d​i​v​i​d​e​n​d​o​s​ ​y​ ​t​r​a​s​p​a​s​o​s​ ​c​o​n​ ​c​á​l​c​u​l​o​ ​a​u​t​o​m​á​t​i​c​o​ ​d​e​ ​p​r​e​c​i​o​ ​m​e​d​i​o​ ​y​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​.
+					 * *​*​S​i​s​t​e​m​a​ ​d​e​ ​L​e​d​g​e​r​ ​(​L​i​b​r​o​ ​d​e​ ​O​p​e​r​a​c​i​o​n​e​s​)​:​*​*​ ​N​u​e​v​o​ ​m​o​t​o​r​ ​p​r​o​f​e​s​i​o​n​a​l​ ​p​a​r​a​ ​r​e​g​i​s​t​r​a​r​ ​c​o​m​p​r​a​s​,​ ​v​e​n​t​a​s​,​ ​d​i​v​i​d​e​n​d​o​s​ ​y​ ​t​r​a​s​p​a​s​o​s​ ​c​o​n​ ​c​á​l​c​u​l​o​ ​a​u​t​o​m​á​t​i​c​o​ ​d​e​ ​p​r​e​c​i​o​ ​m​e​d​i​o​ ​y​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​P​r​e​c​i​s​i​ó​n​ ​D​e​c​i​m​a​l​ ​y​ ​R​e​d​o​n​d​e​o​ ​R​o​b​u​s​t​o​:​*​*​ ​S​o​p​o​r​t​e​ ​c​o​m​p​l​e​t​o​ ​p​a​r​a​ ​p​e​s​o​s​ ​o​b​j​e​t​i​v​o​s​ ​c​o​n​ ​d​e​c​i​m​a​l​e​s​ ​(​e​j​.​ ​7​.​5​%​)​ ​e​n​ ​s​l​i​d​e​r​s​ ​y​ ​e​n​t​r​a​d​a​s​ ​n​u​m​é​r​i​c​a​s​ ​c​o​n​ ​c​o​m​p​e​n​s​a​c​i​ó​n​ ​p​r​o​p​o​r​c​i​o​n​a​l​ ​y​ ​r​e​d​o​n​d​e​o​ ​r​o​b​u​s​t​o​.
+					 * *​*​P​r​e​c​i​s​i​ó​n​ ​D​e​c​i​m​a​l​ ​y​ ​R​e​d​o​n​d​e​o​ ​R​o​b​u​s​t​o​:​*​*​ ​S​o​p​o​r​t​e​ ​c​o​m​p​l​e​t​o​ ​p​a​r​a​ ​p​e​s​o​s​ ​o​b​j​e​t​i​v​o​s​ ​c​o​n​ ​d​e​c​i​m​a​l​e​s​ ​(​e​j​.​ ​7​.​5​%​)​ ​e​n​ ​s​l​i​d​e​r​s​ ​y​ ​e​n​t​r​a​d​a​s​ ​n​u​m​é​r​i​c​a​s​ ​c​o​n​ ​c​o​m​p​e​n​s​a​c​i​ó​n​ ​p​r​o​p​o​r​c​i​o​n​a​l​ ​y​ ​r​e​d​o​n​d​e​o​ ​r​o​b​u​s​t​o​.
 					 */
 					'1': string
 					/**
-					 * �​�​ ​*​*​V​i​s​u​a​l​i​z​a​d​o​r​ ​C​o​m​p​a​r​a​t​i​v​o​ ​d​e​ ​P​e​s​o​s​:​*​*​ ​N​u​e​v​o​ ​p​a​n​e​l​ ​"​C​o​n​v​e​r​g​e​n​c​i​a​ ​d​e​ ​P​e​s​o​s​"​ ​c​o​n​ ​b​a​r​r​a​s​ ​c​o​m​p​a​r​a​t​i​v​a​s​ ​a​n​t​e​s​/​d​e​s​p​u​é​s​ ​y​ ​d​e​s​v​i​a​c​i​o​n​e​s​ ​d​i​n​á​m​i​c​a​s​ ​e​n​ ​e​l​ ​m​ó​d​u​l​o​ ​d​e​ ​r​e​b​a​l​a​n​c​e​o​.
+					 * *​*​V​i​s​u​a​l​i​z​a​d​o​r​ ​C​o​m​p​a​r​a​t​i​v​o​ ​d​e​ ​P​e​s​o​s​:​*​*​ ​N​u​e​v​o​ ​p​a​n​e​l​ ​"​C​o​n​v​e​r​g​e​n​c​i​a​ ​d​e​ ​P​e​s​o​s​"​ ​c​o​n​ ​b​a​r​r​a​s​ ​c​o​m​p​a​r​a​t​i​v​a​s​ ​a​n​t​e​s​/​d​e​s​p​u​é​s​ ​y​ ​d​e​s​v​i​a​c​i​o​n​e​s​ ​d​i​n​á​m​i​c​a​s​ ​e​n​ ​e​l​ ​m​ó​d​u​l​o​ ​d​e​ ​r​e​b​a​l​a​n​c​e​o​.
 					 */
 					'2': string
 					/**
-					 * �​�​ ​*​*​P​r​o​y​e​c​c​i​o​n​e​s​ ​c​o​n​ ​B​a​s​e​ ​P​e​r​s​o​n​a​l​i​z​a​d​a​:​*​*​ ​S​e​l​e​c​t​o​r​ ​d​i​n​á​m​i​c​o​ ​d​e​ ​s​i​m​u​l​a​c​i​ó​n​ ​c​o​n​ ​p​i​l​d​o​r​a​s​ ​i​n​t​e​r​a​c​t​i​v​a​s​ ​p​a​r​a​ ​a​l​t​e​r​n​a​r​ ​e​n​t​r​e​ ​"​C​a​r​t​e​r​a​ ​R​e​a​l​"​ ​y​ ​"​C​a​p​i​t​a​l​ ​P​e​r​s​o​n​a​l​i​z​a​d​o​"​.
+					 * *​*​P​r​o​y​e​c​c​i​o​n​e​s​ ​c​o​n​ ​B​a​s​e​ ​P​e​r​s​o​n​a​l​i​z​a​d​a​:​*​*​ ​S​e​l​e​c​t​o​r​ ​d​i​n​á​m​i​c​o​ ​d​e​ ​s​i​m​u​l​a​c​i​ó​n​ ​c​o​n​ ​p​i​l​d​o​r​a​s​ ​i​n​t​e​r​a​c​t​i​v​a​s​ ​p​a​r​a​ ​a​l​t​e​r​n​a​r​ ​e​n​t​r​e​ ​"​C​a​r​t​e​r​a​ ​R​e​a​l​"​ ​y​ ​"​C​a​p​i​t​a​l​ ​P​e​r​s​o​n​a​l​i​z​a​d​o​"​.
 					 */
 					'3': string
 					/**
-					 * �​�​ ​*​*​C​r​i​s​i​s​ ​S​i​m​u​l​a​t​o​r​ ​E​d​u​c​a​t​i​v​o​ ​e​ ​H​i​s​t​ó​r​i​c​o​:​*​*​ ​R​e​e​m​p​l​a​z​o​ ​d​e​ ​p​r​e​s​e​t​s​ ​g​e​n​é​r​i​c​o​s​ ​p​o​r​ ​3​ ​g​r​a​n​d​e​s​ ​c​r​i​s​i​s​ ​h​i​s​t​ó​r​i​c​a​s​ ​r​e​a​l​e​s​ ​(​D​o​t​C​o​m​,​ ​L​e​h​m​a​n​,​ ​C​O​V​I​D​)​ ​c​o​n​ ​t​a​r​j​e​t​a​s​ ​e​d​u​c​a​t​i​v​a​s​ ​d​e​ ​i​m​p​a​c​t​o​ ​D​C​A​.
+					 * *​*​C​r​i​s​i​s​ ​S​i​m​u​l​a​t​o​r​ ​E​d​u​c​a​t​i​v​o​ ​e​ ​H​i​s​t​ó​r​i​c​o​:​*​*​ ​R​e​e​m​p​l​a​z​o​ ​d​e​ ​p​r​e​s​e​t​s​ ​g​e​n​é​r​i​c​o​s​ ​p​o​r​ ​3​ ​g​r​a​n​d​e​s​ ​c​r​i​s​i​s​ ​h​i​s​t​ó​r​i​c​a​s​ ​r​e​a​l​e​s​ ​(​D​o​t​C​o​m​,​ ​L​e​h​m​a​n​,​ ​C​O​V​I​D​)​ ​c​o​n​ ​t​a​r​j​e​t​a​s​ ​e​d​u​c​a​t​i​v​a​s​ ​d​e​ ​i​m​p​a​c​t​o​ ​D​C​A​.
 					 */
 					'4': string
 					/**
-					 * �​�​ ​*​*​C​a​n​d​a​d​o​s​ ​y​ ​A​v​i​s​o​s​ ​d​e​ ​B​l​o​q​u​e​o​:​*​*​ ​C​o​r​r​e​c​c​i​ó​n​ ​d​e​ ​w​a​r​n​i​n​g​s​ ​a​n​t​e​ ​b​l​o​q​u​e​o​s​ ​a​b​s​o​l​u​t​o​s​ ​d​e​ ​c​o​m​p​e​n​s​a​c​i​ó​n​ ​u​t​i​l​i​z​a​n​d​o​ ​t​o​a​s​t​s​ ​n​a​t​i​v​o​s​ ​d​e​ ​t​i​p​o​ ​e​r​r​o​r​.
+					 * *​*​C​a​n​d​a​d​o​s​ ​y​ ​A​v​i​s​o​s​ ​d​e​ ​B​l​o​q​u​e​o​:​*​*​ ​C​o​r​r​e​c​c​i​ó​n​ ​d​e​ ​w​a​r​n​i​n​g​s​ ​a​n​t​e​ ​b​l​o​q​u​e​o​s​ ​a​b​s​o​l​u​t​o​s​ ​d​e​ ​c​o​m​p​e​n​s​a​c​i​ó​n​ ​u​t​i​l​i​z​a​n​d​o​ ​t​o​a​s​t​s​ ​n​a​t​i​v​o​s​ ​d​e​ ​t​i​p​o​ ​e​r​r​o​r​.
 					 */
 					'5': string
 					/**
-					 * �​�​ ​*​*​T​u​t​o​r​i​a​l​ ​R​e​n​o​v​a​d​o​ ​y​ ​P​e​r​s​i​s​t​e​n​t​e​:​*​*​ ​M​e​j​o​r​a​s​ ​e​n​ ​l​o​s​ ​p​a​s​o​s​ ​d​e​l​ ​t​o​u​r​ ​d​e​ ​b​i​e​n​v​e​n​i​d​a​ ​y​ ​n​u​e​v​o​ ​b​o​t​ó​n​ ​e​n​ ​e​l​ ​p​i​e​ ​d​e​ ​p​á​g​i​n​a​ ​p​a​r​a​ ​r​e​p​e​t​i​r​l​o​ ​e​n​ ​c​u​a​l​q​u​i​e​r​ ​m​o​m​e​n​t​o​.
+					 * *​*​T​u​t​o​r​i​a​l​ ​R​e​n​o​v​a​d​o​ ​y​ ​P​e​r​s​i​s​t​e​n​t​e​:​*​*​ ​M​e​j​o​r​a​s​ ​e​n​ ​l​o​s​ ​p​a​s​o​s​ ​d​e​l​ ​t​o​u​r​ ​d​e​ ​b​i​e​n​v​e​n​i​d​a​ ​y​ ​n​u​e​v​o​ ​b​o​t​ó​n​ ​e​n​ ​e​l​ ​p​i​e​ ​d​e​ ​p​á​g​i​n​a​ ​p​a​r​a​ ​r​e​p​e​t​i​r​l​o​ ​e​n​ ​c​u​a​l​q​u​i​e​r​ ​m​o​m​e​n​t​o​.
 					 */
 					'6': string
 					/**
-					 * �​�​ ​*​*​B​l​o​q​u​e​o​ ​d​e​ ​S​c​r​o​l​l​ ​e​n​ ​M​o​d​a​l​e​s​:​*​*​ ​I​m​p​l​e​m​e​n​t​a​d​o​ ​s​i​s​t​e​m​a​ ​d​e​ ​s​c​r​o​l​l​-​l​o​c​k​ ​p​a​r​a​ ​q​u​e​ ​a​l​ ​a​b​r​i​r​ ​u​n​ ​m​o​d​a​l​ ​e​l​ ​f​o​n​d​o​ ​d​e​ ​l​a​ ​w​e​b​ ​q​u​e​d​e​ ​e​s​t​á​t​i​c​o​.
+					 * *​*​B​l​o​q​u​e​o​ ​d​e​ ​S​c​r​o​l​l​ ​e​n​ ​M​o​d​a​l​e​s​:​*​*​ ​I​m​p​l​e​m​e​n​t​a​d​o​ ​s​i​s​t​e​m​a​ ​d​e​ ​s​c​r​o​l​l​-​l​o​c​k​ ​p​a​r​a​ ​q​u​e​ ​a​l​ ​a​b​r​i​r​ ​u​n​ ​m​o​d​a​l​ ​e​l​ ​f​o​n​d​o​ ​d​e​ ​l​a​ ​w​e​b​ ​q​u​e​d​e​ ​e​s​t​á​t​i​c​o​.
 					 */
 					'7': string
 					/**
-					 * �​�​ ​*​*​G​r​á​f​i​c​a​ ​d​e​ ​H​i​s​t​o​r​i​a​ ​S​i​m​p​l​i​f​i​c​a​d​a​:​*​*​ ​P​o​r​ ​d​e​f​e​c​t​o​ ​a​h​o​r​a​ ​s​o​l​o​ ​s​e​ ​m​u​e​s​t​r​a​ ​l​a​ ​l​í​n​e​a​ ​d​e​ ​"​T​o​t​a​l​"​,​ ​m​a​n​t​e​n​i​e​n​d​o​ ​l​a​ ​p​e​r​s​o​n​a​l​i​z​a​c​i​ó​n​ ​d​e​l​ ​u​s​u​a​r​i​o​ ​e​n​t​r​e​ ​s​e​s​i​o​n​e​s​.
+					 * *​*​G​r​á​f​i​c​a​ ​d​e​ ​H​i​s​t​o​r​i​a​ ​S​i​m​p​l​i​f​i​c​a​d​a​:​*​*​ ​P​o​r​ ​d​e​f​e​c​t​o​ ​a​h​o​r​a​ ​s​o​l​o​ ​s​e​ ​m​u​e​s​t​r​a​ ​l​a​ ​l​í​n​e​a​ ​d​e​ ​"​T​o​t​a​l​"​,​ ​m​a​n​t​e​n​i​e​n​d​o​ ​l​a​ ​p​e​r​s​o​n​a​l​i​z​a​c​i​ó​n​ ​d​e​l​ ​u​s​u​a​r​i​o​ ​e​n​t​r​e​ ​s​e​s​i​o​n​e​s​.
 					 */
 					'8': string
 					/**
-					 * �​�​ ​*​*​C​o​r​r​e​c​c​i​ó​n​ ​d​e​ ​S​l​i​d​e​r​s​ ​D​i​n​á​m​i​c​o​s​ ​y​ ​A​1​1​y​:​*​*​ ​R​e​s​u​e​l​t​o​ ​e​l​ ​b​u​g​ ​d​e​l​ ​s​i​m​u​l​a​d​o​r​ ​d​e​ ​c​r​i​s​i​s​ ​d​o​n​d​e​ ​e​l​ ​c​a​p​i​t​a​l​ ​i​n​i​c​i​a​l​ ​a​u​m​e​n​t​a​b​a​ ​a​l​ ​i​n​f​i​n​i​t​o​ ​a​l​ ​d​e​s​l​i​z​a​r​,​ ​y​ ​e​l​i​m​i​n​a​d​a​s​ ​a​d​v​e​r​t​e​n​c​i​a​s​ ​d​e​l​ ​c​o​m​p​i​l​a​d​o​r​.
+					 * *​*​C​o​r​r​e​c​c​i​ó​n​ ​d​e​ ​S​l​i​d​e​r​s​ ​D​i​n​á​m​i​c​o​s​ ​y​ ​A​1​1​y​:​*​*​ ​R​e​s​u​e​l​t​o​ ​e​l​ ​b​u​g​ ​d​e​l​ ​s​i​m​u​l​a​d​o​r​ ​d​e​ ​c​r​i​s​i​s​ ​d​o​n​d​e​ ​e​l​ ​c​a​p​i​t​a​l​ ​i​n​i​c​i​a​l​ ​a​u​m​e​n​t​a​b​a​ ​a​l​ ​i​n​f​i​n​i​t​o​ ​a​l​ ​d​e​s​l​i​z​a​r​,​ ​y​ ​e​l​i​m​i​n​a​d​a​s​ ​a​d​v​e​r​t​e​n​c​i​a​s​ ​d​e​l​ ​c​o​m​p​i​l​a​d​o​r​.
 					 */
 					'9': string
 				}
@@ -5974,15 +5974,15 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​E​x​p​o​r​t​a​c​i​ó​n​ ​l​o​c​a​l​ ​s​e​g​u​r​a​ ​e​n​ ​f​o​r​m​a​t​o​ ​J​S​O​N​:​*​*​ ​D​e​s​c​a​r​g​a​ ​d​e​ ​l​a​ ​c​o​n​f​i​g​u​r​a​c​i​ó​n​ ​c​o​m​p​l​e​t​a​ ​d​e​ ​t​u​ ​c​a​r​t​e​r​a​ ​e​n​ ​u​n​ ​a​r​c​h​i​v​o​ ​`​.​j​s​o​n​`​ ​d​e​ ​f​o​r​m​a​ ​o​f​f​l​i​n​e​ ​y​ ​s​i​n​ ​n​e​c​e​s​i​d​a​d​ ​d​e​ ​r​e​g​i​s​t​r​a​r​s​e​.
+					 * *​*​E​x​p​o​r​t​a​c​i​ó​n​ ​l​o​c​a​l​ ​s​e​g​u​r​a​ ​e​n​ ​f​o​r​m​a​t​o​ ​J​S​O​N​:​*​*​ ​D​e​s​c​a​r​g​a​ ​d​e​ ​l​a​ ​c​o​n​f​i​g​u​r​a​c​i​ó​n​ ​c​o​m​p​l​e​t​a​ ​d​e​ ​t​u​ ​c​a​r​t​e​r​a​ ​e​n​ ​u​n​ ​a​r​c​h​i​v​o​ ​`​.​j​s​o​n​`​ ​d​e​ ​f​o​r​m​a​ ​o​f​f​l​i​n​e​ ​y​ ​s​i​n​ ​n​e​c​e​s​i​d​a​d​ ​d​e​ ​r​e​g​i​s​t​r​a​r​s​e​.
 					 */
 					'0': string
 					/**
-					 * �​�​️​ ​*​*​P​r​i​v​a​c​i​d​a​d​ ​V​i​s​u​a​l​ ​T​o​t​a​l​ ​(​M​o​d​o​ ​P​a​n​t​a​l​l​a​ ​S​e​g​u​r​a​)​:​*​*​ ​O​c​u​l​t​a​c​i​ó​n​ ​i​n​s​t​a​n​t​á​n​e​a​ ​b​a​j​o​ ​a​s​t​e​r​i​s​c​o​s​ ​(​`​*​*​*​*​`​)​ ​d​e​ ​l​o​s​ ​e​j​e​s​ ​d​e​l​ ​g​r​á​f​i​c​o​ ​h​i​s​t​ó​r​i​c​o​ ​y​ ​v​a​l​o​r​e​s​ ​d​e​t​a​l​l​a​d​o​s​ ​d​e​ ​t​o​o​l​t​i​p​s​.
+					 * *​*​P​r​i​v​a​c​i​d​a​d​ ​V​i​s​u​a​l​ ​T​o​t​a​l​ ​(​M​o​d​o​ ​P​a​n​t​a​l​l​a​ ​S​e​g​u​r​a​)​:​*​*​ ​O​c​u​l​t​a​c​i​ó​n​ ​i​n​s​t​a​n​t​á​n​e​a​ ​b​a​j​o​ ​a​s​t​e​r​i​s​c​o​s​ ​(​`​*​*​*​*​`​)​ ​d​e​ ​l​o​s​ ​e​j​e​s​ ​d​e​l​ ​g​r​á​f​i​c​o​ ​h​i​s​t​ó​r​i​c​o​ ​y​ ​v​a​l​o​r​e​s​ ​d​e​t​a​l​l​a​d​o​s​ ​d​e​ ​t​o​o​l​t​i​p​s​.
 					 */
 					'1': string
 					/**
-					 * ⚙​️​ ​*​*​C​o​n​f​i​g​u​r​a​c​i​ó​n​ ​U​n​i​f​i​c​a​d​a​:​*​*​ ​R​e​e​s​t​r​u​c​t​u​r​a​c​i​ó​n​ ​d​e​ ​a​j​u​s​t​e​s​ ​d​e​ ​c​a​r​t​e​r​a​ ​y​ ​a​p​p​ ​c​o​n​ ​s​e​l​e​c​t​o​r​ ​d​e​ ​d​i​v​i​s​a​ ​b​a​s​e​ ​(​E​U​R​/​U​S​D​/​G​B​P​)​ ​e​n​ ​c​a​l​i​e​n​t​e​ ​y​ ​m​e​n​ú​ ​s​u​p​e​r​i​o​r​ ​d​e​ ​a​l​t​a​ ​f​i​d​e​l​i​d​a​d​.
+					 * *​*​C​o​n​f​i​g​u​r​a​c​i​ó​n​ ​U​n​i​f​i​c​a​d​a​:​*​*​ ​R​e​e​s​t​r​u​c​t​u​r​a​c​i​ó​n​ ​d​e​ ​a​j​u​s​t​e​s​ ​d​e​ ​c​a​r​t​e​r​a​ ​y​ ​a​p​p​ ​c​o​n​ ​s​e​l​e​c​t​o​r​ ​d​e​ ​d​i​v​i​s​a​ ​b​a​s​e​ ​(​E​U​R​/​U​S​D​/​G​B​P​)​ ​e​n​ ​c​a​l​i​e​n​t​e​ ​y​ ​m​e​n​ú​ ​s​u​p​e​r​i​o​r​ ​d​e​ ​a​l​t​a​ ​f​i​d​e​l​i​d​a​d​.
 					 */
 					'2': string
 				}
@@ -5998,15 +5998,15 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​S​l​i​d​e​r​s​ ​A​u​t​o​c​o​m​p​e​n​s​a​d​o​s​ ​1​0​0​%​:​*​*​ ​A​l​g​o​r​i​t​m​o​ ​d​i​n​á​m​i​c​o​ ​q​u​e​ ​a​u​t​o​a​j​u​s​t​a​ ​e​l​ ​r​e​s​t​o​ ​d​e​ ​p​e​s​o​s​ ​p​r​o​p​o​r​c​i​o​n​a​l​m​e​n​t​e​ ​e​n​ ​t​i​e​m​p​o​ ​r​e​a​l​ ​p​a​r​a​ ​c​l​a​v​a​r​ ​e​l​ ​1​0​0​%​ ​d​e​ ​l​a​ ​c​a​r​t​e​r​a​ ​p​r​i​n​c​i​p​a​l​.
+					 * *​*​S​l​i​d​e​r​s​ ​A​u​t​o​c​o​m​p​e​n​s​a​d​o​s​ ​1​0​0​%​:​*​*​ ​A​l​g​o​r​i​t​m​o​ ​d​i​n​á​m​i​c​o​ ​q​u​e​ ​a​u​t​o​a​j​u​s​t​a​ ​e​l​ ​r​e​s​t​o​ ​d​e​ ​p​e​s​o​s​ ​p​r​o​p​o​r​c​i​o​n​a​l​m​e​n​t​e​ ​e​n​ ​t​i​e​m​p​o​ ​r​e​a​l​ ​p​a​r​a​ ​c​l​a​v​a​r​ ​e​l​ ​1​0​0​%​ ​d​e​ ​l​a​ ​c​a​r​t​e​r​a​ ​p​r​i​n​c​i​p​a​l​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​C​a​n​d​a​d​o​s​ ​d​e​ ​P​e​s​o​ ​O​b​j​e​t​i​v​o​ ​(​`​L​o​c​k​`​)​:​*​*​ ​P​o​s​i​b​i​l​i​d​a​d​ ​d​e​ ​f​i​j​a​r​ ​e​l​ ​p​e​s​o​ ​o​b​j​e​t​i​v​o​ ​d​e​ ​a​c​t​i​v​o​s​ ​e​s​p​e​c​í​f​i​c​o​s​ ​p​a​r​a​ ​q​u​e​ ​s​e​ ​m​a​n​t​e​n​g​a​n​ ​i​n​a​l​t​e​r​a​d​o​s​ ​m​i​e​n​t​r​a​s​ ​r​e​a​j​u​s​t​a​s​ ​l​i​b​r​e​m​e​n​t​e​ ​e​l​ ​r​e​s​t​o​ ​d​e​ ​l​a​ ​c​a​r​t​e​r​a​.
+					 * *​*​C​a​n​d​a​d​o​s​ ​d​e​ ​P​e​s​o​ ​O​b​j​e​t​i​v​o​ ​(​`​L​o​c​k​`​)​:​*​*​ ​P​o​s​i​b​i​l​i​d​a​d​ ​d​e​ ​f​i​j​a​r​ ​e​l​ ​p​e​s​o​ ​o​b​j​e​t​i​v​o​ ​d​e​ ​a​c​t​i​v​o​s​ ​e​s​p​e​c​í​f​i​c​o​s​ ​p​a​r​a​ ​q​u​e​ ​s​e​ ​m​a​n​t​e​n​g​a​n​ ​i​n​a​l​t​e​r​a​d​o​s​ ​m​i​e​n​t​r​a​s​ ​r​e​a​j​u​s​t​a​s​ ​l​i​b​r​e​m​e​n​t​e​ ​e​l​ ​r​e​s​t​o​ ​d​e​ ​l​a​ ​c​a​r​t​e​r​a​.
 					 */
 					'1': string
 					/**
-					 * ♻​️​ ​*​*​C​o​m​p​e​n​s​a​c​i​ó​n​ ​d​e​ ​A​c​t​i​v​o​s​ ​T​r​a​s​l​a​d​a​d​o​s​/​B​o​r​r​a​d​o​s​:​*​*​ ​A​l​ ​e​l​i​m​i​n​a​r​ ​o​ ​m​o​v​e​r​ ​u​n​ ​a​c​t​i​v​o​ ​a​ ​o​t​r​a​ ​c​a​r​t​e​r​a​,​ ​e​l​ ​p​e​s​o​ ​r​e​s​t​a​n​t​e​ ​s​e​ ​a​u​t​o​-​r​e​p​a​r​t​e​ ​i​n​t​e​l​i​g​e​n​t​e​m​e​n​t​e​ ​e​n​t​r​e​ ​l​o​s​ ​a​c​t​i​v​o​s​ ​l​i​b​r​e​s​ ​d​e​l​ ​C​o​r​e​.
+					 * *​*​C​o​m​p​e​n​s​a​c​i​ó​n​ ​d​e​ ​A​c​t​i​v​o​s​ ​T​r​a​s​l​a​d​a​d​o​s​/​B​o​r​r​a​d​o​s​:​*​*​ ​A​l​ ​e​l​i​m​i​n​a​r​ ​o​ ​m​o​v​e​r​ ​u​n​ ​a​c​t​i​v​o​ ​a​ ​o​t​r​a​ ​c​a​r​t​e​r​a​,​ ​e​l​ ​p​e​s​o​ ​r​e​s​t​a​n​t​e​ ​s​e​ ​a​u​t​o​-​r​e​p​a​r​t​e​ ​i​n​t​e​l​i​g​e​n​t​e​m​e​n​t​e​ ​e​n​t​r​e​ ​l​o​s​ ​a​c​t​i​v​o​s​ ​l​i​b​r​e​s​ ​d​e​l​ ​C​o​r​e​.
 					 */
 					'2': string
 				}
@@ -6022,19 +6022,19 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * ☁​️​ ​*​*​S​i​n​c​r​o​n​i​z​a​c​i​ó​n​ ​e​n​ ​l​a​ ​N​u​b​e​:​*​*​ ​C​o​p​i​a​s​ ​d​e​ ​s​e​g​u​r​i​d​a​d​ ​a​u​t​o​m​á​t​i​c​a​s​ ​y​ ​s​i​n​c​r​o​n​i​z​a​c​i​ó​n​ ​s​e​g​u​r​a​ ​m​u​l​t​i​-​d​i​s​p​o​s​i​t​i​v​o​ ​(​s​i​l​e​n​c​i​o​s​a​ ​y​ ​á​g​i​l​ ​p​a​r​a​ ​n​u​e​v​o​s​ ​u​s​u​a​r​i​o​s​)​.
+					 * *​*​S​i​n​c​r​o​n​i​z​a​c​i​ó​n​ ​e​n​ ​l​a​ ​N​u​b​e​:​*​*​ ​C​o​p​i​a​s​ ​d​e​ ​s​e​g​u​r​i​d​a​d​ ​a​u​t​o​m​á​t​i​c​a​s​ ​y​ ​s​i​n​c​r​o​n​i​z​a​c​i​ó​n​ ​s​e​g​u​r​a​ ​m​u​l​t​i​-​d​i​s​p​o​s​i​t​i​v​o​ ​(​s​i​l​e​n​c​i​o​s​a​ ​y​ ​á​g​i​l​ ​p​a​r​a​ ​n​u​e​v​o​s​ ​u​s​u​a​r​i​o​s​)​.
 					 */
 					'0': string
 					/**
-					 * �​�​ ​*​*​B​u​s​c​a​d​o​r​ ​d​e​ ​A​c​t​i​v​o​s​ ​c​o​n​ ​Y​a​h​o​o​ ​F​i​n​a​n​c​e​:​*​*​ ​R​e​s​o​l​u​c​i​ó​n​ ​y​ ​b​ú​s​q​u​e​d​a​ ​i​n​s​t​a​n​t​á​n​e​a​ ​d​e​ ​I​S​I​N​s​,​ ​t​i​c​k​e​r​s​ ​y​ ​n​o​m​b​r​e​s​ ​d​e​ ​a​c​t​i​v​o​s​ ​r​e​a​l​e​s​ ​e​n​ ​c​a​l​i​e​n​t​e​.
+					 * *​*​B​u​s​c​a​d​o​r​ ​d​e​ ​A​c​t​i​v​o​s​ ​c​o​n​ ​Y​a​h​o​o​ ​F​i​n​a​n​c​e​:​*​*​ ​R​e​s​o​l​u​c​i​ó​n​ ​y​ ​b​ú​s​q​u​e​d​a​ ​i​n​s​t​a​n​t​á​n​e​a​ ​d​e​ ​I​S​I​N​s​,​ ​t​i​c​k​e​r​s​ ​y​ ​n​o​m​b​r​e​s​ ​d​e​ ​a​c​t​i​v​o​s​ ​r​e​a​l​e​s​ ​e​n​ ​c​a​l​i​e​n​t​e​.
 					 */
 					'1': string
 					/**
-					 * �​�​ ​*​*​S​i​m​u​l​a​d​o​r​ ​d​e​ ​C​r​i​s​i​s​ ​H​i​s​t​ó​r​i​c​o​s​:​*​*​ ​I​n​t​e​g​r​a​c​i​ó​n​ ​v​i​s​u​a​l​ ​i​n​t​e​r​a​c​t​i​v​a​ ​p​a​r​a​ ​v​e​r​ ​c​ó​m​o​ ​a​f​e​c​t​a​r​o​n​ ​d​r​a​w​d​o​w​n​s​ ​c​é​l​e​b​r​e​s​ ​(​D​o​t​C​o​m​,​ ​2​0​0​8​ ​L​e​h​m​a​n​,​ ​C​O​V​I​D​)​ ​a​ ​t​u​ ​c​a​r​t​e​r​a​ ​a​c​t​u​a​l​.
+					 * *​*​S​i​m​u​l​a​d​o​r​ ​d​e​ ​C​r​i​s​i​s​ ​H​i​s​t​ó​r​i​c​o​s​:​*​*​ ​I​n​t​e​g​r​a​c​i​ó​n​ ​v​i​s​u​a​l​ ​i​n​t​e​r​a​c​t​i​v​a​ ​p​a​r​a​ ​v​e​r​ ​c​ó​m​o​ ​a​f​e​c​t​a​r​o​n​ ​d​r​a​w​d​o​w​n​s​ ​c​é​l​e​b​r​e​s​ ​(​D​o​t​C​o​m​,​ ​2​0​0​8​ ​L​e​h​m​a​n​,​ ​C​O​V​I​D​)​ ​a​ ​t​u​ ​c​a​r​t​e​r​a​ ​a​c​t​u​a​l​.
 					 */
 					'2': string
 					/**
-					 * �​�​ ​*​*​O​n​b​o​a​r​d​i​n​g​ ​T​o​u​r​ ​G​u​i​a​d​o​:​*​*​ ​T​u​t​o​r​i​a​l​ ​i​n​t​e​r​a​c​t​i​v​o​ ​p​a​s​o​ ​a​ ​p​a​s​o​ ​p​a​r​a​ ​g​u​i​a​r​ ​a​ ​l​o​s​ ​n​u​e​v​o​s​ ​u​s​u​a​r​i​o​s​ ​e​n​ ​l​a​ ​c​o​n​f​i​g​u​r​a​c​i​ó​n​ ​i​n​i​c​i​a​l​ ​y​ ​r​e​b​a​l​a​n​c​e​o​.
+					 * *​*​O​n​b​o​a​r​d​i​n​g​ ​T​o​u​r​ ​G​u​i​a​d​o​:​*​*​ ​T​u​t​o​r​i​a​l​ ​i​n​t​e​r​a​c​t​i​v​o​ ​p​a​s​o​ ​a​ ​p​a​s​o​ ​p​a​r​a​ ​g​u​i​a​r​ ​a​ ​l​o​s​ ​n​u​e​v​o​s​ ​u​s​u​a​r​i​o​s​ ​e​n​ ​l​a​ ​c​o​n​f​i​g​u​r​a​c​i​ó​n​ ​i​n​i​c​i​a​l​ ​y​ ​r​e​b​a​l​a​n​c​e​o​.
 					 */
 					'3': string
 				}
@@ -6050,15 +6050,15 @@ type RootTranslation = {
 				badge: string
 				changes: {
 					/**
-					 * �​�​ ​*​*​A​r​q​u​i​t​e​c​t​u​r​a​ ​L​o​c​a​l​-​F​i​r​s​t​:​*​*​ ​A​l​m​a​c​e​n​a​m​i​e​n​t​o​ ​r​á​p​i​d​o​ ​e​n​ ​a​l​m​a​c​e​n​a​m​i​e​n​t​o​ ​l​o​c​a​l​ ​(​L​o​c​a​l​D​B​)​ ​d​e​l​ ​n​a​v​e​g​a​d​o​r​ ​r​e​s​p​e​t​a​n​d​o​ ​a​l​ ​1​0​0​%​ ​l​a​ ​p​r​i​v​a​c​i​d​a​d​ ​p​o​r​ ​d​e​f​e​c​t​o​.
+					 * *​*​A​r​q​u​i​t​e​c​t​u​r​a​ ​L​o​c​a​l​-​F​i​r​s​t​:​*​*​ ​A​l​m​a​c​e​n​a​m​i​e​n​t​o​ ​r​á​p​i​d​o​ ​e​n​ ​a​l​m​a​c​e​n​a​m​i​e​n​t​o​ ​l​o​c​a​l​ ​(​L​o​c​a​l​D​B​)​ ​d​e​l​ ​n​a​v​e​g​a​d​o​r​ ​r​e​s​p​e​t​a​n​d​o​ ​a​l​ ​1​0​0​%​ ​l​a​ ​p​r​i​v​a​c​i​d​a​d​ ​p​o​r​ ​d​e​f​e​c​t​o​.
 					 */
 					'0': string
 					/**
-					 * ⚖​️​ ​*​*​M​o​t​o​r​ ​d​e​ ​R​e​b​a​l​a​n​c​e​o​:​*​*​ ​C​á​l​c​u​l​o​ ​e​x​a​c​t​o​ ​d​e​ ​a​p​o​r​t​a​c​i​o​n​e​s​ ​ó​p​t​i​m​a​s​ ​y​ ​c​o​m​p​r​a​s​ ​n​e​c​e​s​a​r​i​a​s​ ​p​a​r​a​ ​r​e​s​t​a​u​r​a​r​ ​l​a​ ​c​a​r​t​e​r​a​ ​a​ ​t​u​s​ ​p​e​s​o​s​ ​i​d​e​a​l​e​s​.
+					 * *​*​M​o​t​o​r​ ​d​e​ ​R​e​b​a​l​a​n​c​e​o​:​*​*​ ​C​á​l​c​u​l​o​ ​e​x​a​c​t​o​ ​d​e​ ​a​p​o​r​t​a​c​i​o​n​e​s​ ​ó​p​t​i​m​a​s​ ​y​ ​c​o​m​p​r​a​s​ ​n​e​c​e​s​a​r​i​a​s​ ​p​a​r​a​ ​r​e​s​t​a​u​r​a​r​ ​l​a​ ​c​a​r​t​e​r​a​ ​a​ ​t​u​s​ ​p​e​s​o​s​ ​i​d​e​a​l​e​s​.
 					 */
 					'1': string
 					/**
-					 * �​�​ ​*​*​G​r​á​f​i​c​o​s​ ​e​n​ ​T​i​e​m​p​o​ ​R​e​a​l​:​*​*​ ​V​i​s​u​a​l​i​z​a​c​i​ó​n​ ​i​n​t​e​r​a​c​t​i​v​a​ ​m​e​d​i​a​n​t​e​ ​C​h​a​r​t​.​j​s​ ​d​e​ ​l​a​ ​e​v​o​l​u​c​i​ó​n​ ​h​i​s​t​ó​r​i​c​a​ ​y​ ​e​l​ ​r​e​p​a​r​t​o​ ​a​c​t​u​a​l​ ​d​e​ ​a​c​t​i​v​o​s​.
+					 * *​*​G​r​á​f​i​c​o​s​ ​e​n​ ​T​i​e​m​p​o​ ​R​e​a​l​:​*​*​ ​V​i​s​u​a​l​i​z​a​c​i​ó​n​ ​i​n​t​e​r​a​c​t​i​v​a​ ​m​e​d​i​a​n​t​e​ ​C​h​a​r​t​.​j​s​ ​d​e​ ​l​a​ ​e​v​o​l​u​c​i​ó​n​ ​h​i​s​t​ó​r​i​c​a​ ​y​ ​e​l​ ​r​e​p​a​r​t​o​ ​a​c​t​u​a​l​ ​d​e​ ​a​c​t​i​v​o​s​.
 					 */
 					'2': string
 				}
@@ -8530,11 +8530,11 @@ export type TranslationFunctions = {
 		 */
 		guide_col_cost_desc: () => LocalizedString
 		/**
-		 * 💡 Tras subirlo, tú mismo indicarás qué columna es cada dato.
+		 * Tras subirlo, tú mismo indicarás qué columna es cada dato.
 		 */
 		guide_note: () => LocalizedString
 		/**
-		 * 🔒 Tu archivo se procesa 100% en tu navegador. No se sube a ningún servidor.
+		 * Tu archivo se procesa 100% en tu navegador. No se sube a ningún servidor.
 		 */
 		privacy_note: () => LocalizedString
 		/**
@@ -8734,7 +8734,7 @@ export type TranslationFunctions = {
 		 */
 		dir_result_line: (arg: { avgCost: string, shares: string }) => LocalizedString
 		/**
-		 * 👉 Compara estas cifras con las de tu banco antes de seguir. Si no cuadran, es que falta alguna salida por marcar.
+		 * Compara estas cifras con las de tu banco antes de seguir. Si no cuadran, es que falta alguna salida por marcar.
 		 */
 		dir_compare_hint: () => LocalizedString
 		/**
@@ -8746,11 +8746,11 @@ export type TranslationFunctions = {
 		 */
 		mapper_coverage: (arg: { score: number }) => LocalizedString
 		/**
-		 * ⚠️ Algunas columnas podrían no coincidir del todo. Por favor, revísalas.
+		 * Algunas columnas podrían no coincidir del todo. Por favor, revísalas.
 		 */
 		mapper_warning: () => LocalizedString
 		/**
-		 * ✓ Todo parece correcto.
+		 * Todo parece correcto.
 		 */
 		mapper_success: () => LocalizedString
 		/**
@@ -9316,7 +9316,7 @@ export type TranslationFunctions = {
 		 */
 		changelog_trigger: () => LocalizedString
 		/**
-		 * 🎓 Tutorial
+		 * Tutorial
 		 */
 		tutorial_trigger: () => LocalizedString
 		/**
@@ -10486,11 +10486,11 @@ export type TranslationFunctions = {
 	}
 	tour: {
 		/**
-		 * Siguiente ➔
+		 * Siguiente
 		 */
 		btn_next: () => LocalizedString
 		/**
-		 * ⬅ Anterior
+		 * Anterior
 		 */
 		btn_prev: () => LocalizedString
 		/**
@@ -10683,39 +10683,39 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 📈 **El gráfico enseña el patrimonio que tenías cada mes.** Antes faltaban los fondos que ya habías vendido o traspasado, y al importar de MyInvestor los primeros meses salían vacíos. Si te pasó, vuelve a subir tu archivo.
+					 * **El gráfico enseña el patrimonio que tenías cada mes.** Antes faltaban los fondos que ya habías vendido o traspasado, y al importar de MyInvestor los primeros meses salían vacíos. Si te pasó, vuelve a subir tu archivo.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 🏁 **Compárate con un índice.** Elige MSCI World, FTSE All-World o S&P 500 y verás qué tendrías con tus mismas aportaciones, los mismos días.
+					 * **Compárate con un índice.** Elige MSCI World, FTSE All-World o S&P 500 y verás qué tendrías con tus mismas aportaciones, los mismos días.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 🗓️ **Hasta cinco años de historia** en vez de año y medio, con cada precio en su día y al cambio de su día.
+					 * **Hasta cinco años de historia** en vez de año y medio, con cada precio en su día y al cambio de su día.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * 📥 **Volver a importar ya no dobla la cartera.** Se añaden solo las operaciones nuevas, y antes de guardar ves lo que tienes y lo que quedará.
+					 * **Volver a importar ya no dobla la cartera.** Se añaden solo las operaciones nuevas, y antes de guardar ves lo que tienes y lo que quedará.
 					 */
 					'3': () => LocalizedString
 					/**
-					 * 🔍 **Te avisamos si algo no cuadra**: un fondo cuyo precio no coincide con el de tus operaciones, o un activo sin coste medio, que antes salía ganando todo su valor.
+					 * **Te avisamos si algo no cuadra**: un fondo cuyo precio no coincide con el de tus operaciones, o un activo sin coste medio, que antes salía ganando todo su valor.
 					 */
 					'4': () => LocalizedString
 					/**
-					 * 🧾 **«Aportado» es el dinero que has puesto menos el que has sacado.** Antes, vender con ganancia lo inflaba.
+					 * **«Aportado» es el dinero que has puesto menos el que has sacado.** Antes, vender con ganancia lo inflaba.
 					 */
 					'5': () => LocalizedString
 					/**
-					 * 🧷 **La cabecera ya no tiembla.** Si dejabas la página bajada solo un poco, encogía y crecía sin parar.
+					 * **La cabecera ya no tiembla.** Si dejabas la página bajada solo un poco, encogía y crecía sin parar.
 					 */
 					'6': () => LocalizedString
 					/**
-					 * 🧯 **En el Simulador de Crisis puedes teclear la aportación.** Con cantidades pequeñas salía «-1 meses» y «Nunca» en carteras que sí se recuperaban.
+					 * **En el Simulador de Crisis puedes teclear la aportación.** Con cantidades pequeñas salía «-1 meses» y «Nunca» en carteras que sí se recuperaban.
 					 */
 					'7': () => LocalizedString
 					/**
-					 * 📱 **En el móvil, la herramienta que tocas ya no se va de la pantalla** al cerrarse la de encima.
+					 * **En el móvil, la herramienta que tocas ya no se va de la pantalla** al cerrarse la de encima.
 					 */
 					'8': () => LocalizedString
 				}
@@ -10731,27 +10731,27 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 🧾 **El panel fiscal ya no dice «0 €» cuando no sabe cuánto pagarías.** Si vendes algo sin libro de operaciones, falta a qué precio lo compraste: ahora lo dice, en vez de asegurar que el plan no cuesta nada.
+					 * **El panel fiscal ya no dice «0 €» cuando no sabe cuánto pagarías.** Si vendes algo sin libro de operaciones, falta a qué precio lo compraste: ahora lo dice, en vez de asegurar que el plan no cuesta nada.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 📖 **Activar el libro ya no deja el activo a cero.** Lo que tenías entra como saldo inicial y luego puedes corregir la fecha y el precio.
+					 * **Activar el libro ya no deja el activo a cero.** Lo que tenías entra como saldo inicial y luego puedes corregir la fecha y el precio.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 📥 **Al importar de Interactive Brokers ya no se pierden operaciones.** Si el buscador encontraba el activo con otro ticker, entraba sin su libro.
+					 * **Al importar de Interactive Brokers ya no se pierden operaciones.** Si el buscador encontraba el activo con otro ticker, entraba sin su libro.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * 💬 **Y se avisa de qué activos entran sin libro y por qué**: operaciones en otra divisa o un historial incompleto.
+					 * **Y se avisa de qué activos entran sin libro y por qué**: operaciones en otra divisa o un historial incompleto.
 					 */
 					'3': () => LocalizedString
 					/**
-					 * 🗓️ **Los tramos del IRPF dicen desde cuándo están en vigor** y cuándo se comprobaron, para que no parezcan caducados al cambiar de año.
+					 * **Los tramos del IRPF dicen desde cuándo están en vigor** y cuándo se comprobaron, para que no parezcan caducados al cambiar de año.
 					 */
 					'4': () => LocalizedString
 					/**
-					 * ⚖️ **Comparativa con Indexa Capital al día**: sus tarifas de diciembre de 2026 y su mínimo real, 1.000 €.
+					 * **Comparativa con Indexa Capital al día**: sus tarifas de diciembre de 2026 y su mínimo real, 1.000 €.
 					 */
 					'5': () => LocalizedString
 				}
@@ -10767,39 +10767,39 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 💱 **Una divisa sin cambio conocido ya no cuenta como si fuera euros.** Cien coronas suecas sumaban cien euros. Ahora se pide su cambio, y si no llega, la posición sale sin valorar en vez de mal valorada. El libro tampoco lo inventa: te lo pide.
+					 * **Una divisa sin cambio conocido ya no cuenta como si fuera euros.** Cien coronas suecas sumaban cien euros. Ahora se pide su cambio, y si no llega, la posición sale sin valorar en vez de mal valorada. El libro tampoco lo inventa: te lo pide.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 🇺🇸 **Con la app en dólares o libras, lo invertido y el panel de Hacienda ya cuadran.** Lo apuntado en el libro va en euros y se mezclaba sin convertir. El panel fiscal enseña siempre euros, que es en lo que se declara.
+					 * **Con la app en dólares o libras, lo invertido y el panel de Hacienda ya cuadran.** Lo apuntado en el libro va en euros y se mezclaba sin convertir. El panel fiscal enseña siempre euros, que es en lo que se declara.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 📅 **La regla antiaplicación cuenta meses de calendario.** Usaba un mes medio y podía decirte que ya podías recomprar uno o dos días antes de tiempo.
+					 * **La regla antiaplicación cuenta meses de calendario.** Usaba un mes medio y podía decirte que ya podías recomprar uno o dos días antes de tiempo.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * 📥 **Interactive Brokers: «1,200» son mil doscientas acciones.** Se leían 1,2. Y los cambios de divisa del extracto ya no entran como si fueran un activo.
+					 * **Interactive Brokers: «1,200» son mil doscientas acciones.** Se leían 1,2. Y los cambios de divisa del extracto ya no entran como si fueran un activo.
 					 */
 					'3': () => LocalizedString
 					/**
-					 * 🏦 **Una cuenta creada a mano ya no enseña todo su saldo como beneficio.** Las que tuvieras se corrigen solas.
+					 * **Una cuenta creada a mano ya no enseña todo su saldo como beneficio.** Las que tuvieras se corrigen solas.
 					 */
 					'4': () => LocalizedString
 					/**
-					 * 📈 **Las acciones de EE. UU. añadidas desde el buscador vuelven a contar en el panel fiscal**, y el dividendo de las que pagan menos de un 1 % ya no sale multiplicado por cien.
+					 * **Las acciones de EE. UU. añadidas desde el buscador vuelven a contar en el panel fiscal**, y el dividendo de las que pagan menos de un 1 % ya no sale multiplicado por cien.
 					 */
 					'5': () => LocalizedString
 					/**
-					 * ✍️ **El libro avisa si vendes más de lo que tienes apuntado**, y al editar un traspaso ya no aparece el tipo en blanco.
+					 * **El libro avisa si vendes más de lo que tienes apuntado**, y al editar un traspaso ya no aparece el tipo en blanco.
 					 */
 					'6': () => LocalizedString
 					/**
-					 * ☀️ **En el tema claro se ven todas las líneas de los gráficos.** Lo aportado, la mediana de la proyección y el simulador sin aportaciones se pintaban en blanco sobre blanco.
+					 * **En el tema claro se ven todas las líneas de los gráficos.** Lo aportado, la mediana de la proyección y el simulador sin aportaciones se pintaban en blanco sobre blanco.
 					 */
 					'7': () => LocalizedString
 					/**
-					 * 📱 **En el móvil ya se ve entero el paso de columnas al importar un CSV.** La mitad de los campos quedaba fuera de la pantalla, igual que el valor total del libro y el peso objetivo.
+					 * **En el móvil ya se ve entero el paso de columnas al importar un CSV.** La mitad de los campos quedaba fuera de la pantalla, igual que el valor total del libro y el peso objetivo.
 					 */
 					'8': () => LocalizedString
 				}
@@ -10815,27 +10815,27 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 🛟 **Cuando dos versiones de tu cartera no coinciden, la que no se queda se guarda aparte.** Antes, si el móvil y el ordenador chocaban, una de las dos desaparecía con un simple aviso. Ahora las tres últimas quedan en «Sincronización», listas para descargar.
+					 * **Cuando dos versiones de tu cartera no coinciden, la que no se queda se guarda aparte.** Antes, si el móvil y el ordenador chocaban, una de las dos desaparecía con un simple aviso. Ahora las tres últimas quedan en «Sincronización», listas para descargar.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 👤 **Iniciar sesión en un ordenador donde habías hecho pruebas ya no sustituye la cartera de tu cuenta.** Mandaba la que se hubiera tocado más tarde, y era casi siempre la de prueba.
+					 * **Iniciar sesión en un ordenador donde habías hecho pruebas ya no sustituye la cartera de tu cuenta.** Mandaba la que se hubiera tocado más tarde, y era casi siempre la de prueba.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 📒 **Las operaciones del libro se juntan en vez de reemplazarse.** Una compra apuntada en el móvil podía borrarse en cuanto el ordenador guardaba otra cosa.
+					 * **Las operaciones del libro se juntan en vez de reemplazarse.** Una compra apuntada en el móvil podía borrarse en cuanto el ordenador guardaba otra cosa.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * 💾 **Exportar e importar tu copia funciona sin iniciar sesión**, y los dos botones generan el mismo fichero. También se pueden restaurar las copias antiguas, incluidas las del menú, que la app rechazaba.
+					 * **Exportar e importar tu copia funciona sin iniciar sesión**, y los dos botones generan el mismo fichero. También se pueden restaurar las copias antiguas, incluidas las del menú, que la app rechazaba.
 					 */
 					'3': () => LocalizedString
 					/**
-					 * 🚪 **Al cerrar sesión no queda tu cartera en el navegador**, y si hay algo que todavía no se ha subido, te pregunta antes.
+					 * **Al cerrar sesión no queda tu cartera en el navegador**, y si hay algo que todavía no se ha subido, te pregunta antes.
 					 */
 					'4': () => LocalizedString
 					/**
-					 * 🔒 **Al pasar la cartera por QR, su contenido podía acabar en las estadísticas de visitas.** Se elimina de la dirección antes de medir nada.
+					 * **Al pasar la cartera por QR, su contenido podía acabar en las estadísticas de visitas.** Se elimina de la dirección antes de medir nada.
 					 */
 					'5': () => LocalizedString
 				}
@@ -10851,19 +10851,19 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 🛡️ **Arreglada una pérdida de datos con la sesión abierta en dos sitios.** Si tenías la app abierta en el ordenador y en el móvil con la misma cuenta, la pestaña que llevaba rato abierta **no volvía a leer la nube nunca**: enseñaba lo de hace horas y, en cuanto guardaba cualquier cosa, subía ese estado viejo encima del bueno. El cambio que acababas de hacer en el otro dispositivo desaparecía, y al recargar aparecía el dato antiguo en los dos.
+					 * **Arreglada una pérdida de datos con la sesión abierta en dos sitios.** Si tenías la app abierta en el ordenador y en el móvil con la misma cuenta, la pestaña que llevaba rato abierta **no volvía a leer la nube nunca**: enseñaba lo de hace horas y, en cuanto guardaba cualquier cosa, subía ese estado viejo encima del bueno. El cambio que acababas de hacer en el otro dispositivo desaparecía, y al recargar aparecía el dato antiguo en los dos.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 📡 **Ahora los cambios llegan solos, sin recargar.** Tocas algo en el ordenador y el móvil se actualiza en cuanto ocurre, aunque lleve horas abierto.
+					 * **Ahora los cambios llegan solos, sin recargar.** Tocas algo en el ordenador y el móvil se actualiza en cuanto ocurre, aunque lleve horas abierto.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 🔒 **Y ninguna sesión puede escribir encima de lo que no ha leído.** Cada guardado dice qué versión creía tener y se rechaza si la nube ha avanzado entretanto; entonces se recarga lo último y se te avisa, en vez de pisarlo en silencio.
+					 * **Y ninguna sesión puede escribir encima de lo que no ha leído.** Cada guardado dice qué versión creía tener y se rechaza si la nube ha avanzado entretanto; entonces se recarga lo último y se te avisa, en vez de pisarlo en silencio.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * 🕐 **De paso, el desempate deja de depender de la hora de cada aparato.** Antes se comparaban dos relojes distintos, así que un móvil adelantado un minuto ganaba llevando datos viejos. Ahora se compara un contador de versiones, que es el mismo para todos.
+					 * **De paso, el desempate deja de depender de la hora de cada aparato.** Antes se comparaban dos relojes distintos, así que un móvil adelantado un minuto ganaba llevando datos viejos. Ahora se compara un contador de versiones, que es el mismo para todos.
 					 */
 					'3': () => LocalizedString
 				}
@@ -10879,19 +10879,19 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 💶 **El coste medio de un fondo traspasado ya coincide con el de tu extracto.** En la 1.23.0 la app enseñaba el valor de adquisición que arrastra el traspaso (art. 94) en la casilla del coste medio, así que decía 12,58 € donde el banco decía 13,41 €: una cifra correcta pero **que no aparece en ningún papel que tengas**, o sea imposible de comprobar. La fuente de la verdad de «cuánto me costó esto» es tu gestora, y ahora es lo que se enseña.
+					 * **El coste medio de un fondo traspasado ya coincide con el de tu extracto.** En la 1.23.0 la app enseñaba el valor de adquisición que arrastra el traspaso (art. 94) en la casilla del coste medio, así que decía 12,58 € donde el banco decía 13,41 €: una cifra correcta pero **que no aparece en ningún papel que tengas**, o sea imposible de comprobar. La fuente de la verdad de «cuánto me costó esto» es tu gestora, y ahora es lo que se enseña.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 🧾 **Lo fiscal no se pierde, solo deja de mezclarse.** El valor de adquisición heredado sigue guardado y sigue siendo lo que usa el panel de IRPF y la ficha del activo — que es lo que impide que te digan «plusvalía 0 €» justo después de traspasar. Son dos cifras que contestan a dos preguntas, y ahora cada una vive donde le toca. Cuando difieren, el resumen del traspaso te lo dice con las dos cantidades.
+					 * **Lo fiscal no se pierde, solo deja de mezclarse.** El valor de adquisición heredado sigue guardado y sigue siendo lo que usa el panel de IRPF y la ficha del activo — que es lo que impide que te digan «plusvalía 0 €» justo después de traspasar. Son dos cifras que contestan a dos preguntas, y ahora cada una vive donde le toca. Cuando difieren, el resumen del traspaso te lo dice con las dos cantidades.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * ✏️ **Y editar el precio de una entrada de traspaso vuelve a hacer algo.** Antes ese campo era decorativo: lo cambiabas, salía el aviso de «actualizado» y el coste medio se quedaba igual, sin nada que explicara por qué. Así se encontró todo esto.
+					 * **Y editar el precio de una entrada de traspaso vuelve a hacer algo.** Antes ese campo era decorativo: lo cambiabas, salía el aviso de «actualizado» y el coste medio se quedaba igual, sin nada que explicara por qué. Así se encontró todo esto.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * 📉 **Arreglado el histórico: un traspaso de salida sumaba participaciones en vez de restarlas.** Cien compradas y cuarenta traspasadas fuera daban ciento cuarenta. Eso inflaba todo tu patrimonio pasado en el gráfico de evolución y metía un escalón hacia arriba en la línea de «lo que has aportado» — dinero que nunca entró. Venía de la 1.22.0.
+					 * **Arreglado el histórico: un traspaso de salida sumaba participaciones en vez de restarlas.** Cien compradas y cuarenta traspasadas fuera daban ciento cuarenta. Eso inflaba todo tu patrimonio pasado en el gráfico de evolución y metía un escalón hacia arriba en la línea de «lo que has aportado» — dinero que nunca entró. Venía de la 1.22.0.
 					 */
 					'3': () => LocalizedString
 				}
@@ -10907,27 +10907,27 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * ⚠️ **Si tu banco exporta las órdenes sin decir cuáles son salidas, ahora te lo dice en vez de suponerlo.** Hay exports —el de «Órdenes» de MyInvestor es el que lo ha destapado— cuyas columnas son fecha, ISIN, importe, participaciones y estado, y nada más: un reembolso y una suscripción son literalmente la misma fila. La app suponía compra y se callaba, sin un aviso ni una fila descartada. Medido con un fichero real de catorce órdenes: el fondo quedaba con 1.141 participaciones donde el banco decía 1.024.
+					 * **Si tu banco exporta las órdenes sin decir cuáles son salidas, ahora te lo dice en vez de suponerlo.** Hay exports —el de «Órdenes» de MyInvestor es el que lo ha destapado— cuyas columnas son fecha, ISIN, importe, participaciones y estado, y nada más: un reembolso y una suscripción son literalmente la misma fila. La app suponía compra y se callaba, sin un aviso ni una fila descartada. Medido con un fichero real de catorce órdenes: el fondo quedaba con 1.141 participaciones donde el banco decía 1.024.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * ➗ **Y el error salía al doble.** Una salida apuntada como compra no es que no reste: es que suma. Por cada participación que se fue, sobraban dos.
+					 * **Y el error salía al doble.** Una salida apuntada como compra no es que no reste: es que suma. Por cada participación que se fue, sobraban dos.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * ✍️ **Hay un paso nuevo antes de importar, y enseña las cifras en vivo.** Ves cada orden con su fecha y su importe, marcas cuáles fueron salidas, y debajo va cambiando cómo queda cada fondo —participaciones y coste medio— para que lo compares con la pantalla de tu banco **antes** de que se escriba nada.
+					 * **Hay un paso nuevo antes de importar, y enseña las cifras en vivo.** Ves cada orden con su fecha y su importe, marcas cuáles fueron salidas, y debajo va cambiando cómo queda cada fondo —participaciones y coste medio— para que lo compares con la pantalla de tu banco **antes** de que se escriba nada.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * 🔄 **Y si dos de esas órdenes eran un traspaso, la app te lo propone.** Sale dinero de un fondo y entra en otro pocos días después por un importe parecido: eso tiene pinta de traspaso, así que te lo pregunta. Nunca lo da por hecho — una pareja inventada te fabricaría un diferimiento que no existe. Y solo lo propone entre fondos, porque un fondo que se reembolsa para comprar un ETF tributa aunque el origen sea un fondo.
+					 * **Y si dos de esas órdenes eran un traspaso, la app te lo propone.** Sale dinero de un fondo y entra en otro pocos días después por un importe parecido: eso tiene pinta de traspaso, así que te lo pregunta. Nunca lo da por hecho — una pareja inventada te fabricaría un diferimiento que no existe. Y solo lo propone entre fondos, porque un fondo que se reembolsa para comprar un ETF tributa aunque el origen sea un fondo.
 					 */
 					'3': () => LocalizedString
 					/**
-					 * 🏛️ **Confirmado el traspaso, el coste viaja como debe.** El fondo de destino hereda el valor y la fecha de adquisición del origen (art. 94 LIRPF) en vez de nacer al precio del día. Ojo a una consecuencia que se ve: la casilla de «invertido» de tu banco y la de la app dirán cifras distintas, y las dos son correctas — la de la app es la que tributará.
+					 * **Confirmado el traspaso, el coste viaja como debe.** El fondo de destino hereda el valor y la fecha de adquisición del origen (art. 94 LIRPF) en vez de nacer al precio del día. Ojo a una consecuencia que se ve: la casilla de «invertido» de tu banco y la de la app dirán cifras distintas, y las dos son correctas — la de la app es la que tributará.
 					 */
 					'4': () => LocalizedString
 					/**
-					 * 📄 **Arreglado también en el export de «Movimientos», que sí trae el tipo:** una fila de «Traspaso salida» entraba como venta y te realizaba una plusvalía que el art. 94 difiere. Un impuesto inventado en el panel de IRPF, sin error en ninguna parte.
+					 * **Arreglado también en el export de «Movimientos», que sí trae el tipo:** una fila de «Traspaso salida» entraba como venta y te realizaba una plusvalía que el art. 94 difiere. Un impuesto inventado en el panel de IRPF, sin error en ninguna parte.
 					 */
 					'5': () => LocalizedString
 				}
@@ -10943,27 +10943,27 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 🔄 **Un traspaso entre fondos se apunta una vez, no dos.** Antes tenías que abrir el libro del fondo de origen, apuntar una venta, abrir el del destino y apuntar la entrada — con dos cifras de participaciones que tenías que sacar tú dividiendo por dos valores liquidativos. Ahora eliges el fondo de destino, dices «todo» o cuánto, y la app escribe las dos patas enlazadas.
+					 * **Un traspaso entre fondos se apunta una vez, no dos.** Antes tenías que abrir el libro del fondo de origen, apuntar una venta, abrir el del destino y apuntar la entrada — con dos cifras de participaciones que tenías que sacar tú dividiendo por dos valores liquidativos. Ahora eliges el fondo de destino, dices «todo» o cuánto, y la app escribe las dos patas enlazadas.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 👀 **Y se ve de qué fondo a qué fondo en todo momento.** Los dos fondos con su nombre y su icono, uno encima del otro, con el importe en la flecha. En la lista de movimientos cada pata nombra al otro fondo, así que abras el libro que abras sigue estando claro por dónde se movió el dinero.
+					 * **Y se ve de qué fondo a qué fondo en todo momento.** Los dos fondos con su nombre y su icono, uno encima del otro, con el importe en la flecha. En la lista de movimientos cada pata nombra al otro fondo, así que abras el libro que abras sigue estando claro por dónde se movió el dinero.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 🏛️ **La lista de destinos te dice el precio fiscal antes de elegir, no después.** Los fondos van agrupados bajo «sin tributar» y los ETF y las acciones bajo «esto sería un reembolso y tributa». Nada está bloqueado: un reembolso es legítimo, solo cuesta.
+					 * **La lista de destinos te dice el precio fiscal antes de elegir, no después.** Los fondos van agrupados bajo «sin tributar» y los ETF y las acciones bajo «esto sería un reembolso y tributa». Nada está bloqueado: un reembolso es legítimo, solo cuesta.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * ⚠️ **Y lo más importante, que no se ve: tu plusvalía latente ya viaja con el dinero.** En un traspaso el precio y la fecha a la que compraste pasan al fondo nuevo (art. 94 LIRPF) — eso es el diferimiento. Hasta ahora la app apuntaba la entrada al precio del día, así que la ficha del fondo de destino te decía «plusvalía 0 €, impuesto 0 €» justo después de traspasar. Un número falso, que es peor que no dar número. Ahora hereda el coste y la fecha, y con ella la ventana de recompra de doce meses ya no se reinicia.
+					 * **Y lo más importante, que no se ve: tu plusvalía latente ya viaja con el dinero.** En un traspaso el precio y la fecha a la que compraste pasan al fondo nuevo (art. 94 LIRPF) — eso es el diferimiento. Hasta ahora la app apuntaba la entrada al precio del día, así que la ficha del fondo de destino te decía «plusvalía 0 €, impuesto 0 €» justo después de traspasar. Un número falso, que es peor que no dar número. Ahora hereda el coste y la fecha, y con ella la ventana de recompra de doce meses ya no se reinicia.
 					 */
 					'3': () => LocalizedString
 					/**
-					 * 📌 **Desde el panel de Hacienda, un botón para apuntar el traspaso que ya te propone.** El plan estaba calculado desde hace meses y no se podía ejecutar sin repetirlo a mano.
+					 * **Desde el panel de Hacienda, un botón para apuntar el traspaso que ya te propone.** El plan estaba calculado desde hace meses y no se podía ejecutar sin repetirlo a mano.
 					 */
 					'4': () => LocalizedString
 					/**
-					 * 🌗 **Arreglado: el desplegable de compra, venta y traspaso no se veía en modo oscuro.** Texto blanco sobre blanco, medido 1,00 de contraste: las opciones estaban ahí y no se leían. Era cosa de los diecisiete desplegables de la app, no solo de ese.
+					 * **Arreglado: el desplegable de compra, venta y traspaso no se veía en modo oscuro.** Texto blanco sobre blanco, medido 1,00 de contraste: las opciones estaban ahí y no se leían. Era cosa de los diecisiete desplegables de la app, no solo de ese.
 					 */
 					'5': () => LocalizedString
 				}
@@ -10979,27 +10979,27 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 🔍 **Toca el icono de cualquier activo y ahora te cuenta qué es.** Qué índice replica, en qué se reparte por región y por sector, y cuáles son sus diez mayores posiciones. La app ya sabía todo esto para pintar los mapas; lo que no hacía era decírtelo activo por activo.
+					 * **Toca el icono de cualquier activo y ahora te cuenta qué es.** Qué índice replica, en qué se reparte por región y por sector, y cuáles son sus diez mayores posiciones. La app ya sabía todo esto para pintar los mapas; lo que no hacía era decírtelo activo por activo.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 🏛️ **Y si puedes traspasarlo sin pagar a Hacienda.** Solo un fondo se traspasa con la plusvalía diferida; un ETF que replique el mismo índice, no. Ahora lo dice cada activo en su ficha, en una línea.
+					 * **Y si puedes traspasarlo sin pagar a Hacienda.** Solo un fondo se traspasa con la plusvalía diferida; un ETF que replique el mismo índice, no. Ahora lo dice cada activo en su ficha, en una línea.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 🧮 **Cuánto te costaría venderlo hoy.** Plusvalía latente por FIFO, la factura que saldría con la escala del ahorro, y —si vas en pérdidas— cuántos días faltan para poder recomprar sin que se te difiera. Para esto hace falta el libro de operaciones del activo: si no lo tienes, te lo dice en vez de enseñarte un cero.
+					 * **Cuánto te costaría venderlo hoy.** Plusvalía latente por FIFO, la factura que saldría con la escala del ahorro, y —si vas en pérdidas— cuántos días faltan para poder recomprar sin que se te difiera. Para esto hace falta el libro de operaciones del activo: si no lo tienes, te lo dice en vez de enseñarte un cero.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * 🔗 **Con qué se pisa lo que tienes.** Qué otros fondos tuyos apuntan a las mismas empresas y cuánto dinero se duplica, mirado desde la posición que estás abriendo.
+					 * **Con qué se pisa lo que tienes.** Qué otros fondos tuyos apuntan a las mismas empresas y cuánto dinero se duplica, mirado desde la posición que estás abriendo.
 					 */
 					'3': () => LocalizedString
 					/**
-					 * 💰 **Dividendos y, en las acciones, la próxima fecha de resultados.** Estos datos ya llegaban con los precios y se tiraban a la basura; ahora se guardan un día y se piden solo cuando abres una ficha, así que no cuestan ni una petición extra si no la abres. **Y dicen de dónde salen**: son de Yahoo Finance, así que si una cifra no cuadra con la de tu bróker sabes a quién mirar. Si Yahoo no cubre un activo, te lo dice por su nombre en vez de soltar un «no hay datos» que parece un fallo nuestro.
+					 * **Dividendos y, en las acciones, la próxima fecha de resultados.** Estos datos ya llegaban con los precios y se tiraban a la basura; ahora se guardan un día y se piden solo cuando abres una ficha, así que no cuestan ni una petición extra si no la abres. **Y dicen de dónde salen**: son de Yahoo Finance, así que si una cifra no cuadra con la de tu bróker sabes a quién mirar. Si Yahoo no cubre un activo, te lo dice por su nombre en vez de soltar un «no hay datos» que parece un fallo nuestro.
 					 */
 					'4': () => LocalizedString
 					/**
-					 * 🏷️ **El coste anual del activo aparece también en la vista compacta.** Estaba solo en la vista de tarjetas, así que cambiar de vista hacía desaparecer la cifra — y la compacta es justo la que se usa para comparar posiciones, que es cuando el coste importa.
+					 * **El coste anual del activo aparece también en la vista compacta.** Estaba solo en la vista de tarjetas, así que cambiar de vista hacía desaparecer la cifra — y la compacta es justo la que se usa para comparar posiciones, que es cuando el coste importa.
 					 */
 					'5': () => LocalizedString
 				}
@@ -11015,15 +11015,15 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 📱 **En el móvil, el importador se salía de su propia caja.** «Arrastra tu archivo CSV aquí» aparecía por debajo del recuadro de puntos, encima de lo que venía detrás. La caja se encogía para caber en la pantalla y el texto se derramaba fuera; ahora la ventana se desplaza, que es lo que tenía que pasar. En el ordenador no se veía porque ahí cabía.
+					 * **En el móvil, el importador se salía de su propia caja.** «Arrastra tu archivo CSV aquí» aparecía por debajo del recuadro de puntos, encima de lo que venía detrás. La caja se encogía para caber en la pantalla y el texto se derramaba fuera; ahora la ventana se desplaza, que es lo que tenía que pasar. En el ordenador no se veía porque ahí cabía.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 🔤 **«Lo que más lo mueve hoy» ya no te habla en tickers.** Donde ponía `VWCE` ahora pone «Vanguard FTSE All-World», y donde ponía un ISIN, el nombre del fondo. Si no te sabes tus tickers de memoria, la lista pasa de ser un jeroglífico a una respuesta.
+					 * **«Lo que más lo mueve hoy» ya no te habla en tickers.** Donde ponía `VWCE` ahora pone «Vanguard FTSE All-World», y donde ponía un ISIN, el nombre del fondo. Si no te sabes tus tickers de memoria, la lista pasa de ser un jeroglífico a una respuesta.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 🔄 **Fuera el botón de refrescar de la cabecera.** No hacía nada que no estuviera ya pasando: los precios se actualizan solos cada 30 segundos y, al volver a la pestaña, al instante. La hora de la última actualización sigue ahí al lado, y si alguna vez falla la conexión aparece un «Reintentar» justo donde sirve.
+					 * **Fuera el botón de refrescar de la cabecera.** No hacía nada que no estuviera ya pasando: los precios se actualizan solos cada 30 segundos y, al volver a la pestaña, al instante. La hora de la última actualización sigue ahí al lado, y si alguna vez falla la conexión aparece un «Reintentar» justo donde sirve.
 					 */
 					'2': () => LocalizedString
 				}
@@ -11039,23 +11039,23 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * ✍️ **Añadías un movimiento a un fondo y el formulario se cerraba solo a los pocos segundos**, borrando lo que estuvieras escribiendo. La causa era la actualización de precios: cada 30 segundos la app refrescaba las cotizaciones y, de paso, reiniciaba el formulario que tenías abierto. Ya no. **Nunca se perdió ningún movimiento guardado**: lo que se perdía era lo que aún no habías guardado.
+					 * **Añadías un movimiento a un fondo y el formulario se cerraba solo a los pocos segundos**, borrando lo que estuvieras escribiendo. La causa era la actualización de precios: cada 30 segundos la app refrescaba las cotizaciones y, de paso, reiniciaba el formulario que tenías abierto. Ya no. **Nunca se perdió ningún movimiento guardado**: lo que se perdía era lo que aún no habías guardado.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 📅 **Y el calendario se comía el primer clic.** Con el selector de fecha abierto, tu primer clic en cualquier sitio —incluido «Guardar Transacción»— solo servía para cerrar el calendario, así que había que pulsar dos veces. Ahora un clic hace las dos cosas.
+					 * **Y el calendario se comía el primer clic.** Con el selector de fecha abierto, tu primer clic en cualquier sitio —incluido «Guardar Transacción»— solo servía para cerrar el calendario, así que había que pulsar dos veces. Ahora un clic hace las dos cosas.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 📜 **El libro de operaciones se abre desde cualquier activo.** En la vista de tarjetas solo aparecía si ese activo ya tenía el modo libro activado… y el interruptor para activarlo está dentro del propio libro. Toca el icono del activo y se abre siempre.
+					 * **El libro de operaciones se abre desde cualquier activo.** En la vista de tarjetas solo aparecía si ese activo ya tenía el modo libro activado… y el interruptor para activarlo está dentro del propio libro. Toca el icono del activo y se abre siempre.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * ⌨️ **Escape cierra el libro**, como el resto de ventanas de la app. Y salir del importador de CSV con Escape ya no descarta los cambios que tuvieras a medias en «Gestionar activos», que es lo que hacía hasta ahora sin avisar.
+					 * **Escape cierra el libro**, como el resto de ventanas de la app. Y salir del importador de CSV con Escape ya no descarta los cambios que tuvieras a medias en «Gestionar activos», que es lo que hacía hasta ahora sin avisar.
 					 */
 					'3': () => LocalizedString
 					/**
-					 * 📊 **En el importador ya puedes dejar una columna sin asignar.** Elegías «No disponible» y el desplegable volvía solo a la sugerencia anterior, una y otra vez.
+					 * **En el importador ya puedes dejar una columna sin asignar.** Elegías «No disponible» y el desplegable volvía solo a la sugerencia anterior, una y otra vez.
 					 */
 					'4': () => LocalizedString
 				}
@@ -11071,19 +11071,19 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 📂 **Toca «Rentabilidad» en la barra de arriba y se abre.** Cuánto llevas ganado en la cartera principal, en tus acciones y en la conservadora, con lo que has aportado a cada una. Las tres cifras **suman exactamente** la de arriba: es un desglose de tu rentabilidad, no tres números puestos debajo.
+					 * **Toca «Rentabilidad» en la barra de arriba y se abre.** Cuánto llevas ganado en la cartera principal, en tus acciones y en la conservadora, con lo que has aportado a cada una. Las tres cifras **suman exactamente** la de arriba: es un desglose de tu rentabilidad, no tres números puestos debajo.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 📉 **Y «Cambio hoy» te dice qué lo está moviendo.** Además del cambio del día en cada cartera, las tres posiciones que más pesan hoy en esa cifra — ordenadas por lo que mueven de verdad, así que una caída de 300 € va antes que una subida de 20.
+					 * **Y «Cambio hoy» te dice qué lo está moviendo.** Además del cambio del día en cada cartera, las tres posiciones que más pesan hoy en esa cifra — ordenadas por lo que mueven de verdad, así que una caída de 300 € va antes que una subida de 20.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 📱 **En el móvil, lo que se abre se ve.** El desglose acababa por debajo del borde de la pantalla y la lista de posiciones quedaba fuera, sin nada que te dijera que estaba ahí. Ahora la página se asoma solo lo justo para que quepa, y en pantalla grande no se mueve nada.
+					 * **En el móvil, lo que se abre se ve.** El desglose acababa por debajo del borde de la pantalla y la lista de posiciones quedaba fuera, sin nada que te dijera que estaba ahí. Ahora la página se asoma solo lo justo para que quepa, y en pantalla grande no se mueve nada.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * 🙈 **Y en tema claro había una línea invisible.** La minigráfica de «Invertido» estaba pintada de blanco sobre el fondo blanco de su propia tarjeta. Ninguna de las tres comprobaciones automáticas de contraste podía verla, porque el color no estaba en el sitio donde miran.
+					 * **Y en tema claro había una línea invisible.** La minigráfica de «Invertido» estaba pintada de blanco sobre el fondo blanco de su propia tarjeta. Ninguna de las tres comprobaciones automáticas de contraste podía verla, porque el color no estaba en el sitio donde miran.
 					 */
 					'3': () => LocalizedString
 				}
@@ -11099,23 +11099,23 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * ☁️ **Si habías iniciado sesión, los cambios de tu cartera no estaban subiendo a la nube.** Cambiabas los pesos en el ordenador y en el móvil seguías viendo la cartera de antes, aunque los dos estuvieran en la misma cuenta. **No se perdió nada**: todo seguía guardado en el navegador donde hiciste el cambio, y en cuanto abras la app ahí, se sube solo.
+					 * **Si habías iniciado sesión, los cambios de tu cartera no estaban subiendo a la nube.** Cambiabas los pesos en el ordenador y en el móvil seguías viendo la cartera de antes, aunque los dos estuvieran en la misma cuenta. **No se perdió nada**: todo seguía guardado en el navegador donde hiciste el cambio, y en cuanto abras la app ahí, se sube solo.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 🔍 **La causa: un activo sin índice reconocido —una acción suelta, un fondo poco común— tumbaba el guardado entero.** No fallaba «esa parte»: el servidor rechazaba la cartera completa por un solo campo vacío. Ahora esos campos se limpian antes de enviar.
+					 * **La causa: un activo sin índice reconocido —una acción suelta, un fondo poco común— tumbaba el guardado entero.** No fallaba «esa parte»: el servidor rechazaba la cartera completa por un solo campo vacío. Ahora esos campos se limpian antes de enviar.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 🔔 **Y un guardado que falla ya se ve.** Hasta ahora solo quedaba constancia en la consola del navegador, que es como no dejar ninguna: por eso esto pudo estar semanas pasando sin que nada lo dijera.
+					 * **Y un guardado que falla ya se ve.** Hasta ahora solo quedaba constancia en la consola del navegador, que es como no dejar ninguna: por eso esto pudo estar semanas pasando sin que nada lo dijera.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * 🏷️ **Los iconos de tus activos ya dicen lo que son.** Un indexado global llevaba escudo de «defensivo» por una razón tonta: los proveedores acortan los nombres —«Dev Wld», «EmergMkts», «Ultr Shrt»— y ninguna regla los reconocía, así que el fondo caía en la última red. Ahora se mira **el índice que replica**, que la app ya sabía y no usaba, y el escudo se queda solo para los fondos de defensa.
+					 * **Los iconos de tus activos ya dicen lo que son.** Un indexado global llevaba escudo de «defensivo» por una razón tonta: los proveedores acortan los nombres —«Dev Wld», «EmergMkts», «Ultr Shrt»— y ninguna regla los reconocía, así que el fondo caía en la última red. Ahora se mira **el índice que replica**, que la app ya sabía y no usaba, y el escudo se queda solo para los fondos de defensa.
 					 */
 					'3': () => LocalizedString
 					/**
-					 * 🌐 **Y adiós a las banderitas.** Windows no las dibuja: las pinta como dos letras estrechas. En su lugar hay globos —mundo, América, Europa, Asia—, que se ven igual en cualquier aparato y dicen lo mismo.
+					 * **Y adiós a las banderitas.** Windows no las dibuja: las pinta como dos letras estrechas. En su lugar hay globos —mundo, América, Europa, Asia—, que se ven igual en cualquier aparato y dicen lo mismo.
 					 */
 					'4': () => LocalizedString
 				}
@@ -11131,23 +11131,23 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 🧰 **Las herramientas ya te dicen algo sin abrirlas.** Antes eran cinco fichas iguales y tres de ellas no decían ni una cifra hasta que las desplegabas. Ahora el rebalanceo enseña tu aportación, el panel de Hacienda lo que te costaría mover, y el solapamiento cuánto de tu cartera acaba en la misma empresa.
+					 * **Las herramientas ya te dicen algo sin abrirlas.** Antes eran cinco fichas iguales y tres de ellas no decían ni una cifra hasta que las desplegabas. Ahora el rebalanceo enseña tu aportación, el panel de Hacienda lo que te costaría mover, y el solapamiento cuánto de tu cartera acaba en la misma empresa.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 🗂️ **Y están separadas en dos grupos, «tu cartera» y «simular», porque no hablan de lo mismo.** Los tres primeros salen de tus datos. La proyección y el simulador de crisis salen de los deslizadores que tú mueves, así que enseñan **sus supuestos** —«7 % · 20 años», «caída −40 %»— y no un número con pinta de dato. Una mediana a veinte años en una cabecera es una promesa disfrazada de cifra.
+					 * **Y están separadas en dos grupos, «tu cartera» y «simular», porque no hablan de lo mismo.** Los tres primeros salen de tus datos. La proyección y el simulador de crisis salen de los deslizadores que tú mueves, así que enseñan **sus supuestos** —«7 % · 20 años», «caída −40 %»— y no un número con pinta de dato. Una mediana a veinte años en una cabecera es una promesa disfrazada de cifra.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 📌 **Se abre una herramienta a la vez, y con eso la columna te acompaña.** Al dejar de crecer sin límite se queda fija mientras haces scroll por los gráficos, que es lo que hacía falta para poder mirar una cosa y otra sin perder el sitio.
+					 * **Se abre una herramienta a la vez, y con eso la columna te acompaña.** Al dejar de crecer sin límite se queda fija mientras haces scroll por los gráficos, que es lo que hacía falta para poder mirar una cosa y otra sin perder el sitio.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * ✏️ **Iconos dibujados en vez de emoji.** Un emoji lo pinta la fuente de cada sistema operativo, así que cambiaba de estilo según el aparato; ahora los cinco son del mismo trazo y toman el color del tema.
+					 * **Iconos dibujados en vez de emoji.** Un emoji lo pinta la fuente de cada sistema operativo, así que cambiaba de estilo según el aparato; ahora los cinco son del mismo trazo y toman el color del tema.
 					 */
 					'3': () => LocalizedString
 					/**
-					 * 🧹 Por debajo: el armazón de esos cinco paneles estaba escrito cinco veces (**513 líneas** repetidas) y ahora vive en un solo sitio. De paso salieron tres cosas que no se veían: el panel de Hacienda enseñaba una cifra de dinero **sin difuminar** en modo privado, el tutorial podía señalar una cabecera cerrada, y las pruebas de contraste solo miraban uno de los cinco paneles.
+					 * Por debajo: el armazón de esos cinco paneles estaba escrito cinco veces (**513 líneas** repetidas) y ahora vive en un solo sitio. De paso salieron tres cosas que no se veían: el panel de Hacienda enseñaba una cifra de dinero **sin difuminar** en modo privado, el tutorial podía señalar una cabecera cerrada, y las pruebas de contraste solo miraban uno de los cinco paneles.
 					 */
 					'4': () => LocalizedString
 				}
@@ -11163,27 +11163,27 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 🧩 **Panel nuevo: cuánto de tu dinero acaba en la misma empresa.** Suma lo que llevas dentro de cada fondo y lo que tienes en acciones sueltas, y te lo dice empresa por empresa sobre tu patrimonio total: «al menos un 7,3 % en Apple: 6.000 € en directo y 2.470 € más dentro de tu MSCI World». Está en la columna de herramientas, junto al plan de traspaso.
+					 * **Panel nuevo: cuánto de tu dinero acaba en la misma empresa.** Suma lo que llevas dentro de cada fondo y lo que tienes en acciones sueltas, y te lo dice empresa por empresa sobre tu patrimonio total: «al menos un 7,3 % en Apple: 6.000 € en directo y 2.470 € más dentro de tu MSCI World». Está en la columna de herramientas, junto al plan de traspaso.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 🔍 **Hasta ahora solo se comparaban los fondos entre ellos, y tus acciones se quedaban literalmente «sin analizar».** El caso más claro era la propia cartera de ejemplo de la app: un MSCI World y, aparte, Apple, Microsoft, Amazon y Alphabet, que son cuatro de sus mayores posiciones. No salía ni un aviso.
+					 * **Hasta ahora solo se comparaban los fondos entre ellos, y tus acciones se quedaban literalmente «sin analizar».** El caso más claro era la propia cartera de ejemplo de la app: un MSCI World y, aparte, Apple, Microsoft, Amazon y Alphabet, que son cuatro de sus mayores posiciones. No salía ni un aviso.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 🏦 **Y la cartera conservadora tampoco podía dar ninguno**, porque faltaba la regla que dice que la deuda pública de la zona euro ya va dentro de un agregado global. Ahora está, y también las dos que faltaban del IBEX 35 contra el World y el All-World.
+					 * **Y la cartera conservadora tampoco podía dar ninguno**, porque faltaba la regla que dice que la deuda pública de la zona euro ya va dentro de un agregado global. Ahora está, y también las dos que faltaban del IBEX 35 contra el World y el All-World.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * ⚖️ **Todas las cifras son un mínimo, y el panel lo dice sin letra pequeña.** De cada índice se ven sus mayores posiciones, nunca la cola, así que tu exposición real solo puede ser mayor que la que sale. Debajo te enseña qué parte de cada índice está mirando —de un 21 % del MSCI Europe a un 78 % del IBEX— y qué se queda fuera: la pequeña capitalización y la renta fija, donde un top diez no dice nada, y el efectivo.
+					 * **Todas las cifras son un mínimo, y el panel lo dice sin letra pequeña.** De cada índice se ven sus mayores posiciones, nunca la cola, así que tu exposición real solo puede ser mayor que la que sale. Debajo te enseña qué parte de cada índice está mirando —de un 21 % del MSCI Europe a un 78 % del IBEX— y qué se queda fuera: la pequeña capitalización y la renta fija, donde un top diez no dice nada, y el efectivo.
 					 */
 					'3': () => LocalizedString
 					/**
-					 * 🔤 **Las clases de acción de una empresa cuentan como una.** Tu Alphabet es tu Alphabet, llegue por la clase A o por la C; y un Apple comprado en Fráncfort se reconoce por su ISIN. Los códigos se verificaron uno a uno contra la fuente, porque un código mal puesto no deja un hueco: le atribuye tu dinero a otra empresa.
+					 * **Las clases de acción de una empresa cuentan como una.** Tu Alphabet es tu Alphabet, llegue por la clase A o por la C; y un Apple comprado en Fráncfort se reconoce por su ISIN. Los códigos se verificaron uno a uno contra la fuente, porque un código mal puesto no deja un hueco: le atribuye tu dinero a otra empresa.
 					 */
 					'4': () => LocalizedString
 					/**
-					 * 🧪 **38 casos nuevos**, incluida la cartera de ejemplo entera, y la lista de empresas se comprueba sola: si una posición apunta a una empresa que no existe en el registro, la suite se pone roja.
+					 * **38 casos nuevos**, incluida la cartera de ejemplo entera, y la lista de empresas se comprueba sola: si una posición apunta a una empresa que no existe en el registro, la suite se pone roja.
 					 */
 					'5': () => LocalizedString
 				}
@@ -11199,15 +11199,15 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 🧭 **El tutorial apuntaba a sitios equivocados, y en cuatro de sus seis paradas.** Cuando llegaba a explicar los mapas señalaba a una esquina vacía, porque los mapas están plegados y él no los abría; en el móvil el sitio correcto quedaba fuera de la pantalla; el paso que enseña a importar el CSV buscaba un botón antes de que el panel se abriera; y si estabas viendo la cartera de ejemplo, el último paso señalaba a un botón que en la demo ni existe. Ahora cada parada prepara su destino —abre el panel, cambia de pestaña, despliega lo que haga falta— y espera a que esté ahí antes de señalarlo.
+					 * **El tutorial apuntaba a sitios equivocados, y en cuatro de sus seis paradas.** Cuando llegaba a explicar los mapas señalaba a una esquina vacía, porque los mapas están plegados y él no los abría; en el móvil el sitio correcto quedaba fuera de la pantalla; el paso que enseña a importar el CSV buscaba un botón antes de que el panel se abriera; y si estabas viendo la cartera de ejemplo, el último paso señalaba a un botón que en la demo ni existe. Ahora cada parada prepara su destino —abre el panel, cambia de pestaña, despliega lo que haga falta— y espera a que esté ahí antes de señalarlo.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 📖 **Y de paso los paneles se abren solos al explicarlos.** Antes el tutorial resaltaba la cabecera cerrada de «Cuánto comprar este mes» mientras el texto hablaba del contenido que no se veía.
+					 * **Y de paso los paneles se abren solos al explicarlos.** Antes el tutorial resaltaba la cabecera cerrada de «Cuánto comprar este mes» mientras el texto hablaba del contenido que no se veía.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 🧪 **Un caso nuevo lo vigila.** Recorre el tutorial entero en escritorio y en móvil y comprueba que cada parada señala a algo que existe y se ve, porque este fallo no rompía nada: el globo se dibujaba, el texto se leía y solo estaba mirando al sitio equivocado.
+					 * **Un caso nuevo lo vigila.** Recorre el tutorial entero en escritorio y en móvil y comprueba que cada parada señala a algo que existe y se ve, porque este fallo no rompía nada: el globo se dibujaba, el texto se leía y solo estaba mirando al sitio equivocado.
 					 */
 					'2': () => LocalizedString
 				}
@@ -11223,11 +11223,11 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 📉 **En «Evolución del Patrimonio» había botones de rango que no podían hacer nada, y no lo decían.** Si llevas poco tiempo, pedir «1A» o «YTD» enseña exactamente lo mismo que «Todo», porque no hay más historial que enseñar: pulsabas y el gráfico no se movía. Con tres meses de datos eran tres de los cinco botones. Ahora solo aparecen los rangos que de verdad cambian algo, y van saliendo solos según crece tu historial.
+					 * **En «Evolución del Patrimonio» había botones de rango que no podían hacer nada, y no lo decían.** Si llevas poco tiempo, pedir «1A» o «YTD» enseña exactamente lo mismo que «Todo», porque no hay más historial que enseñar: pulsabas y el gráfico no se movía. Con tres meses de datos eran tres de los cinco botones. Ahora solo aparecen los rangos que de verdad cambian algo, y van saliendo solos según crece tu historial.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 🗓️ **Y cuando todavía no hay ningún rango que comparar, el selector no se enseña**, en vez de dejar una fila de botones muertos. En su lugar queda la frase que explica desde qué día se está dibujando.
+					 * **Y cuando todavía no hay ningún rango que comparar, el selector no se enseña**, en vez de dejar una fila de botones muertos. En su lugar queda la frase que explica desde qué día se está dibujando.
 					 */
 					'1': () => LocalizedString
 				}
@@ -11243,15 +11243,15 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 🙈 **En modo claro faltaban tres cifras.** Debajo del capital global, el desglose por bloque —lo que tienes en la cartera principal, en acciones y en la conservadora— estaba escrito en blanco sobre fondo blanco. No es que se leyera mal: no se veía en absoluto. Lo mismo le pasaba al símbolo del euro en las tarjetas de efectivo.
+					 * **En modo claro faltaban tres cifras.** Debajo del capital global, el desglose por bloque —lo que tienes en la cartera principal, en acciones y en la conservadora— estaba escrito en blanco sobre fondo blanco. No es que se leyera mal: no se veía en absoluto. Lo mismo le pasaba al símbolo del euro en las tarjetas de efectivo.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 📱 **Y en el móvil, en «Qué tienes de verdad», los botones de región y sector estaban demasiado estrechos**, así que «Por región» se partía en dos líneas y el botón crecía a lo alto; el enlace a la lección del panel, al lado, se salía por la derecha. Ahora los dos botones ocupan el ancho de la tarjeta en una sola línea y el enlace cabe.
+					 * **Y en el móvil, en «Qué tienes de verdad», los botones de región y sector estaban demasiado estrechos**, así que «Por región» se partía en dos líneas y el botón crecía a lo alto; el enlace a la lección del panel, al lado, se salía por la derecha. Ahora los dos botones ocupan el ancho de la tarjeta en una sola línea y el enlace cabe.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 🧪 **Lo importante es por qué no saltó ninguna alarma.** Las comprobaciones de contraste que entraron en la versión anterior se saltaban, sin querer, todas las cifras de dinero de la aplicación, y además solo miraban las hojas de estilo y no los colores escritos directamente en la página. Con los dos huecos cerrados, el fallo que había que encontrar aparece — comprobado volviéndolo a poner a propósito.
+					 * **Lo importante es por qué no saltó ninguna alarma.** Las comprobaciones de contraste que entraron en la versión anterior se saltaban, sin querer, todas las cifras de dinero de la aplicación, y además solo miraban las hojas de estilo y no los colores escritos directamente en la página. Con los dos huecos cerrados, el fallo que había que encontrar aparece — comprobado volviéndolo a poner a propósito.
 					 */
 					'2': () => LocalizedString
 				}
@@ -11267,27 +11267,27 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * ☀️ **Ya hay modo claro.** El botón está en la barra, junto al idioma. La aplicación sigue siendo oscura de salida —es como está pensada—, pero si prefieres el claro se queda elegido para siempre, también al volver otro día. El tema se decide antes de que la página se pinte, así que no hay ese destello blanco o negro del primer instante.
+					 * **Ya hay modo claro.** El botón está en la barra, junto al idioma. La aplicación sigue siendo oscura de salida —es como está pensada—, pero si prefieres el claro se queda elegido para siempre, también al volver otro día. El tema se decide antes de que la página se pinte, así que no hay ese destello blanco o negro del primer instante.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 🔍 **Y el motivo de fondo: el texto no tenía contraste suficiente.** Había 212 sitios por debajo del mínimo que recomienda la norma de accesibilidad, 105 de ellos muy por debajo. La escala de grises tenía dos peldaños y ningún intermedio, así que cada pantalla se inventaba el suyo hacia abajo. Ahora son cuatro, y hasta el más tenue supera el mínimo.
+					 * **Y el motivo de fondo: el texto no tenía contraste suficiente.** Había 212 sitios por debajo del mínimo que recomienda la norma de accesibilidad, 105 de ellos muy por debajo. La escala de grises tenía dos peldaños y ningún intermedio, así que cada pantalla se inventaba el suyo hacia abajo. Ahora son cuatro, y hasta el más tenue supera el mínimo.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 🎨 **El logo se ha redibujado como vector.** El anterior era una imagen con un contorno oscuro y una sombra pegados a los píxeles: sobre fondo negro no se veían, sobre blanco eran un borrón. Ahora es nítido a cualquier tamaño, cambia de tono con el tema, y los iconos de la aplicación pesan un tercio.
+					 * **El logo se ha redibujado como vector.** El anterior era una imagen con un contorno oscuro y una sombra pegados a los píxeles: sobre fondo negro no se veían, sobre blanco eran un borrón. Ahora es nítido a cualquier tamaño, cambia de tono con el tema, y los iconos de la aplicación pesan un tercio.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * 📱 **En el móvil había tres cosas rotas que en el ordenador no existen.** El botón de menú era blanco sobre un fondo blanco —y es la única forma de abrir la navegación en una pantalla pequeña—, la barra de pestañas del panel llevaba un fondo negro fijo, y dos tarjetas arrastraban una sombra que sobre fondo claro era una mancha.
+					 * **En el móvil había tres cosas rotas que en el ordenador no existen.** El botón de menú era blanco sobre un fondo blanco —y es la única forma de abrir la navegación en una pantalla pequeña—, la barra de pestañas del panel llevaba un fondo negro fijo, y dos tarjetas arrastraban una sombra que sobre fondo claro era una mancha.
 					 */
 					'3': () => LocalizedString
 					/**
-					 * 📚 **Las lecciones de los cursos también.** Los avisos y los resúmenes se veían como cajas en modo oscuro y desaparecían en claro, los deslizadores para cambiar valores se quedaban sin su carril, y las barras de los gráficos didácticos podían llegar a no distinguirse del fondo.
+					 * **Las lecciones de los cursos también.** Los avisos y los resúmenes se veían como cajas en modo oscuro y desaparecían en claro, los deslizadores para cambiar valores se quedaban sin su carril, y las barras de los gráficos didácticos podían llegar a no distinguirse del fondo.
 					 */
 					'4': () => LocalizedString
 					/**
-					 * 🧪 **Y una red para que esto no se deshaga.** Dos comprobaciones nuevas revisan el contraste de toda la aplicación en los dos temas —una lee el código y otra abre un navegador de verdad y recorre las 103 páginas— y una tercera entra en la comprobación automática de cada cambio.
+					 * **Y una red para que esto no se deshaga.** Dos comprobaciones nuevas revisan el contraste de toda la aplicación en los dos temas —una lee el código y otra abre un navegador de verdad y recorre las 103 páginas— y una tercera entra en la comprobación automática de cada cambio.
 					 */
 					'5': () => LocalizedString
 				}
@@ -11303,23 +11303,23 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 📚 **Siete paneles del dashboard enlazan a la lección que los explica.** El coste del timing, la deriva, los dos mapas, el rebalanceo por aportación, el fiscal y el simulador de crisis. No es un menú de cursos: cada enlace lleva a la lección concreta de lo que estás mirando, con su título, y se abre en otra pestaña para no perder lo que tengas a medias. Hasta ahora el dashboard no tenía ni una salida al contenido del sitio, y la única ayuda eran los textos que aparecen al pasar el ratón —que en el móvil no aparecen nunca.
+					 * **Siete paneles del dashboard enlazan a la lección que los explica.** El coste del timing, la deriva, los dos mapas, el rebalanceo por aportación, el fiscal y el simulador de crisis. No es un menú de cursos: cada enlace lleva a la lección concreta de lo que estás mirando, con su título, y se abre en otra pestaña para no perder lo que tengas a medias. Hasta ahora el dashboard no tenía ni una salida al contenido del sitio, y la única ayuda eran los textos que aparecen al pasar el ratón —que en el móvil no aparecen nunca.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 🎯 **Diecinueve botones de las lecciones llevaban a la portada en vez de a la app.** Decían «Ver mi desviación actual», «Ver mi FIFO real», «Calcular mi traspaso»: prometen *tu* cartera, y tu cartera solo existe en la calculadora. Los dos que prometen la cartera de ejemplo se quedan en la portada, que es donde está ese botón.
+					 * **Diecinueve botones de las lecciones llevaban a la portada en vez de a la app.** Decían «Ver mi desviación actual», «Ver mi FIFO real», «Calcular mi traspaso»: prometen *tu* cartera, y tu cartera solo existe en la calculadora. Los dos que prometen la cartera de ejemplo se quedan en la portada, que es donde está ese botón.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 🧮 **Las dos calculadoras de fiscalidad ya están en el índice de herramientas.** Acumulación contra distribución, y cuándo puedes recomprar tras vender con pérdidas. Existían desde los cursos y no había forma de llegar a ellas si no era desde una lección.
+					 * **Las dos calculadoras de fiscalidad ya están en el índice de herramientas.** Acumulación contra distribución, y cuándo puedes recomprar tras vender con pérdidas. Existían desde los cursos y no había forma de llegar a ellas si no era desde una lección.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * 🖼️ **Compartir un curso o una lección ya enseña su propia tarjeta.** Antes salía el titular de la portada, así que las treinta y cuatro lecciones se compartían como si fueran la página de inicio.
+					 * **Compartir un curso o una lección ya enseña su propia tarjeta.** Antes salía el titular de la portada, así que las treinta y cuatro lecciones se compartían como si fueran la página de inicio.
 					 */
 					'3': () => LocalizedString
 					/**
-					 * 🩹 **Y dos arreglos que no se ven:** una dirección que no existe ya no se declara a sí misma como página buena de cara a los buscadores, y la versión inglesa del índice de herramientas anunciaba una dirección que no existía.
+					 * **Y dos arreglos que no se ven:** una dirección que no existe ya no se declara a sí misma como página buena de cara a los buscadores, y la versión inglesa del índice de herramientas anunciaba una dirección que no existía.
 					 */
 					'4': () => LocalizedString
 				}
@@ -11335,23 +11335,23 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 📱 **El histórico ya cabe en la pantalla del móvil.** Los botones de rango se salían: la página entera se movía de lado y «Todo» —que es el rango por defecto— quedaba fuera, o sea que el único botón al que no llegabas era el del rango que estabas viendo. Y de paso son el doble de grandes para el dedo.
+					 * **El histórico ya cabe en la pantalla del móvil.** Los botones de rango se salían: la página entera se movía de lado y «Todo» —que es el rango por defecto— quedaba fuera, o sea que el único botón al que no llegabas era el del rango que estabas viendo. Y de paso son el doble de grandes para el dedo.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 🔎 **Y se puede leer.** Nueve sitios de la app escribían rótulos de nueve píxeles: el total dentro del donut, el ISIN y el TER de cada tarjeta, los pies de los ejes. En el móvil ahora tienen un tamaño mínimo.
+					 * **Y se puede leer.** Nueve sitios de la app escribían rótulos de nueve píxeles: el total dentro del donut, el ISIN y el TER de cada tarjeta, los pies de los ejes. En el móvil ahora tienen un tamaño mínimo.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 🏷️ **El mapa de desviación dice el nombre del fondo y no su ISIN.** `IE00B4L5Y983` no informa de nada. Y no es un simple cambio de texto: dos fondos de la misma gestora comparten los primeros dieciocho caracteres, así que el rótulo se acorta por donde no estorba hasta que quepa sin dejar de distinguirlos.
+					 * **El mapa de desviación dice el nombre del fondo y no su ISIN.** `IE00B4L5Y983` no informa de nada. Y no es un simple cambio de texto: dos fondos de la misma gestora comparten los primeros dieciocho caracteres, así que el rótulo se acorta por donde no estorba hasta que quepa sin dejar de distinguirlos.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * 📷 **El traspaso por QR entre dispositivos ya existe de verdad.** Escanear el código llevaba a una página que no estaba hecha, así que nunca importó nada; además el código intentaba llevarse el historial entero y no cabía, y sólo funcionaba si habías iniciado sesión. Ahora abre tu cartera en el otro dispositivo, sin cuenta y sin servidores, enseñando antes qué va a traer y pidiendo confirmación.
+					 * **El traspaso por QR entre dispositivos ya existe de verdad.** Escanear el código llevaba a una página que no estaba hecha, así que nunca importó nada; además el código intentaba llevarse el historial entero y no cabía, y sólo funcionaba si habías iniciado sesión. Ahora abre tu cartera en el otro dispositivo, sin cuenta y sin servidores, enseñando antes qué va a traer y pidiendo confirmación.
 					 */
 					'3': () => LocalizedString
 					/**
-					 * 🩹 **Y el modal del libro de operaciones ya no deja la página bloqueada al cerrarlo**, que era lo que hacía si lo abrías desde una tarjeta.
+					 * **Y el modal del libro de operaciones ya no deja la página bloqueada al cerrarlo**, que era lo que hacía si lo abrías desde una tarjeta.
 					 */
 					'4': () => LocalizedString
 				}
@@ -11367,23 +11367,23 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 📖 **Si tu CSV lleva fechas, tu cartera entra con su libro de operaciones.** Las fechas y el precio de cada compra estaban en el fichero y se tiraban al importar. Ahora se guardan, y con ellas se enciende el cálculo fiscal FIFO —que necesita operaciones para funcionar— y el histórico real de tu patrimonio. Si el fichero está incompleto (una venta sin sus compras detrás) se queda como estaba: mejor una foto correcta que un libro inventado.
+					 * **Si tu CSV lleva fechas, tu cartera entra con su libro de operaciones.** Las fechas y el precio de cada compra estaban en el fichero y se tiraban al importar. Ahora se guardan, y con ellas se enciende el cálculo fiscal FIFO —que necesita operaciones para funcionar— y el histórico real de tu patrimonio. Si el fichero está incompleto (una venta sin sus compras detrás) se queda como estaba: mejor una foto correcta que un libro inventado.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 📈 **El histórico deja de ser siempre un mes.** La ventana ya no es una constante: llega hasta donde llegan tus operaciones, con el límite de lo que el propio activo tenga publicado. Los fondos indexados suelen tener cerca de un año de valor liquidativo diario.
+					 * **El histórico deja de ser siempre un mes.** La ventana ya no es una constante: llega hasta donde llegan tus operaciones, con el límite de lo que el propio activo tenga publicado. Los fondos indexados suelen tener cerca de un año de valor liquidativo diario.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 🟢 **La línea del patrimonio se pinta verde por encima de lo que aportaste y roja por debajo**, por tramos, así que se ve *cuándo* estuviste en pérdidas y no solo si lo estás hoy.
+					 * **La línea del patrimonio se pinta verde por encima de lo que aportaste y roja por debajo**, por tramos, así que se ve *cuándo* estuviste en pérdidas y no solo si lo estás hoy.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * 🔢 **Un CSV hecho a mano ya no entra con coste cero.** El mapeo automático dejaba cinco campos sin asignar cuando el fichero traía columnas parecidas —precio de compra y valor de mercado, fecha de la operación y fecha del informe—, y sin coste el activo aparecía como si hubiera sido gratis, con un beneficio inventado del 100 %.
+					 * **Un CSV hecho a mano ya no entra con coste cero.** El mapeo automático dejaba cinco campos sin asignar cuando el fichero traía columnas parecidas —precio de compra y valor de mercado, fecha de la operación y fecha del informe—, y sin coste el activo aparecía como si hubiera sido gratis, con un beneficio inventado del 100 %.
 					 */
 					'3': () => LocalizedString
 					/**
-					 * 🩹 **Y tres arreglos que no se ven pero se notan:** una venta podía sumar títulos en vez de restarlos según cómo se detectara el fichero; las dos cifras del panel de timing incluían días estimados; y restaurar un respaldo vacío borraba la cartera.
+					 * **Y tres arreglos que no se ven pero se notan:** una venta podía sumar títulos en vez de restarlos según cómo se detectara el fichero; las dos cifras del panel de timing incluían días estimados; y restaurar un respaldo vacío borraba la cartera.
 					 */
 					'4': () => LocalizedString
 				}
@@ -11399,23 +11399,23 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * ⏳ **Nuevo gráfico: cuánto tiempo llevas fuera de banda.** El mapa de desviación te dice dónde estás hoy; este te dice cómo llegaste, día a día, y si los rebalanceos que hiciste sirvieron de algo. Ninguna otra herramienta de cartera lo enseña, porque ninguna está pensada para rebalancear.
+					 * **Nuevo gráfico: cuánto tiempo llevas fuera de banda.** El mapa de desviación te dice dónde estás hoy; este te dice cómo llegaste, día a día, y si los rebalanceos que hiciste sirvieron de algo. Ninguna otra herramienta de cartera lo enseña, porque ninguna está pensada para rebalancear.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 📊 **Los dos donuts de activos son ahora barras, con la marca de tu objetivo.** Un anillo con seis porciones no lo lee nadie: se leía de la leyenda, y la leyenda truncaba dos fondos de la misma gestora al mismo texto. Las barras caben enteras, se ordenan por peso y enseñan lo que un donut no puede: a qué distancia estás de donde querías estar.
+					 * **Los dos donuts de activos son ahora barras, con la marca de tu objetivo.** Un anillo con seis porciones no lo lee nadie: se leía de la leyenda, y la leyenda truncaba dos fondos de la misma gestora al mismo texto. Las barras caben enteras, se ordenan por peso y enseñan lo que un donut no puede: a qué distancia estás de donde querías estar.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 🔮 **La proyección deja de prometer una cifra exacta.** Antes decía «dentro de 20 años tendrás 702.854,19 €», que significaba «si aciertas el 7 % los 240 meses seguidos». Ahora dibuja un abanico de escenarios, y la volatilidad es un control tuyo y no una constante escondida.
+					 * **La proyección deja de prometer una cifra exacta.** Antes decía «dentro de 20 años tendrás 702.854,19 €», que significaba «si aciertas el 7 % los 240 meses seguidos». Ahora dibuja un abanico de escenarios, y la volatilidad es un control tuyo y no una constante escondida.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * 💰 **El histórico sabe separar tu dinero del que puso el mercado.** Un modo nuevo apila lo aportado y lo ganado, que es la pregunta que ningún gráfico de patrimonio contesta: ¿esto sube, o es que he metido más?
+					 * **El histórico sabe separar tu dinero del que puso el mercado.** Un modo nuevo apila lo aportado y lo ganado, que es la pregunta que ningún gráfico de patrimonio contesta: ¿esto sube, o es que he metido más?
 					 */
 					'3': () => LocalizedString
 					/**
-					 * 🎨 **Un solo sistema de color en todo el tablero, y un tablero más despejado.** Un tono por cosa —el verde ya no significa seis cosas a la vez—, tipografía y cifras unificadas en todos los lienzos, y la pestaña de gráficos con jerarquía: el histórico manda, tres paneles comparten fila y los dos mapas del detalle se abren cuando los pides.
+					 * **Un solo sistema de color en todo el tablero, y un tablero más despejado.** Un tono por cosa —el verde ya no significa seis cosas a la vez—, tipografía y cifras unificadas en todos los lienzos, y la pestaña de gráficos con jerarquía: el histórico manda, tres paneles comparten fila y los dos mapas del detalle se abren cuando los pides.
 					 */
 					'4': () => LocalizedString
 				}
@@ -11431,19 +11431,19 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 📴 **El dashboard arranca sin conexión.** Tus datos ya vivían en tu navegador, pero la app no sabía usarlos sin red: te enseñaba la página de «sin conexión» teniendo la cartera entera en tu propio dispositivo. Ahora entra igual, con la última cotización que tuviera guardada. Hace falta haberla abierto al menos una vez con conexión.
+					 * **El dashboard arranca sin conexión.** Tus datos ya vivían en tu navegador, pero la app no sabía usarlos sin red: te enseñaba la página de «sin conexión» teniendo la cartera entera en tu propio dispositivo. Ahora entra igual, con la última cotización que tuviera guardada. Hace falta haberla abierto al menos una vez con conexión.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 📲 **Instalarla como aplicación vuelve a funcionar.** El service worker no llegaba a registrarse —ni instalación, ni modo sin conexión, ni actualizaciones— y llevaba así desde el principio sin dar un solo error. Y cuando ahora hay versión nueva te avisa y recargas tú: nunca en mitad de una importación de CSV.
+					 * **Instalarla como aplicación vuelve a funcionar.** El service worker no llegaba a registrarse —ni instalación, ni modo sin conexión, ni actualizaciones— y llevaba así desde el principio sin dar un solo error. Y cuando ahora hay versión nueva te avisa y recargas tú: nunca en mitad de una importación de CSV.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * ⚡ **La primera visita descarga 2,5 MB en vez de 15,7.** Se estaban precargando también las tarjetas de vista previa que solo miran Twitter y LinkedIn.
+					 * **La primera visita descarga 2,5 MB en vez de 15,7.** Se estaban precargando también las tarjetas de vista previa que solo miran Twitter y LinkedIn.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * 🗺️ **El mapa de desviación se explica mejor cuando aún no has fijado objetivos:** ya no dice que el color sea «la distancia a tu objetivo» cuando no hay ninguno, y ningún activo aparece señalado como si le faltara algo que nadie esperaba de él.
+					 * **El mapa de desviación se explica mejor cuando aún no has fijado objetivos:** ya no dice que el color sea «la distancia a tu objetivo» cuando no hay ninguno, y ningún activo aparece señalado como si le faltara algo que nadie esperaba de él.
 					 */
 					'3': () => LocalizedString
 				}
@@ -11459,27 +11459,27 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 🧾 **Rebalanceo por traspaso, con coste fiscal cero:** entre fondos de inversión, mover dinero no tributa en España (diferimiento del art. 94 LIRPF). La app ya no te hace corregir una desviación a base de aportaciones durante meses cuando puedes corregirla hoy, exacta y sin pagar un euro. Empareja primero fondo con fondo para aprovechar todo el margen gratuito que tu cartera permita.
+					 * **Rebalanceo por traspaso, con coste fiscal cero:** entre fondos de inversión, mover dinero no tributa en España (diferimiento del art. 94 LIRPF). La app ya no te hace corregir una desviación a base de aportaciones durante meses cuando puedes corregirla hoy, exacta y sin pagar un euro. Empareja primero fondo con fondo para aprovechar todo el margen gratuito que tu cartera permita.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 💸 **Y cuando sí toca pagar, te dice cuánto:** para ETF y acciones, que están fuera del régimen de traspaso, calcula la plusvalía real por FIFO desde tu libro de transacciones y el impuesto por los tramos de la base del ahorro. Después compara las dos vías: lo que te cuesta arreglarlo hoy frente a los meses que tardarías aportando.
+					 * **Y cuando sí toca pagar, te dice cuánto:** para ETF y acciones, que están fuera del régimen de traspaso, calcula la plusvalía real por FIFO desde tu libro de transacciones y el impuesto por los tramos de la base del ahorro. Después compara las dos vías: lo que te cuesta arreglarlo hoy frente a los meses que tardarías aportando.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * ⚠️ **Aviso de la regla antiaplicación:** si vendes en pérdidas y has comprado lo mismo dentro de la ventana (dos meses en ETF y acciones, un año en fondos), esa pérdida no compensa ganancias hasta que vendas definitivamente lo recomprado. No se pierde, se difiere, y la app te dice cuántos días faltan.
+					 * **Aviso de la regla antiaplicación:** si vendes en pérdidas y has comprado lo mismo dentro de la ventana (dos meses en ETF y acciones, un año en fondos), esa pérdida no compensa ganancias hasta que vendas definitivamente lo recomprado. No se pierde, se difiere, y la app te dice cuántos días faltan.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * 🗺️ **Mapa de desviación:** tu cartera en rectángulos, el tamaño según lo que pesa de verdad y el color según lo lejos que está de su objetivo. Coloreado por desviación y no por el cambio del día, a propósito.
+					 * **Mapa de desviación:** tu cartera en rectángulos, el tamaño según lo que pesa de verdad y el color según lo lejos que está de su objetivo. Coloreado por desviación y no por el cambio del día, a propósito.
 					 */
 					'3': () => LocalizedString
 					/**
-					 * 🔍 **"Qué tienes de verdad":** la exposición que hay dentro de tus fondos, por región y por sector, y el aviso cuando dos posiciones apuntan a las mismas empresas —el clásico World más S&P 500—. Calculado a nivel de índice, con los pesos tomados de las fichas oficiales y avisando cuando alguno es una estimación.
+					 * **"Qué tienes de verdad":** la exposición que hay dentro de tus fondos, por región y por sector, y el aviso cuando dos posiciones apuntan a las mismas empresas —el clásico World más S&P 500—. Calculado a nivel de índice, con los pesos tomados de las fichas oficiales y avisando cuando alguno es una estimación.
 					 */
 					'4': () => LocalizedString
 					/**
-					 * 🏷️ **Cada activo tiene ahora tipo de instrumento y índice replicado.** La app los deduce y puedes corregirlos desde Gestionar Cartera; de ahí depende que el cálculo fiscal sea el correcto.
+					 * **Cada activo tiene ahora tipo de instrumento y índice replicado.** La app los deduce y puedes corregirlos desde Gestionar Cartera; de ahí depende que el cálculo fiscal sea el correcto.
 					 */
 					'5': () => LocalizedString
 				}
@@ -11495,23 +11495,23 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 📈 **El gráfico ahora responde tres preguntas distintas:** patrimonio (€), rentabilidad (%) y ganancia sobre lo aportado (€). Vender baja tu patrimonio, como debe ser, pero ya no toca la rentabilidad: antes una venta se pintaba como un desplome de la cartera.
+					 * **El gráfico ahora responde tres preguntas distintas:** patrimonio (€), rentabilidad (%) y ganancia sobre lo aportado (€). Vender baja tu patrimonio, como debe ser, pero ya no toca la rentabilidad: antes una venta se pintaba como un desplome de la cartera.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 🏷️ **Cuando cambias las participaciones a mano, la app te pregunta qué ha pasado:** ¿vendiste, compraste, corregías el dato o fue un traspaso? Con esa respuesta el historial deja de reescribirse solo y cada movimiento de dinero queda separado de lo que realmente movió el mercado.
+					 * **Cuando cambias las participaciones a mano, la app te pregunta qué ha pasado:** ¿vendiste, compraste, corregías el dato o fue un traspaso? Con esa respuesta el historial deja de reescribirse solo y cada movimiento de dinero queda separado de lo que realmente movió el mercado.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 📊 **Nueva tarjeta "el coste de tu timing":** compara lo que rindieron tus activos con lo que rindió tu dinero y te dice en una frase cuánto te ha costado (o cuánto has ganado) el momento en que hiciste las aportaciones.
+					 * **Nueva tarjeta "el coste de tu timing":** compara lo que rindieron tus activos con lo que rindió tu dinero y te dice en una frase cuánto te ha costado (o cuánto has ganado) el momento en que hiciste las aportaciones.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * 💱 **Corregido un error de conversión de divisa:** las posiciones en dólares aparecían un 7 % por debajo de su valor y las de libras un 17 % por encima, con el beneficio desviado hasta un 32 %. Los activos en euros nunca se vieron afectados. Esto también hace que el reparto de las aportaciones sea correcto en carteras multi-divisa.
+					 * **Corregido un error de conversión de divisa:** las posiciones en dólares aparecían un 7 % por debajo de su valor y las de libras un 17 % por encima, con el beneficio desviado hasta un 32 %. Los activos en euros nunca se vieron afectados. Esto también hace que el reparto de las aportaciones sea correcto en carteras multi-divisa.
 					 */
 					'3': () => LocalizedString
 					/**
-					 * 🔍 **Los tramos reconstruidos se marcan en discontinuo:** el gráfico distingue lo que la app ha medido de lo que ha estimado a partir del precio del activo, en lugar de presentarlo todo como si fuera lo mismo.
+					 * **Los tramos reconstruidos se marcan en discontinuo:** el gráfico distingue lo que la app ha medido de lo que ha estimado a partir del precio del activo, en lugar de presentarlo todo como si fuera lo mismo.
 					 */
 					'4': () => LocalizedString
 				}
@@ -11527,23 +11527,23 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 🧰 **Dos herramientas públicas nuevas:** el Simulador de Crisis (¿qué pasaría con tu cartera en un crash como 2000, 2008 o 2020 y cuánto tardarías en recuperarte?) y la Calculadora de Precio Medio de compra con ventas, dividendos y comisiones.
+					 * **Dos herramientas públicas nuevas:** el Simulador de Crisis (¿qué pasaría con tu cartera en un crash como 2000, 2008 o 2020 y cuánto tardarías en recuperarte?) y la Calculadora de Precio Medio de compra con ventas, dividendos y comisiones.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * ⚖️ **Dos comparativas nuevas:** CoreBalance vs JustETF y CoreBalance vs Ghostfolio, con tablas honestas por dimensiones.
+					 * **Dos comparativas nuevas:** CoreBalance vs JustETF y CoreBalance vs Ghostfolio, con tablas honestas por dimensiones.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 📥 **Cuatro guías de importación CSV:** paso a paso para DEGIRO, MyInvestor, Trading 212 e Interactive Brokers, verificadas contra el importador real de la app.
+					 * **Cuatro guías de importación CSV:** paso a paso para DEGIRO, MyInvestor, Trading 212 e Interactive Brokers, verificadas contra el importador real de la app.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * 🧭 **Nuevo posicionamiento "Gestiona y rebalancea":** la landing ahora cuenta todo lo que hace la app — libro de transacciones con precio medio, cuentas remuneradas con interés diario y multi-divisa — con nuevas tarjetas, filas comparativas y preguntas frecuentes.
+					 * **Nuevo posicionamiento "Gestiona y rebalancea":** la landing ahora cuenta todo lo que hace la app — libro de transacciones con precio medio, cuentas remuneradas con interés diario y multi-divisa — con nuevas tarjetas, filas comparativas y preguntas frecuentes.
 					 */
 					'3': () => LocalizedString
 					/**
-					 * 🛠️ **Mejoras en las herramientas existentes:** la pregunta de tiempo del Checklist ahora cuenta en el veredicto (regla de calendario anual) y la Calculadora TER permite editar el TER del fondo activo y añade preguntas frecuentes.
+					 * **Mejoras en las herramientas existentes:** la pregunta de tiempo del Checklist ahora cuenta en el veredicto (regla de calendario anual) y la Calculadora TER permite editar el TER del fondo activo y añade preguntas frecuentes.
 					 */
 					'4': () => LocalizedString
 				}
@@ -11559,19 +11559,19 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * ✍️ **Paridad Blog ES/EN Completa:** Traducidos los 5 artículos que faltaban para lograr cobertura total de 19/19 posts en ambos idiomas (rebalanceo sin impuestos, traspasos fiscales, IWDA vs VWCE, MyInvestor y DEGIRO).
+					 * **Paridad Blog ES/EN Completa:** Traducidos los 5 artículos que faltaban para lograr cobertura total de 19/19 posts en ambos idiomas (rebalanceo sin impuestos, traspasos fiscales, IWDA vs VWCE, MyInvestor y DEGIRO).
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 🗺️ **Sitemap con Hreflang:** Sitemap refactorizado con etiquetas `hreflang` ES/EN/x-default por par de posts, `lastmod` real usando la fecha de actualización de cada artículo y `changefreq` corregidos (monthly para posts, weekly para listados).
+					 * **Sitemap con Hreflang:** Sitemap refactorizado con etiquetas `hreflang` ES/EN/x-default por par de posts, `lastmod` real usando la fecha de actualización de cada artículo y `changefreq` corregidos (monthly para posts, weekly para listados).
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 🔍 **Breadcrumb en Herramientas:** Navegación de migas (Inicio › Blog › Herramienta) con schema JSON-LD `BreadcrumbList` añadida en la Calculadora TER y el Checklist de Rebalanceo para enriquecer los resultados de búsqueda.
+					 * **Breadcrumb en Herramientas:** Navegación de migas (Inicio › Blog › Herramienta) con schema JSON-LD `BreadcrumbList` añadida en la Calculadora TER y el Checklist de Rebalanceo para enriquecer los resultados de búsqueda.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * 📡 **SEO para IA (llms.txt y robots.txt):** Actualización completa de `llms.txt` con los 24 slugs de blog, herramientas y comparativas, y limpieza de `robots.txt` con referencia cruzada.
+					 * **SEO para IA (llms.txt y robots.txt):** Actualización completa de `llms.txt` con los 24 slugs de blog, herramientas y comparativas, y limpieza de `robots.txt` con referencia cruzada.
 					 */
 					'3': () => LocalizedString
 				}
@@ -11587,23 +11587,23 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * ✍️ **Blog de Inversión:** Acceso directo y elegante al blog desde la cabecera de la landing page con etiquetas SEO optimizadas.
+					 * **Blog de Inversión:** Acceso directo y elegante al blog desde la cabecera de la landing page con etiquetas SEO optimizadas.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 🌐 **i18n Dinámico:** Unificación de rutas del blog eliminando los prefijos `/en`. Ahora el contenido cambia instantáneamente según el idioma seleccionado sin recargar rutas duplicadas.
+					 * **i18n Dinámico:** Unificación de rutas del blog eliminando los prefijos `/en`. Ahora el contenido cambia instantáneamente según el idioma seleccionado sin recargar rutas duplicadas.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 🔄 **Estabilidad del Idioma:** Corregido el error de carga al cambiar de idioma dentro de un artículo, garantizando una transición fluida y persistente.
+					 * **Estabilidad del Idioma:** Corregido el error de carga al cambiar de idioma dentro de un artículo, garantizando una transición fluida y persistente.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * 🗺️ **Sitemap Dinámico:** Generación automática de `sitemap.xml` optimizada para motores de búsqueda con todas las rutas del blog bajo una estructura única.
+					 * **Sitemap Dinámico:** Generación automática de `sitemap.xml` optimizada para motores de búsqueda con todas las rutas del blog bajo una estructura única.
 					 */
 					'3': () => LocalizedString
 					/**
-					 * 🛠️ **Build Optimizado:** Silenciados avisos de depreciación de Svelte 5 en el procesado de Markdown para un log de desarrollo más limpio.
+					 * **Build Optimizado:** Silenciados avisos de depreciación de Svelte 5 en el procesado de Markdown para un log de desarrollo más limpio.
 					 */
 					'4': () => LocalizedString
 				}
@@ -11619,27 +11619,27 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 📜 **Libro de Transacciones (Ledger):** Nuevo componente `LedgerModal` para registrar compras, ventas, dividendos y traspasos por activo de forma detallada.
+					 * **Libro de Transacciones (Ledger):** Nuevo componente `LedgerModal` para registrar compras, ventas, dividendos y traspasos por activo de forma detallada.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 🧠 **Motor de Rebalanceo:** Lógica mejorada de asignación de activos y tienda de estado reactivo para un cálculo de aportaciones preciso.
+					 * **Motor de Rebalanceo:** Lógica mejorada de asignación de activos y tienda de estado reactivo para un cálculo de aportaciones preciso.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * ⚙️ **Importación CSV Flexible:** Nuevas utilidades de análisis sintáctico para importar carteras de múltiples brókers y mapear columnas de forma personalizada.
+					 * **Importación CSV Flexible:** Nuevas utilidades de análisis sintáctico para importar carteras de múltiples brókers y mapear columnas de forma personalizada.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * 🔒 **Seguridad y Backend:** Integración de Firebase Storage, limitación de tasa con Upstash Redis para APIs críticas y envío de correos de soporte vía Resend.
+					 * **Seguridad y Backend:** Integración de Firebase Storage, limitación de tasa con Upstash Redis para APIs críticas y envío de correos de soporte vía Resend.
 					 */
 					'3': () => LocalizedString
 					/**
-					 * 🎨 **Navegación e Interfaz:** Implementación de redirección de sesiones y diseño del dashboard integrado de forma limpia con la landing page.
+					 * **Navegación e Interfaz:** Implementación de redirección de sesiones y diseño del dashboard integrado de forma limpia con la landing page.
 					 */
 					'4': () => LocalizedString
 					/**
-					 * ⚙️ **Ajustes PWA:** Configuración optimizada de Service Worker para solventar advertencias y mejorar el funcionamiento offline.
+					 * **Ajustes PWA:** Configuración optimizada de Service Worker para solventar advertencias y mejorar el funcionamiento offline.
 					 */
 					'5': () => LocalizedString
 				}
@@ -11655,23 +11655,23 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 🌐 **Internacionalización (i18n):** Implementación de soporte multi-idioma nativo (Español/Inglés) en toda la plataforma utilizando `typesafe-i18n`.
+					 * **Internacionalización (i18n):** Implementación de soporte multi-idioma nativo (Español/Inglés) en toda la plataforma utilizando `typesafe-i18n`.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 🌍 **Selector de Idioma:** Nuevo componente en la cabecera para alternar instantáneamente entre idiomas con persistencia de preferencia.
+					 * **Selector de Idioma:** Nuevo componente en la cabecera para alternar instantáneamente entre idiomas con persistencia de preferencia.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 📄 **Rutas Legales Traducidas:** Localización completa de los términos de servicio, política de privacidad y cookies.
+					 * **Rutas Legales Traducidas:** Localización completa de los términos de servicio, política de privacidad y cookies.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * 🏠 **Landing Page Global:** La página de bienvenida ahora detecta automáticamente el idioma del navegador y ofrece contenido traducido.
+					 * **Landing Page Global:** La página de bienvenida ahora detecta automáticamente el idioma del navegador y ofrece contenido traducido.
 					 */
 					'3': () => LocalizedString
 					/**
-					 * 🛠️ **Infraestructura Tipada:** Migración a un sistema de traducción con seguridad de tipos para evitar errores de claves inexistentes o parámetros faltantes.
+					 * **Infraestructura Tipada:** Migración a un sistema de traducción con seguridad de tipos para evitar errores de claves inexistentes o parámetros faltantes.
 					 */
 					'4': () => LocalizedString
 				}
@@ -11687,23 +11687,23 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 🏦 **Lógica de Cuentas Remuneradas:** Los activos con interés manual ahora integran sus ganancias diarias en el capital total y cambio global, eliminando distorsiones en el beneficio histórico.
+					 * **Lógica de Cuentas Remuneradas:** Los activos con interés manual ahora integran sus ganancias diarias en el capital total y cambio global, eliminando distorsiones en el beneficio histórico.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 📅 **Nuevo Date Picker Personalizado:** Reemplazo del selector nativo por uno de tres niveles (Día/Mes/Año) optimizado para móviles y navegación persistente.
+					 * **Nuevo Date Picker Personalizado:** Reemplazo del selector nativo por uno de tres niveles (Día/Mes/Año) optimizado para móviles y navegación persistente.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * ✨ **Refinamiento de UI:** Mejorada la visibilidad del selector de moneda en modo oscuro y ocultación inteligente del TER en activos donde no aplica.
+					 * **Refinamiento de UI:** Mejorada la visibilidad del selector de moneda en modo oscuro y ocultación inteligente del TER en activos donde no aplica.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * 🔒 **Privacidad Legal:** Actualización de las páginas de Términos y Privacidad para usar el canal oficial de soporte en lugar de emails en texto plano.
+					 * **Privacidad Legal:** Actualización de las páginas de Términos y Privacidad para usar el canal oficial de soporte en lugar de emails en texto plano.
 					 */
 					'3': () => LocalizedString
 					/**
-					 * 🛠️ **Correcciones Técnicas:** Resuelto el warning de PWA en build, eliminados errores de TypeScript en el motor de rebalanceo y corregidos avisos de accesibilidad (A11y).
+					 * **Correcciones Técnicas:** Resuelto el warning de PWA en build, eliminados errores de TypeScript en el motor de rebalanceo y corregidos avisos de accesibilidad (A11y).
 					 */
 					'4': () => LocalizedString
 				}
@@ -11719,31 +11719,31 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 🌐 **Nueva Landing Page:** Presentación profesional de CoreBalance con secciones de características, funcionamiento y comparativa.
+					 * **Nueva Landing Page:** Presentación profesional de CoreBalance con secciones de características, funcionamiento y comparativa.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 📱 **Diseño Responsive Premium:** Experiencia optimizada para móviles con navegación fluida y efectos visuales de alta fidelidad.
+					 * **Diseño Responsive Premium:** Experiencia optimizada para móviles con navegación fluida y efectos visuales de alta fidelidad.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 🎨 **Identidad Visual:** Implementación de un sistema de diseño coherente basado en azul corporativo y glassmorphism.
+					 * **Identidad Visual:** Implementación de un sistema de diseño coherente basado en azul corporativo y glassmorphism.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * 🏠 **Puerta de Enlace (Gatekeeper):** Sistema inteligente que muestra la landing a nuevos usuarios y el dashboard a los recurrentes.
+					 * **Puerta de Enlace (Gatekeeper):** Sistema inteligente que muestra la landing a nuevos usuarios y el dashboard a los recurrentes.
 					 */
 					'3': () => LocalizedString
 					/**
-					 * 📧 **Nuevos Canales:** Añadido enlace directo de contacto y reporte de errores vía email en el pie de página.
+					 * **Nuevos Canales:** Añadido enlace directo de contacto y reporte de errores vía email en el pie de página.
 					 */
 					'4': () => LocalizedString
 					/**
-					 * 📚 **Sección Educativa y FAQ:** Nueva sección sobre los fundamentos del rebalanceo con marcado Schema (JSON-LD) para mejorar el SEO y resolver dudas comunes.
+					 * **Sección Educativa y FAQ:** Nueva sección sobre los fundamentos del rebalanceo con marcado Schema (JSON-LD) para mejorar el SEO y resolver dudas comunes.
 					 */
 					'5': () => LocalizedString
 					/**
-					 * ✨ **Modo Demo Interactivo:** Botón "Probar Demo" para explorar la potencia del dashboard con una cartera pre-configurada (80/10/10 + acciones) sin necesidad de registro.
+					 * **Modo Demo Interactivo:** Botón "Probar Demo" para explorar la potencia del dashboard con una cartera pre-configurada (80/10/10 + acciones) sin necesidad de registro.
 					 */
 					'6': () => LocalizedString
 				}
@@ -11759,27 +11759,27 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 🏦 **Cuentas Remuneradas:** Ahora puedes añadir activos "Cash" (efectivo) en la Cartera Conservadora con interés TIN configurable para simular cuentas de ahorro.
+					 * **Cuentas Remuneradas:** Ahora puedes añadir activos "Cash" (efectivo) en la Cartera Conservadora con interés TIN configurable para simular cuentas de ahorro.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 📄 **Rediseño de Importación CSV:** Nuevo sistema de importación universal con mapeo manual obligatorio, eliminando la detección automática para garantizar fiabilidad total.
+					 * **Rediseño de Importación CSV:** Nuevo sistema de importación universal con mapeo manual obligatorio, eliminando la detección automática para garantizar fiabilidad total.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 🛠️ **Resolución Manual de Tickers:** En caso de que Yahoo Finance no encuentre un activo, puedes editar manualmente el ticker en la previsualización.
+					 * **Resolución Manual de Tickers:** En caso de que Yahoo Finance no encuentre un activo, puedes editar manualmente el ticker en la previsualización.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * ⚡ **Resiliencia API:** Actualización de `yahoo-finance2` a v3.14.1 y supresión de logs de validación para evitar errores por cambios en el esquema de Yahoo.
+					 * **Resiliencia API:** Actualización de `yahoo-finance2` a v3.14.1 y supresión de logs de validación para evitar errores por cambios en el esquema de Yahoo.
 					 */
 					'3': () => LocalizedString
 					/**
-					 * ✍️ **Personalización de Activos:** Ahora es posible editar el nombre de cualquier activo para identificar mejor tus cuentas o brókers.
+					 * **Personalización de Activos:** Ahora es posible editar el nombre de cualquier activo para identificar mejor tus cuentas o brókers.
 					 */
 					'4': () => LocalizedString
 					/**
-					 * 📉 **Heurística de Decimales:** Mejora en el parseo de números del CSV detectando automáticamente separadores (punto vs coma) de forma inteligente.
+					 * **Heurística de Decimales:** Mejora en el parseo de números del CSV detectando automáticamente separadores (punto vs coma) de forma inteligente.
 					 */
 					'5': () => LocalizedString
 				}
@@ -11795,43 +11795,43 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 📜 **Sistema de Ledger (Libro de Operaciones):** Nuevo motor profesional para registrar compras, ventas, dividendos y traspasos con cálculo automático de precio medio y participaciones.
+					 * **Sistema de Ledger (Libro de Operaciones):** Nuevo motor profesional para registrar compras, ventas, dividendos y traspasos con cálculo automático de precio medio y participaciones.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 🔢 **Precisión Decimal y Redondeo Robusto:** Soporte completo para pesos objetivos con decimales (ej. 7.5%) en sliders y entradas numéricas con compensación proporcional y redondeo robusto.
+					 * **Precisión Decimal y Redondeo Robusto:** Soporte completo para pesos objetivos con decimales (ej. 7.5%) en sliders y entradas numéricas con compensación proporcional y redondeo robusto.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 📈 **Visualizador Comparativo de Pesos:** Nuevo panel "Convergencia de Pesos" con barras comparativas antes/después y desviaciones dinámicas en el módulo de rebalanceo.
+					 * **Visualizador Comparativo de Pesos:** Nuevo panel "Convergencia de Pesos" con barras comparativas antes/después y desviaciones dinámicas en el módulo de rebalanceo.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * 📊 **Proyecciones con Base Personalizada:** Selector dinámico de simulación con pildoras interactivas para alternar entre "Cartera Real" y "Capital Personalizado".
+					 * **Proyecciones con Base Personalizada:** Selector dinámico de simulación con pildoras interactivas para alternar entre "Cartera Real" y "Capital Personalizado".
 					 */
 					'3': () => LocalizedString
 					/**
-					 * 📉 **Crisis Simulator Educativo e Histórico:** Reemplazo de presets genéricos por 3 grandes crisis históricas reales (DotCom, Lehman, COVID) con tarjetas educativas de impacto DCA.
+					 * **Crisis Simulator Educativo e Histórico:** Reemplazo de presets genéricos por 3 grandes crisis históricas reales (DotCom, Lehman, COVID) con tarjetas educativas de impacto DCA.
 					 */
 					'4': () => LocalizedString
 					/**
-					 * 🔒 **Candados y Avisos de Bloqueo:** Corrección de warnings ante bloqueos absolutos de compensación utilizando toasts nativos de tipo error.
+					 * **Candados y Avisos de Bloqueo:** Corrección de warnings ante bloqueos absolutos de compensación utilizando toasts nativos de tipo error.
 					 */
 					'5': () => LocalizedString
 					/**
-					 * 🎓 **Tutorial Renovado y Persistente:** Mejoras en los pasos del tour de bienvenida y nuevo botón en el pie de página para repetirlo en cualquier momento.
+					 * **Tutorial Renovado y Persistente:** Mejoras en los pasos del tour de bienvenida y nuevo botón en el pie de página para repetirlo en cualquier momento.
 					 */
 					'6': () => LocalizedString
 					/**
-					 * 🚫 **Bloqueo de Scroll en Modales:** Implementado sistema de scroll-lock para que al abrir un modal el fondo de la web quede estático.
+					 * **Bloqueo de Scroll en Modales:** Implementado sistema de scroll-lock para que al abrir un modal el fondo de la web quede estático.
 					 */
 					'7': () => LocalizedString
 					/**
-					 * 📊 **Gráfica de Historia Simplificada:** Por defecto ahora solo se muestra la línea de "Total", manteniendo la personalización del usuario entre sesiones.
+					 * **Gráfica de Historia Simplificada:** Por defecto ahora solo se muestra la línea de "Total", manteniendo la personalización del usuario entre sesiones.
 					 */
 					'8': () => LocalizedString
 					/**
-					 * 🐛 **Corrección de Sliders Dinámicos y A11y:** Resuelto el bug del simulador de crisis donde el capital inicial aumentaba al infinito al deslizar, y eliminadas advertencias del compilador.
+					 * **Corrección de Sliders Dinámicos y A11y:** Resuelto el bug del simulador de crisis donde el capital inicial aumentaba al infinito al deslizar, y eliminadas advertencias del compilador.
 					 */
 					'9': () => LocalizedString
 				}
@@ -11847,15 +11847,15 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 💾 **Exportación local segura en formato JSON:** Descarga de la configuración completa de tu cartera en un archivo `.json` de forma offline y sin necesidad de registrarse.
+					 * **Exportación local segura en formato JSON:** Descarga de la configuración completa de tu cartera en un archivo `.json` de forma offline y sin necesidad de registrarse.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 🕶️ **Privacidad Visual Total (Modo Pantalla Segura):** Ocultación instantánea bajo asteriscos (`****`) de los ejes del gráfico histórico y valores detallados de tooltips.
+					 * **Privacidad Visual Total (Modo Pantalla Segura):** Ocultación instantánea bajo asteriscos (`****`) de los ejes del gráfico histórico y valores detallados de tooltips.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * ⚙️ **Configuración Unificada:** Reestructuración de ajustes de cartera y app con selector de divisa base (EUR/USD/GBP) en caliente y menú superior de alta fidelidad.
+					 * **Configuración Unificada:** Reestructuración de ajustes de cartera y app con selector de divisa base (EUR/USD/GBP) en caliente y menú superior de alta fidelidad.
 					 */
 					'2': () => LocalizedString
 				}
@@ -11871,15 +11871,15 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 🧠 **Sliders Autocompensados 100%:** Algoritmo dinámico que autoajusta el resto de pesos proporcionalmente en tiempo real para clavar el 100% de la cartera principal.
+					 * **Sliders Autocompensados 100%:** Algoritmo dinámico que autoajusta el resto de pesos proporcionalmente en tiempo real para clavar el 100% de la cartera principal.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 🔒 **Candados de Peso Objetivo (`Lock`):** Posibilidad de fijar el peso objetivo de activos específicos para que se mantengan inalterados mientras reajustas libremente el resto de la cartera.
+					 * **Candados de Peso Objetivo (`Lock`):** Posibilidad de fijar el peso objetivo de activos específicos para que se mantengan inalterados mientras reajustas libremente el resto de la cartera.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * ♻️ **Compensación de Activos Trasladados/Borrados:** Al eliminar o mover un activo a otra cartera, el peso restante se auto-reparte inteligentemente entre los activos libres del Core.
+					 * **Compensación de Activos Trasladados/Borrados:** Al eliminar o mover un activo a otra cartera, el peso restante se auto-reparte inteligentemente entre los activos libres del Core.
 					 */
 					'2': () => LocalizedString
 				}
@@ -11895,19 +11895,19 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * ☁️ **Sincronización en la Nube:** Copias de seguridad automáticas y sincronización segura multi-dispositivo (silenciosa y ágil para nuevos usuarios).
+					 * **Sincronización en la Nube:** Copias de seguridad automáticas y sincronización segura multi-dispositivo (silenciosa y ágil para nuevos usuarios).
 					 */
 					'0': () => LocalizedString
 					/**
-					 * 🔍 **Buscador de Activos con Yahoo Finance:** Resolución y búsqueda instantánea de ISINs, tickers y nombres de activos reales en caliente.
+					 * **Buscador de Activos con Yahoo Finance:** Resolución y búsqueda instantánea de ISINs, tickers y nombres de activos reales en caliente.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 📉 **Simulador de Crisis Históricos:** Integración visual interactiva para ver cómo afectaron drawdowns célebres (DotCom, 2008 Lehman, COVID) a tu cartera actual.
+					 * **Simulador de Crisis Históricos:** Integración visual interactiva para ver cómo afectaron drawdowns célebres (DotCom, 2008 Lehman, COVID) a tu cartera actual.
 					 */
 					'2': () => LocalizedString
 					/**
-					 * 🚀 **Onboarding Tour Guiado:** Tutorial interactivo paso a paso para guiar a los nuevos usuarios en la configuración inicial y rebalanceo.
+					 * **Onboarding Tour Guiado:** Tutorial interactivo paso a paso para guiar a los nuevos usuarios en la configuración inicial y rebalanceo.
 					 */
 					'3': () => LocalizedString
 				}
@@ -11923,15 +11923,15 @@ export type TranslationFunctions = {
 				badge: () => LocalizedString
 				changes: {
 					/**
-					 * 📦 **Arquitectura Local-First:** Almacenamiento rápido en almacenamiento local (LocalDB) del navegador respetando al 100% la privacidad por defecto.
+					 * **Arquitectura Local-First:** Almacenamiento rápido en almacenamiento local (LocalDB) del navegador respetando al 100% la privacidad por defecto.
 					 */
 					'0': () => LocalizedString
 					/**
-					 * ⚖️ **Motor de Rebalanceo:** Cálculo exacto de aportaciones óptimas y compras necesarias para restaurar la cartera a tus pesos ideales.
+					 * **Motor de Rebalanceo:** Cálculo exacto de aportaciones óptimas y compras necesarias para restaurar la cartera a tus pesos ideales.
 					 */
 					'1': () => LocalizedString
 					/**
-					 * 📊 **Gráficos en Tiempo Real:** Visualización interactiva mediante Chart.js de la evolución histórica y el reparto actual de activos.
+					 * **Gráficos en Tiempo Real:** Visualización interactiva mediante Chart.js de la evolución histórica y el reparto actual de activos.
 					 */
 					'2': () => LocalizedString
 				}

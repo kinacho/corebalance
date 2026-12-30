@@ -662,8 +662,8 @@ const en: Translation = {
     guide_col_shares_desc: ' Number of shares or holdings.',
     guide_col_cost: 'Price/Cost (Optional):',
     guide_col_cost_desc: ' To calculate your performance.',
-    guide_note: '💡 After uploading, you will match each data column yourself.',
-    privacy_note: '🔒 Your file is processed 100% in your browser. It is not uploaded to any server.',
+    guide_note: 'After uploading, you will match each data column yourself.',
+    privacy_note: 'Your file is processed 100% in your browser. It is not uploaded to any server.',
     resolving_count: 'Identifying {count} assets...',
     resolving_hint: 'Searching Yahoo Finance tickers',
     assets_identified: 'Identified Assets',
@@ -714,12 +714,12 @@ const en: Translation = {
     dir_transfer_badge: 'Transfer',
     dir_result_title: 'How each fund ends up',
     dir_result_line: '{shares} units · average cost {avgCost}',
-    dir_compare_hint: '👉 Compare these figures against your bank before continuing. If they do not match, an outflow is still unmarked.',
+    dir_compare_hint: 'Compare these figures against your bank before continuing. If they do not match, an outflow is still unmarked.',
     // ColumnMapper
     mapper_hint: 'Assign each field to a column of your file so we can import the data correctly.',
     mapper_coverage: 'Estimated mapping coverage: {score}%.',
-    mapper_warning: '⚠️ Some columns might not match completely. Please review them.',
-    mapper_success: '✓ Everything seems correct.',
+    mapper_warning: 'Some columns might not match completely. Please review them.',
+    mapper_success: 'Everything seems correct.',
     col_not_available: 'Not available',
     col_select: 'Select column...',
     col_auto_generate: 'Auto-generate',
@@ -868,7 +868,7 @@ const en: Translation = {
     legal_disclaimer: '<strong>Legal Disclaimer:</strong> CoreBalance is a purely informative and educational tool. It does not constitute financial, investment, or tax advice. The data displayed may be subject to delays or inaccuracies. The developer is not responsible for any financial losses resulting from the use of this application. Always invest at your own risk.',
     footer_tagline: 'Your control center for smart and balanced asset management.',
     changelog_trigger: 'v1.26.0',
-    tutorial_trigger: '🎓 Tutorial',
+    tutorial_trigger: 'Tutorial',
     footer_made_with: 'Made with ❤️ for the investing community',
     reclassify_stocks: 'Individual Stocks',
     reclassify_satellite: 'Conservative Portfolio',
@@ -1192,8 +1192,8 @@ const en: Translation = {
   },
   // Onboarding Tour
   tour: {
-    btn_next: 'Next ➔',
-    btn_prev: '⬅ Prev',
+    btn_next: 'Next',
+    btn_prev: 'Prev',
     btn_done: 'Done',
     btn_done_startup: 'Let\'s go',
     steps: {
@@ -1271,433 +1271,433 @@ const en: Translation = {
         date: 'December 30, 2026',
         badge: 'Your real net worth, month by month',
         changes: [
-          '📈 **The chart shows the net worth you had each month.** Funds you had already sold or transferred were missing, and MyInvestor imports left the first months empty. If that happened to you, upload your file again.',
-          '🏁 **Compare yourself with an index.** Pick MSCI World, FTSE All-World or S&P 500 and see what you would have with your same contributions on the same days.',
-          '🗓️ **Up to five years of history** instead of a year and a half, with every price on its own day and at that day’s exchange rate.',
-          '📥 **Importing again no longer doubles your portfolio.** Only new operations are added, and before saving you see what you have and what you will end up with.',
-          '🔍 **We tell you when something does not add up**: a fund whose price does not match your trades, or an asset with no average cost, which used to show its whole value as profit.',
-          '🧾 **“Contributed” is the money you put in minus the money you took out.** Selling at a profit used to inflate it.',
-          '🧷 **The header no longer jitters.** If you left the page scrolled just slightly, it shrank and grew non-stop.',
-          '🧯 **You can now type the contribution in the Crisis Simulator.** Small amounts showed “-1 months” and “Never” for portfolios that did recover.',
-          '📱 **On mobile, the tool you tap no longer leaves the screen** when the one above it closes.'
+          '**The chart shows the net worth you had each month.** Funds you had already sold or transferred were missing, and MyInvestor imports left the first months empty. If that happened to you, upload your file again.',
+          '**Compare yourself with an index.** Pick MSCI World, FTSE All-World or S&P 500 and see what you would have with your same contributions on the same days.',
+          '**Up to five years of history** instead of a year and a half, with every price on its own day and at that day’s exchange rate.',
+          '**Importing again no longer doubles your portfolio.** Only new operations are added, and before saving you see what you have and what you will end up with.',
+          '**We tell you when something does not add up**: a fund whose price does not match your trades, or an asset with no average cost, which used to show its whole value as profit.',
+          '**“Contributed” is the money you put in minus the money you took out.** Selling at a profit used to inflate it.',
+          '**The header no longer jitters.** If you left the page scrolled just slightly, it shrank and grew non-stop.',
+          '**You can now type the contribution in the Crisis Simulator.** Small amounts showed “-1 months” and “Never” for portfolios that did recover.',
+          '**On mobile, the tool you tap no longer leaves the screen** when the one above it closes.'
         ]
       },
       v1_24_2: {
         date: 'December 29, 2026',
         badge: 'Saying what we do not know',
         changes: [
-          '🧾 **The tax panel no longer says "€0" when it cannot tell what you would pay.** If you sell something without a transaction ledger, the purchase price is missing: it now says so, instead of claiming the plan is free.',
-          '📖 **Turning on the ledger no longer sets the asset to zero.** What you held comes in as an opening balance, and you can then correct the date and price.',
-          '📥 **Importing from Interactive Brokers no longer drops trades.** If the search found the asset under another ticker, it came in without its ledger.',
-          '💬 **And you are told which assets come in without a ledger and why**: trades in another currency or an incomplete history.',
-          '🗓️ **Spanish tax brackets say since when they apply** and when they were checked, so they do not look out of date when the year changes.',
-          '⚖️ **Indexa Capital comparison brought up to date**: its December 2026 fees and its real minimum, €1,000.'
+          '**The tax panel no longer says "€0" when it cannot tell what you would pay.** If you sell something without a transaction ledger, the purchase price is missing: it now says so, instead of claiming the plan is free.',
+          '**Turning on the ledger no longer sets the asset to zero.** What you held comes in as an opening balance, and you can then correct the date and price.',
+          '**Importing from Interactive Brokers no longer drops trades.** If the search found the asset under another ticker, it came in without its ledger.',
+          '**And you are told which assets come in without a ledger and why**: trades in another currency or an incomplete history.',
+          '**Spanish tax brackets say since when they apply** and when they were checked, so they do not look out of date when the year changes.',
+          '**Indexa Capital comparison brought up to date**: its December 2026 fees and its real minimum, €1,000.'
         ]
       },
       v1_24_1: {
         date: 'December 29, 2026',
         badge: 'A thorough check of the numbers',
         changes: [
-          '💱 **A currency with no known rate no longer counts as euros.** One hundred Swedish kronor added one hundred euros. The rate is now requested, and if it does not arrive the position shows as unpriced instead of wrongly priced. The ledger does not make one up either: it asks you for it.',
-          '🇺🇸 **With the app in dollars or pounds, the invested amount and the tax panel now add up.** Ledger entries are kept in euros and were mixed in without converting. The tax panel always shows euros, which is what you file in.',
-          '📅 **The wash-sale rule counts calendar months.** It used an average month and could tell you it was safe to buy back a day or two too early.',
-          '📥 **Interactive Brokers: "1,200" means twelve hundred shares.** It was read as 1.2. And currency exchanges in the statement no longer come in as if they were an asset.',
-          '🏦 **A manually created account no longer shows its whole balance as profit.** Existing ones fix themselves.',
-          '📈 **US stocks added from the search box count in the tax panel again**, and the dividend of those paying under 1% is no longer multiplied by one hundred.',
-          '✍️ **The ledger warns you if you sell more than it holds**, and editing a transfer no longer shows a blank type.',
-          '☀️ **Every chart line is visible in the light theme.** Contributions, the projection median and the simulator without contributions were drawn white on white.',
-          '📱 **On phones, the column step of the CSV import now fits.** Half of the fields were off-screen, and so were the ledger total value and the target weight.',
+          '**A currency with no known rate no longer counts as euros.** One hundred Swedish kronor added one hundred euros. The rate is now requested, and if it does not arrive the position shows as unpriced instead of wrongly priced. The ledger does not make one up either: it asks you for it.',
+          '**With the app in dollars or pounds, the invested amount and the tax panel now add up.** Ledger entries are kept in euros and were mixed in without converting. The tax panel always shows euros, which is what you file in.',
+          '**The wash-sale rule counts calendar months.** It used an average month and could tell you it was safe to buy back a day or two too early.',
+          '**Interactive Brokers: "1,200" means twelve hundred shares.** It was read as 1.2. And currency exchanges in the statement no longer come in as if they were an asset.',
+          '**A manually created account no longer shows its whole balance as profit.** Existing ones fix themselves.',
+          '**US stocks added from the search box count in the tax panel again**, and the dividend of those paying under 1% is no longer multiplied by one hundred.',
+          '**The ledger warns you if you sell more than it holds**, and editing a transfer no longer shows a blank type.',
+          '**Every chart line is visible in the light theme.** Contributions, the projection median and the simulator without contributions were drawn white on white.',
+          '**On phones, the column step of the CSV import now fits.** Half of the fields were off-screen, and so were the ledger total value and the target weight.',
         ]
       },
       v1_24_0: {
         date: 'December 29, 2026',
         badge: 'Syncing no longer loses your portfolio',
         changes: [
-          '🛟 **When two versions of your portfolio disagree, the one that is not kept is set aside.** Before, if your phone and computer clashed, one of the two vanished with just a notice. The last three now stay under "Sync", ready to download.',
-          '👤 **Signing in on a computer where you had been trying things out no longer replaces your account\'s portfolio.** Whichever was touched last used to win, and that was nearly always the trial one.',
-          '📒 **Ledger entries are merged instead of replaced.** A purchase entered on your phone could be deleted as soon as the computer saved something else.',
-          '💾 **Exporting and importing your backup works without signing in**, and both buttons produce the same file. Old backups can be restored too, including the ones from the menu, which the app used to reject.',
-          '🚪 **Signing out no longer leaves your portfolio in the browser**, and if something has not been uploaded yet, it asks first.',
-          '🔒 **When moving a portfolio by QR, its contents could end up in the visit statistics.** They are now removed from the address before anything is measured.',
+          '**When two versions of your portfolio disagree, the one that is not kept is set aside.** Before, if your phone and computer clashed, one of the two vanished with just a notice. The last three now stay under "Sync", ready to download.',
+          '**Signing in on a computer where you had been trying things out no longer replaces your account\'s portfolio.** Whichever was touched last used to win, and that was nearly always the trial one.',
+          '**Ledger entries are merged instead of replaced.** A purchase entered on your phone could be deleted as soon as the computer saved something else.',
+          '**Exporting and importing your backup works without signing in**, and both buttons produce the same file. Old backups can be restored too, including the ones from the menu, which the app used to reject.',
+          '**Signing out no longer leaves your portfolio in the browser**, and if something has not been uploaded yet, it asks first.',
+          '**When moving a portfolio by QR, its contents could end up in the visit statistics.** They are now removed from the address before anything is measured.',
         ]
       },
       v1_23_2: {
         date: 'August 28, 2026',
         badge: 'Two devices at once stop overwriting each other',
         changes: [
-          '🛡️ **Fixed a data loss when signed in on two devices.** If you had the app open on your computer and your phone with the same account, the tab that had been open for a while **never re-read the cloud**: it showed hours-old data and, as soon as it saved anything, uploaded that stale state over the good one. The change you had just made on the other device disappeared, and on reload the old figure showed up on both.',
-          '📡 **Changes now arrive on their own, no reload needed.** Touch something on the computer and the phone updates as it happens, even if it has been open for hours.',
-          '🔒 **And no session can write over what it has not read.** Every save states which version it believed it had and is rejected if the cloud moved on; the latest version is then reloaded and you are told, instead of it being overwritten silently.',
-          '🕐 **The tie-break no longer depends on each device\'s clock.** It used to compare two different clocks, so a phone running a minute fast would win while carrying old data. Now it compares a version counter, which is the same for everyone.',
+          '**Fixed a data loss when signed in on two devices.** If you had the app open on your computer and your phone with the same account, the tab that had been open for a while **never re-read the cloud**: it showed hours-old data and, as soon as it saved anything, uploaded that stale state over the good one. The change you had just made on the other device disappeared, and on reload the old figure showed up on both.',
+          '**Changes now arrive on their own, no reload needed.** Touch something on the computer and the phone updates as it happens, even if it has been open for hours.',
+          '**And no session can write over what it has not read.** Every save states which version it believed it had and is rejected if the cloud moved on; the latest version is then reloaded and you are told, instead of it being overwritten silently.',
+          '**The tie-break no longer depends on each device\'s clock.** It used to compare two different clocks, so a phone running a minute fast would win while carrying old data. Now it compares a version counter, which is the same for everyone.',
         ]
       },
       v1_23_1: {
         date: 'August 28, 2026',
         badge: 'Average cost is your bank\'s figure again',
         changes: [
-          '💶 **The average cost of a transferred fund now matches your statement.** In 1.23.0 the app put the acquisition value carried by the transfer (art. 94) in the average-cost box, so it said €12.58 where the bank said €13.41 — a correct figure, but **one that appears on no paper you hold**, and therefore impossible to check. The source of truth for "what did this cost me" is your fund manager, and that is what is shown now.',
-          '🧾 **The tax figure is not lost, it just stops being mixed in.** The inherited acquisition value is still stored and is still what the IRPF panel and the asset sheet use — which is what stops them telling you "€0 capital gain" right after a transfer. Two figures answering two questions, each now living where it belongs. When they differ, the transfer summary says so with both amounts.',
-          '✏️ **And editing the price of a transfer-in row does something again.** That field used to be decorative: you changed it, the "updated" toast appeared and the average cost stayed put, with nothing explaining why. That is how all of this was found.',
-          '📉 **Fixed in the history: an outgoing transfer added units instead of subtracting them.** A hundred bought and forty transferred out came to a hundred and forty. That inflated your entire past net worth on the evolution chart and put an upward step in the "what you contributed" line — money that never came in. It dated from 1.22.0.',
+          '**The average cost of a transferred fund now matches your statement.** In 1.23.0 the app put the acquisition value carried by the transfer (art. 94) in the average-cost box, so it said €12.58 where the bank said €13.41 — a correct figure, but **one that appears on no paper you hold**, and therefore impossible to check. The source of truth for "what did this cost me" is your fund manager, and that is what is shown now.',
+          '**The tax figure is not lost, it just stops being mixed in.** The inherited acquisition value is still stored and is still what the IRPF panel and the asset sheet use — which is what stops them telling you "€0 capital gain" right after a transfer. Two figures answering two questions, each now living where it belongs. When they differ, the transfer summary says so with both amounts.',
+          '**And editing the price of a transfer-in row does something again.** That field used to be decorative: you changed it, the "updated" toast appeared and the average cost stayed put, with nothing explaining why. That is how all of this was found.',
+          '**Fixed in the history: an outgoing transfer added units instead of subtracting them.** A hundred bought and forty transferred out came to a hundred and forty. That inflated your entire past net worth on the evolution chart and put an upward step in the "what you contributed" line — money that never came in. It dated from 1.22.0.',
         ]
       },
       v1_23_0: {
         date: 'August 28, 2026',
         badge: 'Your CSV no longer slips an outflow through as a purchase',
         changes: [
-          '⚠️ **If your bank exports orders without saying which ones are outflows, the app now tells you instead of assuming.** Some exports — MyInvestor\'s "Órdenes" is the one that surfaced this — carry nothing but date, ISIN, amount, units and status: a redemption and a subscription are literally the same row. The app assumed a purchase and said nothing, no warning and no skipped row. Measured against a real 14-order file: the fund came out at 1,141 units where the bank said 1,024.',
-          '➗ **And the error landed at double.** An outflow recorded as a purchase does not merely fail to subtract — it adds. For every unit that left, two were in surplus.',
-          '✍️ **There is a new step before importing, and it shows the figures live.** You see each order with its date and amount, mark which ones were outflows, and below it the resulting position of each fund — units and average cost — updates as you go, so you can compare it against your bank **before** anything is written.',
-          '🔄 **And if two of those orders were a transfer, the app suggests it.** Money leaves one fund and enters another a few days later for a similar amount: that looks like a transfer, so it asks. It never assumes — an invented pair would fabricate a tax deferral that does not exist. And it only suggests it between funds, because a fund redeemed to buy an ETF is taxed even though the source is a fund.',
-          '🏛️ **Once you confirm the transfer, the cost basis travels as it should.** The destination fund inherits the acquisition value and date from the source (art. 94 LIRPF) instead of being born at the day\'s price. One visible consequence: your bank\'s "invested" box and the app\'s will show different figures, and both are correct — the app\'s is the one that will be taxed.',
-          '📄 **Also fixed in the "Movimientos" export, which does carry the type:** a "Traspaso salida" row came in as a sale and realised a capital gain that art. 94 defers. An invented tax in the IRPF panel, with no error anywhere.',
+          '**If your bank exports orders without saying which ones are outflows, the app now tells you instead of assuming.** Some exports — MyInvestor\'s "Órdenes" is the one that surfaced this — carry nothing but date, ISIN, amount, units and status: a redemption and a subscription are literally the same row. The app assumed a purchase and said nothing, no warning and no skipped row. Measured against a real 14-order file: the fund came out at 1,141 units where the bank said 1,024.',
+          '**And the error landed at double.** An outflow recorded as a purchase does not merely fail to subtract — it adds. For every unit that left, two were in surplus.',
+          '**There is a new step before importing, and it shows the figures live.** You see each order with its date and amount, mark which ones were outflows, and below it the resulting position of each fund — units and average cost — updates as you go, so you can compare it against your bank **before** anything is written.',
+          '**And if two of those orders were a transfer, the app suggests it.** Money leaves one fund and enters another a few days later for a similar amount: that looks like a transfer, so it asks. It never assumes — an invented pair would fabricate a tax deferral that does not exist. And it only suggests it between funds, because a fund redeemed to buy an ETF is taxed even though the source is a fund.',
+          '**Once you confirm the transfer, the cost basis travels as it should.** The destination fund inherits the acquisition value and date from the source (art. 94 LIRPF) instead of being born at the day\'s price. One visible consequence: your bank\'s "invested" box and the app\'s will show different figures, and both are correct — the app\'s is the one that will be taxed.',
+          '**Also fixed in the "Movimientos" export, which does carry the type:** a "Traspaso salida" row came in as a sale and realised a capital gain that art. 94 defers. An invented tax in the IRPF panel, with no error anywhere.',
         ]
       },
       v1_22_0: {
         date: 'August 27, 2026',
         badge: 'Move money between funds in one gesture',
         changes: [
-          '🔄 **A fund-to-fund transfer is now recorded once, not twice.** Before, you had to open the source fund’s ledger, record a sale, open the destination’s and record the incoming leg — with two unit figures you had to work out yourself by dividing by two NAVs. Now you pick the destination fund, say "everything" or how much, and the app writes both linked legs.',
-          '👀 **And it is clear which fund goes to which, at every step.** Both funds with their name and icon, one above the other, with the amount on the arrow. In the transaction list each leg names the other fund, so whichever ledger you open, where the money went stays clear.',
-          '🏛️ **The destination list tells you the tax cost before you choose, not after.** Funds are grouped under "tax-free" and ETFs and shares under "this would be a redemption and is taxed". Nothing is blocked: a redemption is legitimate, it just costs.',
-          '⚠️ **And the most important part, which you cannot see: your unrealised gain now travels with the money.** In a transfer, the price and date you bought at carry over to the new fund (art. 94 of the Spanish income tax act) — that is what deferral means. Until now the app recorded the incoming leg at the day’s price, so the destination fund’s detail view said "gain €0, tax €0" right after a transfer. A false figure, which is worse than no figure. It now inherits the cost and the date, and with it the twelve-month repurchase window no longer resets.',
-          '📌 **From the tax panel, a button to record the transfer it already suggests.** The plan had been calculated for months and could not be executed without redoing it by hand.',
-          '🌗 **Fixed: the buy / sell / transfer dropdown was invisible in dark mode.** White text on white, measured at 1.00 contrast: the options were there and unreadable. It affected all seventeen dropdowns in the app, not just that one.',
+          '**A fund-to-fund transfer is now recorded once, not twice.** Before, you had to open the source fund’s ledger, record a sale, open the destination’s and record the incoming leg — with two unit figures you had to work out yourself by dividing by two NAVs. Now you pick the destination fund, say "everything" or how much, and the app writes both linked legs.',
+          '**And it is clear which fund goes to which, at every step.** Both funds with their name and icon, one above the other, with the amount on the arrow. In the transaction list each leg names the other fund, so whichever ledger you open, where the money went stays clear.',
+          '**The destination list tells you the tax cost before you choose, not after.** Funds are grouped under "tax-free" and ETFs and shares under "this would be a redemption and is taxed". Nothing is blocked: a redemption is legitimate, it just costs.',
+          '**And the most important part, which you cannot see: your unrealised gain now travels with the money.** In a transfer, the price and date you bought at carry over to the new fund (art. 94 of the Spanish income tax act) — that is what deferral means. Until now the app recorded the incoming leg at the day’s price, so the destination fund’s detail view said "gain €0, tax €0" right after a transfer. A false figure, which is worse than no figure. It now inherits the cost and the date, and with it the twelve-month repurchase window no longer resets.',
+          '**From the tax panel, a button to record the transfer it already suggests.** The plan had been calculated for months and could not be executed without redoing it by hand.',
+          '**Fixed: the buy / sell / transfer dropdown was invisible in dark mode.** White text on white, measured at 1.00 contrast: the options were there and unreadable. It affected all seventeen dropdowns in the app, not just that one.',
         ]
       },
       v1_21_0: {
         date: 'August 25, 2026',
         badge: 'Every asset finally has its own detail view',
         changes: [
-          '🔍 **Tap any asset icon and it now tells you what it is.** Which index it tracks, how that splits by region and by sector, and its ten largest holdings. The app already knew all of this to draw the maps; what it never did was tell you, asset by asset.',
-          '🏛️ **And whether you can transfer it without paying tax.** Only a mutual fund transfers with the gain deferred; an ETF tracking the same index does not. Every asset now says so in its own detail view, in one line.',
-          '🧮 **What selling it today would cost you.** Unrealised gain under FIFO, the bill the savings-income scale would produce, and —if you are down— how many days until you can buy back without deferring the loss. This needs the asset ledger: without it, we say so instead of showing you a zero.',
-          '🔗 **What it overlaps with.** Which of your other funds point at the same companies and how much money is duplicated, seen from the position you are looking at.',
-          '💰 **Dividends and, for stocks, the next earnings date.** This data already arrived with the prices and was thrown away; now it is cached for a day and only requested when you open a detail view, so it costs no extra request if you never open one. **And it says where it comes from**: Yahoo Finance, so if a figure does not match your broker you know who to look at. If Yahoo does not cover an asset, it says so by name rather than a bare «no data» that reads like a bug of ours.',
-          '🏷️ **The annual cost of an asset now shows in the compact view too.** It was only in the card view, so switching views made the figure disappear — and compact is precisely the view you use to compare positions, which is when cost matters.'
+          '**Tap any asset icon and it now tells you what it is.** Which index it tracks, how that splits by region and by sector, and its ten largest holdings. The app already knew all of this to draw the maps; what it never did was tell you, asset by asset.',
+          '**And whether you can transfer it without paying tax.** Only a mutual fund transfers with the gain deferred; an ETF tracking the same index does not. Every asset now says so in its own detail view, in one line.',
+          '**What selling it today would cost you.** Unrealised gain under FIFO, the bill the savings-income scale would produce, and —if you are down— how many days until you can buy back without deferring the loss. This needs the asset ledger: without it, we say so instead of showing you a zero.',
+          '**What it overlaps with.** Which of your other funds point at the same companies and how much money is duplicated, seen from the position you are looking at.',
+          '**Dividends and, for stocks, the next earnings date.** This data already arrived with the prices and was thrown away; now it is cached for a day and only requested when you open a detail view, so it costs no extra request if you never open one. **And it says where it comes from**: Yahoo Finance, so if a figure does not match your broker you know who to look at. If Yahoo does not cover an asset, it says so by name rather than a bare «no data» that reads like a bug of ours.',
+          '**The annual cost of an asset now shows in the compact view too.** It was only in the card view, so switching views made the figure disappear — and compact is precisely the view you use to compare positions, which is when cost matters.'
         ]
       },
       v1_20_2: {
         date: 'August 25, 2026',
         badge: 'Less noise, and names you can read',
         changes: [
-          '📱 **On mobile, the importer spilled out of its own box.** «Drag your CSV file here» rendered below the dashed rectangle, on top of whatever came next. The box was being squeezed to fit the screen and the text overflowed; now the window scrolls, which is what should have happened. On desktop it never showed, because there it fits.',
-          '🔤 **«What is moving it most today» no longer talks to you in tickers.** Where it said `VWCE` it now says «Vanguard FTSE All-World», and where it said an ISIN, the fund name. If you do not know your tickers by heart, the list goes from a puzzle to an answer.',
-          '🔄 **The refresh button is gone from the header.** It did nothing that was not happening already: prices update on their own every 30 seconds and, when you come back to the tab, immediately. The last-updated time is still right next to it, and if the connection ever fails a «Retry» shows up exactly where it helps.'
+          '**On mobile, the importer spilled out of its own box.** «Drag your CSV file here» rendered below the dashed rectangle, on top of whatever came next. The box was being squeezed to fit the screen and the text overflowed; now the window scrolls, which is what should have happened. On desktop it never showed, because there it fits.',
+          '**«What is moving it most today» no longer talks to you in tickers.** Where it said `VWCE` it now says «Vanguard FTSE All-World», and where it said an ISIN, the fund name. If you do not know your tickers by heart, the list goes from a puzzle to an answer.',
+          '**The refresh button is gone from the header.** It did nothing that was not happening already: prices update on their own every 30 seconds and, when you come back to the tab, immediately. The last-updated time is still right next to it, and if the connection ever fails a «Retry» shows up exactly where it helps.'
         ]
       },
       v1_20_1: {
         date: 'August 25, 2026',
         badge: 'The transaction form stops closing on its own',
         changes: [
-          '✍️ **You would add a transaction to a fund and the form closed by itself a few seconds later**, wiping whatever you were typing. The cause was the price refresh: every 30 seconds the app updated quotes and, along the way, reset the form you had open. Not any more. **No saved transaction was ever lost**: what you lost was what you had not saved yet.',
-          '📅 **And the date picker ate your first click.** With it open, your first click anywhere — including «Save Transaction» — only closed the picker, so everything took two clicks. Now one click does both.',
-          '📜 **The transaction ledger opens from any asset.** In card view it only showed up if that asset already had ledger mode on… and the switch that turns it on lives inside the ledger itself. Tap the asset icon and it always opens.',
-          '⌨️ **Escape closes the ledger**, like every other window in the app. And leaving the CSV importer with Escape no longer discards the changes you had in progress in «Manage assets», which is what it did until now without warning.',
-          '📊 **In the importer you can now leave a column unassigned.** You picked «Not available» and the dropdown snapped straight back to the previous suggestion, over and over.'
+          '**You would add a transaction to a fund and the form closed by itself a few seconds later**, wiping whatever you were typing. The cause was the price refresh: every 30 seconds the app updated quotes and, along the way, reset the form you had open. Not any more. **No saved transaction was ever lost**: what you lost was what you had not saved yet.',
+          '**And the date picker ate your first click.** With it open, your first click anywhere — including «Save Transaction» — only closed the picker, so everything took two clicks. Now one click does both.',
+          '**The transaction ledger opens from any asset.** In card view it only showed up if that asset already had ledger mode on… and the switch that turns it on lives inside the ledger itself. Tap the asset icon and it always opens.',
+          '**Escape closes the ledger**, like every other window in the app. And leaving the CSV importer with Escape no longer discards the changes you had in progress in «Manage assets», which is what it did until now without warning.',
+          '**In the importer you can now leave a column unassigned.** You picked «Not available» and the dropdown snapped straight back to the previous suggestion, over and over.'
         ]
       },
       v1_20_0: {
         date: 'August 21, 2026',
         badge: 'The figures up top now open, portfolio by portfolio',
         changes: [
-          '📂 **Tap «Returns» in the top bar and it opens.** How much you have made in your main portfolio, in your individual shares and in the conservative one, with what you have contributed to each. The three figures **add up exactly** to the one above: it is a breakdown of your return, not three numbers parked underneath it.',
-          '📉 **And «Today\'s Change» tells you what is moving it.** On top of the day\'s change per portfolio, the three positions weighing most on that figure today — ranked by how much they actually move it, so a 300 € drop comes before a 20 € gain.',
-          '📱 **On the phone, what opens is what you see.** The breakdown used to end below the edge of the screen with the list of positions left outside it, and nothing to tell you it was there. The page now scrolls just enough to fit it, and on a large screen nothing moves at all.',
-          '🙈 **And light theme had an invisible line.** The little chart in «Invested» was painted white on the white background of its own card. None of the three automatic contrast checks could see it, because the colour was not in the place they look.'
+          '**Tap «Returns» in the top bar and it opens.** How much you have made in your main portfolio, in your individual shares and in the conservative one, with what you have contributed to each. The three figures **add up exactly** to the one above: it is a breakdown of your return, not three numbers parked underneath it.',
+          '**And «Today\'s Change» tells you what is moving it.** On top of the day\'s change per portfolio, the three positions weighing most on that figure today — ranked by how much they actually move it, so a 300 € drop comes before a 20 € gain.',
+          '**On the phone, what opens is what you see.** The breakdown used to end below the edge of the screen with the list of positions left outside it, and nothing to tell you it was there. The page now scrolls just enough to fit it, and on a large screen nothing moves at all.',
+          '**And light theme had an invisible line.** The little chart in «Invested» was painted white on the white background of its own card. None of the three automatic contrast checks could see it, because the colour was not in the place they look.'
         ]
       },
       v1_19_1: {
         date: 'August 19, 2026',
         badge: 'Your changes reach your phone, and the icons are right',
         changes: [
-          '☁️ **If you were signed in, changes to your portfolio were not reaching the cloud.** You changed your target weights on the computer and your phone kept showing the old portfolio, even with both on the same account. **Nothing was lost**: it was all still stored in the browser where you made the change, and it uploads by itself the next time you open the app there.',
-          '🔍 **The cause: one asset with no recognised index —an individual share, an uncommon fund— brought the whole save down.** It did not fail «that part»: the server rejected the entire portfolio over a single empty field. Those fields are now cleaned before sending.',
-          '🔔 **And a failed save is now visible.** Until now the only trace was in the browser console, which is much the same as no trace at all — which is why this could go on for weeks with nothing saying so.',
-          '🏷️ **Your assets\' icons now say what they are.** A global index fund wore a «defensive» shield for a silly reason: providers abbreviate their names —«Dev Wld», «EmergMkts», «Ultr Shrt»— and no rule recognised them, so the fund fell through to the last resort. It now looks at **the index it tracks**, which the app already knew and never used, and the shield is left to actual defence funds.',
-          '🌐 **And the little flags are gone.** Windows does not draw them: it paints them as two narrow letters. In their place are globes — world, Americas, Europe, Asia — which look the same on any device and say the same thing.'
+          '**If you were signed in, changes to your portfolio were not reaching the cloud.** You changed your target weights on the computer and your phone kept showing the old portfolio, even with both on the same account. **Nothing was lost**: it was all still stored in the browser where you made the change, and it uploads by itself the next time you open the app there.',
+          '**The cause: one asset with no recognised index —an individual share, an uncommon fund— brought the whole save down.** It did not fail «that part»: the server rejected the entire portfolio over a single empty field. Those fields are now cleaned before sending.',
+          '**And a failed save is now visible.** Until now the only trace was in the browser console, which is much the same as no trace at all — which is why this could go on for weeks with nothing saying so.',
+          '**Your assets\' icons now say what they are.** A global index fund wore a «defensive» shield for a silly reason: providers abbreviate their names —«Dev Wld», «EmergMkts», «Ultr Shrt»— and no rule recognised them, so the fund fell through to the last resort. It now looks at **the index it tracks**, which the app already knew and never used, and the shield is left to actual defence funds.',
+          '**And the little flags are gone.** Windows does not draw them: it paints them as two narrow letters. In their place are globes — world, Americas, Europe, Asia — which look the same on any device and say the same thing.'
         ]
       },
       v1_19_0: {
         date: 'August 19, 2026',
         badge: 'The tools column, rebuilt',
         changes: [
-          '🧰 **The tools now tell you something without opening them.** They used to be five identical cards, three of which said nothing until you expanded them. Now the rebalance shows your contribution, the tax panel what moving would cost you, and the overlap panel how much of your portfolio ends up in the same company.',
-          '🗂️ **And they sit in two groups, «your portfolio» and «simulate», because they are not the same kind of thing.** The first three come from your data. The projection and the crisis simulator come from sliders you move, so they show **their assumptions** —«7 % · 20 yr», «40 % drop»— rather than a number that looks like a fact. A twenty-year median in a header is a promise dressed up as a figure.',
-          '📌 **One tool opens at a time, and that is what lets the column follow you.** Once it stops growing without limit it stays put while you scroll the charts, which is what you need to look at one thing and then another without losing your place.',
-          '✏️ **Drawn icons instead of emoji.** An emoji is painted by the font of each operating system, so it changed style depending on the device; the five now share one stroke and take the colour of the theme.',
-          '🧹 Under the hood: the shell of those five panels was written five times (**513 duplicated lines**) and now lives in one place. Three invisible things came out of it: the tax panel showed a money figure **unblurred** in privacy mode, the tutorial could point at a collapsed header, and the contrast checks only looked at one of the five panels.'
+          '**The tools now tell you something without opening them.** They used to be five identical cards, three of which said nothing until you expanded them. Now the rebalance shows your contribution, the tax panel what moving would cost you, and the overlap panel how much of your portfolio ends up in the same company.',
+          '**And they sit in two groups, «your portfolio» and «simulate», because they are not the same kind of thing.** The first three come from your data. The projection and the crisis simulator come from sliders you move, so they show **their assumptions** —«7 % · 20 yr», «40 % drop»— rather than a number that looks like a fact. A twenty-year median in a header is a promise dressed up as a figure.',
+          '**One tool opens at a time, and that is what lets the column follow you.** Once it stops growing without limit it stays put while you scroll the charts, which is what you need to look at one thing and then another without losing your place.',
+          '**Drawn icons instead of emoji.** An emoji is painted by the font of each operating system, so it changed style depending on the device; the five now share one stroke and take the colour of the theme.',
+          'Under the hood: the shell of those five panels was written five times (**513 duplicated lines**) and now lives in one place. Three invisible things came out of it: the tax panel showed a money figure **unblurred** in privacy mode, the tutorial could point at a collapsed header, and the contrast checks only looked at one of the five panels.'
         ]
       },
       v1_18_0: {
         date: 'August 18, 2026',
         badge: 'How much of your portfolio is the same company',
         changes: [
-          '🧩 **New panel: how much of your money ends up in the same company.** It adds up what you hold inside each fund and what you hold as individual shares, and reports it company by company against your total net worth: “at least 7.3% in Apple: €6,000 directly and another €2,470 inside your MSCI World”. It lives in the tools column, next to the transfer plan.',
-          '🔍 **Until now only funds were compared against each other, and your shares were literally left “not analysed”.** The clearest case was the app’s own example portfolio: an MSCI World and, separately, Apple, Microsoft, Amazon and Alphabet — four of its largest holdings. Not a single warning.',
-          '🏦 **And the conservative bucket could not produce one either**, because the rule saying euro government debt already sits inside a global aggregate was missing. It is there now, along with the two missing rules for the IBEX 35 against the World and the All-World.',
-          '⚖️ **Every figure is a floor, and the panel says so without small print.** Only each index’s largest positions are visible, never its tail, so your real exposure can only be higher than what you see. Below it shows how much of each index it is looking at — from 21% of the MSCI Europe to 78% of the IBEX — and what falls outside: small caps and bonds, where a top ten says nothing, and cash.',
-          '🔤 **A company’s share classes count as one.** Your Alphabet is your Alphabet whether it arrives as class A or C; and an Apple bought in Frankfurt is recognised by its ISIN. Every code was verified one by one against the source, because a wrong code does not leave a gap: it hands your money to a different company.',
-          '🧪 **38 new cases**, including the whole example portfolio, and the company list checks itself: if a holding points at a company missing from the registry, the suite goes red.'
+          '**New panel: how much of your money ends up in the same company.** It adds up what you hold inside each fund and what you hold as individual shares, and reports it company by company against your total net worth: “at least 7.3% in Apple: €6,000 directly and another €2,470 inside your MSCI World”. It lives in the tools column, next to the transfer plan.',
+          '**Until now only funds were compared against each other, and your shares were literally left “not analysed”.** The clearest case was the app’s own example portfolio: an MSCI World and, separately, Apple, Microsoft, Amazon and Alphabet — four of its largest holdings. Not a single warning.',
+          '**And the conservative bucket could not produce one either**, because the rule saying euro government debt already sits inside a global aggregate was missing. It is there now, along with the two missing rules for the IBEX 35 against the World and the All-World.',
+          '**Every figure is a floor, and the panel says so without small print.** Only each index’s largest positions are visible, never its tail, so your real exposure can only be higher than what you see. Below it shows how much of each index it is looking at — from 21% of the MSCI Europe to 78% of the IBEX — and what falls outside: small caps and bonds, where a top ten says nothing, and cash.',
+          '**A company’s share classes count as one.** Your Alphabet is your Alphabet whether it arrives as class A or C; and an Apple bought in Frankfurt is recognised by its ISIN. Every code was verified one by one against the source, because a wrong code does not leave a gap: it hands your money to a different company.',
+          '**38 new cases**, including the whole example portfolio, and the company list checks itself: if a holding points at a company missing from the registry, the suite goes red.'
         ]
       },
       v1_17_3: {
         date: 'August 16, 2026',
         badge: 'The tutorial now points where it says',
         changes: [
-          '🧭 **The tutorial was pointing at the wrong places — four of its six stops.** When it got to the maps it pointed at an empty corner, because the maps are folded and it never opened them; on mobile the right spot was off-screen; the step that teaches you to import a CSV looked for a button before the panel had opened; and if you were viewing the sample portfolio, the last step pointed at a button that does not exist in the demo. Each stop now prepares its destination — opens the panel, switches tab, unfolds what it needs — and waits for it to be there before pointing at it.',
-          '📖 **And the panels now open themselves as they are explained.** The tutorial used to highlight the closed header of "How much to buy this month" while the text described content you could not see.',
-          '🧪 **A new case watches it.** It walks the whole tutorial on desktop and mobile and checks every stop points at something that exists and is visible — because this failure broke nothing: the bubble was drawn, the text was readable, and it was simply looking the wrong way.'
+          '**The tutorial was pointing at the wrong places — four of its six stops.** When it got to the maps it pointed at an empty corner, because the maps are folded and it never opened them; on mobile the right spot was off-screen; the step that teaches you to import a CSV looked for a button before the panel had opened; and if you were viewing the sample portfolio, the last step pointed at a button that does not exist in the demo. Each stop now prepares its destination — opens the panel, switches tab, unfolds what it needs — and waits for it to be there before pointing at it.',
+          '**And the panels now open themselves as they are explained.** The tutorial used to highlight the closed header of "How much to buy this month" while the text described content you could not see.',
+          '**A new case watches it.** It walks the whole tutorial on desktop and mobile and checks every stop points at something that exists and is visible — because this failure broke nothing: the bubble was drawn, the text was readable, and it was simply looking the wrong way.'
         ]
       },
       v1_17_2: {
         date: 'August 16, 2026',
         badge: 'The range buttons that did nothing',
         changes: [
-          '📉 **In «Net Worth Evolution» some range buttons could not do anything, and never said so.** If you have not been here long, asking for «1Y» or «YTD» shows exactly what «All» shows, because there is no more history to show: you tapped and the chart did not move. With three months of data that was three buttons out of five. Only the ranges that actually change something are shown now, and they appear on their own as your history grows.',
-          '🗓️ **And when there is no range to compare yet, the selector is not shown at all**, instead of leaving a row of dead buttons. The sentence explaining which day the chart starts from stays in its place.'
+          '**In «Net Worth Evolution» some range buttons could not do anything, and never said so.** If you have not been here long, asking for «1Y» or «YTD» shows exactly what «All» shows, because there is no more history to show: you tapped and the chart did not move. With three months of data that was three buttons out of five. Only the ranges that actually change something are shown now, and they appear on their own as your history grows.',
+          '**And when there is no range to compare yet, the selector is not shown at all**, instead of leaving a row of dead buttons. The sentence explaining which day the chart starts from stays in its place.'
         ]
       },
       v1_17_1: {
         date: 'August 16, 2026',
         badge: 'What light mode left behind',
         changes: [
-          '🙈 **Three figures were missing in light mode.** Under your global capital, the per-block breakdown — what you hold in the main portfolio, in individual stocks and in the conservative bucket — was written in white on a white background. Not hard to read: not visible at all. The euro symbol on cash cards had the same problem.',
-          '📱 **And on mobile, in «What you actually hold», the region and sector buttons were too narrow**, so «By region» broke onto two lines and the button grew taller; the link to the panel\'s lesson, right next to it, ran off the right edge. Both buttons now take the width of the card on a single line, and the link fits.',
-          '🧪 **What matters is why no alarm went off.** The contrast checks added in the previous version were skipping, unintentionally, every money figure in the app — and they only looked at stylesheets, never at colours written directly into the page. With both gaps closed, the defect they exist to find does show up: verified by putting it back on purpose.'
+          '**Three figures were missing in light mode.** Under your global capital, the per-block breakdown — what you hold in the main portfolio, in individual stocks and in the conservative bucket — was written in white on a white background. Not hard to read: not visible at all. The euro symbol on cash cards had the same problem.',
+          '**And on mobile, in «What you actually hold», the region and sector buttons were too narrow**, so «By region» broke onto two lines and the button grew taller; the link to the panel\'s lesson, right next to it, ran off the right edge. Both buttons now take the width of the card on a single line, and the link fits.',
+          '**What matters is why no alarm went off.** The contrast checks added in the previous version were skipping, unintentionally, every money figure in the app — and they only looked at stylesheets, never at colours written directly into the page. With both gaps closed, the defect they exist to find does show up: verified by putting it back on purpose.'
         ]
       },
       v1_17_0: {
         date: 'August 15, 2026',
         badge: 'Light mode, and the contrast that was missing',
         changes: [
-          '☀️ **Light mode is here.** The toggle sits in the bar, next to the language switch. The app still starts dark — that is how it is meant to look — but if you prefer light, that choice sticks for good, including when you come back another day. The theme is decided before the page paints, so there is no white or black flash on the first instant.',
-          '🔍 **And the underlying reason: the text did not have enough contrast.** There were 212 places below the minimum the accessibility standard recommends, 105 of them well below. The grey scale had two steps and nothing in between, so every screen invented its own, downwards. There are four now, and even the faintest clears the minimum.',
-          '🎨 **The logo has been redrawn as a vector.** The old one was an image with a dark outline and a shadow baked into the pixels: invisible on a black background, a smudge on a white one. It is now crisp at any size, shifts tone with the theme, and the app icons weigh a third of what they did.',
-          '📱 **On mobile three things were broken that do not exist on desktop.** The menu button was white on a white background — and it is the only way to open navigation on a small screen — the dashboard tab bar carried a fixed black background, and two cards dragged along a shadow that reads as a stain on a light page.',
-          '📚 **The course lessons too.** Warnings and summaries read as boxes in dark mode and vanished in light, the sliders lost their track, and the bars in the teaching charts could end up indistinguishable from the background.',
-          '🧪 **And a safety net so this does not come undone.** Two new checks audit contrast across the whole app in both themes — one reads the code, the other opens a real browser and walks all 103 pages — and a third runs on every change.'
+          '**Light mode is here.** The toggle sits in the bar, next to the language switch. The app still starts dark — that is how it is meant to look — but if you prefer light, that choice sticks for good, including when you come back another day. The theme is decided before the page paints, so there is no white or black flash on the first instant.',
+          '**And the underlying reason: the text did not have enough contrast.** There were 212 places below the minimum the accessibility standard recommends, 105 of them well below. The grey scale had two steps and nothing in between, so every screen invented its own, downwards. There are four now, and even the faintest clears the minimum.',
+          '**The logo has been redrawn as a vector.** The old one was an image with a dark outline and a shadow baked into the pixels: invisible on a black background, a smudge on a white one. It is now crisp at any size, shifts tone with the theme, and the app icons weigh a third of what they did.',
+          '**On mobile three things were broken that do not exist on desktop.** The menu button was white on a white background — and it is the only way to open navigation on a small screen — the dashboard tab bar carried a fixed black background, and two cards dragged along a shadow that reads as a stain on a light page.',
+          '**The course lessons too.** Warnings and summaries read as boxes in dark mode and vanished in light, the sliders lost their track, and the bars in the teaching charts could end up indistinguishable from the background.',
+          '**And a safety net so this does not come undone.** Two new checks audit contrast across the whole app in both themes — one reads the code, the other opens a real browser and walks all 103 pages — and a third runs on every change.'
         ]
       },
       v1_16_0: {
         date: 'August 13, 2026',
         badge: 'Every panel tells you where it is explained',
         changes: [
-          '📚 **Seven dashboard panels now link to the lesson that explains them.** Timing cost, drift, both maps, contribution rebalancing, the tax panel and the crash simulator. It is not a course menu: each link goes to the specific lesson about what you are looking at, by its title, and opens in another tab so you do not lose anything half-finished. Until now the dashboard had no way out to the site\'s content at all, and the only help were the hover texts — which never show up on a phone. The lessons themselves are Spanish only.',
-          '🎯 **Nineteen buttons in the lessons led to the home page instead of the app.** They said "see my current drift", "see my real FIFO", "work out my transfer": they promise *your* portfolio, and your portfolio only exists in the calculator. The two that promise the example portfolio stay on the home page, which is where that button lives.',
-          '🧮 **The two Spanish tax calculators are now in the tools index.** Accumulating versus distributing, and when you can buy back after selling at a loss. They shipped with the courses and there was no way to reach them except from a lesson.',
-          '🖼️ **Sharing a course or a lesson now shows its own card.** It used to show the home page headline, so all thirty-four lessons were shared as if they were the front page.',
-          '🩹 **And two fixes you cannot see:** an address that does not exist no longer declares itself a good page to search engines, and the English tools index was announcing an address that did not exist.'
+          '**Seven dashboard panels now link to the lesson that explains them.** Timing cost, drift, both maps, contribution rebalancing, the tax panel and the crash simulator. It is not a course menu: each link goes to the specific lesson about what you are looking at, by its title, and opens in another tab so you do not lose anything half-finished. Until now the dashboard had no way out to the site\'s content at all, and the only help were the hover texts — which never show up on a phone. The lessons themselves are Spanish only.',
+          '**Nineteen buttons in the lessons led to the home page instead of the app.** They said "see my current drift", "see my real FIFO", "work out my transfer": they promise *your* portfolio, and your portfolio only exists in the calculator. The two that promise the example portfolio stay on the home page, which is where that button lives.',
+          '**The two Spanish tax calculators are now in the tools index.** Accumulating versus distributing, and when you can buy back after selling at a loss. They shipped with the courses and there was no way to reach them except from a lesson.',
+          '**Sharing a course or a lesson now shows its own card.** It used to show the home page headline, so all thirty-four lessons were shared as if they were the front page.',
+          '**And two fixes you cannot see:** an address that does not exist no longer declares itself a good page to search engines, and the English tools index was announcing an address that did not exist.'
         ]
       },
       v1_15_0: {
         date: 'August 10, 2026',
         badge: 'Make it visible, and make it work on a phone',
         changes: [
-          '📱 **The history chart now fits on a phone screen.** The range buttons overflowed: the whole page scrolled sideways and "All" — the default range — sat off-screen, so the one button you could not reach was the range you were looking at. They are also twice as big for a thumb now.',
-          '🔎 **And you can read it.** Nine places in the app were writing nine-pixel labels: the total inside the donut, each card\'s ISIN and TER, the axis captions. On a phone they now have a floor.',
-          '🏷️ **The deviation map says the fund\'s name instead of its ISIN.** `IE00B4L5Y983` tells you nothing. And it is not a plain text swap: two funds from the same manager share their first eighteen characters, so the label is shortened where it hurts least until it fits without becoming indistinguishable.',
-          '📷 **Device-to-device transfer by QR actually exists now.** Scanning the code led to a page that had never been built, so it never imported anything; the code also tried to carry your whole history and did not fit, and it only worked if you were signed in. It now opens your portfolio on the other device, with no account and no servers, showing you what it will bring and asking for confirmation first.',
-          '🩹 **And the ledger modal no longer leaves the page stuck when you close it**, which is what happened if you opened it from a card.'
+          '**The history chart now fits on a phone screen.** The range buttons overflowed: the whole page scrolled sideways and "All" — the default range — sat off-screen, so the one button you could not reach was the range you were looking at. They are also twice as big for a thumb now.',
+          '**And you can read it.** Nine places in the app were writing nine-pixel labels: the total inside the donut, each card\'s ISIN and TER, the axis captions. On a phone they now have a floor.',
+          '**The deviation map says the fund\'s name instead of its ISIN.** `IE00B4L5Y983` tells you nothing. And it is not a plain text swap: two funds from the same manager share their first eighteen characters, so the label is shortened where it hurts least until it fits without becoming indistinguishable.',
+          '**Device-to-device transfer by QR actually exists now.** Scanning the code led to a page that had never been built, so it never imported anything; the code also tried to carry your whole history and did not fit, and it only worked if you were signed in. It now opens your portfolio on the other device, with no account and no servers, showing you what it will bring and asking for confirmation first.',
+          '**And the ledger modal no longer leaves the page stuck when you close it**, which is what happened if you opened it from a card.'
         ]
       },
       v1_14_0: {
         date: 'August 10, 2026',
         badge: 'Your CSV carries more than it seemed',
         changes: [
-          '📖 **If your CSV has dates, your portfolio comes in with its transaction ledger.** The date and price of every purchase were already in the file and were being thrown away on import. They are kept now, and with them come FIFO tax figures — which need transactions to work at all — and the real history of your net worth. If the file is incomplete (a sale with no purchases behind it) nothing changes: a correct snapshot beats an invented ledger.',
-          '📈 **History is no longer always one month.** The window is not a constant any more: it reaches as far back as your transactions do, limited by whatever the asset itself has published. Index funds typically have close to a year of daily NAV.',
-          '🟢 **The net-worth line is drawn green above what you contributed and red below**, segment by segment, so you can see *when* you were down rather than only whether you are down today.',
-          '🔢 **A hand-made CSV no longer imports at zero cost.** The automatic mapping left five fields unassigned whenever the file brought lookalike columns — purchase price and market value, transaction date and report date — and with no cost the asset showed up as if it had been free, with a fabricated 100 % gain.',
-          '🩹 **Plus three fixes you will not see but will feel:** a sale could add shares instead of subtracting them depending on how the file was detected; the two figures in the timing panel included estimated days; and restoring an empty backup wiped the portfolio.'
+          '**If your CSV has dates, your portfolio comes in with its transaction ledger.** The date and price of every purchase were already in the file and were being thrown away on import. They are kept now, and with them come FIFO tax figures — which need transactions to work at all — and the real history of your net worth. If the file is incomplete (a sale with no purchases behind it) nothing changes: a correct snapshot beats an invented ledger.',
+          '**History is no longer always one month.** The window is not a constant any more: it reaches as far back as your transactions do, limited by whatever the asset itself has published. Index funds typically have close to a year of daily NAV.',
+          '**The net-worth line is drawn green above what you contributed and red below**, segment by segment, so you can see *when* you were down rather than only whether you are down today.',
+          '**A hand-made CSV no longer imports at zero cost.** The automatic mapping left five fields unassigned whenever the file brought lookalike columns — purchase price and market value, transaction date and report date — and with no cost the asset showed up as if it had been free, with a fabricated 100 % gain.',
+          '**Plus three fixes you will not see but will feel:** a sale could add shares instead of subtracting them depending on how the file was detected; the two figures in the timing panel included estimated days; and restoring an empty backup wiped the portfolio.'
         ]
       },
       v1_13_0: {
         date: 'August 9, 2026',
         badge: 'Charts that answer questions',
         changes: [
-          '⏳ **New chart: how long you have been out of band.** The deviation map tells you where you are today; this one tells you how you got there, day by day, and whether the rebalances you made achieved anything. No other portfolio tool shows it, because none of them is built for rebalancing.',
-          '📊 **The two asset donuts are now bars, with your target marked on them.** Nobody reads a ring with six slices — you read the legend, and the legend truncated two funds from the same provider to the same text. Bars fit the full names, sort by weight, and show what a donut structurally cannot: how far you are from where you wanted to be.',
-          '🔮 **The projection stops promising an exact figure.** It used to say "in 20 years you will have €702,854.19", which meant "if you hit 7 % on each of 240 consecutive months". Now it draws a fan of scenarios, and volatility is a control you set rather than a constant hidden from you.',
-          '💰 **The history chart can separate your money from what the market added.** A new mode stacks what you put in against what it earned — the question no net-worth chart answers: is this going up, or have I just put more in?',
-          '🎨 **One colour system across the dashboard, and a calmer dashboard.** One hue per thing — green no longer means six things at once —, unified type and number formatting on every canvas, and a charts tab with hierarchy: the history chart leads, three panels share a row, and the two detail maps open when you ask for them.'
+          '**New chart: how long you have been out of band.** The deviation map tells you where you are today; this one tells you how you got there, day by day, and whether the rebalances you made achieved anything. No other portfolio tool shows it, because none of them is built for rebalancing.',
+          '**The two asset donuts are now bars, with your target marked on them.** Nobody reads a ring with six slices — you read the legend, and the legend truncated two funds from the same provider to the same text. Bars fit the full names, sort by weight, and show what a donut structurally cannot: how far you are from where you wanted to be.',
+          '**The projection stops promising an exact figure.** It used to say "in 20 years you will have €702,854.19", which meant "if you hit 7 % on each of 240 consecutive months". Now it draws a fan of scenarios, and volatility is a control you set rather than a constant hidden from you.',
+          '**The history chart can separate your money from what the market added.** A new mode stacks what you put in against what it earned — the question no net-worth chart answers: is this going up, or have I just put more in?',
+          '**One colour system across the dashboard, and a calmer dashboard.** One hue per thing — green no longer means six things at once —, unified type and number formatting on every canvas, and a charts tab with hierarchy: the history chart leads, three panels share a row, and the two detail maps open when you ask for them.'
         ]
       },
       v1_12_1: {
         date: 'August 6, 2026',
         badge: 'The app works offline now',
         changes: [
-          '📴 **The dashboard starts without a connection.** Your data already lived in your browser, but the app did not know how to use it offline: it showed you the "no connection" page while your whole portfolio sat on your own device. Now it opens anyway, with the last prices it had saved. You need to have opened it online at least once.',
-          '📲 **Installing it as an app works again.** The service worker never managed to register — no install, no offline mode, no updates — and it had been like that from the start without a single error. And when there is a new version it now asks you first: never a reload in the middle of a CSV import.',
-          '⚡ **A first visit downloads 2.5 MB instead of 15.7.** It was also precaching the preview cards that only Twitter and LinkedIn ever look at.',
-          '🗺️ **The deviation map explains itself better before you set any targets:** it no longer claims the colour is "distance from your target" when there is no target, and no asset is flagged as if it were missing something nobody expected of it.'
+          '**The dashboard starts without a connection.** Your data already lived in your browser, but the app did not know how to use it offline: it showed you the "no connection" page while your whole portfolio sat on your own device. Now it opens anyway, with the last prices it had saved. You need to have opened it online at least once.',
+          '**Installing it as an app works again.** The service worker never managed to register — no install, no offline mode, no updates — and it had been like that from the start without a single error. And when there is a new version it now asks you first: never a reload in the middle of a CSV import.',
+          '**A first visit downloads 2.5 MB instead of 15.7.** It was also precaching the preview cards that only Twitter and LinkedIn ever look at.',
+          '**The deviation map explains itself better before you set any targets:** it no longer claims the colour is "distance from your target" when there is no target, and no asset is flagged as if it were missing something nobody expected of it.'
         ]
       },
       v1_12_0: {
         date: 'August 3, 2026',
         badge: 'Rebalancing without the tax bill',
         changes: [
-          '🧾 **Rebalancing by fund transfer, at zero tax cost:** in Spain, moving money between investment funds is not a taxable event (tax deferral under art. 94 LIRPF). The app no longer makes you fix a drift over months of contributions when you can fix it today, exactly, and for free. It pairs fund with fund first, to use up all the tax-free room your portfolio allows.',
-          '💸 **And when you do have to pay, it tells you how much:** for ETFs and shares, which are outside the transfer regime, it works out the real capital gain by FIFO from your transaction ledger and the tax by savings-income brackets. Then it compares both routes: what fixing it today costs versus how many months the contribution-only route would take.',
-          '⚠️ **Wash-sale rule warning:** if you sell at a loss and bought the same thing inside the window (two months for ETFs and shares, one year for fund units), that loss does not offset gains until you finally sell what you repurchased. It is not forfeited, just deferred — and the app tells you how many days are left.',
-          '🗺️ **Deviation map:** your portfolio as rectangles, sized by what each position really weighs and coloured by how far it sits from its target. Coloured by deviation rather than by the daily move, on purpose.',
-          '🔍 **"What you actually own":** the exposure hiding inside your funds, by region and by sector, plus a warning when two positions point at the same companies — the classic World plus S&P 500. Computed at index level, with weights taken from official factsheets and a flag when any of them is an estimate.',
-          '🏷️ **Every asset now has an instrument type and a tracked index.** The app infers both and you can correct them from Manage Portfolio; the tax calculation depends on getting them right.'
+          '**Rebalancing by fund transfer, at zero tax cost:** in Spain, moving money between investment funds is not a taxable event (tax deferral under art. 94 LIRPF). The app no longer makes you fix a drift over months of contributions when you can fix it today, exactly, and for free. It pairs fund with fund first, to use up all the tax-free room your portfolio allows.',
+          '**And when you do have to pay, it tells you how much:** for ETFs and shares, which are outside the transfer regime, it works out the real capital gain by FIFO from your transaction ledger and the tax by savings-income brackets. Then it compares both routes: what fixing it today costs versus how many months the contribution-only route would take.',
+          '**Wash-sale rule warning:** if you sell at a loss and bought the same thing inside the window (two months for ETFs and shares, one year for fund units), that loss does not offset gains until you finally sell what you repurchased. It is not forfeited, just deferred — and the app tells you how many days are left.',
+          '**Deviation map:** your portfolio as rectangles, sized by what each position really weighs and coloured by how far it sits from its target. Coloured by deviation rather than by the daily move, on purpose.',
+          '**"What you actually own":** the exposure hiding inside your funds, by region and by sector, plus a warning when two positions point at the same companies — the classic World plus S&P 500. Computed at index level, with weights taken from official factsheets and a flag when any of them is an estimate.',
+          '**Every asset now has an instrument type and a tracked index.** The app infers both and you can correct them from Manage Portfolio; the tax calculation depends on getting them right.'
         ]
       },
       v1_11_0: {
         date: 'August 2, 2026',
         badge: 'Honest returns & fixed currencies',
         changes: [
-          '📈 **The chart now answers three separate questions:** net worth (€), return (%) and gain over what you put in (€). Selling lowers your net worth, as it should, but it no longer touches your return: it used to render a sale as if the portfolio had collapsed.',
-          '🏷️ **When you edit your holdings by hand, the app asks what happened:** did you sell, buy, fix a typo, or transfer out? That single answer stops your history from silently rewriting itself and keeps every cash movement separate from what the market actually did.',
-          '📊 **New "cost of your timing" card:** it compares how your assets performed with how your money performed, and tells you in one sentence how much your contribution timing cost you — or earned you.',
-          '💱 **Fixed a currency conversion bug:** dollar positions showed about 7 % below their value and sterling ones about 17 % above, with profit off by as much as 32 %. Euro-denominated assets were never affected. This also makes contribution splitting correct in multi-currency portfolios.',
-          '🔍 **Reconstructed stretches are now dashed:** the chart tells apart what it has measured from what it estimated from the asset price, instead of presenting both as the same thing.'
+          '**The chart now answers three separate questions:** net worth (€), return (%) and gain over what you put in (€). Selling lowers your net worth, as it should, but it no longer touches your return: it used to render a sale as if the portfolio had collapsed.',
+          '**When you edit your holdings by hand, the app asks what happened:** did you sell, buy, fix a typo, or transfer out? That single answer stops your history from silently rewriting itself and keeps every cash movement separate from what the market actually did.',
+          '**New "cost of your timing" card:** it compares how your assets performed with how your money performed, and tells you in one sentence how much your contribution timing cost you — or earned you.',
+          '**Fixed a currency conversion bug:** dollar positions showed about 7 % below their value and sterling ones about 17 % above, with profit off by as much as 32 %. Euro-denominated assets were never affected. This also makes contribution splitting correct in multi-currency portfolios.',
+          '**Reconstructed stretches are now dashed:** the chart tells apart what it has measured from what it estimated from the asset price, instead of presenting both as the same thing.'
         ]
       },
       v1_10_0: {
         date: 'August 1, 2026',
         badge: 'New tools, comparisons & guides',
         changes: [
-          '🧰 **Two new public tools:** the Crash Simulator (what would a crash like 2000, 2008 or 2020 do to your portfolio, and how long to recover?) and the Average Purchase Price Calculator with sells, dividends and fees.',
-          '⚖️ **Two new comparisons:** CoreBalance vs JustETF and CoreBalance vs Ghostfolio, with honest dimension-by-dimension tables.',
-          '📥 **Four CSV import guides:** step-by-step for DEGIRO, MyInvestor, Trading 212 and Interactive Brokers, verified against the app\'s actual importer.',
-          '🧭 **New "Track and rebalance" positioning:** the landing now tells everything the app does — transaction ledger with average cost, interest-bearing accounts with daily accrual and multi-currency — with new feature cards, comparison rows and FAQs.',
-          '🛠️ **Improvements to existing tools:** the Checklist\'s time question now counts toward the verdict (annual calendar rule) and the TER Calculator lets you edit the active fund TER and adds FAQs.'
+          '**Two new public tools:** the Crash Simulator (what would a crash like 2000, 2008 or 2020 do to your portfolio, and how long to recover?) and the Average Purchase Price Calculator with sells, dividends and fees.',
+          '**Two new comparisons:** CoreBalance vs JustETF and CoreBalance vs Ghostfolio, with honest dimension-by-dimension tables.',
+          '**Four CSV import guides:** step-by-step for DEGIRO, MyInvestor, Trading 212 and Interactive Brokers, verified against the app\'s actual importer.',
+          '**New "Track and rebalance" positioning:** the landing now tells everything the app does — transaction ledger with average cost, interest-bearing accounts with daily accrual and multi-currency — with new feature cards, comparison rows and FAQs.',
+          '**Improvements to existing tools:** the Checklist\'s time question now counts toward the verdict (annual calendar rule) and the TER Calculator lets you edit the active fund TER and adds FAQs.'
         ]
       },
       v1_9_0: {
         date: 'June 18, 2026',
         badge: 'Technical SEO & Complete Blog',
         changes: [
-          '✍️ **Full Blog ES/EN Parity:** Translated the 5 missing articles to achieve 19/19 post coverage in both languages (tax-free rebalancing, Spanish fund transfers, IWDA vs VWCE, MyInvestor, and DEGIRO).',
-          '🗺️ **Sitemap with Hreflang:** Refactored sitemap with `hreflang` ES/EN/x-default tags per post pair, real `lastmod` using each article\'s actual update date, and corrected `changefreq` values (monthly for posts, weekly for listings).',
-          '🔍 **Breadcrumb on Tool Pages:** Breadcrumb navigation (Home › Blog › Tool) with JSON-LD `BreadcrumbList` schema added to the TER Calculator and the Rebalancing Checklist to enrich search result snippets.',
-          '📡 **AI SEO (llms.txt & robots.txt):** Full update of `llms.txt` with all 24 blog slugs, tools, and comparisons, and cleanup of `robots.txt` with cross-reference.'
+          '**Full Blog ES/EN Parity:** Translated the 5 missing articles to achieve 19/19 post coverage in both languages (tax-free rebalancing, Spanish fund transfers, IWDA vs VWCE, MyInvestor, and DEGIRO).',
+          '**Sitemap with Hreflang:** Refactored sitemap with `hreflang` ES/EN/x-default tags per post pair, real `lastmod` using each article\'s actual update date, and corrected `changefreq` values (monthly for posts, weekly for listings).',
+          '**Breadcrumb on Tool Pages:** Breadcrumb navigation (Home › Blog › Tool) with JSON-LD `BreadcrumbList` schema added to the TER Calculator and the Rebalancing Checklist to enrich search result snippets.',
+          '**AI SEO (llms.txt & robots.txt):** Full update of `llms.txt` with all 24 blog slugs, tools, and comparisons, and cleanup of `robots.txt` with cross-reference.'
         ]
       },
       v1_8_1: {
         date: 'June 16, 2026',
         badge: 'Blog & Dynamic SEO',
         changes: [
-          '✍️ **Investment Blog:** Elegant and direct blog access from the landing page header with optimized SEO tags.',
-          '🌐 **Dynamic i18n:** Unified blog routes by removing `/en` prefixes. Content now switches instantly based on the selected language without duplicate route reloads.',
-          '🔄 **Language Stability:** Fixed a crash when switching languages while viewing a blog post, ensuring a smooth and persistent transition.',
-          '🗺️ **Dynamic Sitemap:** Search engine optimized `sitemap.xml` generation with all blog routes under a single unified structure.',
-          '🛠️ **Optimized Build:** Silenced Svelte 5 deprecation warnings during Markdown processing for a cleaner development log.'
+          '**Investment Blog:** Elegant and direct blog access from the landing page header with optimized SEO tags.',
+          '**Dynamic i18n:** Unified blog routes by removing `/en` prefixes. Content now switches instantly based on the selected language without duplicate route reloads.',
+          '**Language Stability:** Fixed a crash when switching languages while viewing a blog post, ensuring a smooth and persistent transition.',
+          '**Dynamic Sitemap:** Search engine optimized `sitemap.xml` generation with all blog routes under a single unified structure.',
+          '**Optimized Build:** Silenced Svelte 5 deprecation warnings during Markdown processing for a cleaner development log.'
         ]
       },
       v1_8_0: {
         date: 'June 11, 2026',
         badge: 'Ledger Mode & Security',
         changes: [
-          '📜 **Transaction Ledger:** New `LedgerModal` component to register buy, sell, dividend, and transfer operations per asset in detail.',
-          '🧠 **Rebalancing Engine:** Enhanced asset allocation logic and reactive state management store for precise contribution calculations.',
-          '⚙️ **Flexible CSV Import:** New parsing utilities to import portfolios from multiple brokers and map columns in a custom way.',
-          '🔒 **Security & Backend:** Integration of Firebase Storage, Redis rate limiting for critical APIs, and secure support emails via Resend.',
-          '🎨 **Navigation & UI:** Implemented session redirection and integrated the dashboard layout cleanly with the landing page.',
-          '⚙️ **PWA Tweaks:** Optimized Service Worker configuration to resolve production warnings and improve offline functionality.'
+          '**Transaction Ledger:** New `LedgerModal` component to register buy, sell, dividend, and transfer operations per asset in detail.',
+          '**Rebalancing Engine:** Enhanced asset allocation logic and reactive state management store for precise contribution calculations.',
+          '**Flexible CSV Import:** New parsing utilities to import portfolios from multiple brokers and map columns in a custom way.',
+          '**Security & Backend:** Integration of Firebase Storage, Redis rate limiting for critical APIs, and secure support emails via Resend.',
+          '**Navigation & UI:** Implemented session redirection and integrated the dashboard layout cleanly with the landing page.',
+          '**PWA Tweaks:** Optimized Service Worker configuration to resolve production warnings and improve offline functionality.'
         ]
       },
       v1_7_0: {
         date: 'June 3, 2026',
         badge: 'Internationalization',
         changes: [
-          '🌐 **Internationalization (i18n):** Implementation of native multi-language support (Spanish/English) across the entire platform using `typesafe-i18n`.',
-          '🌍 **Language Switcher:** New component in the header to instantly toggle between languages with persistent preference.',
-          '📄 **Translated Legal Routes:** Full localization of Terms of Service, Privacy Policy, and Cookies Policy.',
-          '🏠 **Global Landing Page:** The welcome page now automatically detects browser language and provides translated content.',
-          '🛠️ **Type-Safe Infrastructure:** Migration to a translation system with type safety to prevent missing keys or parameter errors.'
+          '**Internationalization (i18n):** Implementation of native multi-language support (Spanish/English) across the entire platform using `typesafe-i18n`.',
+          '**Language Switcher:** New component in the header to instantly toggle between languages with persistent preference.',
+          '**Translated Legal Routes:** Full localization of Terms of Service, Privacy Policy, and Cookies Policy.',
+          '**Global Landing Page:** The welcome page now automatically detects browser language and provides translated content.',
+          '**Type-Safe Infrastructure:** Migration to a translation system with type safety to prevent missing keys or parameter errors.'
         ]
       },
       v1_6_1: {
         date: 'June 2, 2026',
         badge: 'Refining & UX',
         changes: [
-          '🏦 **Interest-Bearing Accounts:** Assets with manual interest now integrate their daily gains into total capital and global change, eliminating distortions in historical performance.',
-          '📅 **New Custom Date Picker:** Replaced the native selector with a three-level (Day/Month/Year) picker optimized for mobile and persistent navigation.',
-          '✨ **UI Refinements:** Improved visibility of the currency selector in dark mode and smart hiding of TER on assets where it does not apply.',
-          '🔒 **Legal Privacy:** Updated Terms and Privacy pages to use the official support channel instead of plain text emails.',
-          '🛠️ **Technical Fixes:** Resolved PWA warning in build, fixed TypeScript errors in the rebalancing engine, and corrected accessibility (A11y) notices.'
+          '**Interest-Bearing Accounts:** Assets with manual interest now integrate their daily gains into total capital and global change, eliminating distortions in historical performance.',
+          '**New Custom Date Picker:** Replaced the native selector with a three-level (Day/Month/Year) picker optimized for mobile and persistent navigation.',
+          '**UI Refinements:** Improved visibility of the currency selector in dark mode and smart hiding of TER on assets where it does not apply.',
+          '**Legal Privacy:** Updated Terms and Privacy pages to use the official support channel instead of plain text emails.',
+          '**Technical Fixes:** Resolved PWA warning in build, fixed TypeScript errors in the rebalancing engine, and corrected accessibility (A11y) notices.'
         ]
       },
       v1_6_0: {
         date: 'May 24, 2026',
         badge: 'New Landing Page',
         changes: [
-          '🌐 **New Landing Page:** Professional presentation of CoreBalance with features, how it works, and comparison sections.',
-          '📱 **Premium Responsive Design:** Optimized mobile experience with fluid navigation and high-fidelity visual effects.',
-          '🎨 **Visual Identity:** Coherent design system based on corporate blue and glassmorphism.',
-          '🏠 **Gatekeeper System:** Smart system that shows the landing page to new users and the dashboard to returning ones.',
-          '📧 **New Channels:** Direct links to contact and report bugs via email in the footer.',
-          '📚 **Educational Section & FAQ:** New section on the fundamentals of rebalancing with Schema (JSON-LD) markup for SEO and FAQ.',
-          '✨ **Interactive Demo Mode:** "Try Demo" button to explore the dashboard with a pre-configured portfolio (80/10/10 + stocks) without registering.'
+          '**New Landing Page:** Professional presentation of CoreBalance with features, how it works, and comparison sections.',
+          '**Premium Responsive Design:** Optimized mobile experience with fluid navigation and high-fidelity visual effects.',
+          '**Visual Identity:** Coherent design system based on corporate blue and glassmorphism.',
+          '**Gatekeeper System:** Smart system that shows the landing page to new users and the dashboard to returning ones.',
+          '**New Channels:** Direct links to contact and report bugs via email in the footer.',
+          '**Educational Section & FAQ:** New section on the fundamentals of rebalancing with Schema (JSON-LD) markup for SEO and FAQ.',
+          '**Interactive Demo Mode:** "Try Demo" button to explore the dashboard with a pre-configured portfolio (80/10/10 + stocks) without registering.'
         ]
       },
       v1_5_0: {
         date: 'May 22, 2026',
         badge: 'Interest Accounts & CSV',
         changes: [
-          '🏦 **Interest-Bearing Accounts:** You can now add "Cash" assets to the Conservative Portfolio with configurable interest (TIN) to simulate savings accounts.',
-          '📄 **CSV Import Redesign:** New universal import system with mandatory manual mapping, eliminating auto-detection to ensure total reliability.',
-          '🛠️ **Manual Ticker Resolution:** If Yahoo Finance cannot find an asset, you can manually edit the ticker in the preview step.',
-          '⚡ **API Resilience:** Updated `yahoo-finance2` to v3.14.1 and suppressed validation logs to avoid errors from Yahoo schema changes.',
-          '✍️ **Asset Customization:** You can now edit the name of any asset to easily identify your accounts or brokers.',
-          '📉 **Decimal Heuristics:** Improved CSV number parsing by dynamically detecting decimal separators (dot vs comma) in a smart way.'
+          '**Interest-Bearing Accounts:** You can now add "Cash" assets to the Conservative Portfolio with configurable interest (TIN) to simulate savings accounts.',
+          '**CSV Import Redesign:** New universal import system with mandatory manual mapping, eliminating auto-detection to ensure total reliability.',
+          '**Manual Ticker Resolution:** If Yahoo Finance cannot find an asset, you can manually edit the ticker in the preview step.',
+          '**API Resilience:** Updated `yahoo-finance2` to v3.14.1 and suppressed validation logs to avoid errors from Yahoo schema changes.',
+          '**Asset Customization:** You can now edit the name of any asset to easily identify your accounts or brokers.',
+          '**Decimal Heuristics:** Improved CSV number parsing by dynamically detecting decimal separators (dot vs comma) in a smart way.'
         ]
       },
       v1_4_0: {
         date: 'May 21, 2026',
         badge: 'Interactive & Analysis',
         changes: [
-          '📜 **Transaction Ledger:** New professional ledger engine to record buys, sells, dividends, and transfers with automatic average cost and shares calculation.',
-          '🔢 **Decimal Precision & Robust Rounding:** Full support for target weights with decimals (e.g. 7.5%) in sliders and inputs with proportional compensation and robust rounding.',
-          '📈 **Weight Convergence Panel:** New "Weight Convergence" panel with comparative before/after bars and dynamic deviations in the rebalancing module.',
-          '📊 **Projections with Custom Base:** Dynamic simulation selector with interactive pills to switch between "Real Portfolio" and "Custom Capital".',
-          '📉 **Educational & Historical Crisis Simulator:** Replaced generic presets with 3 major historical crashes (DotCom, Lehman, COVID) with educational cards showing DCA impact.',
-          '🔒 **Locks & Lock Warnings:** Corrected warnings on absolute lock compensation using native error toasts.',
-          '🎓 **Renewed & Persistent Tutorial:** Improved onboarding steps and new button in the footer to restart the tutorial at any time.',
-          '🚫 **Modal Scroll Lock:** Implemented scroll-lock system so that when a modal is open, the background webpage remains static.',
-          '📊 **Simplified History Chart:** By default, only the "Total" line is shown, maintaining the user\'s choice between sessions.',
-          '🐛 **Dynamic Sliders & A11y Fixes:** Resolved the bug in the crisis simulator where initial capital increased to infinity on slide, and removed compiler warnings.'
+          '**Transaction Ledger:** New professional ledger engine to record buys, sells, dividends, and transfers with automatic average cost and shares calculation.',
+          '**Decimal Precision & Robust Rounding:** Full support for target weights with decimals (e.g. 7.5%) in sliders and inputs with proportional compensation and robust rounding.',
+          '**Weight Convergence Panel:** New "Weight Convergence" panel with comparative before/after bars and dynamic deviations in the rebalancing module.',
+          '**Projections with Custom Base:** Dynamic simulation selector with interactive pills to switch between "Real Portfolio" and "Custom Capital".',
+          '**Educational & Historical Crisis Simulator:** Replaced generic presets with 3 major historical crashes (DotCom, Lehman, COVID) with educational cards showing DCA impact.',
+          '**Locks & Lock Warnings:** Corrected warnings on absolute lock compensation using native error toasts.',
+          '**Renewed & Persistent Tutorial:** Improved onboarding steps and new button in the footer to restart the tutorial at any time.',
+          '**Modal Scroll Lock:** Implemented scroll-lock system so that when a modal is open, the background webpage remains static.',
+          '**Simplified History Chart:** By default, only the "Total" line is shown, maintaining the user\'s choice between sessions.',
+          '**Dynamic Sliders & A11y Fixes:** Resolved the bug in the crisis simulator where initial capital increased to infinity on slide, and removed compiler warnings.'
         ]
       },
       v1_3_0: {
         date: 'May 21, 2026',
         badge: 'Autonomy & Privacy',
         changes: [
-          '💾 **Local Secure JSON Export:** Offline download of your complete portfolio configuration as a `.json` file, without registering.',
-          '🕶️ **Total Visual Privacy (Safe Screen Mode):** Instant obfuscation under asterisks (`****`) of historic chart axes and detailed tooltip values.',
-          '⚙️ **Unified Settings:** Reconfigured app and portfolio settings with hot-swappable base currency (EUR/USD/GBP) and premium top menu.'
+          '**Local Secure JSON Export:** Offline download of your complete portfolio configuration as a `.json` file, without registering.',
+          '**Total Visual Privacy (Safe Screen Mode):** Instant obfuscation under asterisks (`****`) of historic chart axes and detailed tooltip values.',
+          '**Unified Settings:** Reconfigured app and portfolio settings with hot-swappable base currency (EUR/USD/GBP) and premium top menu.'
         ]
       },
       v1_2_0: {
         date: 'May 19, 2026',
         badge: 'Sliders Engine',
         changes: [
-          '🧠 **100% Self-Compensating Sliders:** Dynamic algorithm that auto-adjusts other weights proportionally in real-time to match 100% of the core portfolio.',
-          '🔒 **Target Weight Locks (`Lock`):** Ability to lock the target weight of specific assets so they remain unchanged while adjusting others.',
-          '♻️ **Moved/Deleted Asset Compensation:** When deleting or moving an asset, the remaining weight is dynamically redistributed among the free Core assets.'
+          '**100% Self-Compensating Sliders:** Dynamic algorithm that auto-adjusts other weights proportionally in real-time to match 100% of the core portfolio.',
+          '**Target Weight Locks (`Lock`):** Ability to lock the target weight of specific assets so they remain unchanged while adjusting others.',
+          '**Moved/Deleted Asset Compensation:** When deleting or moving an asset, the remaining weight is dynamically redistributed among the free Core assets.'
         ]
       },
       v1_1_0: {
         date: 'May 14, 2026',
         badge: 'Stability',
         changes: [
-          '☁️ **Cloud Synchronization:** Automatic backups and secure multi-device synchronization (silent and smooth for new users).',
-          '🔍 **Yahoo Finance Asset Search:** Instant lookup and resolution of ISINs, tickers, and real asset names on the fly.',
-          '📉 **Historical Crisis Simulator:** Interactive visual integration to see how famous drawdowns (DotCom, 2008 Lehman, COVID) affected your current portfolio.',
-          '🚀 **Guided Onboarding Tour:** Step-by-step interactive tutorial to guide new users in the initial setup and rebalancing.'
+          '**Cloud Synchronization:** Automatic backups and secure multi-device synchronization (silent and smooth for new users).',
+          '**Yahoo Finance Asset Search:** Instant lookup and resolution of ISINs, tickers, and real asset names on the fly.',
+          '**Historical Crisis Simulator:** Interactive visual integration to see how famous drawdowns (DotCom, 2008 Lehman, COVID) affected your current portfolio.',
+          '**Guided Onboarding Tour:** Step-by-step interactive tutorial to guide new users in the initial setup and rebalancing.'
         ]
       },
       v1_0_0: {
         date: 'May 12, 2026',
         badge: 'Initial Release',
         changes: [
-          '📦 **Local-First Architecture:** Fast storage in the browser\'s local storage (LocalDB) respecting 100% privacy by default.',
-          '⚖️ **Rebalancing Engine:** Exact calculation of optimal contributions and necessary buys to restore the portfolio to your ideal weights.',
-          '📊 **Real-Time Charts:** Interactive visualization via Chart.js of historical evolution and current asset distribution.'
+          '**Local-First Architecture:** Fast storage in the browser\'s local storage (LocalDB) respecting 100% privacy by default.',
+          '**Rebalancing Engine:** Exact calculation of optimal contributions and necessary buys to restore the portfolio to your ideal weights.',
+          '**Real-Time Charts:** Interactive visualization via Chart.js of historical evolution and current asset distribution.'
         ]
       }
     }

@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Icono from './Icono.svelte';
+	import IconoActivo from './IconoActivo.svelte';
 	import { portfolio } from '$lib/stores/portfolio.svelte';
 	import type { PortfolioPosition, HoldingData } from '$lib/types';
 	import { formatEUR, formatPrice, formatPercent, isMarketOpen, simboloDivisa } from '$lib/utils';
@@ -97,11 +99,11 @@
 <div class="compact-row" class:ledger-active={useLedger}>
 	<div class="cell-identity">
 		<button class="asset-icon" onclick={() => showLedger = true} title={useLedger ? $LL.ledger.active() : $LL.ledger.title_open_ledger()}>
-			{position.asset.icon || '📈'}
+			<IconoActivo asset={position.asset} />
 			<span class="market-dot" class:open={isMarketOpen(position.asset.ticker, position.marketState)} class:closed={!isMarketOpen(position.asset.ticker, position.marketState)} title={position.marketState || $LL.dashboard.market_state_unknown()}></span>
 
 			{#if useLedger}
-				<span class="ledger-indicator">📜</span>
+				<span class="ledger-indicator"><Icono nombre="libro" /></span>
 			{/if}
 		</button>
 		<div class="asset-names">
@@ -273,11 +275,11 @@
 	}
 
 	.asset-icon {
-		font-size: var(--texto-xl);
+		font-size: calc(36px / 2.1);
 		width: 36px;
 		height: 36px;
-		background: var(--bg-card-hover);
-		border: 1px solid var(--border-subtle);
+		background: none;
+		border: 0;
 		border-radius: var(--radio-m);
 		display: flex;
 		align-items: center;
@@ -299,8 +301,12 @@
 		position: absolute;
 		top: -6px;
 		right: -6px;
+		display: grid;
+		padding: 1px;
+		border-radius: var(--radio-s);
+		background: var(--bg-overlay);
+		color: var(--accent-violet-ink);
 		font-size: var(--texto-xs);
-		filter: drop-shadow(0 0 2px rgba(0,0,0,0.5));
 	}
 
 	.ledger-active .input-mini input {

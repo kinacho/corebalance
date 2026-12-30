@@ -1,4 +1,5 @@
 <script lang="ts">
+	import IconoActivo from './IconoActivo.svelte';
 	import { portfolio } from '$lib/stores/portfolio.svelte';
 	import { ui } from '$lib/stores/ui.svelte';
 	import type { Asset, Transaction, TransactionType } from '$lib/types';
@@ -662,7 +663,7 @@
 	>
 		<div class="ledger-header" style="--accent: {asset.color}">
 			<div class="asset-brand">
-				<span class="asset-icon">{asset.icon}</span>
+				<span class="asset-icon"><IconoActivo {asset} /></span>
 				<div>
 					<h2 class="asset-name" id="ledger-title">{asset.name}</h2>
 					<p class="asset-ticker">{asset.ticker}</p>
@@ -699,7 +700,7 @@
 			<!-- Ledger Toggle -->
 			<div class="mode-selector" class:active={useLedger}>
 				<div class="mode-info">
-					<span class="mode-title">{useLedger ? '✅ ' + $LL.ledger.active() : '⚪ ' + $LL.ledger.manual()}</span>
+					<span class="mode-title">{useLedger ? $LL.ledger.active() : $LL.ledger.manual()}</span>
 					<p class="mode-desc">
 						{#if useLedger}
 							{$LL.ledger.desc_active()}
@@ -765,7 +766,7 @@
 										cambiar y volvería ambiguo lo que ahora es obvio.
 									-->
 									<div class="ruta-activo">
-										<span class="ruta-icono" aria-hidden="true">{asset.icon}</span>
+										<span class="ruta-icono"><IconoActivo {asset} /></span>
 										<div class="ruta-texto">
 											<span class="ruta-nombre">{descriptiveAssetLabel(asset)}</span>
 											<span class="ruta-posicion privacy-blur">
@@ -789,7 +790,7 @@
 									<span class="ruta-rotulo">{$LL.ledger.label_hacia()}</span>
 									{#if destino}
 										<div class="ruta-activo">
-											<span class="ruta-icono" aria-hidden="true">{destino.icon}</span>
+											<span class="ruta-icono"><IconoActivo asset={destino} /></span>
 											<div class="ruta-texto">
 												<span class="ruta-nombre">{descriptiveAssetLabel(destino)}</span>
 												<span class="ruta-posicion privacy-blur">
@@ -864,7 +865,7 @@
 												<span class="destino-grupo">{$LL.ledger.grupo_sin_tributar()}</span>
 												{#each candidatosSinTributar as cand (cand.ticker)}
 													<button class="destino-op" data-ticker={cand.ticker} onclick={() => (destinoTicker = cand.ticker)}>
-														<span class="ruta-icono" aria-hidden="true">{cand.icon}</span>
+														<span class="ruta-icono"><IconoActivo asset={cand} /></span>
 														<span class="destino-nombre">{descriptiveAssetLabel(cand)}</span>
 														<span class="destino-tipo">{$LL.ficha[`tipo_${instrumentTypeOf(cand)}`]()}</span>
 														<span class="destino-valor privacy-blur">{enEuros(valorDe(cand.ticker))}</span>
@@ -875,7 +876,7 @@
 												<span class="destino-grupo destino-grupo-tributa">{$LL.ledger.grupo_tributa()}</span>
 												{#each candidatosQueTributan as cand (cand.ticker)}
 													<button class="destino-op" data-ticker={cand.ticker} onclick={() => (destinoTicker = cand.ticker)}>
-														<span class="ruta-icono" aria-hidden="true">{cand.icon}</span>
+														<span class="ruta-icono"><IconoActivo asset={cand} /></span>
 														<span class="destino-nombre">{descriptiveAssetLabel(cand)}</span>
 														<span class="destino-tipo">{$LL.ficha[`tipo_${instrumentTypeOf(cand)}`]()}</span>
 														<span class="destino-valor privacy-blur">{enEuros(valorDe(cand.ticker))}</span>
@@ -1260,7 +1261,7 @@
 	}
 
 	.asset-icon {
-		font-size: var(--titulo-m);
+		font-size: var(--texto-l);
 	}
 
 	.asset-name {
@@ -1504,7 +1505,7 @@
 	}
 
 	.ruta-icono {
-		font-size: var(--texto-l);
+		font-size: var(--texto-s);
 		flex-shrink: 0;
 		line-height: 1;
 	}

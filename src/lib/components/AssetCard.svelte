@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Icono from './Icono.svelte';
+	import IconoActivo from './IconoActivo.svelte';
 	import { portfolio } from '$lib/stores/portfolio.svelte';
 	import type { PortfolioPosition, HoldingData } from '$lib/types';
 	import { formatCurrency, isMarketOpen, simboloDivisa } from '$lib/utils';
@@ -141,7 +143,7 @@
 				onclick={() => showLedger = true}
 				title={useLedger ? $LL.ledger.active() : $LL.ledger.title_open_ledger()}
 			>
-				<span class="asset-icon">{position.asset.icon || '📈'}</span>
+				<IconoActivo asset={position.asset} />
 				{#if !isCash}
 
 					<span class="market-dot" class:open={isMarketOpen(position.asset.ticker, position.marketState)} class:closed={!isMarketOpen(position.asset.ticker, position.marketState)} title={position.marketState || $LL.dashboard.market_state_unknown()}></span>
@@ -165,7 +167,7 @@
 						<div class="ticker-badges">
 							{#if useLedger}
 								<button class="ledger-badge active" onclick={() => showLedger = true} title="{$LL.ledger.active()} — {$LL.ledger.title_history()}">
-									📜
+									<Icono nombre="libro" />
 								</button>
 							{/if}
 						</div>
@@ -456,19 +458,16 @@
 	.asset-icon-wrapper {
 		width: 44px;
 		height: 44px;
-		background: var(--bg-card-hover);
-		border: 1px solid var(--border-subtle);
+		background: none;
+		border: 0;
 		border-radius: var(--radio-m);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		box-shadow: inset 0 2px 10px rgba(0,0,0,0.2);
 		position: relative;
 		flex-shrink: 0;
 		/* Es un <button> desde que abre el libro: hay que soltar lo que el agente
 		   de usuario le pone por serlo. El anillo de foco es global y no se toca. */
 		padding: 0;
 		font: inherit;
+		font-size: calc(44px / 2.1);
 		color: inherit;
 		cursor: pointer;
 		transition: border-color 0.2s, background 0.2s;
@@ -479,20 +478,12 @@
 		background: var(--bg-overlay);
 	}
 
-	.asset-icon {
-		font-size: var(--titulo-s);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		line-height: 1;
-	}
-
 	.asset-icon-wrapper :global(.market-dot) {
 		position: absolute;
 		bottom: -2px;
 		right: -2px;
 		margin: 0;
-		border: 2px solid #1a1a2e; /* Fondo de la tarjeta aproximado para contraste */
+		border: 2px solid var(--bg-overlay);
 		width: 12px;
 		height: 12px;
 	}

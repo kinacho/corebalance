@@ -109,9 +109,6 @@
 				</div>
 			{:else if portfolioState.positions.length === 0}
 				<div class="empty-state">
-					<div class="empty-icon-wrap">
-						<span class="empty-icon">✨</span>
-					</div>
 					<h4 class="empty-title">{$LL.db.empty_state_title()}</h4>
 					<p class="empty-desc">{$LL.db.empty_state_desc()}</p>
 				</div>
@@ -373,21 +370,6 @@
 		border-radius: var(--radio-l);
 		text-align: center;
 		margin-top: 1rem;
-	}
-
-	.empty-icon-wrap {
-		width: 64px;
-		height: 64px;
-		background: rgba(59, 130, 246, 0.1);
-		border-radius: 50%;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		margin-bottom: 1rem;
-	}
-
-	.empty-icon {
-		font-size: var(--titulo-m);
 	}
 
 	.empty-title {

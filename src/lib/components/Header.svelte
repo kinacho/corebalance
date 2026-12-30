@@ -292,8 +292,8 @@
 									value={$locale}
 									onchange={(e) => switchLocale((e.target as HTMLSelectElement).value as any)}
 								>
-									<option value="es">🇪🇸 ES</option>
-									<option value="en">🇬🇧 EN</option>
+									<option value="es">ES</option>
+									<option value="en">EN</option>
 								</select>
 							</div>
 

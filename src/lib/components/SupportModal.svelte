@@ -24,7 +24,6 @@
 
 	const type = $derived(ui.supportType);
 	const title = $derived(type === 'bug' ? $LL.support.title_bug() : $LL.support.title_contact());
-	const icon = $derived(type === 'bug' ? '🪲' : '✉️');
 
 	async function handleSubmit(e: SubmitEvent) {
 		e.preventDefault();
@@ -105,13 +104,11 @@
 
 			{#if isSuccess}
 				<div class="success-view" in:fly={{ y: 20, duration: 400 }}>
-					<div class="success-icon">✨</div>
 					<h3>{$LL.support.message_sent()}</h3>
 					<p>{@html $LL.support.thanks_feedback({ email: `<strong>${escapeHtml(email)}</strong>` })}</p>
 				</div>
 			{:else}
 				<div class="modal-header">
-					<div class="header-icon">{icon}</div>
 					<div class="header-text">
 						<h2>{title}</h2>
 						<p>{$LL.support.subtitle()}</p>
@@ -222,17 +219,6 @@
 		align-items: center;
 	}
 
-	.header-icon {
-		font-size: var(--titulo-l);
-		background: var(--bg-card);
-		width: 64px;
-		height: 64px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		border-radius: var(--radio-l);
-		border: 1px solid var(--border-subtle);
-	}
 
 	.header-text h2 {
 		margin: 0;
@@ -319,10 +305,6 @@
 		padding: 2rem 0;
 	}
 
-	.success-icon {
-		font-size: 4rem;
-		margin-bottom: 1.5rem;
-	}
 
 	.success-view h3 {
 		font-size: var(--titulo-s);
@@ -353,10 +335,5 @@
 			padding: 1.75rem;
 		}
 		
-		.header-icon {
-			width: 48px;
-			height: 48px;
-			font-size: var(--titulo-s);
-		}
 	}
 </style>

@@ -207,7 +207,6 @@
 	<div class="changelog-container" onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="changelog-title" tabindex="-1">
 		<header class="changelog-header">
 			<div class="title-group">
-				<span class="changelog-icon">🚀</span>
 				<h2 id="changelog-title" class="changelog-title">{$LL.changelog_modal.title()}</h2>
 			</div>
 			<button class="close-btn" onclick={onClose} aria-label={$LL.changelog_modal.close_aria()}>✕</button>
@@ -296,10 +295,6 @@
 		display: flex;
 		align-items: center;
 		gap: 0.65rem;
-	}
-
-	.changelog-icon {
-		font-size: var(--texto-xl);
 	}
 
 	.changelog-title {

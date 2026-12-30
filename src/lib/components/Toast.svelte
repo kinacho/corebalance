@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icono from './Icono.svelte';
 	import { ui } from '$lib/stores/ui.svelte';
 	import { fly, fade } from 'svelte/transition';
 </script>
@@ -12,11 +13,9 @@
 			role="alert"
 		>
 			{#if toast.type === 'success'}
-				<span class="icon">✓</span>
+				<span class="icon"><Icono nombre="hecho" /></span>
 			{:else if toast.type === 'error'}
-				<span class="icon">⚠️</span>
-			{:else}
-				<span class="icon">ℹ️</span>
+				<span class="icon"><Icono nombre="aviso" /></span>
 			{/if}
 			<span class="message">{toast.message}</span>
 			<button class="close-btn" onclick={() => ui.removeToast(toast.id)}>✕</button>

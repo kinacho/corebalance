@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Icono from './Icono.svelte';
+	import IconoActivo from './IconoActivo.svelte';
 	import { portfolio } from '$lib/stores/portfolio.svelte';
 	import { ui } from '$lib/stores/ui.svelte';
 	import type { Asset, AssetCategory, HoldingsMap, InstrumentType, Transaction } from '$lib/types';
@@ -461,7 +463,7 @@
 												<circle cx="15" cy="5" r="1.5" /><circle cx="15" cy="12" r="1.5" /><circle cx="15" cy="19" r="1.5" />
 											</svg>
 										</div>
-										<span class="asset-icon">{asset.icon}</span>
+										<span class="asset-icon"><IconoActivo {asset} /></span>
 										<div class="asset-info">
 											<span class="asset-name">{asset.name}</span>
 											<span class="asset-ticker-meta">
@@ -579,7 +581,7 @@
 												onclick={() => openLedger(asset)}
 												title={$LL.ledger.title_history()}
 											>
-												📜 {$LL.manage.btn_ledger()}
+												<Icono nombre="libro" /> {$LL.manage.btn_ledger()}
 											</button>
 										{/if}
 										<button class="action-delete" onclick={() => confirmRemove(asset)} title={$LL.common.delete()}>
@@ -967,7 +969,7 @@
 	}
 
 	.asset-icon {
-		font-size: var(--texto-l);
+		font-size: var(--texto-m);
 		flex-shrink: 0;
 	}
 
@@ -1060,6 +1062,10 @@
 	}
 
 	.action-ledger {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3em;
+		white-space: nowrap;
 		padding: 0.2rem 0.45rem;
 		border-radius: var(--radio-s);
 		border: 1px solid var(--border-subtle);

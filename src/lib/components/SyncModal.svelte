@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icono from './Icono.svelte';
 	import { fade, slide } from 'svelte/transition';
 	import { onMount, onDestroy } from 'svelte';
 	import { bloquearScroll, desbloquearScroll } from '$lib/modal-lock';
@@ -211,7 +212,7 @@
 						{#if qrCodeUrl}
 							<img src={qrCodeUrl} alt="QR Code" class="qr-image" transition:fade />
 						{:else if qrState === 'error'}
-							<div class="qr-skeleton">⚠️</div>
+							<div class="qr-skeleton"><Icono nombre="aviso" /></div>
 						{:else}
 							<div class="qr-skeleton">{$LL.common.loading()}</div>
 						{/if}

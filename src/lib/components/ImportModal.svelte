@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icono from './Icono.svelte';
 	import { portfolio } from '$lib/stores/portfolio.svelte';
 	import { ui } from '$lib/stores/ui.svelte';
 	import { focusTrap } from '$lib/actions/focusTrap';
@@ -602,7 +603,7 @@
 		<!-- Header -->
 		<div class="import-header">
 			<div>
-				<h2 class="import-title">📥 {$LL.import.title()} <span class="beta-badge">Beta</span></h2>
+				<h2 class="import-title">{$LL.import.title()} <span class="beta-badge">Beta</span></h2>
 				<p class="import-subtitle">
 					{#if step === 'upload'}{$LL.import.subtitle_upload()}
 					{:else if step === 'mapping'}{$LL.import.subtitle_mapping()}
@@ -624,14 +625,14 @@
 				<div class="upload-zone" class:dragging={isDragging}
 					ondragover={handleDragOver} ondragleave={handleDragLeave} ondrop={handleDrop}
 					role="button" tabindex="0">
-					<div class="upload-icon">📂</div>
+					<div class="upload-icon"><Icono nombre="subir" /></div>
 					<p class="upload-title">{$LL.import.upload_title()}</p>
 					<p class="upload-hint">{$LL.import.upload_hint()}</p>
 					<input type="file" accept=".csv,.tsv,.txt,.xls,.xlsx,.html,.htm" class="file-input" onchange={handleFileInput} />
 				</div>
 				{#if sinPosiciones}
 					<div class="resolve-warning" role="alert">
-						<p class="sin-pos-titulo">⚠️ {$LL.import.empty_title({ broker: sinPosiciones.broker.name })}</p>
+						<p class="sin-pos-titulo"><Icono nombre="aviso" /> {$LL.import.empty_title({ broker: sinPosiciones.broker.name })}</p>
 						{#each [...new Set((sinPosiciones.skippedDetails ?? []).map((d) => d.reason))].slice(0, 4) as motivo}
 							<p class="sin-pos-motivo">· {motivo}</p>
 						{/each}
@@ -684,7 +685,7 @@
 			-->
 			{:else if step === 'direccion'}
 				<div class="dir-explica">
-					<p class="dir-titulo">⚠️ {$LL.import.dir_title()}</p>
+					<p class="dir-titulo"><Icono nombre="aviso" /> {$LL.import.dir_title()}</p>
 					<p class="dir-texto">{$LL.import.dir_explain()}</p>
 					<p class="dir-texto dir-doble">{$LL.import.dir_explain_double()}</p>
 				</div>
@@ -696,7 +697,7 @@
 					{@const salida = operacionesCrudas[pareja.salida]}
 					{@const entrada = operacionesCrudas[pareja.entrada]}
 					<div class="dir-sugerencia" class:confirmada>
-						<p class="dir-sug-titulo">🔄 {$LL.import.dir_suggest_title()}</p>
+						<p class="dir-sug-titulo">{$LL.import.dir_suggest_title()}</p>
 						<p class="dir-sug-detalle">
 							{$LL.import.dir_suggest_detail({
 								amountOut: formatCurrency(salida.shares * salida.price, salida.currency),
@@ -778,7 +779,7 @@
 				<div class="dir-resultado">
 					<p class="dir-res-titulo">{$LL.import.dir_result_title()}</p>
 					{#each avisosDelRecalculo as aviso}
-						<p class="dir-res-aviso">⚠️ {aviso}</p>
+						<p class="dir-res-aviso"><Icono nombre="aviso" /> {aviso}</p>
 					{/each}
 					{#each posicionesRecalculadas as pos (pos.isin || pos.name)}
 						<div class="dir-res-fila">
@@ -799,7 +800,6 @@
 				{#if importResult}
 					<div class="preview-header-row">
 						<div class="broker-detected">
-							<span>📄</span>
 							<span class="broker-name">{$LL.import.assets_identified()}</span>
 						</div>
 						<div class="category-picker">
@@ -813,12 +813,12 @@
 					</div>
 
 					{#if resolveError}
-						<div class="resolve-warning">⚠️ {resolveError} — {$LL.import.warnings_resolve()}</div>
+						<div class="resolve-warning"><Icono nombre="aviso" /> {resolveError} — {$LL.import.warnings_resolve()}</div>
 					{/if}
 
 					{#if importResult.warnings.length > 0}
 						{#each importResult.warnings as warning}
-							<div class="resolve-warning">⚠️ {warning}</div>
+							<div class="resolve-warning"><Icono nombre="aviso" /> {warning}</div>
 						{/each}
 					{/if}
 
@@ -871,13 +871,13 @@
 											{#if ticker}
 												<span class="pos-ticker">{ticker}</span>
 											{:else}
-												<span class="pos-no-ticker">❌ {$LL.import.not_found()}</span>
+												<span class="pos-no-ticker">{$LL.import.not_found()}</span>
 											{/if}
 											{#if pos.isin}<span class="pos-isin">{pos.isin}</span>{/if}
 											{#if alreadyExists}<span class="pos-exists">⟳ {$LL.import.update_badge()}</span>{/if}
 										</span>
 										{#if cambio}<span class="pos-cambio">{cambio}</span>{/if}
-										{#if aviso}<span class="pos-aviso">⚠️ {aviso}</span>{/if}
+										{#if aviso}<span class="pos-aviso"><Icono nombre="aviso" /> {aviso}</span>{/if}
 									</div>
 									<div class="pos-numbers">
 										<span class="pos-shares">{formatShares(pos.shares)}</span>
@@ -923,7 +923,7 @@
 			<!-- STEP 4: Done -->
 			{:else if step === 'done'}
 				<div class="done-state">
-					<div class="done-icon">✅</div>
+					<div class="done-icon"><Icono nombre="hecho" /></div>
 					<p class="done-title">
 						{resumen.importados > 0 || resumen.cerradas === 0
 							? $LL.import.done_title({ count: resumen.importados })
@@ -932,13 +932,13 @@
 					<!-- Que el libro se haya activado tiene que verse: cambia de dónde salen las
 					     participaciones, enciende el panel fiscal y da historia al patrimonio. -->
 					{#if resumen.reimportado}
-						<p class="done-ledger">🔁 {$LL.import.done_merge({ count: resumen.nuevas })}</p>
+						<p class="done-ledger">{$LL.import.done_merge({ count: resumen.nuevas })}</p>
 					{/if}
 					{#if resumen.repetidas > 0}
 						<p class="done-ledger">{$LL.import.done_duplicates({ count: resumen.repetidas })}</p>
 					{/if}
 					{#if resumen.conLibro > 0}
-						<p class="done-ledger">📖 {$LL.import.done_ledger({ count: resumen.conLibro })}</p>
+						<p class="done-ledger">{$LL.import.done_ledger({ count: resumen.conLibro })}</p>
 					{/if}
 					{#if resumen.cerradas > 0 && resumen.importados > 0}
 						<p class="done-ledger">{$LL.import.done_closed({ count: resumen.cerradas })}</p>
@@ -1017,7 +1017,7 @@
 	/* Upload Zone */
 	.upload-zone { position:relative; padding:3rem 2rem; border:2px dashed rgba(59,130,246,.25); border-radius:var(--radio-l); text-align:center; cursor:pointer; transition:all .2s; background:rgba(59,130,246,.03); }
 	.upload-zone:hover,.upload-zone.dragging { border-color:rgba(59,130,246,.5); background:rgba(59,130,246,.08); }
-	.upload-icon { font-size:var(--titulo-l); margin-bottom:.75rem; }
+	.upload-icon { font-size:var(--titulo-l); color:var(--text-muted); margin-bottom:.75rem; }
 	.upload-title { font-size:var(--texto-base); font-weight:700; color:var(--text-primary); margin:0 0 .25rem; }
 	.upload-hint { font-size:var(--texto-s); color:var(--text-faint); margin:0; }
 	.file-input { position:absolute; inset:0; opacity:0; cursor:pointer; }
@@ -1144,7 +1144,7 @@
 
 	/* Done */
 	.done-state { text-align:center; padding:3rem 1rem; }
-	.done-icon { font-size:var(--titulo-xl); margin-bottom:.75rem; }
+	.done-icon { font-size:var(--titulo-xl); color:var(--state-positive); margin-bottom:.75rem; }
 	.done-title { font-size:var(--texto-l); font-weight:700; color:var(--text-primary); margin:0; }
 	.done-hint { font-size:var(--texto-s); color:var(--text-muted); margin:.5rem 0 0; }
 	.done-ledger { font-size:var(--texto-s); line-height:1.55; color:var(--text-primary); margin:.6rem auto 0; max-width:46ch; }

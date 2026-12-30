@@ -5,9 +5,9 @@
 	import { switchLocale } from '$lib/i18n/i18n-custom';
 	import { isBilingualRoute, localizePath, stripLocale } from '$lib/i18n/routing';
 
-	const LOCALES: { code: Locales; label: string; flag: string }[] = [
-		{ code: 'es', label: 'ES', flag: '🇪🇸' },
-		{ code: 'en', label: 'EN', flag: '🇬🇧' }
+	const LOCALES: { code: Locales; label: string }[] = [
+		{ code: 'es', label: 'ES' },
+		{ code: 'en', label: 'EN' }
 	];
 
 	/**
@@ -77,7 +77,7 @@
 <div
 	class="inline-flex items-center backdrop-blur-md rounded-xl p-1 shadow-inner gap-1 lang-caja"
 >
-	{#each LOCALES as { code, label, flag }}
+	{#each LOCALES as { code, label }}
 		{#if isRouted}
 			<a
 				class={cls(code)}
@@ -87,7 +87,6 @@
 				aria-current={activeLocale === code ? 'true' : undefined}
 				aria-label={code === 'es' ? 'Ver esta página en español' : 'View this page in English'}
 			>
-				<span class="text-sm leading-none">{flag}</span>
 				<span>{label}</span>
 			</a>
 		{:else}
@@ -96,7 +95,6 @@
 				onclick={() => handleChange(code)}
 				aria-label={code === 'es' ? 'Cambiar idioma a español' : 'Switch language to English'}
 			>
-				<span class="text-sm leading-none">{flag}</span>
 				<span>{label}</span>
 			</button>
 		{/if}

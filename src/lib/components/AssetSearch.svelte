@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icono from './Icono.svelte';
 	import { onMount, onDestroy } from 'svelte';
 	import { bloquearScroll, desbloquearScroll } from '$lib/modal-lock';
 	import { portfolio } from '$lib/stores/portfolio.svelte';
@@ -137,7 +138,7 @@
 				exchange: 'Manual'
 			})}
 	>
-		<span class="plus">➕</span> {$LL.search.btn_manual({ query: nombre })}
+		{$LL.search.btn_manual({ query: nombre })}
 	</button>
 {/snippet}
 
@@ -148,7 +149,7 @@
 	<div class="search-panel" use:focusTrap>
 		<div class="search-header">
 			<div class="search-title-row">
-				<span class="search-icon">🔍</span>
+				<span class="search-icon"><Icono nombre="buscar" /></span>
 				<div>
 					<h2 class="search-title">{$LL.search.title()}</h2>
 					<p class="search-subtitle">{$LL.search.subtitle({ category: categoryLabels[category] })}</p>
@@ -181,7 +182,7 @@
 		<div class="search-results">
 			{#if searchError}
 				<div class="search-error">
-					<span>⚠️</span> {searchError}
+					<Icono nombre="aviso" /> {searchError}
 				</div>
 			{:else if results.length > 0}
 				{#each results as result (result.ticker)}
@@ -224,14 +225,12 @@
 				{/each}
 			{:else if query.length >= 2 && !searching}
 				<div class="search-empty">
-					<span class="empty-icon">📭</span>
 					<p>{$LL.search.no_results({ query })}</p>
 					<p class="empty-hint">{$LL.search.no_results_hint()}</p>
 					{@render altaManual()}
 				</div>
 			{:else}
 				<div class="search-hint">
-					<span class="hint-icon">💡</span>
 					<p>{$LL.search.hint_chars()}</p>
 					<p class="hint-examples">{$LL.search.hint_examples()}</p>
 
@@ -579,12 +578,6 @@
 		color: var(--text-muted);
 	}
 
-	.empty-icon, .hint-icon {
-		font-size: var(--titulo-m);
-		display: block;
-		margin-bottom: 0.75rem;
-	}
-
 	.search-empty p, .search-hint p {
 		margin: 0;
 		font-size: var(--texto-m);
@@ -618,10 +611,6 @@
 		background: rgba(59, 130, 246, 0.1);
 		border-color: var(--accent-blue);
 		color: var(--text-primary);
-	}
-
-	.btn-manual-add .plus {
-		font-size: var(--texto-base);
 	}
 
 	.search-error {

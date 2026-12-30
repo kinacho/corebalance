@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Icono from '$lib/components/Icono.svelte';
 	import Logo from '$lib/components/Logo.svelte';
   import { onMount } from "svelte";
   import Header from "$lib/components/Header.svelte";
@@ -306,7 +307,7 @@ import { formatCompactCurrency } from "$lib/chart-format";
       <!-- Notifications Area -->
       {#if portfolio.error}
         <div class="error-banner" role="alert">
-          <span class="error-icon">⚠️</span>
+          <span class="error-icon"><Icono nombre="aviso" /></span>
           <div class="error-text">
             <strong>{$LL.db.error_connection_title()}</strong>
             <p>{portfolio.error}</p>
@@ -577,14 +578,14 @@ import { formatCompactCurrency } from "$lib/chart-format";
                 class="footer-link-btn" 
                 onclick={() => { ui.supportType = 'bug'; ui.showSupportModal = true; }}
               >
-                <span class="link-icon">🪲</span> {$LL.footer.report_bug()}
+                {$LL.footer.report_bug()}
               </button>
               <span class="link-separator">•</span>
               <button 
                 class="footer-link-btn" 
                 onclick={() => { ui.supportType = 'contact'; ui.showSupportModal = true; }}
               >
-                <span class="link-icon">✉️</span> {$LL.footer.contact()}
+                {$LL.footer.contact()}
               </button>
             </div>
 
@@ -1251,11 +1252,6 @@ import { formatCompactCurrency } from "$lib/chart-format";
   .link-separator {
     color: var(--text-faint);
     font-size: var(--texto-s);
-  }
-
-  .link-icon {
-    font-size: var(--texto-m);
-    opacity: 0.7;
   }
 
   .footer-legal {
