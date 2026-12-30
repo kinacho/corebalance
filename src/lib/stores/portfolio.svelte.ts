@@ -1,7 +1,7 @@
 import { get } from 'svelte/store';
 import { LL } from '$lib/i18n/i18n-svelte';
 import { DEFAULT_CORE_ASSETS, DEFAULT_SATELLITE_ASSETS, DEFAULT_STOCK_ASSETS, STORAGE_KEY_HOLDINGS, STORAGE_KEY_CONTRIBUTION, STORAGE_KEY_ASSETS, STORAGE_KEY_PRICES, STORAGE_KEY_EDITS, STORAGE_KEY_SYNC, STORAGE_KEY_COPIES, STORAGE_KEY_THEME } from '$lib/constants';
-import type { Asset, AssetCategory, FundamentalData, HoldingData, HoldingsMap, PortfolioPosition, PortfolioState, PriceData, RebalanceResult, Transaction } from '$lib/types';
+import { esSalidaDeTraspaso, type Asset, type AssetCategory, type FundamentalData, type HoldingData, type HoldingsMap, type PortfolioPosition, type PortfolioState, type PriceData, type RebalanceResult, type Transaction } from '$lib/types';
 import { calculatePortfolioState, calculateRebalance } from '$lib/rebalance';
 import { calculateLedgerHoldings, type LedgerHoldings } from '$lib/ledger';
 import { assignAssetColors, nextAssetColor } from '$lib/asset-colors';
@@ -243,8 +243,51 @@ export class PortfolioStore {
 		return merged;
 	});
 
+	/**
+	 * Los activos que ya no se tienen y cuya historia sí: vendidos o traspasados del todo.
+	 *
+	 * ⚠️ **Existen por el pasado, no por el presente.** El importador los descartaba por estar a
+	 * cero, y con ellos se iba el patrimonio de todos los meses en que valieron algo: quien
+	 * traspasó su fondo entero en septiembre veía una cartera nacida en septiembre. Cuentan en el
+	 * histórico y en Hacienda, y no en lo que se tiene hoy ni en lo que hay que rebalancear.
+	 *
+	 * Se deduce del libro en vez de guardarse: apuntar una compra lo devuelve a la cartera solo. Y
+	 * con objetivo no está cerrado, está pendiente de comprar.
+	 */
+	private tickersCerrados: Set<string> = $derived.by(() => {
+		const conSalida = new Set(
+			this.transactions.filter((t) => t.type === 'sell' || esSalidaDeTraspaso(t.type)).map((t) => t.ticker)
+		);
+		return new Set(
+			[...this.coreAssets, ...this.satelliteAssets, ...this.stockAssets]
+				.filter(
+					(a) =>
+						this.holdings[a.ticker]?.useLedger === true &&
+						!(a.targetWeight > 0) &&
+						conSalida.has(a.ticker) &&
+						(this.ledgerHoldings[a.ticker]?.shares ?? 0) < 1e-6
+				)
+				.map((a) => a.ticker)
+		);
+	});
+
+	private abiertos = (lista: Asset[]) =>
+		this.tickersCerrados.size === 0 ? lista : lista.filter((a) => !this.tickersCerrados.has(a.ticker));
+
+	/** Las tres carteras sin lo que ya se vendió entero. Es lo que se enseña y se rebalancea. */
+	coreActivos: Asset[] = $derived(this.abiertos(this.coreAssets));
+	satelliteActivos: Asset[] = $derived(this.abiertos(this.satelliteAssets));
+	stockActivos: Asset[] = $derived(this.abiertos(this.stockAssets));
+
+	/** Lo vendido o traspasado del todo, para poder abrir su libro o borrarlo. */
+	activosCerrados: Asset[] = $derived(
+		[...this.coreAssets, ...this.satelliteAssets, ...this.stockAssets].filter((a) =>
+			this.tickersCerrados.has(a.ticker)
+		)
+	);
+
 	targetLabel = $derived.by(() => {
-		const weights = this.coreAssets.map(a => {
+		const weights = this.coreActivos.map(a => {
 			const val = a.targetWeight * 100;
 			return val % 1 === 0 ? val.toFixed(0) : val.toFixed(1);
 		});
@@ -355,9 +398,9 @@ export class PortfolioStore {
 		return res;
 	}
 
-	portfolioState: PortfolioState = $derived(calculatePortfolioState(this.coreAssets, this.effectiveHoldings, this.pricesWithFx));
-	satelliteState: PortfolioState = $derived(calculatePortfolioState(this.satelliteAssets, this.effectiveHoldings, this.pricesWithFx));
-	stockState: PortfolioState = $derived(calculatePortfolioState(this.stockAssets, this.effectiveHoldings, this.pricesWithFx));
+	portfolioState: PortfolioState = $derived(calculatePortfolioState(this.coreActivos, this.effectiveHoldings, this.pricesWithFx));
+	satelliteState: PortfolioState = $derived(calculatePortfolioState(this.satelliteActivos, this.effectiveHoldings, this.pricesWithFx));
+	stockState: PortfolioState = $derived(calculatePortfolioState(this.stockActivos, this.effectiveHoldings, this.pricesWithFx));
 	globalCapital = $derived(this.portfolioState.totalCapital + this.satelliteState.totalCapital + this.stockState.totalCapital);
 	globalProfit = $derived(this.portfolioState.totalProfit + this.satelliteState.totalProfit + this.stockState.totalProfit);
 	globalInvested = $derived(this.portfolioState.totalInvested + this.satelliteState.totalInvested + this.stockState.totalInvested);
@@ -439,10 +482,12 @@ export class PortfolioStore {
 		return map;
 	});
 
+	/** Lo que se tiene **y** lo que ya se vendió entero, que vale cero hoy y no lo valía antes. */
 	private allPositions: PortfolioPosition[] = $derived([
 		...this.portfolioState.positions,
 		...this.satelliteState.positions,
-		...this.stockState.positions
+		...this.stockState.positions,
+		...calculatePortfolioState(this.activosCerrados, this.effectiveHoldings, this.pricesWithFx).positions
 	]);
 
 	/**
@@ -584,7 +629,7 @@ export class PortfolioStore {
 		return '#6366f1';
 	});
 
-	rebalanceResult: RebalanceResult | null = $derived(this.contribution > 0 && Object.keys(this.prices).length > 0 ? calculateRebalance(this.coreAssets, this.effectiveHoldings, this.pricesWithFx, this.contribution) : null);
+	rebalanceResult: RebalanceResult | null = $derived(this.contribution > 0 && Object.keys(this.prices).length > 0 ? calculateRebalance(this.coreActivos, this.effectiveHoldings, this.pricesWithFx, this.contribution) : null);
 	hasAnyHoldings = $derived(Object.values(this.effectiveHoldings).some((h) => h.shares > 0));
 
 	/**
@@ -1569,8 +1614,8 @@ export class PortfolioStore {
 	updateHolding(ticker: string, data: Partial<HoldingData>) {
 		const current = this.holdings[ticker] ?? { shares: 0, avgCost: 0, useLedger: false };
 		const merged = { ...current, ...data };
-		if (merged.shares !== undefined) merged.shares = Math.round(merged.shares * 1000) / 1000;
-		if (merged.avgCost !== undefined) merged.avgCost = Math.round(merged.avgCost * 1000) / 1000;
+		if (merged.shares !== undefined) merged.shares = sinRuido(merged.shares);
+		if (merged.avgCost !== undefined) merged.avgCost = sinRuido(merged.avgCost);
 		this.holdings = { ...this.holdings, [ticker]: merged };
 		this.saveToStorage();
 	}
@@ -1587,6 +1632,40 @@ export class PortfolioStore {
 	addTransactions(items: Transaction[]) {
 		if (items.length === 0) return;
 		this.transactions = [...this.transactions, ...items];
+		this.saveToStorage();
+	}
+
+	/**
+	 * Escribe una importación entera **de una vez**: activos nuevos, libros y posiciones.
+	 *
+	 * El libro de cada activo llega completo —`fusionarConLibro` ya le ha juntado lo que había— y
+	 * sustituye al suyo; los demás no se tocan. En una sola escritura para que no haya un instante,
+	 * ni una subida a la nube, con las operaciones puestas y las posiciones todavía viejas.
+	 */
+	aplicarImportacion(cambios: {
+		activos: Asset[];
+		libros: Map<string, Transaction[]>;
+		posiciones: Map<string, HoldingData>;
+	}) {
+		const { activos, libros, posiciones } = cambios;
+		const nuevos = activos.filter((a) => !this.hasAsset(a.ticker));
+		const de = (categoria: AssetCategory) => nuevos.filter((a) => a.category === categoria);
+		if (de('core').length > 0) this.coreAssets = [...this.coreAssets, ...de('core')];
+		if (de('satellite').length > 0) this.satelliteAssets = [...this.satelliteAssets, ...de('satellite')];
+		if (de('stocks').length > 0) this.stockAssets = [...this.stockAssets, ...de('stocks')];
+
+		if (libros.size > 0) {
+			this.transactions = [
+				...this.transactions.filter((t) => !libros.has(t.ticker)),
+				...[...libros.values()].flat()
+			];
+		}
+
+		const holdings = { ...this.holdings };
+		for (const [ticker, p] of posiciones) {
+			holdings[ticker] = { ...holdings[ticker], ...p, shares: sinRuido(p.shares), avgCost: sinRuido(p.avgCost) };
+		}
+		this.holdings = holdings;
 		this.saveToStorage();
 	}
 	removeTransaction(id: string) { this.transactions = this.transactions.filter(t => t.id !== id); this.saveToStorage(); }

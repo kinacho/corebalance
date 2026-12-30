@@ -3,6 +3,7 @@
   import { onMount } from "svelte";
   import Header from "$lib/components/Header.svelte";
   import PortfolioSection from "$lib/components/PortfolioSection.svelte";
+  import PosicionesCerradas from "$lib/components/PosicionesCerradas.svelte";
   import HeroSummary from "$lib/components/HeroSummary.svelte";
   import DonutChart from "$lib/components/DonutChart.svelte";
   import HistoryChart from "$lib/components/HistoryChart.svelte";
@@ -558,14 +559,14 @@ import { formatCompactCurrency } from "$lib/chart-format";
             title={`${$LL.db.reclassify_core()} (${portfolio.targetLabel})`}
             portfolioState={portfolio.portfolioState}
             loading={portfolio.loading}
-            skeletonCount={portfolio.coreAssets.length || 3}
+            skeletonCount={portfolio.coreActivos.length || 3}
           />
 
           <PortfolioSection
             title={$LL.db.reclassify_stocks()}
             portfolioState={portfolio.stockState}
             loading={portfolio.loading}
-            skeletonCount={portfolio.stockAssets.length || 2}
+            skeletonCount={portfolio.stockActivos.length || 2}
             marginTop={true}
           />
 
@@ -573,9 +574,13 @@ import { formatCompactCurrency } from "$lib/chart-format";
             title={$LL.db.reclassify_satellite()}
             portfolioState={portfolio.satelliteState}
             loading={portfolio.loading}
-            skeletonCount={portfolio.satelliteAssets.length || 2}
+            skeletonCount={portfolio.satelliteActivos.length || 2}
             marginTop={true}
           />
+
+          {#if portfolio.activosCerrados.length > 0}
+            <PosicionesCerradas />
+          {/if}
         </section>
 
         <!--

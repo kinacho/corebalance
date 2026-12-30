@@ -2369,7 +2369,7 @@ type RootTranslation = {
 		 */
 		title: string
 		/**
-		 * S​u​b​e​ ​e​l​ ​C​S​V​ ​d​e​ ​t​u​ ​b​r​ó​k​e​r
+		 * S​u​b​e​ ​e​l​ ​C​S​V​ ​o​ ​e​l​ ​E​x​c​e​l​ ​d​e​ ​t​u​ ​b​r​ó​k​e​r
 		 */
 		subtitle_upload: string
 		/**
@@ -2393,7 +2393,7 @@ type RootTranslation = {
 		 */
 		subtitle_done: string
 		/**
-		 * A​r​r​a​s​t​r​a​ ​t​u​ ​a​r​c​h​i​v​o​ ​C​S​V​ ​a​q​u​í
+		 * A​r​r​a​s​t​r​a​ ​t​u​ ​a​r​c​h​i​v​o​ ​C​S​V​ ​o​ ​E​x​c​e​l​ ​a​q​u​í
 		 */
 		upload_title: string
 		/**
@@ -2405,7 +2405,7 @@ type RootTranslation = {
 		 */
 		guide_title: string
 		/**
-		 * P​u​e​d​e​s​ ​i​m​p​o​r​t​a​r​ ​e​l​ ​C​S​V​ ​d​e​ ​{​b​o​l​d​}​.​ ​S​o​l​o​ ​a​s​e​g​ú​r​a​t​e​ ​d​e​ ​q​u​e​ ​e​l​ ​a​r​c​h​i​v​o​ ​c​o​n​t​e​n​g​a​ ​a​l​ ​m​e​n​o​s​ ​e​s​t​a​s​ ​c​o​l​u​m​n​a​s​:
+		 * P​u​e​d​e​s​ ​i​m​p​o​r​t​a​r​ ​e​l​ ​C​S​V​ ​o​ ​e​l​ ​E​x​c​e​l​ ​d​e​ ​{​b​o​l​d​}​.​ ​S​o​l​o​ ​a​s​e​g​ú​r​a​t​e​ ​d​e​ ​q​u​e​ ​e​l​ ​a​r​c​h​i​v​o​ ​c​o​n​t​e​n​g​a​ ​a​l​ ​m​e​n​o​s​ ​e​s​t​a​s​ ​c​o​l​u​m​n​a​s​:
 		 * @param {string} bold
 		 */
 		guide_text: RequiredParams<'bold'>
@@ -2541,6 +2541,77 @@ type RootTranslation = {
 		 * @param {number} count
 		 */
 		btn_import_assets: RequiredParams<'count'>
+		/**
+		 * I​m​p​o​r​t​a​r​ ​l​a​ ​h​i​s​t​o​r​i​a​ ​d​e​ ​{​c​o​u​n​t​}​ ​v​e​n​d​i​d​o​s
+		 * @param {number} count
+		 */
+		btn_import_closed: RequiredParams<'count'>
+		/**
+		 * H​e​m​o​s​ ​l​e​í​d​o​ ​e​l​ ​a​r​c​h​i​v​o​ ​c​o​m​o​ ​{​b​r​o​k​e​r​}​ ​y​ ​n​o​ ​h​a​ ​s​a​l​i​d​o​ ​n​i​n​g​u​n​a​ ​p​o​s​i​c​i​ó​n​.​ ​L​o​ ​q​u​e​ ​h​e​m​o​s​ ​e​n​c​o​n​t​r​a​d​o​:
+		 * @param {string} broker
+		 */
+		empty_title: RequiredParams<'broker'>
+		/**
+		 * T​i​e​n​e​s​ ​{​s​h​a​r​e​s​}​ ​y​ ​n​o​ ​c​a​m​b​i​a
+		 * @param {string} shares
+		 */
+		row_same: RequiredParams<'shares'>
+		/**
+		 * T​i​e​n​e​s​ ​{​n​o​w​}​ ​→​ ​q​u​e​d​a​r​á​n​ ​{​a​f​t​e​r​}
+		 * @param {string} after
+		 * @param {string} now
+		 */
+		row_change: RequiredParams<'after' | 'now'>
+		/**
+		 * s​e​ ​q​u​i​t​a​n​ ​{​c​o​u​n​t​}​ ​o​p​e​r​a​c​i​o​n​e​s​ ​r​e​p​e​t​i​d​a​s
+		 * @param {number} count
+		 */
+		row_duplicates: RequiredParams<'count'>
+		/**
+		 * s​e​ ​c​o​n​s​e​r​v​a​n​ ​{​c​o​u​n​t​}​ ​o​p​e​r​a​c​i​o​n​e​s​ ​t​u​y​a​s​ ​q​u​e​ ​e​l​ ​a​r​c​h​i​v​o​ ​n​o​ ​t​r​a​e
+		 * @param {number} count
+		 */
+		row_kept: RequiredParams<'count'>
+		/**
+		 * A​ ​e​s​t​e​ ​a​r​c​h​i​v​o​ ​l​e​ ​f​a​l​t​a​n​ ​c​o​m​p​r​a​s​ ​a​n​t​i​g​u​a​s​ ​y​ ​l​o​ ​q​u​e​ ​s​a​l​e​ ​d​e​ ​é​l​ ​n​o​ ​e​s​ ​l​o​ ​q​u​e​ ​t​i​e​n​e​s​.​ ​C​o​n​s​e​r​v​a​m​o​s​ ​t​u​s​ ​{​n​o​w​}​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​s​a​l​v​o​ ​q​u​e​ ​l​o​ ​m​a​r​q​u​e​s​.
+		 * @param {string} now
+		 */
+		row_doubtful: RequiredParams<'now'>
+		/**
+		 * T​u​ ​l​i​b​r​o​ ​d​i​c​e​ ​{​n​o​w​}​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​y​ ​e​s​t​e​ ​a​r​c​h​i​v​o​ ​{​f​i​l​e​}​.​ ​S​i​ ​l​o​ ​m​a​r​c​a​s​,​ ​m​a​n​d​a​ ​e​l​ ​a​r​c​h​i​v​o​ ​y​ ​e​l​ ​a​c​t​i​v​o​ ​d​e​j​a​ ​d​e​ ​l​l​e​v​a​r​ ​l​i​b​r​o​.
+		 * @param {string} file
+		 * @param {string} now
+		 */
+		row_ledger_off: RequiredParams<'file' | 'now'>
+		/**
+		 * I​n​c​l​u​i​r​ ​t​a​m​b​i​é​n​ ​{​c​o​u​n​t​}​ ​q​u​e​ ​y​a​ ​v​e​n​d​i​s​t​e​ ​o​ ​t​r​a​s​p​a​s​a​s​t​e
+		 * @param {number} count
+		 */
+		closed_title: RequiredParams<'count'>
+		/**
+		 * N​o​ ​c​u​e​n​t​a​n​ ​e​n​ ​l​o​ ​q​u​e​ ​t​i​e​n​e​s​ ​h​o​y​.​ ​H​a​c​e​n​ ​f​a​l​t​a​ ​p​a​r​a​ ​q​u​e​ ​e​l​ ​g​r​á​f​i​c​o​ ​e​n​s​e​ñ​e​ ​t​u​ ​p​a​t​r​i​m​o​n​i​o​ ​d​e​ ​e​n​t​o​n​c​e​s​.
+		 */
+		closed_why: string
+		/**
+		 * H​i​s​t​o​r​i​a​ ​d​e​ ​{​c​o​u​n​t​}​ ​a​c​t​i​v​o​s​ ​q​u​e​ ​y​a​ ​n​o​ ​t​i​e​n​e​s​,​ ​p​a​r​a​ ​q​u​e​ ​e​l​ ​g​r​á​f​i​c​o​ ​c​u​e​n​t​e​ ​a​q​u​e​l​l​o​s​ ​m​e​s​e​s​.
+		 * @param {number} count
+		 */
+		done_closed: RequiredParams<'count'>
+		/**
+		 * L​o​ ​h​e​m​o​s​ ​j​u​n​t​a​d​o​ ​c​o​n​ ​l​o​ ​q​u​e​ ​y​a​ ​t​e​n​í​a​s​:​ ​{​c​o​u​n​t​}​ ​o​p​e​r​a​c​i​o​n​e​s​ ​n​u​e​v​a​s​,​ ​y​ ​n​i​n​g​u​n​a​ ​c​o​n​t​a​d​a​ ​d​o​s​ ​v​e​c​e​s​.
+		 * @param {number} count
+		 */
+		done_merge: RequiredParams<'count'>
+		/**
+		 * H​e​m​o​s​ ​q​u​i​t​a​d​o​ ​{​c​o​u​n​t​}​ ​o​p​e​r​a​c​i​o​n​e​s​ ​q​u​e​ ​e​s​t​a​b​a​n​ ​r​e​p​e​t​i​d​a​s​ ​e​n​ ​t​u​ ​l​i​b​r​o​.
+		 * @param {number} count
+		 */
+		done_duplicates: RequiredParams<'count'>
+		/**
+		 * {​c​o​u​n​t​}​ ​y​a​ ​e​s​t​a​b​a​n​ ​c​o​m​o​ ​d​i​c​e​ ​e​l​ ​a​r​c​h​i​v​o​,​ ​a​s​í​ ​q​u​e​ ​n​o​ ​s​e​ ​h​a​n​ ​t​o​c​a​d​o​.
+		 * @param {number} count
+		 */
+		done_up_to_date: RequiredParams<'count'>
 		/**
 		 * T​u​ ​a​r​c​h​i​v​o​ ​n​o​ ​d​i​s​t​i​n​g​u​e​ ​c​o​m​p​r​a​s​ ​d​e​ ​v​e​n​t​a​s
 		 */
@@ -2757,13 +2828,21 @@ type RootTranslation = {
 		 */
 		transaction_deleted: string
 		/**
-		 * S​o​l​o​ ​s​e​ ​a​c​e​p​t​a​n​ ​a​r​c​h​i​v​o​s​ ​C​S​V​,​ ​T​S​V​ ​o​ ​T​X​T
+		 * S​o​l​o​ ​s​e​ ​a​c​e​p​t​a​n​ ​a​r​c​h​i​v​o​s​ ​C​S​V​,​ ​T​S​V​,​ ​T​X​T​ ​o​ ​E​x​c​e​l​ ​(​.​x​l​s​,​ ​.​x​l​s​x​)
 		 */
 		invalid_file_type: string
 		/**
-		 * E​l​ ​a​r​c​h​i​v​o​ ​e​s​ ​d​e​m​a​s​i​a​d​o​ ​g​r​a​n​d​e​ ​(​m​á​x​.​ ​1​ ​M​B​)
+		 * E​l​ ​a​r​c​h​i​v​o​ ​e​s​ ​d​e​m​a​s​i​a​d​o​ ​g​r​a​n​d​e​ ​(​m​á​x​.​ ​5​ ​M​B​)
 		 */
 		file_too_large: string
+		/**
+		 * E​s​ ​u​n​ ​E​x​c​e​l​ ​a​n​t​i​g​u​o​ ​q​u​e​ ​n​o​ ​p​o​d​e​m​o​s​ ​a​b​r​i​r​.​ ​Á​b​r​e​l​o​ ​y​ ​g​u​á​r​d​a​l​o​ ​c​o​m​o​ ​.​x​l​s​x​ ​o​ ​c​o​m​o​ ​C​S​V​.
+		 */
+		file_old_excel: string
+		/**
+		 * N​o​ ​h​e​m​o​s​ ​p​o​d​i​d​o​ ​l​e​e​r​ ​u​n​a​ ​t​a​b​l​a​ ​e​n​ ​e​s​t​e​ ​a​r​c​h​i​v​o​.​ ​P​r​u​e​b​a​ ​a​ ​e​x​p​o​r​t​a​r​l​o​ ​c​o​m​o​ ​C​S​V​.
+		 */
+		file_unreadable: string
 		/**
 		 * B​r​ó​k​e​r​ ​d​e​t​e​c​t​a​d​o​:​ ​{​b​r​o​k​e​r​N​a​m​e​}
 		 * @param {string} brokerName
@@ -3207,6 +3286,19 @@ type RootTranslation = {
 		 * C​o​r​e
 		 */
 		cat_core_short: string
+		/**
+		 * Y​a​ ​n​o​ ​l​o​ ​t​i​e​n​e​s​ ​(​{​c​o​u​n​t​}​)
+		 * @param {number} count
+		 */
+		closed_title: RequiredParams<'count'>
+		/**
+		 * V​e​n​d​i​d​o​ ​o​ ​t​r​a​s​p​a​s​a​d​o​ ​e​n​t​e​r​o​.​ ​N​o​ ​c​u​e​n​t​a​ ​e​n​ ​t​u​ ​c​a​r​t​e​r​a​ ​d​e​ ​h​o​y​,​ ​p​e​r​o​ ​s​í​ ​e​n​ ​e​l​ ​g​r​á​f​i​c​o​ ​d​e​ ​l​o​s​ ​m​e​s​e​s​ ​e​n​ ​q​u​e​ ​l​o​ ​t​u​v​i​s​t​e​.
+		 */
+		closed_note: string
+		/**
+		 * V​e​r​ ​l​i​b​r​o
+		 */
+		closed_ledger: string
 		/**
 		 * A​ú​n​ ​n​o​ ​t​i​e​n​e​s​ ​a​c​t​i​v​o​s
 		 */
@@ -7852,7 +7944,7 @@ export type TranslationFunctions = {
 		 */
 		title: () => LocalizedString
 		/**
-		 * Sube el CSV de tu bróker
+		 * Sube el CSV o el Excel de tu bróker
 		 */
 		subtitle_upload: () => LocalizedString
 		/**
@@ -7876,7 +7968,7 @@ export type TranslationFunctions = {
 		 */
 		subtitle_done: () => LocalizedString
 		/**
-		 * Arrastra tu archivo CSV aquí
+		 * Arrastra tu archivo CSV o Excel aquí
 		 */
 		upload_title: () => LocalizedString
 		/**
@@ -7888,7 +7980,7 @@ export type TranslationFunctions = {
 		 */
 		guide_title: () => LocalizedString
 		/**
-		 * Puedes importar el CSV de {bold}. Solo asegúrate de que el archivo contenga al menos estas columnas:
+		 * Puedes importar el CSV o el Excel de {bold}. Solo asegúrate de que el archivo contenga al menos estas columnas:
 		 */
 		guide_text: (arg: { bold: string }) => LocalizedString
 		/**
@@ -8011,6 +8103,62 @@ export type TranslationFunctions = {
 		 * Importar {count} activos
 		 */
 		btn_import_assets: (arg: { count: number }) => LocalizedString
+		/**
+		 * Importar la historia de {count} vendidos
+		 */
+		btn_import_closed: (arg: { count: number }) => LocalizedString
+		/**
+		 * Hemos leído el archivo como {broker} y no ha salido ninguna posición. Lo que hemos encontrado:
+		 */
+		empty_title: (arg: { broker: string }) => LocalizedString
+		/**
+		 * Tienes {shares} y no cambia
+		 */
+		row_same: (arg: { shares: string }) => LocalizedString
+		/**
+		 * Tienes {now} → quedarán {after}
+		 */
+		row_change: (arg: { after: string, now: string }) => LocalizedString
+		/**
+		 * se quitan {count} operaciones repetidas
+		 */
+		row_duplicates: (arg: { count: number }) => LocalizedString
+		/**
+		 * se conservan {count} operaciones tuyas que el archivo no trae
+		 */
+		row_kept: (arg: { count: number }) => LocalizedString
+		/**
+		 * A este archivo le faltan compras antiguas y lo que sale de él no es lo que tienes. Conservamos tus {now} participaciones salvo que lo marques.
+		 */
+		row_doubtful: (arg: { now: string }) => LocalizedString
+		/**
+		 * Tu libro dice {now} participaciones y este archivo {file}. Si lo marcas, manda el archivo y el activo deja de llevar libro.
+		 */
+		row_ledger_off: (arg: { file: string, now: string }) => LocalizedString
+		/**
+		 * Incluir también {count} que ya vendiste o traspasaste
+		 */
+		closed_title: (arg: { count: number }) => LocalizedString
+		/**
+		 * No cuentan en lo que tienes hoy. Hacen falta para que el gráfico enseñe tu patrimonio de entonces.
+		 */
+		closed_why: () => LocalizedString
+		/**
+		 * Historia de {count} activos que ya no tienes, para que el gráfico cuente aquellos meses.
+		 */
+		done_closed: (arg: { count: number }) => LocalizedString
+		/**
+		 * Lo hemos juntado con lo que ya tenías: {count} operaciones nuevas, y ninguna contada dos veces.
+		 */
+		done_merge: (arg: { count: number }) => LocalizedString
+		/**
+		 * Hemos quitado {count} operaciones que estaban repetidas en tu libro.
+		 */
+		done_duplicates: (arg: { count: number }) => LocalizedString
+		/**
+		 * {count} ya estaban como dice el archivo, así que no se han tocado.
+		 */
+		done_up_to_date: (arg: { count: number }) => LocalizedString
 		/**
 		 * Tu archivo no distingue compras de ventas
 		 */
@@ -8214,13 +8362,21 @@ export type TranslationFunctions = {
 		 */
 		transaction_deleted: () => LocalizedString
 		/**
-		 * Solo se aceptan archivos CSV, TSV o TXT
+		 * Solo se aceptan archivos CSV, TSV, TXT o Excel (.xls, .xlsx)
 		 */
 		invalid_file_type: () => LocalizedString
 		/**
-		 * El archivo es demasiado grande (máx. 1 MB)
+		 * El archivo es demasiado grande (máx. 5 MB)
 		 */
 		file_too_large: () => LocalizedString
+		/**
+		 * Es un Excel antiguo que no podemos abrir. Ábrelo y guárdalo como .xlsx o como CSV.
+		 */
+		file_old_excel: () => LocalizedString
+		/**
+		 * No hemos podido leer una tabla en este archivo. Prueba a exportarlo como CSV.
+		 */
+		file_unreadable: () => LocalizedString
 		/**
 		 * Bróker detectado: {brokerName}
 		 */
@@ -8641,6 +8797,18 @@ export type TranslationFunctions = {
 		 * Core
 		 */
 		cat_core_short: () => LocalizedString
+		/**
+		 * Ya no lo tienes ({count})
+		 */
+		closed_title: (arg: { count: number }) => LocalizedString
+		/**
+		 * Vendido o traspasado entero. No cuenta en tu cartera de hoy, pero sí en el gráfico de los meses en que lo tuviste.
+		 */
+		closed_note: () => LocalizedString
+		/**
+		 * Ver libro
+		 */
+		closed_ledger: () => LocalizedString
 		/**
 		 * Aún no tienes activos
 		 */
