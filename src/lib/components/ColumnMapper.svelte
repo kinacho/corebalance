@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { MappingConfig } from '$lib/importers';
-	import { normalizeHeader, analyzeColumns, suggestMappingFromAnalysis } from '$lib/importers/csv-utils';
+	import { normalizeHeader, analyzeColumns, cabeceraInventada, suggestMappingFromAnalysis } from '$lib/importers/csv-utils';
 	import { LL } from '$lib/i18n/i18n-svelte';
 
 	interface Props {
@@ -13,6 +13,10 @@
 	}
 
 	let { headers, rows, onConfirm, onBack, initialMapping, mappingScore }: Props = $props();
+
+	/** Una columna sin título propio se nombra por su posición, en el idioma de la pantalla. */
+	const rotulo = (header: string, i: number) =>
+		!header.trim() || header === cabeceraInventada(i) ? $LL.import.col_unnamed({ n: i + 1 }) : header;
 
 	/**
 	 * El análisis de columnas se calculaba **dos veces** —aquí y dentro de
@@ -122,7 +126,7 @@
 			<select id="col-isin" bind:value={mapping.isin}>
 				<option value={-1}>{$LL.import.col_not_available()}</option>
 				{#each headers as header, i}
-					<option value={i}>{header}</option>
+					<option value={i}>{rotulo(header, i)}</option>
 				{/each}
 			</select>
 		</div>
@@ -132,7 +136,7 @@
 			<select id="col-ticker" bind:value={mapping.ticker}>
 				<option value={-1}>{$LL.import.col_not_available()}</option>
 				{#each headers as header, i}
-					<option value={i}>{header}</option>
+					<option value={i}>{rotulo(header, i)}</option>
 				{/each}
 			</select>
 		</div>
@@ -142,7 +146,7 @@
 			<select id="col-shares" bind:value={mapping.shares}>
 				<option value={-1}>{$LL.import.col_select()}</option>
 				{#each headers as header, i}
-					<option value={i}>{header}</option>
+					<option value={i}>{rotulo(header, i)}</option>
 				{/each}
 			</select>
 		</div>
@@ -152,7 +156,7 @@
 			<select id="col-name" bind:value={mapping.name}>
 				<option value={-1}>{$LL.import.col_auto_generate()}</option>
 				{#each headers as header, i}
-					<option value={i}>{header}</option>
+					<option value={i}>{rotulo(header, i)}</option>
 				{/each}
 			</select>
 		</div>
@@ -162,7 +166,7 @@
 			<select id="col-cost" bind:value={mapping.avgCost}>
 				<option value={-1}>{$LL.import.col_not_available_zero()}</option>
 				{#each headers as header, i}
-					<option value={i}>{header}</option>
+					<option value={i}>{rotulo(header, i)}</option>
 				{/each}
 			</select>
 		</div>
@@ -172,7 +176,7 @@
 			<select id="col-currency" bind:value={mapping.currency}>
 				<option value={-1}>{$LL.import.col_auto_eur()}</option>
 				{#each headers as header, i}
-					<option value={i}>{header}</option>
+					<option value={i}>{rotulo(header, i)}</option>
 				{/each}
 			</select>
 		</div>
@@ -182,7 +186,7 @@
 			<select id="col-date" bind:value={mapping.date}>
 				<option value={-1}>{$LL.import.col_not_available_simple()}</option>
 				{#each headers as header, i}
-					<option value={i}>{header}</option>
+					<option value={i}>{rotulo(header, i)}</option>
 				{/each}
 			</select>
 		</div>
@@ -192,7 +196,7 @@
 			<select id="col-type" bind:value={mapping.type}>
 				<option value={-1}>{$LL.import.col_auto_buy()}</option>
 				{#each headers as header, i}
-					<option value={i}>{header}</option>
+					<option value={i}>{rotulo(header, i)}</option>
 				{/each}
 			</select>
 		</div>
@@ -204,8 +208,8 @@
 			<table class="preview-table">
 				<thead>
 					<tr>
-						{#each headers as header}
-							<th>{header}</th>
+						{#each headers as header, i}
+							<th>{rotulo(header, i)}</th>
 						{/each}
 					</tr>
 				</thead>

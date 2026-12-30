@@ -4,8 +4,15 @@
 	import { ui } from '$lib/stores/ui.svelte';
 	import { focusTrap } from '$lib/actions/focusTrap';
 	import { LL, locale } from '$lib/i18n/i18n-svelte';
-	import { importFromCSV, importWithMapping, generateCsvSignature, reduceTransactionsToPositions } from '$lib/importers';
-	import type { ImportResult, ParsedPosition, MappingConfig, SkippedDetail } from '$lib/importers';
+	import {
+		importFromCSV,
+		importWithMapping,
+		generateCsvSignature,
+		reduceTransactionsToPositions,
+		textoDeAviso,
+		textoDeMotivo
+	} from '$lib/importers';
+	import type { Aviso, ImportResult, ParsedPosition, MappingConfig, SkippedDetail } from '$lib/importers';
 	import {
 		consolidarPorTicker,
 		planificarImportacion,
@@ -107,7 +114,12 @@
 	 * `reduceTransactionsToPositions` devuelve avisos. Aquí es más importante que en la
 	 * previsualización, porque este es el paso donde el usuario puede deshacerlo.
 	 */
-	const avisosDelRecalculo = $derived(recalculo.warnings);
+	const avisosDelRecalculo = $derived(enTexto(recalculo.warnings));
+
+	/** Sin repetir: decidir la dirección vuelve a dar los avisos que ya dio el fichero. */
+	function enTexto(avisos: Aviso[]): string[] {
+		return [...new Set(avisos.map((aviso) => textoDeAviso($LL, aviso)))];
+	}
 
 	/**
 	 * Las operaciones en orden de extracto, conservando su índice original.
@@ -192,8 +204,8 @@
 			positions: posicionesRecalculadas,
 			cerradas: recalculo.cerradas,
 			transactions: operacionesDecididas,
-			// Los del parseo más los que hayan salido de lo decidido, sin duplicar.
-			warnings: [...new Set([...importResult.warnings, ...avisosDelRecalculo])]
+			// Los del parseo más los que hayan salido de lo decidido.
+			warnings: [...importResult.warnings, ...recalculo.warnings]
 		};
 		abrirVistaPrevia();
 	}
@@ -645,13 +657,12 @@
 				</div>
 				{#if sinPosiciones}
 					<div class="resolve-warning" role="alert">
-						<p class="sin-pos-titulo"><Icono nombre="aviso" /> {$LL.import.empty_title({ broker: sinPosiciones.broker.name })}</p>
-						{#each [...new Set((sinPosiciones.skippedDetails ?? []).map((d) => d.reason))].slice(0, 4) as motivo}
+						<p class="sin-pos-titulo"><Icono nombre="aviso" /> {sinPosiciones.broker.id === 'generic' ? $LL.import.empty_title_mapped() : $LL.import.empty_title({ broker: sinPosiciones.broker.name })}</p>
+						{#each [...new Set((sinPosiciones.skippedDetails ?? []).map((d) => textoDeMotivo($LL, d.reason)))].slice(0, 4) as motivo}
 							<p class="sin-pos-motivo">· {motivo}</p>
 						{/each}
 					</div>
 				{/if}
-				<p class="broker-badge">CSV Universal ({$LL.import.subtitle_mapping()})</p>
 
 				<div class="import-guide">
 					<h3 class="guide-title">{$LL.import.guide_title()}</h3>
@@ -825,11 +836,9 @@
 						<div class="resolve-warning"><Icono nombre="aviso" /> {resolveError} — {$LL.import.warnings_resolve()}</div>
 					{/if}
 
-					{#if importResult.warnings.length > 0}
-						{#each importResult.warnings as warning}
-							<div class="resolve-warning"><Icono nombre="aviso" /> {warning}</div>
-						{/each}
-					{/if}
+					{#each enTexto(importResult.warnings) as aviso}
+						<div class="resolve-warning"><Icono nombre="aviso" /> {aviso}</div>
+					{/each}
 
 					{#if importResult.skippedRows > 0}
 						<div class="import-summary-banner">
@@ -846,7 +855,7 @@
 									<div class="skipped-row">
 										<span class="skipped-line">{$LL.import.skipped_line({ row: detail.rowNumber })}</span>
 										<span class="skipped-preview">{detail.preview || '—'}</span>
-										<span class="skipped-reason">{detail.reason}</span>
+										<span class="skipped-reason">{textoDeMotivo($LL, detail.reason)}</span>
 									</div>
 								{/each}
 								{#if skippedDetails.length > 30}
@@ -1197,7 +1206,6 @@
 		cursor: pointer;
 	}
 
-	.broker-badge,
 	.privacy-note {
 		margin: 0;
 		font-size: var(--texto-s);

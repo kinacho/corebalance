@@ -90,6 +90,50 @@ afterEach(() => vi.unstubAllGlobals());
 const DOS_COMPRAS = movimientos(compra('10/01/2025', A, 10, 1000), compra('10/02/2025', A, 10, 1100));
 
 describe('ImportModal', () => {
+	describe('lo que cuenta del fichero, en el idioma de quien lo lee', () => {
+		afterEach(() => setLocale('es'));
+
+		const CON_FALLOS = movimientos(
+			compra('10/01/2025', A, 10, 1000),
+			`10/02/2025;${A};Canje;100;1;Finalizada`,
+			`10/02/2025;${B};Reembolso;500;4;Finalizada`
+		);
+
+		it.each([
+			['es', 'Tipo de operación no reconocido: "canje"', 'ninguna compra previa', 'Se importará 1 posición y se ha omitido 1 fila,'],
+			['en', 'Operation type not recognised: "canje"', 'no earlier purchase', 'We will import 1 position and skipped 1 row,']
+		] as const)('en %s, la fila omitida y el aviso', async (idioma, motivo, aviso, resumen) => {
+			loadLocale(idioma);
+			setLocale(idioma);
+			const { container } = await subir(CON_FALLOS);
+			await waitFor(() => expect(container.querySelector('.skipped-toggle')).not.toBeNull());
+			await fireEvent.click(container.querySelector('.skipped-toggle')!);
+			expect(container.querySelector('.import-summary-banner')!.textContent).toContain(resumen);
+			expect(container.querySelector('.skipped-reason')!.textContent).toBe(motivo);
+			expect(container.querySelector('.resolve-warning')!.textContent).toContain(aviso);
+		});
+
+		it('si no sale ninguna posición, dice por qué y sin repetirse', async () => {
+			loadLocale('en');
+			setLocale('en');
+			const { container } = await subir(movimientos(...['10', '11'].map((d) => `${d}/01/2025;${A};Suscripción;1000;10;Rechazada`)));
+			await waitFor(() => expect(container.querySelector('.sin-pos-motivo')).not.toBeNull());
+			expect([...container.querySelectorAll('.sin-pos-motivo')].map((m) => m.textContent)).toEqual([
+				'· Orders with this status are not imported: "rechazada"'
+			]);
+		});
+
+		it('tras elegir la dirección, el mismo aviso no sale dos veces', async () => {
+			const { container } = await subir(
+				movimientos(`10/01/2025;${A};;1000;10;Finalizada`, `10/02/2025;${B};Reembolso;500;4;Finalizada`)
+			);
+			await waitFor(() => expect(container.querySelector('.dir-resultado')).not.toBeNull());
+			await fireEvent.click(container.querySelector('.btn-import')!);
+			await waitFor(() => expect(container.querySelector('.position-row')).not.toBeNull());
+			expect(container.querySelectorAll('.resolve-warning')).toHaveLength(1);
+		});
+	});
+
 	it('subir dos veces el mismo extracto no dobla la cartera', async () => {
 		await importar(DOS_COMPRAS);
 		expect(participaciones('IWDA.AS')).toBe(20);

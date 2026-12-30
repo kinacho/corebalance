@@ -1,4 +1,4 @@
-export type { BrokerId, BrokerInfo, ParsedPosition, ImportResult, MappingConfig, ColumnRole, ColumnAnalysis, SkippedDetail, Transaction, TransactionType, CSVBlock } from './types';
+export type { BrokerId, BrokerInfo, ParsedPosition, ImportResult, MappingConfig, ColumnRole, ColumnAnalysis, SkippedDetail, Motivo, Aviso, Transaction, TransactionType, CSVBlock } from './types';
 export { importFromCSV, importWithMapping } from './parsers';
 export { 
 	parseCSV, parseCSVBlocks, parseNumber, isValidISIN, extractISIN, detectHeaderRow,
@@ -7,4 +7,5 @@ export {
 	analyzeColumns, suggestMappingFromAnalysis, generateCsvSignature
 } from './csv-utils';
 export { reduceTransactionsToPositions } from './aggregator';
+export { textoDeMotivo, textoDeAviso } from './textos';
 

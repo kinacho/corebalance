@@ -46,6 +46,63 @@ export interface ParsedPosition {
 	currency: string;
 }
 
+/**
+ * Por qué se omitió una fila. Es un código y no una frase porque quien lo decide no sabe en qué
+ * idioma se va a leer: el texto lo pone `textos.ts`.
+ */
+export type Motivo =
+	| {
+			codigo:
+				| 'split_sin_titulos'
+				| 'sin_descripcion'
+				| 'sin_isin'
+				| 'sin_simbolo'
+				| 'sin_identificador'
+				| 'cantidad_igual_cero'
+				| 'cantidad_es_cero'
+				| 'acciones_cero'
+				| 'participaciones_cero'
+				| 'precio_cero'
+				| 'sin_datos'
+				| 'sin_coste'
+				| 'sin_coste_medio'
+				| 'error';
+	  }
+	| {
+			codigo:
+				| 'split_isin'
+				| 'apunte'
+				| 'isin_operacion'
+				| 'fecha'
+				| 'dividendo'
+				| 'operacion'
+				| 'isin'
+				| 'isin_no_valido'
+				| 'tipo'
+				| 'estado'
+				| 'orden_sin_ejecutar'
+				| 'precio_accion'
+				| 'cantidad'
+				| 'cantidad_texto'
+				| 'no_se_importa'
+				| 'cantidad_cero_de'
+				| 'precio_de'
+				| 'posicion_de';
+			/** Lo que traía la celda, tal cual. Vacío si no traía nada. */
+			valor: string;
+	  };
+
+/** Algo que hay que saber del fichero entero. También en código, por lo mismo que `Motivo`. */
+export type Aviso =
+	| { codigo: 'archivo_vacio' | 'sin_operaciones' }
+	| { codigo: 'sin_posiciones'; filas: number }
+	| { codigo: 'respaldo'; broker: string }
+	| {
+			codigo: 'venta_de_mas' | 'traspaso_de_mas' | 'venta_sin_compra' | 'traspaso_sin_compra';
+			nombre: string;
+			titulos: number;
+	  };
+
 /** Detalle de una fila omitida durante el parseo */
 export interface SkippedDetail {
 	/** Número de fila (basado en 1, sin contar cabecera) */
@@ -53,7 +110,7 @@ export interface SkippedDetail {
 	/** Dato principal de la fila (nombre del activo o primeros valores) */
 	preview: string;
 	/** Motivo por el que se omitió la fila */
-	reason: string;
+	reason: Motivo;
 }
 
 /** Configuración de mapeo manual de columnas para CSVs genéricos */
@@ -88,7 +145,7 @@ export interface ImportResult {
 	 */
 	cerradas?: ParsedPosition[];
 	/** Avisos y problemas no críticos encontrados */
-	warnings: string[];
+	warnings: Aviso[];
 	/** Número de filas que no se pudieron parsear */
 	skippedRows: number;
 	/** Detalle de las filas omitidas (motivo por fila) */

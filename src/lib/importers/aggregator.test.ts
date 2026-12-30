@@ -65,9 +65,7 @@ describe('reduceTransactionsToPositions', () => {
 		]);
 
 		expect(positions[0].shares).toBe(3);
-		expect(warnings).toHaveLength(1);
-		expect(warnings[0]).toContain('Apple');
-		expect(warnings[0]).toContain('ninguna compra previa');
+		expect(warnings).toEqual([{ codigo: 'venta_sin_compra', nombre: 'Apple', titulos: 10 }]);
 	});
 
 	it('avisa cuando se venden más títulos de los comprados y deja la posición a cero', () => {
@@ -79,8 +77,18 @@ describe('reduceTransactionsToPositions', () => {
 		// La posición desaparece del listado (queda a 0), que es justo por lo que hace falta
 		// el aviso: sin él, el activo se esfuma de la previsualización sin explicación.
 		expect(positions).toHaveLength(0);
-		expect(warnings).toHaveLength(1);
-		expect(warnings[0]).toContain('más títulos');
+		expect(warnings).toEqual([{ codigo: 'venta_de_mas', nombre: expect.any(String), titulos: 7 }]);
+	});
+
+	it('una salida de traspaso no se cuenta como una venta', () => {
+		const sinCompra = reduceTransactionsToPositions([tx({ type: 'TRANSFER_OUT', shares: 4, price: 150 })]);
+		expect(sinCompra.warnings).toMatchObject([{ codigo: 'traspaso_sin_compra', titulos: 4 }]);
+
+		const deMas = reduceTransactionsToPositions([
+			tx({ type: 'BUY', shares: 5, price: 100, date: new Date(2026, 0, 1) }),
+			tx({ type: 'TRANSFER_OUT', shares: 12, price: 150, date: new Date(2026, 1, 1) })
+		]);
+		expect(deMas.warnings).toMatchObject([{ codigo: 'traspaso_de_mas', titulos: 7 }]);
 	});
 
 	it('vender exactamente lo comprado no es una anomalía y no avisa', () => {
