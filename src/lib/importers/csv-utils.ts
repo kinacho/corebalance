@@ -3,7 +3,7 @@
  * Soporta formatos europeos (separador decimal = coma) y americanos (separador decimal = punto).
  */
 
-import type { ColumnRole, ColumnAnalysis, MappingConfig, CSVBlock } from './types';
+import type { ColumnRole, ColumnAnalysis, MappingConfig, CSVBlock, Motivo, SkippedDetail } from './types';
 
 /** Detecta el delimitador principal del CSV (coma, punto y coma, o tabulador) */
 export function detectDelimiter(text: string): string {
@@ -473,9 +473,9 @@ export function parseBrokerDate(dateStr: string, timeStr?: string): Date | null 
  * return { positions, warnings, skipped: skippedDetails.length, skippedDetails };
  */
 export function createSkipRow() {
-	const skippedDetails: { rowNumber: number; preview: string; reason: string }[] = [];
+	const skippedDetails: SkippedDetail[] = [];
 
-	function skipRow(rowIdx: number, row: string[], reason: string): void {
+	function skipRow(rowIdx: number, row: string[], reason: Motivo): void {
 		skippedDetails.push({
 			rowNumber: rowIdx + 1,
 			preview: row.filter(Boolean).slice(0, 3).join(' | '),

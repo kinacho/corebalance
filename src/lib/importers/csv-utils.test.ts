@@ -366,12 +366,12 @@ describe('createSkipRow', () => {
 		const { skipRow, skippedDetails } = createSkipRow();
 		expect(skippedDetails).toHaveLength(0);
 
-		skipRow(4, ['', 'VWCE', '', 'sin precio', 'x'], 'falta el precio');
+		skipRow(4, ['', 'VWCE', '', 'sin precio', 'x'], { codigo: 'precio_cero' });
 
 		expect(skippedDetails).toHaveLength(1);
 		// La fila se numera para un humano, que cuenta desde uno.
 		expect(skippedDetails[0].rowNumber).toBe(5);
-		expect(skippedDetails[0].reason).toBe('falta el precio');
+		expect(skippedDetails[0].reason).toEqual({ codigo: 'precio_cero' });
 		// La vista previa son las tres primeras celdas con contenido.
 		expect(skippedDetails[0].preview).toBe('VWCE | sin precio | x');
 	});
@@ -391,15 +391,15 @@ describe('createSkipRow', () => {
 	 */
 	it('no expone ningún contador aparte: el número sale de la longitud del array', () => {
 		const contador = createSkipRow();
-		contador.skipRow(0, ['a'], 'r1');
-		contador.skipRow(1, ['b'], 'r2');
+		contador.skipRow(0, ['a'], { codigo: 'error' });
+		contador.skipRow(1, ['b'], { codigo: 'error' });
 
 		expect(Object.keys(contador).sort()).toEqual(['skipRow', 'skippedDetails']);
 		expect(contador.skippedDetails).toHaveLength(2);
 
 		// Y desestructurando —el patrón que rompía— sigue contando bien.
 		const { skippedDetails } = contador;
-		contador.skipRow(2, ['c'], 'r3');
+		contador.skipRow(2, ['c'], { codigo: 'error' });
 		expect(skippedDetails.length).toBe(3);
 	});
 });

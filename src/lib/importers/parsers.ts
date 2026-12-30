@@ -3,7 +3,7 @@
  * Cada parser recibe headers + rows crudos y devuelve ParsedPosition[].
  */
 
-import type { BrokerInfo, ParsedPosition, ImportResult, MappingConfig, SkippedDetail, Transaction, TransactionType, CSVBlock } from './types';
+import type { Aviso, BrokerInfo, Motivo, ParsedPosition, ImportResult, MappingConfig, SkippedDetail, Transaction, TransactionType, CSVBlock } from './types';
 import {
 	parseCSVBlocks, detectDelimiter, parseNumber, normalizeHeader, normalizeText,
 	findField, isValidISIN, extractISIN, createSkipRow, parseBrokerDate,
@@ -23,7 +23,7 @@ interface BrokerDetector {
 	/** Parsea las filas del CSV para este bróker */
 	parse: (headers: string[], rows: string[][], blocks?: CSVBlock[]) => { 
 		positions: ParsedPosition[]; 
-		warnings: string[]; 
+		warnings: Aviso[]; 
 		skipped: number; 
 		skippedDetails: SkippedDetail[];
 		totalTransactions?: number;
@@ -113,8 +113,8 @@ function parseDegiroStockSplit(description: string): {
  * Motivo con el que se descarta una fila cuya fecha no se entiende.
  * Centralizado porque los cinco parsers lo necesitan con el mismo texto.
  */
-function motivoFechaInvalida(dateStr: string): string {
-	return `Fecha no reconocida: "${(dateStr || '').trim() || 'vacía'}"`;
+function motivoFechaInvalida(dateStr: string): Motivo {
+	return { codigo: 'fecha', valor: dateStr || '' };
 }
 
 /** Longitud de la palabra más larga de la lista que aparece en el texto; 0 si ninguna. */
@@ -208,7 +208,7 @@ const degiroAccountStatementDetector: BrokerDetector = {
 	},
 	parse(headers, rows) {
 		const transactions: Transaction[] = [];
-		const warnings: string[] = [];
+		const warnings: Aviso[] = [];
 		const { skipRow, skippedDetails } = createSkipRow();
 
 		for (const [rowIdx, row] of rows.entries()) {
@@ -223,7 +223,7 @@ const degiroAccountStatementDetector: BrokerDetector = {
 				const splitInfo = parseDegiroStockSplit(description);
 				if (splitInfo) {
 					if (!isValidISIN(splitInfo.isin)) {
-						skipRow(rowIdx, row, `Stock Split con ISIN inválido: "${splitInfo.isin}"`);
+						skipRow(rowIdx, row, { codigo: 'split_isin', valor: splitInfo.isin });
 						continue;
 					}
 					
@@ -245,7 +245,7 @@ const degiroAccountStatementDetector: BrokerDetector = {
 					
 					if (splitInfo.shares === 0) {
 						// Split con 0 acciones — apunte fantasma sin cambio de posición, ignorar
-						skipRow(rowIdx, row, `Stock Split con 0 acciones (apunte contable sin efecto)`);
+						skipRow(rowIdx, row, { codigo: 'split_sin_titulos' });
 						continue;
 					}
 
@@ -275,13 +275,13 @@ const degiroAccountStatementDetector: BrokerDetector = {
 				if (!trade) {
 					// Not a buy/sell row — depósitos, traspasos, comisiones, FX, etc.
 					skipRow(rowIdx, row, description
-						? `Apunte no operativo: "${description.substring(0, 60)}"`
-						: 'Fila sin descripción de compra/venta');
+						? { codigo: 'apunte', valor: description.substring(0, 60) }
+						: { codigo: 'sin_descripcion' });
 					continue;
 				}
 
 				if (!isValidISIN(trade.isin)) {
-					skipRow(rowIdx, row, `ISIN inválido en operación: "${trade.isin}"`);
+					skipRow(rowIdx, row, { codigo: 'isin_operacion', valor: trade.isin });
 					continue;
 				}
 
@@ -300,7 +300,7 @@ const degiroAccountStatementDetector: BrokerDetector = {
 					currency: trade.currency
 				});
 			} catch {
-				skipRow(rowIdx, row, 'Error inesperado al procesar la fila');
+				skipRow(rowIdx, row, { codigo: 'error' });
 			}
 		}
 
@@ -309,7 +309,7 @@ const degiroAccountStatementDetector: BrokerDetector = {
 		warnings.push(...avisosAgregador);
 
 		if (positions.length === 0 && rows.length > 0 && transactions.length === 0) {
-			warnings.push('No se encontraron operaciones de compra/venta en el extracto de cuenta. Asegúrate de que el CSV contiene transacciones con formato "Compra/Venta X Nombre@Precio DIVISA (ISIN)".');
+			warnings.push({ codigo: 'sin_operaciones' });
 		}
 
 		return { positions, warnings, skipped: skippedDetails.length, skippedDetails, totalTransactions: transactions.length, transactions };
@@ -374,7 +374,7 @@ const degiroDetector: BrokerDetector = {
 	},
 	parse(headers, rows) {
 		const positions: ParsedPosition[] = [];
-		const warnings: string[] = [];
+		const warnings: Aviso[] = [];
 		const { skipRow, skippedDetails } = createSkipRow();
 
 		// Intentar detectar si es un portfolio snapshot o transacciones buscando el campo de precio en las primeras filas
@@ -398,7 +398,7 @@ const degiroDetector: BrokerDetector = {
 					}
 
 					if (!isValidISIN(isin)) {
-						skipRow(rowIdx, row, 'Sin ISIN válido');
+						skipRow(rowIdx, row, { codigo: 'sin_isin' });
 						continue;
 					}
 
@@ -490,10 +490,10 @@ const degiroDetector: BrokerDetector = {
 							});
 						}
 					} else {
-						skipRow(rowIdx, row, `Cantidad <= 0 (valor: ${shares})`);
+						skipRow(rowIdx, row, { codigo: 'cantidad', valor: String(shares) });
 					}
 				} catch {
-					skipRow(rowIdx, row, 'Error inesperado al procesar la fila');
+					skipRow(rowIdx, row, { codigo: 'error' });
 				}
 			}
 
@@ -522,7 +522,7 @@ const degiroDetector: BrokerDetector = {
 					}
 
 					if (!isValidISIN(isin)) {
-						skipRow(rowIdx, row, 'Sin ISIN válido');
+						skipRow(rowIdx, row, { codigo: 'sin_isin' });
 						continue;
 					}
 
@@ -566,7 +566,7 @@ const degiroDetector: BrokerDetector = {
 						const tipoTexto = tipoDeclarado.trim().toLowerCase();
 
 						if (tipoTexto && coincidenciaMasLarga(tipoTexto, ['dividend', 'dividendo']) > 0) {
-							skipRow(rowIdx, row, `Apunte de dividendo, no es un movimiento de títulos: "${tipoTexto}"`);
+							skipRow(rowIdx, row, { codigo: 'dividendo', valor: tipoTexto });
 							continue;
 						}
 
@@ -584,11 +584,12 @@ const degiroDetector: BrokerDetector = {
 							currency,
 						});
 					} else {
-						const reason = sharesRaw === 0 ? 'Cantidad = 0' : price === 0 ? 'Precio = 0' : 'Sin datos válidos';
-						skipRow(rowIdx, row, reason);
+						skipRow(rowIdx, row, {
+							codigo: sharesRaw === 0 ? 'cantidad_igual_cero' : price === 0 ? 'precio_cero' : 'sin_datos'
+						});
 					}
 				} catch {
-					skipRow(rowIdx, row, 'Error inesperado al procesar la fila');
+					skipRow(rowIdx, row, { codigo: 'error' });
 				}
 			}
 
@@ -635,7 +636,7 @@ const trading212Detector: BrokerDetector = {
 	},
 	parse(headers, rows) {
 		const transactions: Transaction[] = [];
-		const warnings: string[] = [];
+		const warnings: Aviso[] = [];
 		const { skipRow, skippedDetails } = createSkipRow();
 		
 		for (const [rowIdx, row] of rows.entries()) {
@@ -644,7 +645,7 @@ const trading212Detector: BrokerDetector = {
 				
 				// Solo procesar operaciones de compra/venta que afectan a activos
 				if (!action.includes('buy') && !action.includes('sell')) {
-					skipRow(rowIdx, row, `Operación no aplicable: "${action || 'sin acción'}"`); 
+					skipRow(rowIdx, row, { codigo: 'operacion', valor: action }); 
 					continue;
 				}
 
@@ -656,11 +657,11 @@ const trading212Detector: BrokerDetector = {
 				const currency = findField(headers, row, 'Currency (Price / share)', 'Currency Price share') || 'EUR';
 				
 				if (!isValidISIN(isin)) {
-					skipRow(rowIdx, row, `ISIN inválido: "${isin}"`);
+					skipRow(rowIdx, row, { codigo: 'isin', valor: isin });
 					continue;
 				}
 				if (shares === 0) {
-					skipRow(rowIdx, row, 'Cantidad de acciones = 0');
+					skipRow(rowIdx, row, { codigo: 'acciones_cero' });
 					continue;
 				}
 				/**
@@ -673,7 +674,7 @@ const trading212Detector: BrokerDetector = {
 				 * descartar la fila y decirlo, que ahora además se ve.
 				 */
 				if (price <= 0) {
-					skipRow(rowIdx, row, `Precio por acción no válido (valor: "${findField(headers, row, 'Price / share', 'Price share') || 'vacío'}")`);
+					skipRow(rowIdx, row, { codigo: 'precio_accion', valor: findField(headers, row, 'Price / share', 'Price share') });
 					continue;
 				}
 
@@ -697,7 +698,7 @@ const trading212Detector: BrokerDetector = {
 					currency,
 				});
 			} catch {
-				skipRow(rowIdx, row, 'Error inesperado al procesar la fila');
+				skipRow(rowIdx, row, { codigo: 'error' });
 			}
 		}
 
@@ -748,7 +749,7 @@ const ibDetector: BrokerDetector = {
 	},
 	parse(headers, rows, blocks) {
 		const positions: ParsedPosition[] = [];
-		const warnings: string[] = [];
+		const warnings: Aviso[] = [];
 		const { skipRow, skippedDetails } = createSkipRow();
 		let totalTransactions = 0;
 		// Fuera del bloque de trades, porque el `return` está al final de la función y las
@@ -823,21 +824,21 @@ const ibDetector: BrokerDetector = {
 						const currency = findField(block.headers, row, 'Currency') || 'USD';
 						
 						if (!symbol) {
-							skipRow(rowIdx, row, 'Sin símbolo/ticker');
+							skipRow(rowIdx, row, { codigo: 'sin_simbolo' });
 							continue;
 						}
 						if (noEsUnaPosicion(findField(block.headers, row, 'Asset Category', 'Asset Class'), symbol)) {
-							skipRow(rowIdx, row, `${symbol}: divisas y derivados no se importan`);
+							skipRow(rowIdx, row, { codigo: 'no_se_importa', valor: symbol });
 							continue;
 						}
 						if (qty === 0) {
-							skipRow(rowIdx, row, `Cantidad = 0 para ${symbol}`);
+							skipRow(rowIdx, row, { codigo: 'cantidad_cero_de', valor: symbol });
 							continue;
 						}
 						// Misma guarda que en DEGIRO y Trading 212: un trade sin precio entra en
 						// el coste medio como si el título hubiera sido gratis.
 						if (price <= 0) {
-							skipRow(rowIdx, row, `Precio no válido para ${symbol}`);
+							skipRow(rowIdx, row, { codigo: 'precio_de', valor: symbol });
 							continue;
 						}
 
@@ -866,7 +867,7 @@ const ibDetector: BrokerDetector = {
 							currency: normalizeCurrency(currency) || 'USD'
 						});
 					} catch {
-						skipRow(rowIdx, row, 'Error inesperado al procesar fila de trade');
+						skipRow(rowIdx, row, { codigo: 'error' });
 					}
 				}
 			}
@@ -900,15 +901,15 @@ const ibDetector: BrokerDetector = {
 						}
 
 						if (!symbol) {
-							skipRow(rowIdx, row, 'Sin símbolo/ticker');
+							skipRow(rowIdx, row, { codigo: 'sin_simbolo' });
 							continue;
 						}
 						if (noEsUnaPosicion(findField(block.headers, row, 'Asset Category', 'Asset Class'), symbol)) {
-							skipRow(rowIdx, row, `${symbol}: divisas y derivados no se importan`);
+							skipRow(rowIdx, row, { codigo: 'no_se_importa', valor: symbol });
 							continue;
 						}
 						if (positionSize <= 0) {
-							skipRow(rowIdx, row, `Posición <= 0 para ${symbol}`);
+							skipRow(rowIdx, row, { codigo: 'posicion_de', valor: symbol });
 							continue;
 						}
 
@@ -921,7 +922,7 @@ const ibDetector: BrokerDetector = {
 							currency: normalizeCurrency(currency) || 'USD',
 						});
 					} catch {
-						skipRow(rowIdx, row, 'Error inesperado al procesar la fila de posición');
+						skipRow(rowIdx, row, { codigo: 'error' });
 					}
 				}
 			}
@@ -970,7 +971,7 @@ const myinvestorDetector: BrokerDetector = {
 	},
 	parse(headers, rows) {
 		const transactions: Transaction[] = [];
-		const warnings: string[] = [];
+		const warnings: Aviso[] = [];
 		const { skipRow, skippedDetails } = createSkipRow();
 
 		for (const [rowIdx, row] of rows.entries()) {
@@ -978,7 +979,7 @@ const myinvestorDetector: BrokerDetector = {
 				// Ignorar transacciones que no estén finalizadas o ejecutadas
 				const estado = normalizeText(findField(headers, row, 'Estado'));
 				if (estado && !estado.includes('finalizada') && !estado.includes('ejecutad')) {
-					skipRow(rowIdx, row, `Estado no procesable: "${estado}"`);
+					skipRow(rowIdx, row, { codigo: 'estado', valor: estado });
 					continue;
 				}
 
@@ -1002,7 +1003,7 @@ const myinvestorDetector: BrokerDetector = {
 				}
 				
 				if (!isValidISIN(isin)) {
-					skipRow(rowIdx, row, `Sin ISIN válido (valor: "${isin || 'vacío'}")`);
+					skipRow(rowIdx, row, { codigo: 'isin_no_valido', valor: isin });
 					continue;
 				}
 				
@@ -1038,12 +1039,12 @@ const myinvestorDetector: BrokerDetector = {
 				}
 
 				if (shares === 0) {
-					skipRow(rowIdx, row, 'Cantidad de participaciones = 0');
+					skipRow(rowIdx, row, { codigo: 'participaciones_cero' });
 					continue;
 				}
 
 				if (!isIncrease && !isDecrease) {
-					skipRow(rowIdx, row, `Tipo de operación no reconocido: "${tipoOp || 'vacio'}"`);
+					skipRow(rowIdx, row, { codigo: 'tipo', valor: tipoOp });
 					continue;
 				}
 
@@ -1073,7 +1074,7 @@ const myinvestorDetector: BrokerDetector = {
 				// el fondo entraba en la cartera con coste 0, y la app presentaba el 100 % de
 				// su valor de mercado como plusvalía.
 				if (costPerShare <= 0) {
-					skipRow(rowIdx, row, 'Sin importe ni precio medio: no se puede calcular el coste');
+					skipRow(rowIdx, row, { codigo: 'sin_coste_medio' });
 					continue;
 				}
 
@@ -1092,7 +1093,7 @@ const myinvestorDetector: BrokerDetector = {
 					...(direccionSupuesta ? { directionAssumed: true } : {})
 				});
 			} catch {
-				skipRow(rowIdx, row, 'Error inesperado al procesar la fila');
+				skipRow(rowIdx, row, { codigo: 'error' });
 			}
 		}
 		
@@ -1144,7 +1145,7 @@ const inversisDetector: BrokerDetector = {
 		for (const [rowIdx, row] of rows.entries()) {
 			const isin = (row[col.isin] ?? '').trim().toUpperCase();
 			if (!isValidISIN(isin)) {
-				skipRow(rowIdx, row, `Sin ISIN válido (valor: "${isin || 'vacío'}")`);
+				skipRow(rowIdx, row, { codigo: 'isin_no_valido', valor: isin });
 				continue;
 			}
 			const texto = normalizeText(row[col.tipo] ?? '');
@@ -1152,7 +1153,7 @@ const inversisDetector: BrokerDetector = {
 				clasificarTraspaso(texto) ??
 				(/^(susc|compra)/.test(texto) ? 'BUY' : /^(reemb|venta)/.test(texto) ? 'SELL' : null);
 			if (!type) {
-				skipRow(rowIdx, row, `Tipo de operación no reconocido: "${texto || 'vacio'}"`);
+				skipRow(rowIdx, row, { codigo: 'tipo', valor: texto });
 				continue;
 			}
 			const date = parseBrokerDate(row[col.fecha] ?? '');
@@ -1162,13 +1163,13 @@ const inversisDetector: BrokerDetector = {
 			}
 			const shares = numero(row[col.titulos]);
 			if (shares === 0) {
-				skipRow(rowIdx, row, 'Cantidad de participaciones = 0');
+				skipRow(rowIdx, row, { codigo: 'participaciones_cero' });
 				continue;
 			}
 			// El importe neto lleva dentro las comisiones, que es lo que de verdad costó.
 			const price = numero(row[col.importe]) / shares || numero(row[col.precio]);
 			if (!(price > 0)) {
-				skipRow(rowIdx, row, 'Sin importe ni precio: no se puede calcular el coste');
+				skipRow(rowIdx, row, { codigo: 'sin_coste' });
 				continue;
 			}
 			transactions.push({
@@ -1229,14 +1230,14 @@ export function parseGenericCSVWithMapping(
 	mapping: MappingConfig
 ): {
 	positions: ParsedPosition[];
-	warnings: string[];
+	warnings: Aviso[];
 	skipped: number;
 	skippedDetails: SkippedDetail[];
 	/** Sólo en el flujo transaccional: las operaciones con su fecha. Ver `ImportResult`. */
 	transactions?: Transaction[];
 } {
 	const { skipRow, skippedDetails } = createSkipRow();
-	const warnings: string[] = [];
+	const warnings: Aviso[] = [];
 
 	// 1. Detectar si el mapping contiene columna de fecha para flujo transaccional
 	const isTransactional = mapping.date !== undefined && mapping.date !== -1 && mapping.date < headers.length;
@@ -1256,7 +1257,7 @@ export function parseGenericCSVWithMapping(
 				 */
 				const estado = colEstado === -1 ? '' : normalizeText(row[colEstado] ?? '');
 				if (/rechaz|cancel|anulad|pendiente|fallid|expirad|reject|pending|expired|failed/.test(estado)) {
-					skipRow(rowIdx, row, `Orden sin ejecutar (estado: "${estado}")`);
+					skipRow(rowIdx, row, { codigo: 'orden_sin_ejecutar', valor: estado });
 					continue;
 				}
 
@@ -1284,7 +1285,7 @@ export function parseGenericCSVWithMapping(
 				}
 
 				if (sharesRaw === 0) {
-					skipRow(rowIdx, row, 'Cantidad es 0');
+					skipRow(rowIdx, row, { codigo: 'cantidad_es_cero' });
 					continue;
 				}
 
@@ -1322,7 +1323,7 @@ export function parseGenericCSVWithMapping(
 				}
 
 				if (!isin && !inferredTicker) {
-					skipRow(rowIdx, row, 'Fila sin identificador (ISIN o Ticker) válido');
+					skipRow(rowIdx, row, { codigo: 'sin_identificador' });
 					continue;
 				}
 
@@ -1344,7 +1345,7 @@ export function parseGenericCSVWithMapping(
 						const ignoreKeywords = ['dividend', 'dividendo'];
 
 						if (coincidenciaMasLarga(typeRaw, ignoreKeywords) > 0) {
-							skipRow(rowIdx, row, `Apunte de dividendo, no es un movimiento de títulos: "${typeRaw}"`);
+							skipRow(rowIdx, row, { codigo: 'dividendo', valor: typeRaw });
 							continue;
 						}
 
@@ -1414,7 +1415,7 @@ export function parseGenericCSVWithMapping(
 					...(typeDetected ? {} : { directionAssumed: true })
 				});
 			} catch {
-				skipRow(rowIdx, row, 'Error inesperado al parsear la transacción');
+				skipRow(rowIdx, row, { codigo: 'error' });
 			}
 		}
 
@@ -1438,7 +1439,7 @@ export function parseGenericCSVWithMapping(
 			try {
 				const shares = parseNumber(row[mapping.shares]);
 				if (shares <= 0) {
-					skipRow(rowIdx, row, `Cantidad <= 0 (valor: "${row[mapping.shares] || 'vacío'}")`);
+					skipRow(rowIdx, row, { codigo: 'cantidad_texto', valor: row[mapping.shares] ?? '' });
 					continue;
 				}
 
@@ -1453,7 +1454,7 @@ export function parseGenericCSVWithMapping(
 				}
 
 				if (!isin && !ticker) {
-					skipRow(rowIdx, row, 'Fila sin identificador (ISIN o Ticker) válido');
+					skipRow(rowIdx, row, { codigo: 'sin_identificador' });
 					continue;
 				}
 
@@ -1469,7 +1470,7 @@ export function parseGenericCSVWithMapping(
 					currency: normalizeCurrency(currency) || 'EUR'
 				});
 			} catch {
-				skipRow(rowIdx, row, 'Error inesperado al parsear la posición');
+				skipRow(rowIdx, row, { codigo: 'error' });
 			}
 		}
 
@@ -1568,7 +1569,7 @@ export function importWithMapping(fileContent: string, mapping: MappingConfig): 
 		return {
 			broker: { id: 'generic', name: 'Mapeo Manual', icon: '⚙️', confidence: 1 },
 			positions: [],
-			warnings: ['El archivo está vacío o no tiene un formato CSV válido.'],
+			warnings: [{ codigo: 'archivo_vacio' }],
 			skippedRows: 0,
 			delimiter
 		};
@@ -1603,7 +1604,7 @@ export function importFromCSV(fileContent: string): ImportResult {
 		return {
 			broker: { id: 'generic', name: 'Desconocido', icon: '❓', confidence: 0 },
 			positions: [],
-			warnings: ['El archivo está vacío o no tiene un formato CSV válido.'],
+			warnings: [{ codigo: 'archivo_vacio' }],
 			skippedRows: 0,
 			delimiter
 		};
@@ -1629,7 +1630,7 @@ export function importFromCSV(fileContent: string): ImportResult {
 				positions: genericResult.positions,
 				warnings: [
 					...result.warnings,
-					`El detector automático sugirió '${bestDetector.name}' pero no pudo extraer activos de la tabla. Se ha utilizado el importador genérico como alternativa de respaldo.`
+					{ codigo: 'respaldo', broker: bestDetector.name }
 				],
 				/**
 				 * ⚠️ **Sólo las del intento que se está usando, y esto invierte lo que decía
@@ -1663,7 +1664,7 @@ export function importFromCSV(fileContent: string): ImportResult {
 	}
 	
 	if (result.positions.length === 0 && result.skipped > 0) {
-		result.warnings.push(`No se pudo extraer ninguna posición de las ${bestBlock.rows.length} filas del bloque/archivo.`);
+		result.warnings.push({ codigo: 'sin_posiciones', filas: bestBlock.rows.length });
 	}
 	
 	return rematar({

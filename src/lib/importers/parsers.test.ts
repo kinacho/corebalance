@@ -508,7 +508,7 @@ describe('DEGIRO Account Statement parser', () => {
       );
       expect(r.positions.map((p) => p.ticker)).toEqual(['F']);
       expect(r.skippedRows).toBe(2);
-      expect(JSON.stringify(r.skippedDetails)).toContain('EUR.USD');
+      expect(r.skippedDetails?.[0].reason).toEqual({ codigo: 'no_se_importa', valor: 'EUR.USD' });
     });
 
     it('basta con la categoría o con la forma del par: no siempre vienen las dos', () => {
@@ -633,7 +633,7 @@ describe('DEGIRO Account Statement parser', () => {
       expect(result.broker.id).toBe('generic');
       expect(result.positions.length).toBe(1);
       expect(result.positions[0].isin).toBe('IE00B4L5Y983');
-      expect(result.warnings.some(w => w.includes('Se ha utilizado el importador genérico'))).toBe(true);
+      expect(result.warnings.map((w) => w.codigo)).toContain('respaldo');
     });
 
     it('handles Trading 212 historical transaction exports correctly', () => {
@@ -936,7 +936,7 @@ describe('informe de aportaciones por lotes', () => {
     expect(result.positions.length).toBeGreaterThan(0);
     expect(result.skippedRows).toBe(0);
     expect(result.skippedDetails ?? []).toHaveLength(0);
-    expect(result.warnings.some((w) => /respaldo|genérico/i.test(w))).toBe(true);
+    expect(result.warnings.map((w) => w.codigo)).toContain('respaldo');
   });
 });
 
@@ -1019,7 +1019,7 @@ describe('un CSV ajeno no se importa como DEGIRO', () => {
     expect(result.positions).toHaveLength(1);
     expect(result.positions[0].shares).toBe(50);
     expect(result.positions[0].avgCost).toBeCloseTo(105.2, 2);
-    expect(result.skippedDetails?.some(d => /dividendo/i.test(d.reason))).toBe(true);
+    expect(result.skippedDetails?.map((d) => d.reason)).toContainEqual({ codigo: 'dividendo', valor: 'dividendo' });
   });
 
   /**
@@ -1054,6 +1054,6 @@ describe('un CSV ajeno no se importa como DEGIRO', () => {
     ].join('\n'));
 
     expect(result.positions).toHaveLength(0);
-    expect(result.warnings.some(w => /m[áa]s t[íi]tulos/i.test(w))).toBe(true);
+    expect(result.warnings).toMatchObject([{ codigo: 'venta_de_mas', titulos: 400 }]);
   });
 });

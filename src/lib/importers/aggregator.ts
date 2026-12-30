@@ -1,5 +1,5 @@
 import { claveDeGrupo, ordenarOperaciones, toleranciaDe } from './orden';
-import type { Transaction, ParsedPosition } from './types';
+import type { Aviso, Transaction, ParsedPosition } from './types';
 
 /**
  * Reduce una lista de transacciones a una lista de posiciones consolidadas,
@@ -35,9 +35,9 @@ import type { Transaction, ParsedPosition } from './types';
 export function reduceTransactionsToPositions(transactions: Transaction[]): {
 	positions: ParsedPosition[];
 	cerradas: ParsedPosition[];
-	warnings: string[];
+	warnings: Aviso[];
 } {
-	const warnings: string[] = [];
+	const warnings: Aviso[] = [];
 	// 1. Ordenar cronológicamente (de más antigua a más reciente)
 	const sorted = ordenarOperaciones(transactions);
 
@@ -91,8 +91,7 @@ export function reduceTransactionsToPositions(transactions: Transaction[]): {
 			 * es en `fiscal.ts`, que realiza plusvalía en la venta y la difiere en el
 			 * traspaso — y eso no se decide aquí.
 			 */
-			const verbo = tx.type === 'TRANSFER_OUT' ? 'traspasaron' : 'vendieron';
-			const sustantivo = tx.type === 'TRANSFER_OUT' ? 'salida de traspaso' : 'venta';
+			const esTraspaso = tx.type === 'TRANSFER_OUT';
 			if (existing) {
 				const prevShares = existing.shares;
 				const prevAvgCost = prevShares > 0 ? (existing.totalCost / prevShares) : 0;
@@ -105,21 +104,21 @@ export function reduceTransactionsToPositions(transactions: Transaction[]): {
 					existing.totalCost = existing.shares * prevAvgCost;
 				} else {
 					if (existing.shares < -toleranciaDe(tx.shares)) {
-						warnings.push(
-							`Se ${verbo} más títulos de ${existing.name} de los que constan comprados en el archivo ` +
-							`(faltan ${Math.abs(existing.shares).toLocaleString('es-ES')}). La posición queda a 0; ` +
-							`probablemente el histórico no incluye las compras más antiguas.`
-						);
+						warnings.push({
+							codigo: esTraspaso ? 'traspaso_de_mas' : 'venta_de_mas',
+							nombre: existing.name,
+							titulos: Math.abs(existing.shares)
+						});
 					}
 					existing.shares = 0;
 					existing.totalCost = 0;
 				}
 			} else {
-				warnings.push(
-					`Se ha ignorado una ${sustantivo} de ${tx.shares.toLocaleString('es-ES')} de ${tx.name} porque en el ` +
-					`archivo no consta ninguna compra previa. Si descargaste solo un periodo reciente, ` +
-					`las compras anteriores no están en el fichero.`
-				);
+				warnings.push({
+					codigo: esTraspaso ? 'traspaso_sin_compra' : 'venta_sin_compra',
+					nombre: tx.name,
+					titulos: tx.shares
+				});
 			}
 		}
 	}

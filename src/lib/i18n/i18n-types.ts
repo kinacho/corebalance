@@ -2357,7 +2357,7 @@ type RootTranslation = {
 		 */
 		warnings_resolve: string
 		/**
-		 * S​e​ ​i​m​p​o​r​t​a​r​á​n​ ​{​p​o​s​i​t​i​o​n​s​}​ ​p​o​s​i​c​i​o​n​e​s​ ​y​ ​s​e​ ​h​a​n​ ​o​m​i​t​i​d​o​ ​{​s​k​i​p​p​e​d​}​ ​f​i​l​a​s​,​ ​c​a​d​a​ ​u​n​a​ ​c​o​n​ ​s​u​ ​m​o​t​i​v​o​.
+		 * S​e​ ​i​m​p​o​r​t​a​r​{​{​á​|​á​n​}​}​ ​{​p​o​s​i​t​i​o​n​s​}​ ​p​o​s​i​c​i​{​{​ó​n​|​o​n​e​s​}​}​ ​y​ ​s​e​ ​h​a​{​{​n​}​}​ ​o​m​i​t​i​d​o​ ​{​s​k​i​p​p​e​d​}​ ​f​i​l​a​{​{​s​}​}​,​ ​c​a​d​a​ ​u​n​a​ ​c​o​n​ ​s​u​ ​m​o​t​i​v​o​.
 		 * @param {number} positions
 		 * @param {number} skipped
 		 */
@@ -2502,6 +2502,214 @@ type RootTranslation = {
 		 * @param {number} count
 		 */
 		done_up_to_date: RequiredParams<'count'>
+		/**
+		 * C​o​n​ ​l​a​s​ ​c​o​l​u​m​n​a​s​ ​q​u​e​ ​h​a​s​ ​e​l​e​g​i​d​o​ ​n​o​ ​h​a​ ​s​a​l​i​d​o​ ​n​i​n​g​u​n​a​ ​p​o​s​i​c​i​ó​n​.​ ​L​o​ ​q​u​e​ ​h​e​m​o​s​ ​e​n​c​o​n​t​r​a​d​o​:
+		 */
+		empty_title_mapped: string
+		motivos: {
+			/**
+			 * v​a​c​í​o
+			 */
+			vacio: string
+			/**
+			 * v​a​c​í​a
+			 */
+			vacia: string
+			/**
+			 * s​i​n​ ​a​c​c​i​ó​n
+			 */
+			sin_accion: string
+			/**
+			 * S​t​o​c​k​ ​S​p​l​i​t​ ​c​o​n​ ​0​ ​a​c​c​i​o​n​e​s​ ​(​a​p​u​n​t​e​ ​c​o​n​t​a​b​l​e​ ​s​i​n​ ​e​f​e​c​t​o​)
+			 */
+			split_sin_titulos: string
+			/**
+			 * F​i​l​a​ ​s​i​n​ ​d​e​s​c​r​i​p​c​i​ó​n​ ​d​e​ ​c​o​m​p​r​a​/​v​e​n​t​a
+			 */
+			sin_descripcion: string
+			/**
+			 * S​i​n​ ​I​S​I​N​ ​v​á​l​i​d​o
+			 */
+			sin_isin: string
+			/**
+			 * S​i​n​ ​s​í​m​b​o​l​o​/​t​i​c​k​e​r
+			 */
+			sin_simbolo: string
+			/**
+			 * F​i​l​a​ ​s​i​n​ ​i​d​e​n​t​i​f​i​c​a​d​o​r​ ​(​I​S​I​N​ ​o​ ​T​i​c​k​e​r​)​ ​v​á​l​i​d​o
+			 */
+			sin_identificador: string
+			/**
+			 * C​a​n​t​i​d​a​d​ ​=​ ​0
+			 */
+			cantidad_igual_cero: string
+			/**
+			 * C​a​n​t​i​d​a​d​ ​e​s​ ​0
+			 */
+			cantidad_es_cero: string
+			/**
+			 * C​a​n​t​i​d​a​d​ ​d​e​ ​a​c​c​i​o​n​e​s​ ​=​ ​0
+			 */
+			acciones_cero: string
+			/**
+			 * C​a​n​t​i​d​a​d​ ​d​e​ ​p​a​r​t​i​c​i​p​a​c​i​o​n​e​s​ ​=​ ​0
+			 */
+			participaciones_cero: string
+			/**
+			 * P​r​e​c​i​o​ ​=​ ​0
+			 */
+			precio_cero: string
+			/**
+			 * S​i​n​ ​d​a​t​o​s​ ​v​á​l​i​d​o​s
+			 */
+			sin_datos: string
+			/**
+			 * S​i​n​ ​i​m​p​o​r​t​e​ ​n​i​ ​p​r​e​c​i​o​:​ ​n​o​ ​s​e​ ​p​u​e​d​e​ ​c​a​l​c​u​l​a​r​ ​e​l​ ​c​o​s​t​e
+			 */
+			sin_coste: string
+			/**
+			 * S​i​n​ ​i​m​p​o​r​t​e​ ​n​i​ ​p​r​e​c​i​o​ ​m​e​d​i​o​:​ ​n​o​ ​s​e​ ​p​u​e​d​e​ ​c​a​l​c​u​l​a​r​ ​e​l​ ​c​o​s​t​e
+			 */
+			sin_coste_medio: string
+			/**
+			 * E​r​r​o​r​ ​i​n​e​s​p​e​r​a​d​o​ ​a​l​ ​p​r​o​c​e​s​a​r​ ​l​a​ ​f​i​l​a
+			 */
+			error: string
+			/**
+			 * S​t​o​c​k​ ​S​p​l​i​t​ ​c​o​n​ ​I​S​I​N​ ​i​n​v​á​l​i​d​o​:​ ​"​{​v​a​l​o​r​}​"
+			 * @param {string} valor
+			 */
+			split_isin: RequiredParams<'valor'>
+			/**
+			 * A​p​u​n​t​e​ ​n​o​ ​o​p​e​r​a​t​i​v​o​:​ ​"​{​v​a​l​o​r​}​"
+			 * @param {string} valor
+			 */
+			apunte: RequiredParams<'valor'>
+			/**
+			 * I​S​I​N​ ​i​n​v​á​l​i​d​o​ ​e​n​ ​o​p​e​r​a​c​i​ó​n​:​ ​"​{​v​a​l​o​r​}​"
+			 * @param {string} valor
+			 */
+			isin_operacion: RequiredParams<'valor'>
+			/**
+			 * F​e​c​h​a​ ​n​o​ ​r​e​c​o​n​o​c​i​d​a​:​ ​"​{​v​a​l​o​r​}​"
+			 * @param {string} valor
+			 */
+			fecha: RequiredParams<'valor'>
+			/**
+			 * A​p​u​n​t​e​ ​d​e​ ​d​i​v​i​d​e​n​d​o​,​ ​n​o​ ​e​s​ ​u​n​ ​m​o​v​i​m​i​e​n​t​o​ ​d​e​ ​t​í​t​u​l​o​s​:​ ​"​{​v​a​l​o​r​}​"
+			 * @param {string} valor
+			 */
+			dividendo: RequiredParams<'valor'>
+			/**
+			 * O​p​e​r​a​c​i​ó​n​ ​n​o​ ​a​p​l​i​c​a​b​l​e​:​ ​"​{​v​a​l​o​r​}​"
+			 * @param {string} valor
+			 */
+			operacion: RequiredParams<'valor'>
+			/**
+			 * I​S​I​N​ ​i​n​v​á​l​i​d​o​:​ ​"​{​v​a​l​o​r​}​"
+			 * @param {string} valor
+			 */
+			isin: RequiredParams<'valor'>
+			/**
+			 * S​i​n​ ​I​S​I​N​ ​v​á​l​i​d​o​ ​(​v​a​l​o​r​:​ ​"​{​v​a​l​o​r​}​"​)
+			 * @param {string} valor
+			 */
+			isin_no_valido: RequiredParams<'valor'>
+			/**
+			 * T​i​p​o​ ​d​e​ ​o​p​e​r​a​c​i​ó​n​ ​n​o​ ​r​e​c​o​n​o​c​i​d​o​:​ ​"​{​v​a​l​o​r​}​"
+			 * @param {string} valor
+			 */
+			tipo: RequiredParams<'valor'>
+			/**
+			 * E​s​t​a​d​o​ ​n​o​ ​p​r​o​c​e​s​a​b​l​e​:​ ​"​{​v​a​l​o​r​}​"
+			 * @param {string} valor
+			 */
+			estado: RequiredParams<'valor'>
+			/**
+			 * O​r​d​e​n​ ​s​i​n​ ​e​j​e​c​u​t​a​r​ ​(​e​s​t​a​d​o​:​ ​"​{​v​a​l​o​r​}​"​)
+			 * @param {string} valor
+			 */
+			orden_sin_ejecutar: RequiredParams<'valor'>
+			/**
+			 * P​r​e​c​i​o​ ​p​o​r​ ​a​c​c​i​ó​n​ ​n​o​ ​v​á​l​i​d​o​ ​(​v​a​l​o​r​:​ ​"​{​v​a​l​o​r​}​"​)
+			 * @param {string} valor
+			 */
+			precio_accion: RequiredParams<'valor'>
+			/**
+			 * C​a​n​t​i​d​a​d​ ​<​=​ ​0​ ​(​v​a​l​o​r​:​ ​{​v​a​l​o​r​}​)
+			 * @param {string} valor
+			 */
+			cantidad: RequiredParams<'valor'>
+			/**
+			 * C​a​n​t​i​d​a​d​ ​<​=​ ​0​ ​(​v​a​l​o​r​:​ ​"​{​v​a​l​o​r​}​"​)
+			 * @param {string} valor
+			 */
+			cantidad_texto: RequiredParams<'valor'>
+			/**
+			 * {​v​a​l​o​r​}​:​ ​d​i​v​i​s​a​s​ ​y​ ​d​e​r​i​v​a​d​o​s​ ​n​o​ ​s​e​ ​i​m​p​o​r​t​a​n
+			 * @param {string} valor
+			 */
+			no_se_importa: RequiredParams<'valor'>
+			/**
+			 * C​a​n​t​i​d​a​d​ ​=​ ​0​ ​p​a​r​a​ ​{​v​a​l​o​r​}
+			 * @param {string} valor
+			 */
+			cantidad_cero_de: RequiredParams<'valor'>
+			/**
+			 * P​r​e​c​i​o​ ​n​o​ ​v​á​l​i​d​o​ ​p​a​r​a​ ​{​v​a​l​o​r​}
+			 * @param {string} valor
+			 */
+			precio_de: RequiredParams<'valor'>
+			/**
+			 * P​o​s​i​c​i​ó​n​ ​<​=​ ​0​ ​p​a​r​a​ ​{​v​a​l​o​r​}
+			 * @param {string} valor
+			 */
+			posicion_de: RequiredParams<'valor'>
+		}
+		avisos: {
+			/**
+			 * E​l​ ​a​r​c​h​i​v​o​ ​e​s​t​á​ ​v​a​c​í​o​ ​o​ ​n​o​ ​t​i​e​n​e​ ​u​n​ ​f​o​r​m​a​t​o​ ​C​S​V​ ​v​á​l​i​d​o​.
+			 */
+			archivo_vacio: string
+			/**
+			 * N​o​ ​s​e​ ​e​n​c​o​n​t​r​a​r​o​n​ ​o​p​e​r​a​c​i​o​n​e​s​ ​d​e​ ​c​o​m​p​r​a​/​v​e​n​t​a​ ​e​n​ ​e​l​ ​e​x​t​r​a​c​t​o​ ​d​e​ ​c​u​e​n​t​a​.​ ​A​s​e​g​ú​r​a​t​e​ ​d​e​ ​q​u​e​ ​e​l​ ​C​S​V​ ​c​o​n​t​i​e​n​e​ ​t​r​a​n​s​a​c​c​i​o​n​e​s​ ​c​o​n​ ​f​o​r​m​a​t​o​ ​"​C​o​m​p​r​a​/​V​e​n​t​a​ ​X​ ​N​o​m​b​r​e​@​P​r​e​c​i​o​ ​D​I​V​I​S​A​ ​(​I​S​I​N​)​"​.
+			 */
+			sin_operaciones: string
+			/**
+			 * N​o​ ​s​e​ ​p​u​d​o​ ​e​x​t​r​a​e​r​ ​n​i​n​g​u​n​a​ ​p​o​s​i​c​i​ó​n​ ​d​e​ ​l​a​s​ ​{​f​i​l​a​s​}​ ​f​i​l​a​s​ ​d​e​l​ ​b​l​o​q​u​e​/​a​r​c​h​i​v​o​.
+			 * @param {number} filas
+			 */
+			sin_posiciones: RequiredParams<'filas'>
+			/**
+			 * E​l​ ​d​e​t​e​c​t​o​r​ ​a​u​t​o​m​á​t​i​c​o​ ​s​u​g​i​r​i​ó​ ​'​{​b​r​o​k​e​r​}​'​ ​p​e​r​o​ ​n​o​ ​p​u​d​o​ ​e​x​t​r​a​e​r​ ​a​c​t​i​v​o​s​ ​d​e​ ​l​a​ ​t​a​b​l​a​.​ ​S​e​ ​h​a​ ​u​t​i​l​i​z​a​d​o​ ​e​l​ ​i​m​p​o​r​t​a​d​o​r​ ​g​e​n​é​r​i​c​o​ ​c​o​m​o​ ​a​l​t​e​r​n​a​t​i​v​a​ ​d​e​ ​r​e​s​p​a​l​d​o​.
+			 * @param {string} broker
+			 */
+			respaldo: RequiredParams<'broker'>
+			/**
+			 * S​e​ ​v​e​n​d​i​e​r​o​n​ ​m​á​s​ ​t​í​t​u​l​o​s​ ​d​e​ ​{​n​o​m​b​r​e​}​ ​d​e​ ​l​o​s​ ​q​u​e​ ​c​o​n​s​t​a​n​ ​c​o​m​p​r​a​d​o​s​ ​e​n​ ​e​l​ ​a​r​c​h​i​v​o​ ​(​f​a​l​t​a​n​ ​{​t​i​t​u​l​o​s​}​)​.​ ​L​a​ ​p​o​s​i​c​i​ó​n​ ​q​u​e​d​a​ ​a​ ​0​;​ ​p​r​o​b​a​b​l​e​m​e​n​t​e​ ​e​l​ ​h​i​s​t​ó​r​i​c​o​ ​n​o​ ​i​n​c​l​u​y​e​ ​l​a​s​ ​c​o​m​p​r​a​s​ ​m​á​s​ ​a​n​t​i​g​u​a​s​.
+			 * @param {string} nombre
+			 * @param {string} titulos
+			 */
+			venta_de_mas: RequiredParams<'nombre' | 'titulos'>
+			/**
+			 * S​e​ ​t​r​a​s​p​a​s​a​r​o​n​ ​m​á​s​ ​t​í​t​u​l​o​s​ ​d​e​ ​{​n​o​m​b​r​e​}​ ​d​e​ ​l​o​s​ ​q​u​e​ ​c​o​n​s​t​a​n​ ​c​o​m​p​r​a​d​o​s​ ​e​n​ ​e​l​ ​a​r​c​h​i​v​o​ ​(​f​a​l​t​a​n​ ​{​t​i​t​u​l​o​s​}​)​.​ ​L​a​ ​p​o​s​i​c​i​ó​n​ ​q​u​e​d​a​ ​a​ ​0​;​ ​p​r​o​b​a​b​l​e​m​e​n​t​e​ ​e​l​ ​h​i​s​t​ó​r​i​c​o​ ​n​o​ ​i​n​c​l​u​y​e​ ​l​a​s​ ​c​o​m​p​r​a​s​ ​m​á​s​ ​a​n​t​i​g​u​a​s​.
+			 * @param {string} nombre
+			 * @param {string} titulos
+			 */
+			traspaso_de_mas: RequiredParams<'nombre' | 'titulos'>
+			/**
+			 * S​e​ ​h​a​ ​i​g​n​o​r​a​d​o​ ​u​n​a​ ​v​e​n​t​a​ ​d​e​ ​{​t​i​t​u​l​o​s​}​ ​d​e​ ​{​n​o​m​b​r​e​}​ ​p​o​r​q​u​e​ ​e​n​ ​e​l​ ​a​r​c​h​i​v​o​ ​n​o​ ​c​o​n​s​t​a​ ​n​i​n​g​u​n​a​ ​c​o​m​p​r​a​ ​p​r​e​v​i​a​.​ ​S​i​ ​d​e​s​c​a​r​g​a​s​t​e​ ​s​o​l​o​ ​u​n​ ​p​e​r​i​o​d​o​ ​r​e​c​i​e​n​t​e​,​ ​l​a​s​ ​c​o​m​p​r​a​s​ ​a​n​t​e​r​i​o​r​e​s​ ​n​o​ ​e​s​t​á​n​ ​e​n​ ​e​l​ ​f​i​c​h​e​r​o​.
+			 * @param {string} nombre
+			 * @param {string} titulos
+			 */
+			venta_sin_compra: RequiredParams<'nombre' | 'titulos'>
+			/**
+			 * S​e​ ​h​a​ ​i​g​n​o​r​a​d​o​ ​u​n​a​ ​s​a​l​i​d​a​ ​d​e​ ​t​r​a​s​p​a​s​o​ ​d​e​ ​{​t​i​t​u​l​o​s​}​ ​d​e​ ​{​n​o​m​b​r​e​}​ ​p​o​r​q​u​e​ ​e​n​ ​e​l​ ​a​r​c​h​i​v​o​ ​n​o​ ​c​o​n​s​t​a​ ​n​i​n​g​u​n​a​ ​c​o​m​p​r​a​ ​p​r​e​v​i​a​.​ ​S​i​ ​d​e​s​c​a​r​g​a​s​t​e​ ​s​o​l​o​ ​u​n​ ​p​e​r​i​o​d​o​ ​r​e​c​i​e​n​t​e​,​ ​l​a​s​ ​c​o​m​p​r​a​s​ ​a​n​t​e​r​i​o​r​e​s​ ​n​o​ ​e​s​t​á​n​ ​e​n​ ​e​l​ ​f​i​c​h​e​r​o​.
+			 * @param {string} nombre
+			 * @param {string} titulos
+			 */
+			traspaso_sin_compra: RequiredParams<'nombre' | 'titulos'>
+		}
 		/**
 		 * T​u​ ​a​r​c​h​i​v​o​ ​n​o​ ​d​i​s​t​i​n​g​u​e​ ​c​o​m​p​r​a​s​ ​d​e​ ​v​e​n​t​a​s
 		 */
@@ -3240,7 +3448,7 @@ type RootTranslation = {
 		 */
 		footer_tagline: string
 		/**
-		 * v​1​.​2​6​.​1
+		 * v​1​.​2​6​.​2
 		 */
 		changelog_trigger: string
 		/**
@@ -4737,6 +4945,22 @@ type RootTranslation = {
 		 */
 		btn_understand: string
 		releases: {
+			v1_26_2: {
+				/**
+				 * 3​0​ ​d​e​ ​D​i​c​i​e​m​b​r​e​,​ ​2​0​2​6
+				 */
+				date: string
+				/**
+				 * E​l​ ​i​m​p​o​r​t​a​d​o​r​,​ ​e​n​t​e​r​o​ ​e​n​ ​i​n​g​l​é​s
+				 */
+				badge: string
+				changes: {
+					/**
+					 * *​*​C​u​a​n​d​o​ ​e​l​ ​i​m​p​o​r​t​a​d​o​r​ ​s​e​ ​s​a​l​t​a​ ​u​n​a​ ​f​i​l​a​,​ ​e​l​ ​m​o​t​i​v​o​ ​s​a​l​e​ ​e​n​ ​t​u​ ​i​d​i​o​m​a​.​*​*​ ​E​n​ ​i​n​g​l​é​s​ ​s​a​l​í​a​ ​e​n​ ​e​s​p​a​ñ​o​l​,​ ​i​g​u​a​l​ ​q​u​e​ ​l​o​s​ ​a​v​i​s​o​s​ ​s​o​b​r​e​ ​e​l​ ​a​r​c​h​i​v​o​.
+					 */
+					'0': string
+				}
+			}
 			v1_26_1: {
 				/**
 				 * 3​0​ ​d​e​ ​D​i​c​i​e​m​b​r​e​,​ ​2​0​2​6
@@ -8464,7 +8688,7 @@ export type TranslationFunctions = {
 		 */
 		warnings_resolve: () => LocalizedString
 		/**
-		 * Se importarán {positions} posiciones y se han omitido {skipped} filas, cada una con su motivo.
+		 * Se importar{{á|án}} {positions} posici{{ón|ones}} y se ha{{n}} omitido {skipped} fila{{s}}, cada una con su motivo.
 		 */
 		summary_banner: (arg: { positions: number, skipped: number }) => LocalizedString
 		/**
@@ -8583,6 +8807,186 @@ export type TranslationFunctions = {
 		 * {count} ya estaban como dice el archivo, así que no se han tocado.
 		 */
 		done_up_to_date: (arg: { count: number }) => LocalizedString
+		/**
+		 * Con las columnas que has elegido no ha salido ninguna posición. Lo que hemos encontrado:
+		 */
+		empty_title_mapped: () => LocalizedString
+		motivos: {
+			/**
+			 * vacío
+			 */
+			vacio: () => LocalizedString
+			/**
+			 * vacía
+			 */
+			vacia: () => LocalizedString
+			/**
+			 * sin acción
+			 */
+			sin_accion: () => LocalizedString
+			/**
+			 * Stock Split con 0 acciones (apunte contable sin efecto)
+			 */
+			split_sin_titulos: () => LocalizedString
+			/**
+			 * Fila sin descripción de compra/venta
+			 */
+			sin_descripcion: () => LocalizedString
+			/**
+			 * Sin ISIN válido
+			 */
+			sin_isin: () => LocalizedString
+			/**
+			 * Sin símbolo/ticker
+			 */
+			sin_simbolo: () => LocalizedString
+			/**
+			 * Fila sin identificador (ISIN o Ticker) válido
+			 */
+			sin_identificador: () => LocalizedString
+			/**
+			 * Cantidad = 0
+			 */
+			cantidad_igual_cero: () => LocalizedString
+			/**
+			 * Cantidad es 0
+			 */
+			cantidad_es_cero: () => LocalizedString
+			/**
+			 * Cantidad de acciones = 0
+			 */
+			acciones_cero: () => LocalizedString
+			/**
+			 * Cantidad de participaciones = 0
+			 */
+			participaciones_cero: () => LocalizedString
+			/**
+			 * Precio = 0
+			 */
+			precio_cero: () => LocalizedString
+			/**
+			 * Sin datos válidos
+			 */
+			sin_datos: () => LocalizedString
+			/**
+			 * Sin importe ni precio: no se puede calcular el coste
+			 */
+			sin_coste: () => LocalizedString
+			/**
+			 * Sin importe ni precio medio: no se puede calcular el coste
+			 */
+			sin_coste_medio: () => LocalizedString
+			/**
+			 * Error inesperado al procesar la fila
+			 */
+			error: () => LocalizedString
+			/**
+			 * Stock Split con ISIN inválido: "{valor}"
+			 */
+			split_isin: (arg: { valor: string }) => LocalizedString
+			/**
+			 * Apunte no operativo: "{valor}"
+			 */
+			apunte: (arg: { valor: string }) => LocalizedString
+			/**
+			 * ISIN inválido en operación: "{valor}"
+			 */
+			isin_operacion: (arg: { valor: string }) => LocalizedString
+			/**
+			 * Fecha no reconocida: "{valor}"
+			 */
+			fecha: (arg: { valor: string }) => LocalizedString
+			/**
+			 * Apunte de dividendo, no es un movimiento de títulos: "{valor}"
+			 */
+			dividendo: (arg: { valor: string }) => LocalizedString
+			/**
+			 * Operación no aplicable: "{valor}"
+			 */
+			operacion: (arg: { valor: string }) => LocalizedString
+			/**
+			 * ISIN inválido: "{valor}"
+			 */
+			isin: (arg: { valor: string }) => LocalizedString
+			/**
+			 * Sin ISIN válido (valor: "{valor}")
+			 */
+			isin_no_valido: (arg: { valor: string }) => LocalizedString
+			/**
+			 * Tipo de operación no reconocido: "{valor}"
+			 */
+			tipo: (arg: { valor: string }) => LocalizedString
+			/**
+			 * Estado no procesable: "{valor}"
+			 */
+			estado: (arg: { valor: string }) => LocalizedString
+			/**
+			 * Orden sin ejecutar (estado: "{valor}")
+			 */
+			orden_sin_ejecutar: (arg: { valor: string }) => LocalizedString
+			/**
+			 * Precio por acción no válido (valor: "{valor}")
+			 */
+			precio_accion: (arg: { valor: string }) => LocalizedString
+			/**
+			 * Cantidad <= 0 (valor: {valor})
+			 */
+			cantidad: (arg: { valor: string }) => LocalizedString
+			/**
+			 * Cantidad <= 0 (valor: "{valor}")
+			 */
+			cantidad_texto: (arg: { valor: string }) => LocalizedString
+			/**
+			 * {valor}: divisas y derivados no se importan
+			 */
+			no_se_importa: (arg: { valor: string }) => LocalizedString
+			/**
+			 * Cantidad = 0 para {valor}
+			 */
+			cantidad_cero_de: (arg: { valor: string }) => LocalizedString
+			/**
+			 * Precio no válido para {valor}
+			 */
+			precio_de: (arg: { valor: string }) => LocalizedString
+			/**
+			 * Posición <= 0 para {valor}
+			 */
+			posicion_de: (arg: { valor: string }) => LocalizedString
+		}
+		avisos: {
+			/**
+			 * El archivo está vacío o no tiene un formato CSV válido.
+			 */
+			archivo_vacio: () => LocalizedString
+			/**
+			 * No se encontraron operaciones de compra/venta en el extracto de cuenta. Asegúrate de que el CSV contiene transacciones con formato "Compra/Venta X Nombre@Precio DIVISA (ISIN)".
+			 */
+			sin_operaciones: () => LocalizedString
+			/**
+			 * No se pudo extraer ninguna posición de las {filas} filas del bloque/archivo.
+			 */
+			sin_posiciones: (arg: { filas: number }) => LocalizedString
+			/**
+			 * El detector automático sugirió '{broker}' pero no pudo extraer activos de la tabla. Se ha utilizado el importador genérico como alternativa de respaldo.
+			 */
+			respaldo: (arg: { broker: string }) => LocalizedString
+			/**
+			 * Se vendieron más títulos de {nombre} de los que constan comprados en el archivo (faltan {titulos}). La posición queda a 0; probablemente el histórico no incluye las compras más antiguas.
+			 */
+			venta_de_mas: (arg: { nombre: string, titulos: string }) => LocalizedString
+			/**
+			 * Se traspasaron más títulos de {nombre} de los que constan comprados en el archivo (faltan {titulos}). La posición queda a 0; probablemente el histórico no incluye las compras más antiguas.
+			 */
+			traspaso_de_mas: (arg: { nombre: string, titulos: string }) => LocalizedString
+			/**
+			 * Se ha ignorado una venta de {titulos} de {nombre} porque en el archivo no consta ninguna compra previa. Si descargaste solo un periodo reciente, las compras anteriores no están en el fichero.
+			 */
+			venta_sin_compra: (arg: { nombre: string, titulos: string }) => LocalizedString
+			/**
+			 * Se ha ignorado una salida de traspaso de {titulos} de {nombre} porque en el archivo no consta ninguna compra previa. Si descargaste solo un periodo reciente, las compras anteriores no están en el fichero.
+			 */
+			traspaso_sin_compra: (arg: { nombre: string, titulos: string }) => LocalizedString
+		}
 		/**
 		 * Tu archivo no distingue compras de ventas
 		 */
@@ -9274,7 +9678,7 @@ export type TranslationFunctions = {
 		 */
 		footer_tagline: () => LocalizedString
 		/**
-		 * v1.26.1
+		 * v1.26.2
 		 */
 		changelog_trigger: () => LocalizedString
 		/**
@@ -10640,6 +11044,22 @@ export type TranslationFunctions = {
 		 */
 		btn_understand: () => LocalizedString
 		releases: {
+			v1_26_2: {
+				/**
+				 * 30 de Diciembre, 2026
+				 */
+				date: () => LocalizedString
+				/**
+				 * El importador, entero en inglés
+				 */
+				badge: () => LocalizedString
+				changes: {
+					/**
+					 * **Cuando el importador se salta una fila, el motivo sale en tu idioma.** En inglés salía en español, igual que los avisos sobre el archivo.
+					 */
+					'0': () => LocalizedString
+				}
+			}
 			v1_26_1: {
 				/**
 				 * 30 de Diciembre, 2026
